@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>星火次世代交互课件生成器 · 更新日志 v0.5</title>
+<style>
+  @page { size: A4; margin: 11mm 16mm 10mm 16mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body{
+    margin:0; color:#242E47;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:8.9pt; line-height:1.38;
+  }
+  h1{
+    margin:0 0 2pt; color:#B03A12; font-size:18pt; font-weight:700;
+    font-family:"Source Han Serif SC","Noto Serif SC","Microsoft YaHei",serif;
+    letter-spacing:.01em;
+  }
+  .sub{ margin:0 0 8pt; color:#69758F; font-size:9pt; }
+  .ver{
+    margin:8pt 0 2pt; color:#B03A12; font-size:14pt; font-weight:700;
+    line-height:1.4; page-break-after:avoid;
+  }
+  .ver:first-of-type{ margin-top:2pt; }
+  ul{ margin:0 0 1pt; padding-left:1.3em; }
+  li{ margin:0 0 1.8pt; padding-left:.12em; }
+  li::marker{ color:#B03A12; }
+  strong{ color:#B03A12; font-weight:700; }
+  code{ font-family:inherit; font-size:inherit; color:#8A3B1E; font-weight:600; }
+  .note{ color:#69758F; font-size:8.4pt; margin-top:4pt; line-height:1.42; }
+  .tag{ display:inline-block; border:1px solid #D8B4A8; color:#8A3B1E; border-radius:999px; padding:1pt 7pt; font-size:8.8pt; margin-right:4pt; }
+</style>
+</head>
+<body>
+
+<h1>星火次世代交互课件生成器 · 更新日志</h1>
+<p class="sub">by Esty · 心栖明月长明 🌙🐈🔥</p>
+
+<p class="ver">v0.5 — M7 真实 AI 编译器接入（2026-11-28）</p>
+<ul>
+  <li>🤖 <strong>真实 AI 编译器：</strong>新增 <code>studio/ai_compiler.py</code>；AI 只写 S1–S6 的教学标题、意图与展示内容，六幕结构、场景 id、模具、S2 的 sim variant 与参数仍由本地契约决定。</li>
+  <li>🧩 <strong>三种编译模式：</strong><code>auto</code> / <code>ai</code> / <code>local</code>；左栏新增「编译器」下拉与 AI 状态行；顶部徽标区分「AI 就绪 / AI 已生成 / AI 回退本地 / 本地规则」。</li>
+  <li>🛡 <strong>不假装成功：</strong>首轮 JSON 不过校验时带错误和上次输出修复一次；仍失败返回 <code>local-fallback</code>，把 <code>fallbackReason</code> 与错误写进报告；前端显示连接失败原因，不悄悄换成本地内容。</li>
+  <li>🧠 <strong>提示词 m7.2：</strong>首版缩进 JSON 在公共通道被截断；改为单行压缩、每字段短句、总量 1800 字以内；六幕字段全部保留，元信息新增 <code>firstErrors</code> / <code>firstReplyChars</code>。</li>
+  <li>🔌 <strong>代理 v1.2：</strong><code>/api/chat</code> 支持 <code>maxTokens</code>（128–2400）与 <code>temperature</code>；402 / 429 保留 <code>retryAfter</code> 友好错误；<code>/health</code> 可核对版本，不回显 Key。</li>
+  <li>✅ <strong>三模型真实联调：</strong>二次函数一次通过（1 次 / 9.1s）；一次函数一次通过（1 次 / 8.9s）；切线首轮 JSON 不严格，修复轮成功（2 次 / 19.0s）。</li>
+  <li>📦 <strong>最终课件包：</strong><code>quadratic-demo</code> revision 5，<code>passed=true</code>，12 项检查全绿；AI 六幕内容已注入，S2 参数仍为 <code>a=1/b=0/c=0/showGrid=true</code>；绑定课堂备注来源；唯一 warning 是教师复核提醒。</li>
+  <li>🧪 <strong>验收：</strong>最终包 <code>?flow=1</code> <strong>10/10</strong>；S1/S2/S3/S4/S5/S6、static 全页与 1440 桌面截图齐全；契约冒烟 <code>ALL CONTRACT SMOKE PASS</code>。</li>
+  <li>🛠 <strong>顺手修掉：</strong>二次函数生成时 <code>lessonId</code> 仍落到 <code>tangent-demo</code> 的三元表达式；报告 warning 重复；前端版本文案与资料标签仍写 v0.4；<code>frameNote</code> 生成后不消失。</li>
+  <li>⚠️ <strong>边界：</strong>公共匿名通道会 429；AI 内容只做结构校验，S3/S4/S6 的事实仍需教师复核；static 的 S5 仍是离线预设问答卡。</li>
+</ul>
+
+<p class="ver">v0.4 — 第三内核「二次函数图像」接入 sim（2026-11-28）</p>
+<ul>
+  <li>📈 <strong>二次函数真正可操作：</strong><code>math.quadratic-grapher</code> 内核；S2 是 a/b/c 三滑块、网格开关与三个预设，实时显示开口、顶点、对称轴、判别式与实根。</li>
+  <li>🖨 <strong>static 三图卡：</strong><code>?static=1</code> 固定展示 <code>a&gt;0 / a&lt;0 / Δ&lt;0</code>；窄屏单列。</li>
+  <li>📦 <strong>生成器 v0.4：</strong>模型下拉三选一；<code>quadratic-demo</code> revision 1，11 项检查；三模型 flow 10/10。</li>
+  <li>⚠️ <strong>边界：</strong>仍是本地规则编译器，<code>ai=not-wired-yet</code>；只有三个可执行内核。</li>
+</ul>
+
+<p class="ver">v0.3 — 第二内核「一次函数图像」接入 sim（2026-11-28）</p>
+<ul>
+  <li>📈 <strong>一次函数：</strong>a/b 双滑块、网格开关、上升 / 下降 / 水平状态与 y 轴截距 / x 轴交点读数。</li>
+  <li>⚙️ <strong>生成器 v0.3：</strong>模型下拉与 <code>modelId</code> 贯通；<code>function-demo</code> revision 2，11 项检查。</li>
+  <li>🛠 <strong>顺手修掉：</strong>validator 不认 <code>sim</code>、<code>detect_model_id()</code> 对字符串 objectives 的逐字符处理、static 文案与 b=2 图卡不一致。</li>
+</ul>
+
+<p class="ver">v0.2 — S2 接入 sim 可操作实验 + 模型卡驱动（2026-11-28）</p>
+<ul>
+  <li>🧪 <strong>第 15 种运行时布局 sim：</strong><code>BUILDERS.sim</code> 与 <code>motion</code> 分开；S2 是“拖动 d/r、实时看交点数量”的实验页。</li>
+  <li>✅ <strong>验收：</strong>d=4/r=3 → 相离 0 点；d=3/r=3 → 相切 1 点；d=1.5/r=3 → 相交 2 点；切线包 revision 7。</li>
+  <li>📱 <strong>移动端修复：</strong><code>.xh-stage{width:100vw}</code> 改为 <code>width:100%;max-width:100%</code>，消除 600px 视口 8px 横向滚动。</li>
+</ul>
+
+<p class="ver">v0.1 — 生成器控制台骨架 + 三张契约（2026-11-28）</p>
+<ul>
+  <li>🧭 <strong>新建独立 studio：</strong>三栏生成器控制台；左栏需求 / 中栏真实 <code>m2_engine.html</code> 预览 / 右栏结构、模型、风格、校验。</li>
+  <li>📐 <strong>三张契约：</strong><code>lesson-package</code>、<code>design-profile</code>、<code>model-card</code>；<code>validate_contracts.py</code> 输出 <code>ALL CONTRACT SMOKE PASS</code>。</li>
+</ul>
+
+<p class="note">v0.5 交付物：<code>studio/ai_compiler.py</code>、<code>studio/studio_server.py</code>、<code>studio/index.html</code>、<code>ai_proxy.py</code>、<code>studio/lessons/quadratic-demo/</code>（revision 5）、<code>04_验收与证据/课件生成器-v0.5-M7真实AI编译器验收.md</code> 与 13 张 AI / 回退 / static / flow 截图。</p>
+<p class="note">发布基线：<code>_备份/引擎_V1.7+studio0.5基线_20261128_1900.zip</code>（105 文件 / 927,964 B；zip 105 条目 / 288,042 B；SHA256 <code>B4702309…1E55</code>；已排除运行日志与 <code>__pycache__</code>）。</p>
+
+</body>
+</html>

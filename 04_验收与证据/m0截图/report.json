@@ -1,0 +1,74 @@
+{
+  "screenshots": [
+    {
+      "file": "01_idle.png",
+      "step": "打开修复后的原型",
+      "obs": "idle；角标=\"待播放\""
+    },
+    {
+      "file": "02_playing.png",
+      "step": "idle 点击播放",
+      "obs": "playing；角标=\"正在播 · 点我快进\"；快进/暂停同时可见"
+    },
+    {
+      "file": "03_fastforward.png",
+      "step": "playing 点击快进",
+      "obs": "直达等待操作；class=xh-stage xh-state-wait-interaction；角标=\"试一试，再往下走\""
+    },
+    {
+      "file": "04_waiting_interaction.png",
+      "step": "等待操作态拖 k 到 2.0",
+      "obs": "读数=k = 2.0"
+    },
+    {
+      "file": "05_choice.png",
+      "step": "等待操作态点击继续",
+      "obs": "选项可见=True；选项=['陡', '平']；角标=\"试一试，再往下走\""
+    },
+    {
+      "file": "06_retry.png",
+      "step": "choice 选错误项「平」",
+      "obs": "k 2→2；说明条=回到刚才的实验，你的 k 还是刚才的值，再试试。；左边色=rgb(242, 198, 109)"
+    },
+    {
+      "file": "07_correct.png",
+      "step": "再试一次→继续→选「陡」",
+      "obs": "正确反馈=对，k 的绝对值越大，直线越陡。"
+    },
+    {
+      "file": "08_paused.png",
+      "step": "播放中点击暂停",
+      "obs": "class=xh-stage xh-state-paused；角标=\"已暂停\"；恢复按钮=▶ 恢复"
+    },
+    {
+      "file": "09_static.png",
+      "step": "初始页点击切换 static",
+      "obs": "button=0；range=0；关键值图=4"
+    }
+  ],
+  "checks": {
+    "playing_buttons": true,
+    "playing_class_exclusive": true,
+    "fastforward_wait": true,
+    "fastforward_final_readout": "k = 1.0",
+    "param_live_readout": true,
+    "choice_visible": true,
+    "choice_options": [
+      "陡",
+      "平"
+    ],
+    "retry_k_preserved": true,
+    "retry_note_visible": true,
+    "retry_note_text": "回到刚才的实验，你的 k 还是刚才的值，再试试。",
+    "retry_gold_border": "rgb(242, 198, 109)",
+    "correct_feedback_visible": true,
+    "correct_feedback_text": "对，k 的绝对值越大，直线越陡。",
+    "natural_finish_wait": true,
+    "paused_class_exclusive": true,
+    "static_button_count": 0,
+    "static_range_count": 0,
+    "static_charts_count": 4,
+    "static_pass": true,
+    "page_errors": []
+  }
+}

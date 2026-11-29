@@ -1,0 +1,330 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "一次函数图像：a 与 b 怎么改变直线 · 可操作实验",
+    "subject": "math",
+    "audience": "八年级",
+    "duration": "12min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ]
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": true
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "开场",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "斜率",
+          "截距",
+          "平移"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "一次函数 y=ax+b 中，a 和 b 分别改变了图像的什么？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "title": "实验：拖动 a / b，观察图像变化",
+      "mold": "sim",
+      "layout": "sim",
+      "variant": {
+        "kind": "sim",
+        "kernel": "math.function-grapher",
+        "heading": "实验：拖动 a / b，观察图像变化",
+        "stageTitle": "先预测，再拖动 a / b",
+        "lead": "a=1、b=0 时，直线从左到右上升还是下降？先猜，再动。",
+        "caption": "拖动 a 和 b；斜率、截距与图像位置会告诉你答案。",
+        "predict": "先预测，再拖动；每次只改一个量，比较直线怎么变。",
+        "params": {
+          "a": 1,
+          "b": 0,
+          "showGrid": true
+        },
+        "controls": [
+          "a",
+          "b",
+          "showGrid"
+        ],
+        "staticNote": "static 投影固定展示 a>0、a<0、b=2 三种图像；交互版可拖动 a、b。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-check"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-check"
+    },
+    {
+      "id": "s3",
+      "title": "判断",
+      "mold": "quiz-checkpoint",
+      "layout": "steps",
+      "variant": {
+        "badge": "circle"
+      },
+      "steps": [
+        {
+          "id": "s3-check",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-question",
+              "text": "一次函数 y=2x+1 的图像，与 y 轴交于哪一点？"
+            }
+          ],
+          "interaction": {
+            "type": "choice",
+            "prompt": "一次函数 y=2x+1 的图像，与 y 轴交于哪一点？",
+            "options": [
+              {
+                "text": "(0,1)",
+                "go": "s3:s3-correct"
+              },
+              {
+                "text": "(1,0)",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "先看 b 的含义：x=0 时 y=b。"
+              },
+              {
+                "text": "(0,2)",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "先看 b 的含义：x=0 时 y=b。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3-correct",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-feedback",
+              "text": "对，b 是 y 轴截距；x=0 时 y=b，所以交点是 (0,1)。"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-end"
+          }
+        },
+        {
+          "id": "s3-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "title": "边界",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "a 与 b 各自管什么",
+        "lead": "同一行只比较 a 的符号或 b 的位置。",
+        "columns": [
+          "看什么",
+          "a 的符号",
+          "图像走向"
+        ],
+        "rows": [
+          [
+            "a>0",
+            "正",
+            "从左到右上升"
+          ],
+          [
+            "a<0",
+            "负",
+            "从左到右下降"
+          ],
+          [
+            "a=0",
+            "零",
+            "水平线 y=b"
+          ],
+          [
+            "b",
+            "截距",
+            "x=0 时 y=b"
+          ]
+        ],
+        "highlightCol": 1,
+        "note": "先看 a 的符号定走向，再看 b 定与 y 轴的交点。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "title": "答疑",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "kind": "chat",
+        "visual": "none",
+        "opener": "为什么 b 改变时，一次函数图像会上下平移？",
+        "boardKicker": "S5 · 一次函数",
+        "boardTitle": "先看 a，再看 b",
+        "boardNote": "把 y=ax+b 里的 a、b 分开看，图像就不会混。",
+        "boardTags": [
+          "斜率",
+          "截距",
+          "平移"
+        ],
+        "inputHint": "例如：b 变了，x=0 时 y 会怎么变？"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [],
+          "interaction": {
+            "type": "ai-chat",
+            "slot": "tutor",
+            "system": "你是初中数学老师，用 y=ax+b 的 a、b 引导学生观察图像，不直接给答案。",
+            "seed": "一次函数 y=ax+b 中，a 和 b 分别改变图像的什么？",
+            "maxTurns": 8,
+            "timeoutMs": 5000,
+            "offlineLabel": "离线预设 · 非实时 AI",
+            "fallbackCards": [
+              {
+                "question": "a 是负的，图像为什么下降？",
+                "answer": "a 是斜率；a<0 时，x 增大，y 反而减小，所以直线下降。"
+              },
+              {
+                "question": "b 改变，为什么图像上下平移？",
+                "answer": "b 是 y 轴截距；x=0 时 y=b，所以整条直线沿 y 轴平移。"
+              },
+              {
+                "question": "a=0 还是不是一次函数？",
+                "answer": "a=0 时 y=b，是水平线；严格的一次函数要求 a≠0。"
+              }
+            ],
+            "go": "s6:s6-summary"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-summary"
+    },
+    {
+      "id": "s6",
+      "title": "收束",
+      "mold": "summary-star",
+      "layout": "closing",
+      "variant": {
+        "kind": "action",
+        "staticSummary": "一次函数 y=ax+b 中，a 决定图像的{1}，b 决定与 y 轴的{2}。",
+        "staticVerdict": "先看 a 的符号，再看 b 的截距；图像就能读出来。"
+      },
+      "steps": [
+        {
+          "id": "s6-summary",
+          "atoms": [
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-k",
+              "text": "一次函数 y=ax+b 中，a 决定图像的____"
+            },
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-b",
+              "text": "b 是图像与 y 轴的____"
+            }
+          ],
+          "interaction": {
+            "type": "quiz",
+            "prompt": "填空：用两句话把这堂课收住。",
+            "blanks": [
+              {
+                "id": "summary-slope",
+                "acceptedAnswers": [
+                  "斜率",
+                  "倾斜方向",
+                  "上升或下降"
+                ],
+                "feedback": "第一空：a 是斜率，决定直线的倾斜方向。"
+              },
+              {
+                "id": "summary-intercept",
+                "acceptedAnswers": [
+                  "截距",
+                  "交点",
+                  "y 轴截距"
+                ],
+                "feedback": "第二空：b 是 y 轴截距，x=0 时 y=b。"
+              }
+            ],
+            "failHint": "回到表格里的“a 的符号”和“b”两行看看。",
+            "go": "s6:s6-finale"
+          }
+        },
+        {
+          "id": "s6-finale",
+          "atoms": [
+            {
+              "type": "fx.starfield",
+              "target": "s6-starfield"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-end"
+          }
+        },
+        {
+          "id": "s6-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

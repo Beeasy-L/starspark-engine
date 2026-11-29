@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0",
+  "lessonId": "quadratic-demo",
+  "generatedAt": "2026-11-28T19:26:07+08:00",
+  "compiler": {
+    "version": "0.6",
+    "mode": "ai-proxy",
+    "model": "math.quadratic-grapher",
+    "modelVersion": "0.2",
+    "runtime": "sim",
+    "promptVersion": "m7.2",
+    "ai": {
+      "endpoint": "http://127.0.0.1:8788/api/chat",
+      "provider": "pollinations",
+      "model": "openai-fast",
+      "anonymous": true,
+      "proxyVersion": "1.2",
+      "attempts": 1,
+      "repaired": false,
+      "latencyMs": 10421,
+      "promptVersion": "m7.2"
+    }
+  },
+  "passed": true,
+  "checks": [
+    {
+      "id": "ir-file",
+      "label": "lesson.ir.json 存在",
+      "ok": true
+    },
+    {
+      "id": "scene-count",
+      "label": "场景数 = 6",
+      "ok": true
+    },
+    {
+      "id": "model-registered",
+      "label": "模型已在目录登记",
+      "ok": true
+    },
+    {
+      "id": "profile-registered",
+      "label": "风格 profile 已登记",
+      "ok": true
+    },
+    {
+      "id": "engine-runtime",
+      "label": "运行时 m2_engine.html 存在",
+      "ok": true
+    },
+    {
+      "id": "model-runtime",
+      "label": "模型卡已接入运行时",
+      "ok": true
+    },
+    {
+      "id": "sim-scene",
+      "label": "S2 使用 sim 内核",
+      "ok": true
+    },
+    {
+      "id": "sim-kernel",
+      "label": "sim variant 内核名正确",
+      "ok": true
+    },
+    {
+      "id": "sim-params",
+      "label": "a/b/c 参数在模型卡范围内",
+      "ok": true,
+      "detail": {
+        "a": 1.0,
+        "b": 0.0,
+        "c": 0.0,
+        "showGrid": true
+      }
+    },
+    {
+      "id": "sim-tests",
+      "label": "模型卡至少 3 条测试",
+      "ok": true
+    },
+    {
+      "id": "ai-content",
+      "label": "AI 六幕内容已注入",
+      "ok": true,
+      "warning": false
+    },
+    {
+      "id": "sources",
+      "label": "已绑定资料来源",
+      "ok": true,
+      "warning": false
+    },
+    {
+      "id": "export-html",
+      "label": "单文件 HTML 已导出",
+      "ok": true,
+      "detail": {
+        "canvas": "1280x720",
+        "bytes": 209598,
+        "sha256": "75624aa2708fafd717552ba4c3aa9cad1c70942f73a7bdd002085abab23b43bf"
+      }
+    },
+    {
+      "id": "quality-gate",
+      "label": "内容质量门（结构/选项/表格/填空）",
+      "ok": true,
+      "detail": {
+        "blocking": 0,
+        "warnings": 0
+      }
+    }
+  ],
+  "warnings": [
+    "AI 生成六幕教学内容；结构、模具、S2 参数由本地契约校验，内容仍需教师复核。"
+  ],
+  "modelRuntime": {
+    "modelId": "math.quadratic-grapher",
+    "kernel": "math.quadratic-grapher",
+    "mold": "sim",
+    "params": {
+      "a": 1.0,
+      "b": 0.0,
+      "c": 0.0,
+      "showGrid": true
+    }
+  },
+  "aiCompiler": {
+    "endpoint": "http://127.0.0.1:8788/api/chat",
+    "provider": "pollinations",
+    "model": "openai-fast",
+    "anonymous": true,
+    "proxyVersion": "1.2",
+    "attempts": 1,
+    "repaired": false,
+    "latencyMs": 10421,
+    "promptVersion": "m7.2"
+  },
+  "notes": "M9：字段编辑 / 回滚走本地补丁引擎；每次写盘前过内容质量门，刷新报告但不重跑 AI。",
+  "revision": 7,
+  "revisedAt": "2026-11-28T21:15:52+08:00",
+  "quality": {
+    "ok": true,
+    "blocking": [],
+    "warnings": [],
+    "checkedAt": "2026-11-28T21:41:37+08:00",
+    "summary": "质量门通过"
+  }
+}

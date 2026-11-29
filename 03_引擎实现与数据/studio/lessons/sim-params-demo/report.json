@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0",
+  "lessonId": "sim-params-demo",
+  "generatedAt": "2026-11-28T15:45:46+08:00",
+  "compiler": {
+    "version": "0.2",
+    "mode": "local-rules",
+    "model": "geometry.tangent",
+    "modelVersion": "0.2",
+    "runtime": "sim"
+  },
+  "passed": true,
+  "checks": [
+    {
+      "id": "ir-file",
+      "label": "lesson.ir.json 存在",
+      "ok": true
+    },
+    {
+      "id": "scene-count",
+      "label": "场景数 ≥ 4",
+      "ok": true
+    },
+    {
+      "id": "model-registered",
+      "label": "模型已在目录登记",
+      "ok": true
+    },
+    {
+      "id": "profile-registered",
+      "label": "风格 profile 已登记",
+      "ok": true
+    },
+    {
+      "id": "engine-runtime",
+      "label": "运行时 m2_engine.html 存在",
+      "ok": true
+    },
+    {
+      "id": "model-runtime",
+      "label": "模型卡已接入运行时",
+      "ok": true
+    },
+    {
+      "id": "sim-scene",
+      "label": "S2 使用 sim 内核",
+      "ok": true
+    },
+    {
+      "id": "sim-kernel",
+      "label": "sim variant 内核名正确",
+      "ok": true
+    },
+    {
+      "id": "sim-params",
+      "label": "d/r 参数在模型卡范围内",
+      "ok": true,
+      "detail": {
+        "r": 5.0,
+        "d": 2.0
+      }
+    },
+    {
+      "id": "sim-tests",
+      "label": "模型卡至少 3 条测试",
+      "ok": true
+    },
+    {
+      "id": "sources",
+      "label": "已绑定资料来源",
+      "ok": false,
+      "warning": true
+    }
+  ],
+  "warnings": [
+    "v0.2 的模型库仍以 geometry.tangent 为主；当前会用切线 sim 内核跑通流程，课题内容待扩展。",
+    "当前课件未绑定资料，实验内容来自 geometry.tangent 模型卡。"
+  ],
+  "modelRuntime": {
+    "modelId": "geometry.tangent",
+    "kernel": "geometry.tangent",
+    "mold": "sim",
+    "params": {
+      "r": 5.0,
+      "d": 2.0
+    }
+  },
+  "notes": "v0.2：S2 由 geometry.tangent 模型卡驱动，m2_engine.html 的 sim 内核可拖动 d/r、实时显示交点数量，并支持 static 三态投影。",
+  "quality": {
+    "ok": true,
+    "blocking": [],
+    "warnings": [
+      {
+        "level": "warning",
+        "code": "s6-summary-tokens",
+        "path": "scenes[s6].variant.staticSummary",
+        "message": "收束句缺少 {1}/{2}/{3} 占位符"
+      }
+    ],
+    "checkedAt": "2026-11-28T21:41:38+08:00",
+    "summary": "质量门通过"
+  }
+}

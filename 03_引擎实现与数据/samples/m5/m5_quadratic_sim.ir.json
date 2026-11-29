@@ -1,0 +1,346 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "二次函数图像：a、b、c 怎么改变抛物线 · 可操作实验",
+    "subject": "math",
+    "audience": "九年级",
+    "duration": "12min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ]
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": true
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "开场",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "开口",
+          "顶点",
+          "判别式"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "二次函数 y=ax²+bx+c 中，a、b、c 分别把抛物线变成了什么样？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "title": "实验：拖动 a / b / c，观察抛物线变化",
+      "mold": "sim",
+      "layout": "sim",
+      "variant": {
+        "kind": "sim",
+        "kernel": "math.quadratic-grapher",
+        "heading": "实验：拖动 a / b / c，观察抛物线变化",
+        "stageTitle": "先预测，再拖动 a / b / c",
+        "lead": "a=1、b=0、c=0 时，抛物线开口向哪边？顶点在哪？先猜，再动。",
+        "caption": "拖动 a、b、c；开口方向、顶点和实根数量会告诉你答案。",
+        "predict": "先预测，再拖动；每次只改一个量，比较开口、顶点和实根怎么变。",
+        "params": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "showGrid": true
+        },
+        "controls": [
+          "a",
+          "b",
+          "c",
+          "showGrid"
+        ],
+        "staticNote": "static 投影固定展示 a>0、a<0、Δ<0 三种图像；交互版可拖动 a、b、c。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-check"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-check"
+    },
+    {
+      "id": "s3",
+      "title": "判断",
+      "mold": "quiz-checkpoint",
+      "layout": "steps",
+      "variant": {
+        "badge": "circle"
+      },
+      "steps": [
+        {
+          "id": "s3-check",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-question",
+              "text": "二次函数 y=x²+1 的图像与 x 轴有几个交点？"
+            }
+          ],
+          "interaction": {
+            "type": "choice",
+            "prompt": "二次函数 y=x²+1 的图像与 x 轴有几个交点？",
+            "options": [
+              {
+                "text": "0 个",
+                "go": "s3:s3-correct"
+              },
+              {
+                "text": "1 个",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "先看判别式 b²-4ac：它小于 0 时没有实根。"
+              },
+              {
+                "text": "2 个",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "先看判别式 b²-4ac：它小于 0 时没有实根。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3-correct",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-feedback",
+              "text": "对，判别式 Δ=b²-4ac=-4<0，所以没有实根，图像不与 x 轴相交。"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-end"
+          }
+        },
+        {
+          "id": "s3-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "title": "边界",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "a、b、c 各自管什么",
+        "lead": "同一行只比较一个参数：开口、对称轴或 y 轴交点。",
+        "columns": [
+          "看什么",
+          "参数",
+          "抛物线的变化"
+        ],
+        "rows": [
+          [
+            "a>0",
+            "正",
+            "开口向上"
+          ],
+          [
+            "a<0",
+            "负",
+            "开口向下"
+          ],
+          [
+            "b",
+            "对称轴",
+            "x=-b/(2a) 左右移动"
+          ],
+          [
+            "c",
+            "y 轴截距",
+            "x=0 时 y=c"
+          ]
+        ],
+        "highlightCol": 1,
+        "note": "先看 a 定开口，再用 b 找对称轴，最后看 c 定 y 轴交点。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "title": "答疑",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "kind": "chat",
+        "visual": "none",
+        "opener": "为什么 b 改变时，抛物线的顶点会左右移动？",
+        "boardKicker": "S5 · 二次函数",
+        "boardTitle": "先看开口，再找顶点",
+        "boardNote": "y=ax²+bx+c 的顶点在 x=-b/(2a)；b 改变会移动对称轴。",
+        "boardTags": [
+          "开口",
+          "顶点",
+          "对称轴"
+        ],
+        "inputHint": "例如：b 变了，顶点的 x 坐标会怎么变？"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [],
+          "interaction": {
+            "type": "ai-chat",
+            "slot": "tutor",
+            "system": "你是初中数学老师，用 y=ax²+bx+c 的 a、b、c 引导学生观察抛物线，不直接给答案。",
+            "seed": "二次函数 y=ax²+bx+c 中，a、b、c 分别改变抛物线的什么？",
+            "maxTurns": 8,
+            "timeoutMs": 5000,
+            "offlineLabel": "离线预设 · 非实时 AI",
+            "fallbackCards": [
+              {
+                "question": "a 是负的，抛物线为什么开口向下？",
+                "answer": "a 的符号决定开口方向；a<0 时开口向下。"
+              },
+              {
+                "question": "b 改变，顶点为什么左右移动？",
+                "answer": "顶点横坐标是 -b/(2a)，b 改变会改变对称轴的位置。"
+              },
+              {
+                "question": "判别式是什么？",
+                "answer": "Δ=b²-4ac；Δ>0 有 2 个实根，Δ=0 有 1 个，Δ<0 没有实根。"
+              }
+            ],
+            "go": "s6:s6-summary"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-summary"
+    },
+    {
+      "id": "s6",
+      "title": "收束",
+      "mold": "summary-star",
+      "layout": "closing",
+      "variant": {
+        "kind": "action",
+        "staticSummary": "二次函数 y=ax²+bx+c 中，a 决定开口{1}，b 与对称轴{2}，c 是与 y 轴的{3}。",
+        "staticVerdict": "先看 a 的符号，再找顶点和对称轴，最后看 c 与判别式。"
+      },
+      "steps": [
+        {
+          "id": "s6-summary",
+          "atoms": [
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-a",
+              "text": "二次函数 y=ax²+bx+c 中，a 决定开口的____"
+            },
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-axis",
+              "text": "b 与对称轴的位置____"
+            },
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-c",
+              "text": "c 是图像与 y 轴的____"
+            }
+          ],
+          "interaction": {
+            "type": "quiz",
+            "prompt": "填空：用三句话把这堂课收住。",
+            "blanks": [
+              {
+                "id": "summary-open",
+                "acceptedAnswers": [
+                  "方向",
+                  "开口方向",
+                  "向上或向下"
+                ],
+                "feedback": "第一空：a 的符号决定开口方向。"
+              },
+              {
+                "id": "summary-axis",
+                "acceptedAnswers": [
+                  "位置",
+                  "左右移动",
+                  "对称轴位置"
+                ],
+                "feedback": "第二空：b 改变对称轴的位置。"
+              },
+              {
+                "id": "summary-c",
+                "acceptedAnswers": [
+                  "截距",
+                  "交点",
+                  "y 轴截距"
+                ],
+                "feedback": "第三空：c 是 y 轴截距，x=0 时 y=c。"
+              }
+            ],
+            "failHint": "回到表格里的“a 的符号”和“b”两行看看。",
+            "go": "s6:s6-finale"
+          }
+        },
+        {
+          "id": "s6-finale",
+          "atoms": [
+            {
+              "type": "fx.starfield",
+              "target": "s6-starfield"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-end"
+          }
+        },
+        {
+          "id": "s6-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "source": "mock-fixture",
+  "topic": "牛顿第三定律",
+  "subject": "physics",
+  "audience": "初二",
+  "duration": "12min",
+  "brief": "m4_brief_newton.json",
+  "deck": "m4_newton_full.ir.json",
+  "variant": "concept",
+  "brief_errors": [],
+  "deck_errors": [],
+  "result": "PASS"
+}

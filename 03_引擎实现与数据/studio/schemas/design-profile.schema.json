@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "xh://schemas/design-profile.schema.json",
+  "title": "星火设计风格 profile",
+  "description": "UI 壳与课件运行时共用的风格契约。Skill 只产出 token 与约束，不产出任意 CSS/JS。",
+  "type": "object",
+  "required": ["schemaVersion", "id", "kind", "name", "tokens", "constraints"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$" },
+    "kind": { "enum": ["ui", "course"] },
+    "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+    "description": { "type": "string", "maxLength": 240 },
+    "tokens": {
+      "type": "object",
+      "required": ["bg", "bgAlt", "panel", "ink", "inkMuted", "accent", "accentStrong", "fontHeading", "fontBody", "radius"],
+      "properties": {
+        "bg": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "bgAlt": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "panel": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "panelAlt": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "ink": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "inkMuted": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "line": { "type": "string" },
+        "accent": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "accentStrong": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "success": { "type": "string" },
+        "warning": { "type": "string" },
+        "danger": { "type": "string" },
+        "fontHeading": { "type": "string", "minLength": 2 },
+        "fontBody": { "type": "string", "minLength": 2 },
+        "radius": { "type": "string", "pattern": "^[0-9]+(px|rem)$" }
+      },
+      "additionalProperties": true
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["minContrast", "maxFonts", "staticSafe", "mobileSingleColumn"],
+      "properties": {
+        "minContrast": { "type": "number", "minimum": 3, "maximum": 21 },
+        "maxFonts": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "staticSafe": { "type": "boolean" },
+        "mobileSingleColumn": { "type": "boolean" },
+        "maxDecorativeLayers": { "type": "integer", "minimum": 0, "maximum": 4 }
+      },
+      "additionalProperties": true
+    },
+    "skillSource": {
+      "type": "object",
+      "properties": {
+        "skill": { "type": "string" },
+        "promptVersion": { "type": "string" },
+        "generatedAt": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

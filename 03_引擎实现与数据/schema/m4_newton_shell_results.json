@@ -1,0 +1,39 @@
+{
+  "brief": "<topic:牛顿第三定律>",
+  "variant": "concept",
+  "out": "m4_newton_shell.ir.json",
+  "scenes": [
+    {
+      "id": "s1",
+      "layout": "cover",
+      "steps": 1
+    },
+    {
+      "id": "s2",
+      "layout": "bullets",
+      "steps": 1
+    },
+    {
+      "id": "s3",
+      "layout": "steps",
+      "steps": 3
+    },
+    {
+      "id": "s4",
+      "layout": "table",
+      "steps": 1
+    },
+    {
+      "id": "s5",
+      "layout": "two_col",
+      "steps": 1
+    },
+    {
+      "id": "s6",
+      "layout": "closing",
+      "steps": 3
+    }
+  ],
+  "errors": [],
+  "result": "PASS"
+}

@@ -1,0 +1,335 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "牛顿第三定律：作用力与反作用力 · M4 生成稿",
+    "subject": "physics",
+    "audience": "初二",
+    "duration": "12min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ]
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": true
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "开场",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "对象",
+          "方向",
+          "同时"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "鸡蛋撞石头，为什么碎的是鸡蛋？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "title": "拆解",
+      "mold": "split-lab",
+      "layout": "bullets",
+      "variant": {
+        "heading": "别把“相等”听成“抵消”",
+        "lead": "先别背“大小相等、方向相反”，先看这两个力分别作用在谁身上。",
+        "points": [
+          {
+            "title": "先看对象",
+            "body": "鸡蛋对石头的力作用在石头上，石头对鸡蛋的力作用在鸡蛋上；两个力作用在不同物体上，不能互相抵消。"
+          },
+          {
+            "title": "方向相反",
+            "body": "一对作用力与反作用力沿同一条直线，方向相反；但“相反”不等于“都作用在鸡蛋上”。"
+          },
+          {
+            "title": "同时出现",
+            "body": "它们同时产生、同时变化、同时消失，没有谁先谁后；不能把“鸡蛋先受力”当成因果。"
+          },
+          {
+            "title": "大小相等",
+            "body": "两个力大小总相等，与石头更重、鸡蛋更脆无关；质量影响加速度，不改变这一对力的大小。"
+          }
+        ],
+        "aside": "判断是不是一对作用力与反作用力，先问：这两个力作用在几个物体上？",
+        "caption": "S2 · 先拆问题，再进入判断。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-check"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-check"
+    },
+    {
+      "id": "s3",
+      "title": "判断",
+      "mold": "quiz-checkpoint",
+      "layout": "steps",
+      "variant": {
+        "badge": "circle"
+      },
+      "steps": [
+        {
+          "id": "s3-check",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-question",
+              "text": "下面哪种说法，最接近牛顿第三定律？"
+            }
+          ],
+          "interaction": {
+            "type": "choice",
+            "prompt": "下面哪种说法，最接近牛顿第三定律？",
+            "options": [
+              {
+                "text": "鸡蛋对石头的力和石头对鸡蛋的力，大小相等、方向相反，作用在两个物体上",
+                "go": "s3:s3-correct"
+              },
+              {
+                "text": "石头更重，所以石头对鸡蛋的力更大",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看“先看对象”和“同时出现”两条。"
+              },
+              {
+                "text": "鸡蛋先受到力，石头后受到反作用力",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看“先看对象”和“同时出现”两条。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3-correct",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-feedback",
+              "text": "对，关键不是谁更硬，而是两个力作用在不同物体上，不能求合力抵消。"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-end"
+          }
+        },
+        {
+          "id": "s3-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "title": "边界",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "把“对象、方向、大小、同时”拆开看",
+        "lead": "同一行只比较一个维度；先看作用对象，再谈大小和方向。",
+        "columns": [
+          "看什么",
+          "鸡蛋对石头的力",
+          "石头对鸡蛋的力"
+        ],
+        "rows": [
+          [
+            "作用对象",
+            "石头",
+            "鸡蛋"
+          ],
+          [
+            "方向",
+            "与反作用力相反",
+            "与作用力相反"
+          ],
+          [
+            "大小",
+            "与反作用力相等",
+            "与作用力相等"
+          ],
+          [
+            "出现与消失",
+            "同时",
+            "同时"
+          ]
+        ],
+        "highlightCol": 1,
+        "note": "先看“作用对象”这一行：对象不同，就不能把两个力当成一对平衡力。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "title": "答疑",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "kind": "chat",
+        "visual": "none",
+        "opener": "鸡蛋撞石头，鸡蛋碎了。你会先怪“石头更硬”，还是先看两个力分别作用在谁身上？",
+        "boardKicker": "S5 · 鸡蛋与石头",
+        "boardTitle": "谁对谁的力？",
+        "boardNote": "先说两个力分别作用在哪个物体上，再判断大小和方向。",
+        "boardTags": [
+          "对象",
+          "方向",
+          "同时"
+        ],
+        "inputHint": "例如：鸡蛋对石头的力和石头对鸡蛋的力，作用在同一个物体上吗？"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [],
+          "interaction": {
+            "type": "ai-chat",
+            "slot": "tutor",
+            "system": "你是初中物理老师，用提问引导学生区分作用力与反作用力和平衡力，不直接替学生下结论。",
+            "seed": "我知道它们大小相等，但为什么鸡蛋还是碎了？",
+            "maxTurns": 8,
+            "timeoutMs": 5000,
+            "offlineLabel": "离线预设 · 非实时 AI",
+            "fallbackCards": [
+              {
+                "question": "鸡蛋对石头的力和石头对鸡蛋的力，能抵消吗？",
+                "answer": "不能。它们作用在不同物体上，谈不上在同一个物体上求合力。"
+              },
+              {
+                "question": "石头更重，为什么不能说明石头施加的力更大？",
+                "answer": "作用力与反作用力大小相等，与两个物体的质量、运动状态无关。"
+              },
+              {
+                "question": "这两个力有先后吗？",
+                "answer": "没有。它们同时产生、同时变化、同时消失。"
+              }
+            ],
+            "go": "s6:s6-summary"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-summary"
+    },
+    {
+      "id": "s6",
+      "title": "收束",
+      "mold": "summary-star",
+      "layout": "closing",
+      "variant": {
+        "kind": "action",
+        "staticSummary": "两个力作用在{1}，大小相等、方向相反、{2}。",
+        "staticVerdict": "先问“力作用在谁身上”，再谈大小和方向。"
+      },
+      "steps": [
+        {
+          "id": "s6-summary",
+          "atoms": [
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-k",
+              "text": "牛顿第三定律先看两个力作用在____"
+            },
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-b",
+              "text": "它们大小相等、方向相反，并且____"
+            }
+          ],
+          "interaction": {
+            "type": "quiz",
+            "prompt": "填空：用两句话把这堂课收住。",
+            "blanks": [
+              {
+                "id": "summary-object",
+                "acceptedAnswers": [
+                  "不同物体上",
+                  "两个物体上",
+                  "不同的物体上"
+                ],
+                "feedback": "第一空：一对作用力与反作用力作用在不同物体上。"
+              },
+              {
+                "id": "summary-time",
+                "acceptedAnswers": [
+                  "同时出现",
+                  "同时产生",
+                  "同时存在",
+                  "没有先后"
+                ],
+                "feedback": "第二空：它们同时产生、同时变化、同时消失。"
+              }
+            ],
+            "failHint": "回到表格里的“作用对象”和“出现与消失”两行看看。",
+            "go": "s6:s6-finale"
+          }
+        },
+        {
+          "id": "s6-finale",
+          "atoms": [
+            {
+              "type": "fx.starfield",
+              "target": "s6-starfield"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-end"
+          }
+        },
+        {
+          "id": "s6-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

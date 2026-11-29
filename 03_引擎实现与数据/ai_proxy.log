@@ -1,0 +1,13 @@
+[proxy] 公共演示通道：provider=pollinations model=openai-fast（可能限流，正式上课请换 Key）
+[proxy] 配置来源：C:\Users\saucc\Desktop\星火次时代引擎-项目资料库\03_引擎实现与数据\ai_config.json
+[proxy] 监听 http://127.0.0.1:8788
+[proxy] 上游 https://text.pollinations.ai/openai · 模型 openai-fast · provider=pollinations
+[proxy] "GET /health HTTP/1.1" 200 -
+[proxy] "GET /health HTTP/1.1" 200 -
+[proxy] "GET /health HTTP/1.1" 200 -
+[proxy] "GET /health HTTP/1.1" 200 -
+[proxy] "GET /health HTTP/1.1" 200 -
+[proxy] "GET /health HTTP/1.1" 200 -
+[proxy] "GET /health HTTP/1.1" 200 -
+[proxy] "GET /health HTTP/1.1" 200 -
+[proxy] "GET /health HTTP/1.1" 200 -

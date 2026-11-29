@@ -1,0 +1,48 @@
+[
+  {
+    "sample": "rich_blocks.ir.json",
+    "expected": "PASS",
+    "actual": "PASS",
+    "errors": []
+  },
+  {
+    "sample": "01_empty_bullet_body",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "s2: 要点缺 body"
+    ]
+  },
+  {
+    "sample": "02_card_without_detail",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "s3: 卡片缺 detail（点卡详解）"
+    ]
+  },
+  {
+    "sample": "03_metric_value_not_number",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "s4: 指标 value 必须为数字"
+    ]
+  },
+  {
+    "sample": "04_too_many_metrics",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "s4: kpi 需要 2–4 个指标"
+    ]
+  },
+  {
+    "sample": "05_dead_branch",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "分支/场景跳转无法解析：s5:not-found"
+    ]
+  }
+]

@@ -1,0 +1,340 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "二次函数在闭区间上的最值 · M4 生成稿",
+    "subject": "math",
+    "audience": "高一",
+    "duration": "12min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ]
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": true
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "开场",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "开口",
+          "对称轴",
+          "区间"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "闭区间上，最值一定在顶点取到吗？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "title": "拆解",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "顶点在不在区间，决定怎么算",
+        "lead": "下表以 a>0 为例；a<0 时最大值与最小值的角色对调。",
+        "columns": [
+          "看什么",
+          "对称轴在区间内",
+          "对称轴在区间外"
+        ],
+        "rows": [
+          [
+            "最小值（a>0）",
+            "顶点值",
+            "离对称轴较近的端点"
+          ],
+          [
+            "最大值（a>0）",
+            "离对称轴较远的端点",
+            "离对称轴较远的端点"
+          ],
+          [
+            "比较对象",
+            "顶点 + 两个端点",
+            "两个端点"
+          ],
+          [
+            "常见错误",
+            "只代顶点",
+            "忘记端点"
+          ]
+        ],
+        "highlightCol": 1,
+        "note": "先看“对称轴位置”这一列，再决定要不要算顶点。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-check"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-check"
+    },
+    {
+      "id": "s3",
+      "title": "判断",
+      "mold": "quiz-checkpoint",
+      "layout": "steps",
+      "variant": {
+        "badge": "circle"
+      },
+      "steps": [
+        {
+          "id": "s3-check",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-question",
+              "text": "下面哪种做法，求闭区间最值最稳？"
+            }
+          ],
+          "interaction": {
+            "type": "choice",
+            "prompt": "下面哪种做法，求闭区间最值最稳？",
+            "options": [
+              {
+                "text": "先看开口和对称轴位置，再比较顶点与两个端点",
+                "go": "s3:s3-correct"
+              },
+              {
+                "text": "直接代顶点，顶点值一定是最值",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看“再看对称轴”和“端点也要算”两条。"
+              },
+              {
+                "text": "只算两个端点，顶点不用管",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看“再看对称轴”和“端点也要算”两条。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3-correct",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-feedback",
+              "text": "对，顶点和端点都要比较；闭区间端点是必查项。"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-end"
+          }
+        },
+        {
+          "id": "s3-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "title": "边界",
+      "mold": "split-lab",
+      "layout": "compare",
+      "variant": {
+        "heading": "只代顶点 vs 先分类",
+        "lead": "左边看到二次函数就写顶点，右边先判断对称轴是否落在区间内。",
+        "left": {
+          "title": "只代顶点",
+          "note": "顶点坐标写出来就当成答案"
+        },
+        "right": {
+          "title": "先分类",
+          "note": "先看对称轴位置，再比较顶点与端点"
+        },
+        "rows": [
+          {
+            "label": "第一步",
+            "left": "写顶点坐标",
+            "right": "判断对称轴是否在区间内"
+          },
+          {
+            "label": "比较",
+            "left": "只看顶点",
+            "right": "顶点和两个端点一起比"
+          },
+          {
+            "label": "结论",
+            "left": "可能取错",
+            "right": "最值位置有依据"
+          }
+        ],
+        "verdict": "顶点不是万能答案；先看对称轴在不在区间里，再比较端点。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "title": "答疑",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "kind": "chat",
+        "visual": "none",
+        "opener": "如果二次函数的顶点在区间外，最小值会落在哪里？",
+        "boardKicker": "S5 · 闭区间最值",
+        "boardTitle": "顶点在不在区间里？",
+        "boardNote": "先判断对称轴位置，再决定顶点算不算数。",
+        "boardTags": [
+          "开口",
+          "对称轴",
+          "区间"
+        ],
+        "inputHint": "例如：对称轴在区间内吗？哪个端点更近？"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [],
+          "interaction": {
+            "type": "ai-chat",
+            "slot": "tutor",
+            "system": "你是高中数学老师，用对称轴与区间的位置关系引导学生求最值，不直接给答案。",
+            "seed": "顶点不在区间里，还能直接代顶点吗？",
+            "maxTurns": 8,
+            "timeoutMs": 5000,
+            "offlineLabel": "离线预设 · 非实时 AI",
+            "fallbackCards": [
+              {
+                "question": "顶点在区间外，最小值怎么取？",
+                "answer": "a>0 时取离对称轴较近的端点；a<0 时最大值取离对称轴较近的端点。"
+              },
+              {
+                "question": "为什么端点也要算？",
+                "answer": "闭区间包含端点，端点值可能比顶点值更大或更小。"
+              },
+              {
+                "question": "a<0 最大值在哪？",
+                "answer": "若顶点在区间内，顶点是最大值；否则取离对称轴较近的端点。"
+              }
+            ],
+            "go": "s6:s6-summary"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-summary"
+    },
+    {
+      "id": "s6",
+      "title": "收束",
+      "mold": "summary-star",
+      "layout": "closing",
+      "variant": {
+        "kind": "action",
+        "staticSummary": "闭区间最值先看对称轴是否在{1}，再比较顶点和两个{2}。",
+        "staticVerdict": "顶点不一定在区间里；端点永远要查。"
+      },
+      "steps": [
+        {
+          "id": "s6-summary",
+          "atoms": [
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-k",
+              "text": "闭区间最值，先看对称轴是否在____"
+            },
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-b",
+              "text": "再比较顶点和两个____"
+            }
+          ],
+          "interaction": {
+            "type": "quiz",
+            "prompt": "填空：用两句话把这堂课收住。",
+            "blanks": [
+              {
+                "id": "summary-interval",
+                "acceptedAnswers": [
+                  "区间内",
+                  "闭区间内",
+                  "区间里"
+                ],
+                "feedback": "第一空：对称轴在区间内，顶点才可能参与最值比较。"
+              },
+              {
+                "id": "summary-endpoints",
+                "acceptedAnswers": [
+                  "端点",
+                  "区间端点",
+                  "两个端点"
+                ],
+                "feedback": "第二空：闭区间的两个端点都要代入比较。"
+              }
+            ],
+            "failHint": "回到表格里的“最小值”和“比较对象”两行看看。",
+            "go": "s6:s6-finale"
+          }
+        },
+        {
+          "id": "s6-finale",
+          "atoms": [
+            {
+              "type": "fx.starfield",
+              "target": "s6-starfield"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-end"
+          }
+        },
+        {
+          "id": "s6-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

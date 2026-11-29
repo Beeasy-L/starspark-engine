@@ -1,0 +1,91 @@
+{
+  "console": [
+    "[error] Failed to load resource: the server responded with a status of 401 ()",
+    "[error] Failed to load resource: the server responded with a status of 401 ()",
+    "[error] Failed to load resource: the server responded with a status of 401 ()"
+  ],
+  "results": [
+    {
+      "name": "DeepSeek POST + Authorization + JSON",
+      "url": "https://api.deepseek.com/chat/completions",
+      "method": "POST",
+      "hasAuth": true,
+      "outcome": "HTTP_RESPONSE_REACHED",
+      "status": 401,
+      "corsAllowOrigin": null,
+      "corsAllowHeaders": null,
+      "corsAllowMethods": null,
+      "bodyHead": "{\"error\":{\"message\":\"Authentication Fails, Your api key: ****test is invalid (request_id: 2926d84a-ad04-44fe-b494-a62e0268ecde)\",\"type\":\"authentication_error\",\"param\":null,\"code\":\"invalid_request_error\"}}",
+      "ms": 283
+    },
+    {
+      "name": "DeepSeek GET models + Authorization",
+      "url": "https://api.deepseek.com/models",
+      "method": "GET",
+      "hasAuth": true,
+      "outcome": "HTTP_RESPONSE_REACHED",
+      "status": 401,
+      "corsAllowOrigin": null,
+      "corsAllowHeaders": null,
+      "corsAllowMethods": null,
+      "bodyHead": "{\"error\":{\"message\":\"Authentication Fails, Your api key: ****test is invalid (request_id: f636cf35-b832-4ec7-ac9c-2315111f5eee)\",\"type\":\"authentication_error\",\"param\":null,\"code\":\"invalid_request_error\"}}",
+      "ms": 179
+    },
+    {
+      "name": "DeepSeek POST stream=true + Authorization",
+      "url": "https://api.deepseek.com/chat/completions",
+      "method": "POST",
+      "hasAuth": true,
+      "outcome": "HTTP_RESPONSE_REACHED",
+      "status": 401,
+      "corsAllowOrigin": null,
+      "corsAllowHeaders": null,
+      "corsAllowMethods": null,
+      "bodyHead": "{\"error\":{\"message\":\"Authentication Fails, Your api key: ****test is invalid (request_id: 66b4b76f-4953-4eed-8eaf-4668f61b259e)\",\"type\":\"authentication_error\",\"param\":null,\"code\":\"invalid_request_error\"}}",
+      "ms": 180
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "url": "https://api.deepseek.com/chat/completions",
+      "headers": {
+        "origin": "null",
+        "sec-ch-ua-platform": "\"Windows\"",
+        "authorization": "Bearer sk-dummy-key-for-preflight-test",
+        "referer": "",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"153\", \"Not_A Brand\";v=\"8\", \"Chromium\";v=\"153\"",
+        "sec-ch-ua-mobile": "?0",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+        "content-type": "application/json"
+      }
+    },
+    {
+      "method": "GET",
+      "url": "https://api.deepseek.com/models",
+      "headers": {
+        "origin": "null",
+        "sec-ch-ua-platform": "\"Windows\"",
+        "authorization": "Bearer sk-dummy-key-for-preflight-test",
+        "referer": "",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"153\", \"Not_A Brand\";v=\"8\", \"Chromium\";v=\"153\"",
+        "sec-ch-ua-mobile": "?0"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "https://api.deepseek.com/chat/completions",
+      "headers": {
+        "origin": "null",
+        "sec-ch-ua-platform": "\"Windows\"",
+        "authorization": "Bearer sk-dummy-key-for-preflight-test",
+        "referer": "",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"153\", \"Not_A Brand\";v=\"8\", \"Chromium\";v=\"153\"",
+        "sec-ch-ua-mobile": "?0",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
+        "content-type": "application/json"
+      }
+    }
+  ]
+}

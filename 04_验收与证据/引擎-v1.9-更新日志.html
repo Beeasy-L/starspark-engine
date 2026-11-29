@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>星火次时代交互引擎 · 更新日志 V1.9</title>
+<style>
+  @page { size: A4; margin: 9mm 14mm 8mm 14mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body{
+    margin:0; color:#242E47;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:9.4pt; line-height:1.34;
+  }
+  h1{
+    margin:0 0 2pt; color:#B03A12; font-size:18pt; font-weight:700;
+    font-family:"Source Han Serif SC","Noto Serif SC","Microsoft YaHei",serif;
+    letter-spacing:.01em;
+  }
+  .sub{ margin:0 0 6pt; color:#69758F; font-size:9.2pt; }
+  .ver{
+    margin:5pt 0 1.5pt; color:#B03A12; font-size:14pt; font-weight:700;
+    line-height:1.32; page-break-after:avoid;
+  }
+  .ver:first-of-type{ margin-top:1pt; }
+  .ver.small{ font-size:14pt; }
+  ul{ margin:0 0 1.2pt; padding-left:1.2em; }
+  li{ margin:0 0 1.2pt; padding-left:.08em; }
+  li::marker{ color:#B03A12; }
+  strong{ color:#B03A12; font-weight:700; }
+  code{ font-family:inherit; font-size:inherit; color:#8A3B1E; font-weight:600; }
+  .note{ color:#69758F; font-size:8.7pt; margin-top:2.4pt; line-height:1.36; }
+  .divider{ border-top:1px solid #E2D8CF; margin:3pt 0 1pt; }
+</style>
+</head>
+<body>
+
+<h1>星火次时代交互引擎 · 更新日志</h1>
+<p class="sub">by Esty · 心栖明月长明 · 引擎线；studio 仍为 v0.9 / M9.2 基线</p>
+
+<p class="ver">V1.9 — M11.0 课堂六段与视觉皮肤（2026-11-29）</p>
+<ul>
+  <li>🎬 <strong>六段完整课：</strong>新增 <code>samples/m5/m5_pythagoras_lesson.ir.json</code>，按<strong>导入 → 讲解 → 例题 → 实验 → 总结 → 发散</strong>展开；S1 绳子围直角、S2 面积重排证明、S3 6-8-10 例题、S4 平方和实验、S5 公式收束、S6 非直角三角形追问。6 scenes，<code>meta.lesson='six-act'</code>。</li>
+  <li>🎨 <strong>六套皮肤：</strong><code>S.skin</code> + <code>setState()</code> 保留 <code>skin-*</code>，播放 / 暂停 / 等待交互不会冲掉皮肤；<code>cinematic</code> 夜航、<code>blueprint</code> 蓝图、<code>paper</code> 讲义纸、<code>lab</code> 实验台、<code>editorial</code> 编辑台、<code>poster</code> 海报，六段六种讲述语气。</li>
+  <li>🧩 <strong>三套新布局：</strong><code>example</code> 左题右解、<code>recap</code> 公式 + 三收束点、<code>challenge</code> 大问题 + 三方向卡 + 任务条；<code>skin-poster</code> 追加巨大 <code>?</code> 水印。布局白名单 15 → 18。</li>
+  <li>📐 <strong>平方和实验：</strong>新内核 <code>geometry.pythagoras-squares</code>，在直角三角形三边外画三个正方形；拖动 <code>a / b</code>（2–12）实时显示 <code>a² / b² / a²+b² / c²</code>；预设 3-4-5、6-8-10、5-12-13；默认 4/3，最大 10/10 时 <code>c≈14.142</code>、<code>100+100=200</code> 仍成立。</li>
+  <li>🖥 <strong>static 投影：</strong>新增 <code>staticBoard()</code>，复用 <code>BUILDERS.example / recap / challenge</code> 的真实版式做 16:9 画板；<code>staticPythagorasFigure()</code> 出三组勾股数；六段全页 <code>staticSec 6 / button 0 / range 0 / svg 5 / exceptions=[]</code>，按 <code>bodyH=3930</code> 截全高。</li>
+  <li>📱 <strong>移动端：</strong><code>.xh-badge</code> 进文档流，不再压 header；新布局卡片补 <code>box-sizing:border-box</code>；<code>.xh-stage</code> 加 <code>min-height:calc(100vh - 36px)</code>，S1 满屏；S3 实测 <code>stage 588 / shell 497.6 / docSW 600</code>，无横向溢出。</li>
+  <li>📦 <strong>导出与案例：</strong>新增 <code>case-exports/pythagoras-lesson.html</code>（254,640 B / <code>8D51EB30…7BE9</code>），<code>file://</code> 离线正常；<code>cases.html</code> 扩到<strong>七案例</strong>，第七卡用六幕 3×2 拼图；<code>index.json</code> 7 条；案例页统计改为“6 段 / 导入 / 讲解 / 例题 / 实验 / 总结 / 发散”。</li>
+  <li>🛠 <strong>切场修复：</strong><code>buildScene()</code> 在切场前先 <code>V.motion.pause()</code>，修掉 S2 motion 继续跑、SVG 已卸载后 <code>path.getTotalLength()</code> 抛 <code>InvalidStateError</code> 的缺陷；S1 的 <code>interaction.go</code> 与 <code>onEnd</code> 从错误的 <code>s2:s2-proof</code> 修正为 <code>s2:s2-open</code>。</li>
+  <li>✅ <strong>校验：</strong><code>validate_s1_s3.py</code> 的 <code>LAYOUTS</code> 纳 18 个；<code>validate_s1_s6.py</code> 对 <code>six-act</code> 允许 <code>aiNetwork=false</code> 且不强制 S5 含 <code>ai-chat</code>；六段样张 <code>validate(deck)=[]</code>；全库 <strong>PASS 22 / FAIL 4 / TOTAL 26</strong>，4 个 FAIL 仍为四个旧样张，非 M11 引入。</li>
+  <li>⚠️ <strong>边界：</strong>六段课是引擎样张 + 第 7 案例，未成为 studio 第 5 个正式 lesson 包，未走课件库质量门 / PDF / PPTX；导出固定 1280×720，移动端只在运行时验收；static 的 <code>example</code> 画板字号偏小、留白偏多，交互版正常；<code>geometry.pythagoras-squares</code> 只处理直角三角形。</li>
+</ul>
+
+<p class="note">V1.9 交付物：<code>m2_engine.html</code>（V1.9 / M11.0，215,243 B / <code>5696BDD6…C29B</code>）、<code>samples/m5/m5_pythagoras_lesson.ir.json</code>（21,318 B / <code>85EA353E…7A16</code>）、<code>case-exports/pythagoras-lesson.html</code>、<code>cases.html</code>、<code>index.json</code>、两个校验器、M11 验收报告与 14 张截图。</p>
+<p class="note">发布基线：<code>_备份/引擎_V1.9+M11.0-M11基线_20261129_1222.zip</code>（<code>03_引擎实现与数据</code> 全量；排除运行日志 / <code>__pycache__</code> / <code>*.pyc</code>；<code>testzip() None</code>；文件数、字节数与 SHA256 见 <code>WORKSPACE.md</code>）。</p>
+
+<div class="divider"></div>
+<p class="ver small">V1.8 — M10.0 教学动画语法与勾股面积重排（2026-11-29）</p>
+<ul>
+  <li>🎞 <code>motion</code> 新增 <code>keyframes</code> 多段插值 / 逐帧 <code>ease</code>、<code>targets+stagger</code>、<code>focus</code> 的 <code>dim / blur / hold</code>、<code>path</code> 的 <code>dash</code> 描边；新增 <code>?selftest=motion</code>，<strong>11/11</strong>。</li>
+  <li>📐 新增 <code>m5_pythagoras_motion.ir.json</code>（19 actors / 28 timeline / 5 beats / 6400ms）与第六案例卡 <code>pythagoras-motion.html</code>；案例页从 5 卡扩为 6 卡。</li>
+</ul>
+
+<p class="ver small">V0.9 — M9 可编辑课件 + 真实质量门 + 课件库与分发（2026-11-28）</p>
+<ul>
+  <li>✏️ 77 字段白名单、diff、<code>history/rev-NNNN</code> 快照与回滚；坏补丁写盘前过质量门，实测 422 拦截且 revision 不变；最终包 revision 7，<strong>14/14</strong>。</li>
+  <li>📚 课件库 4 个课件全格式（HTML / PDF / PPTX / <code>.xhlesson</code>）；三栏编辑器窄屏改单列。</li>
+</ul>
+
+<p class="ver small">V0.6 — M8 标准 PPT 与单文件导出（2026-11-28）</p>
+<ul>
+  <li>🖼 1280×720 标准 PPT 画布；<code>export_html.py</code> 合成单文件课件；<code>cases.html</code> + 五个案例导出；13 项检查。</li>
+</ul>
+
+<p class="ver small">V0.5 — M7 真实 AI 编译器（2026-11-28）</p>
+<ul>
+  <li>🤖 <code>ai_compiler.py</code> + <code>compilerMode</code> 分流；AI 只写六幕标题 / 意图 / 展示内容，结构与参数由本地契约锁定；失败修复一次，仍失败显式 <code>local-fallback</code>。</li>
+</ul>
+
+<p class="note">更早的 V1.0–V1.7、studio v0.1–v0.4 见 <code>星火次时代交互引擎-更新日志.pdf</code> 与各版 <code>课件生成器-更新日志.pdf</code>。</p>
+
+</body>
+</html>
+

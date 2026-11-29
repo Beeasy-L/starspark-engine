@@ -1,0 +1,112 @@
+[
+  {
+    "slug": "quadratic-ai",
+    "title": "二次函数 y=ax²+bx+c：a、b、c 怎么改变抛物线",
+    "kind": "AI 生成 · 二次函数",
+    "summary": "AI 写六幕内容，S2 仍由二次函数内核与本地参数契约驱动。",
+    "runtime": "math.quadratic-grapher",
+    "file": "case-exports/quadratic-ai.html",
+    "bytes": 256301,
+    "sha256": "cfcd292a014bc029268fc04a35acffe3d8c0f8ce2189328ad715de6b43561a9f",
+    "canvas": "1280x720"
+  },
+  {
+    "slug": "tangent",
+    "title": "圆的切线判定：一条直线什么时候相切",
+    "kind": "几何实验 · 切线判定",
+    "summary": "拖动 d 与 r，观察相离 / 相切 / 相交；S5 追问为什么 d=r 只交于一点。",
+    "runtime": "geometry.tangent",
+    "file": "case-exports/tangent.html",
+    "bytes": 256268,
+    "sha256": "f42a1c515b1391d708cda8dc990c8bf34be457c974a7d41035d27001da6a6ec1",
+    "canvas": "1280x720"
+  },
+  {
+    "slug": "function",
+    "title": "一次函数 y=ax+b：a 与 b 怎么改变图像",
+    "kind": "代数实验 · 一次函数",
+    "summary": "只改 a 或 b，观察斜率与截距如何改变一次函数图像。",
+    "runtime": "math.function-grapher",
+    "file": "case-exports/function.html",
+    "bytes": 256080,
+    "sha256": "ddf68ae94380968aca4466b4fdaea82219bbf2816685fd188dde938c21b372eb",
+    "canvas": "1280x720"
+  },
+  {
+    "slug": "pythagoras",
+    "title": "勾股定理：直角三角形的三边关系 · M4 生成稿",
+    "kind": "几何 · 勾股定理",
+    "summary": "从方格面积到 a²+b²=c²，含 S2 实验与 S4 对照表。",
+    "runtime": "static",
+    "file": "case-exports/pythagoras.html",
+    "bytes": 256933,
+    "sha256": "78c72c511d7f824ae30f7e3a43f9dcb1a5972b7a8bfa01446ea07cf0b0698b9d",
+    "canvas": "1280x720"
+  },
+  {
+    "slug": "newton",
+    "title": "牛顿第三定律：作用力与反作用力 · 教学动画",
+    "kind": "教学动画 · 牛顿第三定律",
+    "summary": "用双力矢量与反作用时间线讲清“同时、反向、同性质”。",
+    "runtime": "anim.teach",
+    "file": "case-exports/newton.html",
+    "bytes": 259451,
+    "sha256": "dddc9d4998bff4bf1f73976e10fe234c0396d03310c301f00a63ad619f14d94d",
+    "canvas": "1280x720"
+  },
+  {
+    "slug": "pythagoras-motion",
+    "title": "勾股定理：面积重排 · 教学动画",
+    "kind": "教学动画 · 勾股定理面积重排",
+    "summary": "外框描边、四三角形 stagger 落位、focus 压暗只留 c²，再用 keyframes 脉冲收束到 a²+b²=c²。",
+    "runtime": "anim.teach",
+    "file": "case-exports/pythagoras-motion.html",
+    "bytes": 261965,
+    "sha256": "4fc8191059848e37edd81a92724e49a16775ad7eb39d1fcb7ed349b6519436ee",
+    "canvas": "1280x720"
+  },
+  {
+    "slug": "pythagoras-lesson",
+    "title": "勾股定理 · 六段课堂",
+    "kind": "课堂六段 · 勾股定理",
+    "summary": "导入 → 讲解 → 例题 → 实验 → 总结 → 发散，六幕各配一套视觉皮肤；含面积重排动画与可拖拽平方和实验。",
+    "runtime": "anim.teach + geometry.pythagoras-squares",
+    "file": "case-exports/pythagoras-lesson.html",
+    "bytes": 261249,
+    "sha256": "626b7502dc5495b6dcbf2aa8eb52c4d516b07a1604b89abe29b3f6544dad0db2",
+    "canvas": "1280x720"
+  },
+  {
+    "slug": "pythagoras-long",
+    "title": "勾股定理 · 十八页长课",
+    "kind": "长课标杆 · 18 页",
+    "summary": "从绳结、三个问题、面积重排、四条证明路径，到两组例题、平方和实验、历史时间线、常见误用与逆定理；18 页里三次换气，章节导航可跳段。",
+    "runtime": "anim.teach + geometry.pythagoras-squares",
+    "file": "case-exports/pythagoras-long.html",
+    "bytes": 272095,
+    "sha256": "6e3a451317df281c29e6f379e103251ccc08bb8ffdc503f9cbb0c60671e41783",
+    "canvas": "1280x720"
+  },
+  {
+    "slug": "quadratic-long",
+    "title": "二次函数 · 十七页长课",
+    "kind": "长课标杆 · 17 页",
+    "summary": "从开口、顶点、交点三条主线出发，串联参数动画、三种解析式、配方与交点例题、判别式读数、可拖动实验与真实世界；17 页把“图像—式子—参数”互相翻译。",
+    "runtime": "anim.teach + math.quadratic-grapher",
+    "file": "case-exports/quadratic-long.html",
+    "bytes": 269824,
+    "sha256": "378cec0c7c1bf13b90feb453bd2be03bf4cd0d70884d8f1004869ea37bb79981",
+    "canvas": "1280x720"
+  },
+  {
+    "slug": "newton-long",
+    "title": "牛顿第三定律 · 十六页长课",
+    "kind": "长课标杆 · 16 页",
+    "summary": "先拆“等大反向就能抵消”的误解，再用双力动画、受力分析表、苹果例题、碰撞时间轴与生活场景，把“谁对谁”练成固定句式；16 页收束到火箭真空飞行。",
+    "runtime": "anim.teach",
+    "file": "case-exports/newton-long.html",
+    "bytes": 268413,
+    "sha256": "6695a0be5106f95e6a024a473f7975a1a8459b0cf9d50a814554390a893fb350",
+    "canvas": "1280x720"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "1.0",
+  "id": "starfire-dark-gold-ui",
+  "kind": "ui",
+  "name": "星火星夜 · 生成器壳",
+  "description": "沿用星火PPT的深色星夜底、金棕主色与宋体标题；生成器信息架构另做，不沿用幻灯片页面。",
+  "tokens": {
+    "bg": "#0D1226",
+    "bgAlt": "#0A0E20",
+    "panel": "#131A33",
+    "panelAlt": "#17203D",
+    "ink": "#ECEAF4",
+    "inkMuted": "#828AAF",
+    "line": "rgba(255,255,255,.18)",
+    "accent": "#F2C66D",
+    "accentStrong": "#FFD98A",
+    "success": "#5CD68A",
+    "warning": "#E8915B",
+    "danger": "#E8915B",
+    "fontHeading": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", serif",
+    "fontBody": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "radius": "16px"
+  },
+  "constraints": {
+    "minContrast": 4.5,
+    "maxFonts": 2,
+    "staticSafe": true,
+    "mobileSingleColumn": true,
+    "maxDecorativeLayers": 2
+  },
+  "skillSource": {
+    "skill": "starfire-interactive / design-spec",
+    "promptVersion": "studio-ui-v0.1",
+    "generatedAt": "2026-11-28T14:20:00+08:00"
+  }
+}

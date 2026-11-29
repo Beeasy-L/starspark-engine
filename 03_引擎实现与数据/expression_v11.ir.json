@@ -1,0 +1,114 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "星火次时代交互引擎 · V1.1 时间与对照样张",
+    "subject": "other",
+    "audience": "教师与产品评审",
+    "duration": "2min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": ["interactive", "static"]
+  },
+  "deps": {
+    "katex": false,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "V1.1 样张",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {"align": "center", "deco": "edge"},
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {"type": "text.typein", "target": "s1-title", "text": "从一条时间轴，到一张对照表", "speed": 38}
+          ],
+          "interaction": {"type": "continue", "go": "s2:s2-timeline"}
+        }
+      ],
+      "onEnd": "s2:s2-timeline"
+    },
+    {
+      "id": "s2",
+      "title": "时间轴",
+      "mold": "split-lab",
+      "layout": "timeline",
+      "variant": {
+        "heading": "先把“这门课怎么长出来”讲清楚",
+        "lead": "时间轴不是流水账。每个节点只留一个转折，观众才知道这一步为什么必须发生。",
+        "events": [
+          {"time": "2026.10", "title": "方案定稿", "body": "先定交互主线，再谈视觉。"},
+          {"time": "2026.11", "title": "M2 六幕", "body": "封面、实验、判断、扫描、答疑、收束跑通。"},
+          {"time": "2026.11", "title": "M3 九模具", "body": "要点、卡阵、指标补进 DSL。"},
+          {"time": "2026.11", "title": "V1.1 三版式", "body": "时间轴、对照、引语落地。", "now": true}
+        ],
+        "note": "四个节点，三种表达；每一步都能回到上一版复现。",
+        "caption": "S2 · 节点按时间顺序入场；最后一个节点带当前态光点。"
+      },
+      "steps": [
+        {
+          "id": "s2-timeline",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "s3:s3-compare"}
+        }
+      ],
+      "onEnd": "s3:s3-compare"
+    },
+    {
+      "id": "s3",
+      "title": "两栏对照",
+      "mold": "split-lab",
+      "layout": "compare",
+      "variant": {
+        "heading": "同一页，长文和课件差在哪",
+        "lead": "对照不是把两段话并排，而是让每一行都回答同一个问题。",
+        "cornerLabel": "对照项",
+        "left": {"title": "传统长文", "note": "读者自己找结构"},
+        "right": {"title": "IR 课件", "note": "结构先替读者站好"},
+        "rows": [
+          {"label": "结构", "left": "标题层层嵌套，重点靠加粗。", "right": "一幕一个动作，重点靠版式。"},
+          {"label": "节奏", "left": "从头读到尾，中途没有停顿。", "right": "讲、停、答、收，节奏可见。"},
+          {"label": "反馈", "left": "读完才知道会不会。", "right": "选择与填空当场留痕。"}
+        ],
+        "verdict": "长文负责存档，课件负责把“先看什么、再看什么”演出来。",
+        "caption": "S3 · 行级入场；右栏用金色标题标记课件侧。"
+      },
+      "steps": [
+        {
+          "id": "s3-compare",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "s4:s4-quote"}
+        }
+      ],
+      "onEnd": "s4:s4-quote"
+    },
+    {
+      "id": "s4",
+      "title": "引语",
+      "mold": "split-lab",
+      "layout": "quote",
+      "variant": {
+        "heading": "留一页，把话说完",
+        "quote": "版式不是装饰，是把“讲什么”固定成观众能预期的结构。",
+        "author": "项目手记",
+        "source": "V1.0 更新日志",
+        "note": "这句话先落在页面上，再决定要不要加动画。",
+        "caption": "S4 · 引语页不抢交互，只负责让一句结论停住。"
+      },
+      "steps": [
+        {
+          "id": "s4-quote",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "done"}
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

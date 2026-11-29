@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "1.0",
+  "lessonId": "tangent-demo",
+  "title": "圆的切线判定：一条直线什么时候相切",
+  "subject": "math",
+  "grade": "九年级",
+  "durationMin": 12,
+  "objectives": [
+    "理解 d 与 r 的关系",
+    "能判断直线与圆的位置关系",
+    "能解释 d=r 为什么相切"
+  ],
+  "irFile": "lesson.ir.json",
+  "reportFile": "report.json",
+  "designProfile": "starfire-marker-course",
+  "models": [
+    "geometry.tangent"
+  ],
+  "modelParams": {
+    "r": 3.0,
+    "d": 4.0
+  },
+  "runtime": {
+    "engine": "03_引擎实现与数据/m2_engine.html",
+    "mold": "sim",
+    "kernel": "geometry.tangent"
+  },
+  "sources": [],
+  "version": "1.0",
+  "createdAt": "2026-11-28T15:16:41+08:00",
+  "updatedAt": "2026-11-28T21:24:45+08:00",
+  "revision": 9,
+  "parentRevision": 8,
+  "scenes": [
+    {
+      "id": "s1",
+      "role": "opening",
+      "title": "开场：直线经过圆上一点，一定是切线吗？",
+      "mold": "title-hero",
+      "interactions": []
+    },
+    {
+      "id": "s2",
+      "role": "concept",
+      "title": "实验：拖动 d，观察交点数量",
+      "mold": "sim",
+      "interactions": [
+        "geometry.tangent"
+      ]
+    },
+    {
+      "id": "s3",
+      "role": "judge",
+      "title": "判断：哪些情况是切线？",
+      "mold": "bullets",
+      "interactions": []
+    },
+    {
+      "id": "s4",
+      "role": "data",
+      "title": "对照：d、r 与交点数量",
+      "mold": "table",
+      "interactions": []
+    },
+    {
+      "id": "s5",
+      "role": "tutor",
+      "title": "答疑：为什么 d=r 只交于一点？",
+      "mold": "chat",
+      "interactions": []
+    },
+    {
+      "id": "s6",
+      "role": "closure",
+      "title": "收束：用自己的话解释相切",
+      "mold": "bullets",
+      "interactions": []
+    }
+  ],
+  "status": "review",
+  "tags": [
+    "0.9",
+    "compiler",
+    "tangent",
+    "sim"
+  ],
+  "exportFile": "export.html",
+  "export": {
+    "file": "export.html",
+    "bytes": 209565,
+    "sha256": "e4e65c04a5bf9c44568d6df751f08a97de3473b1bcdb30052001b5080fa4ddfa",
+    "canvas": "1280x720",
+    "singleFile": true,
+    "embeddedIR": true,
+    "createdAt": "2026-11-28T21:23:49+08:00"
+  },
+  "exports": {
+    "pdf": {
+      "file": "teaching.pdf",
+      "bytes": 1110019,
+      "sha256": "2ade9bd1fe75dc6290eeced86b0f87d3562190041dd2bbef81352a1928c52bd7",
+      "pages": 6,
+      "at": "2026-11-28T21:19:27+08:00"
+    },
+    "pptx": {
+      "file": "slides.pptx",
+      "bytes": 1594728,
+      "sha256": "9634d9464b12522bcc2281951d40425f0f1aae1bfba83352dc96f5dae2b673d0",
+      "slides": 6,
+      "mode": "static-screening",
+      "at": "2026-11-28T21:19:29+08:00"
+    },
+    "xhlesson": {
+      "file": "tangent-demo.xhlesson",
+      "bytes": 4426971,
+      "sha256": "387b91e08091b4c830b185635025932b5664fa95c52deb4aa3bc3145c9aa1502",
+      "at": "2026-11-28T21:41:38+08:00"
+    }
+  },
+  "quality": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 1
+  },
+  "studioVersion": "0.9",
+  "generatedWith": "0.5 / compiler"
+}

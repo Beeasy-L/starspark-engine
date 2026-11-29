@@ -1,0 +1,14 @@
+{
+  "source": "mock-fixture",
+  "fixture": "m4_math_arithmetic_series.json",
+  "topic": "等差数列前 n 项和",
+  "subject": "math",
+  "audience": "高二",
+  "duration": "12min",
+  "brief": "m4_math_arithmetic_series.json",
+  "deck": "m4_math_arithmetic_series.ir.json",
+  "variant": "concept",
+  "brief_errors": [],
+  "deck_errors": [],
+  "result": "PASS"
+}

@@ -1,0 +1,12 @@
+{
+  "sample": "M5 切线判定",
+  "base": "samples/math/m4_math_tangent.ir.json",
+  "output": "samples\\m5\\m5_tangent_motion.ir.json",
+  "spec": "samples\\m5\\specs\\m5_tangent_s2.json",
+  "status": "PASS",
+  "errors": [],
+  "actors": 17,
+  "timeline": 29,
+  "beats": 4,
+  "duration_ms": 4500
+}

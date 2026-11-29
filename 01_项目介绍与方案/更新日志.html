@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>星火次时代交互引擎 · 更新日志</title>
+<style>
+  @page { size: A4; margin: 22mm 26mm 20mm 26mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body{
+    margin:0; color:#242E47;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:10.5pt; line-height:1.65;
+  }
+  h1{
+    margin:0 0 3pt; color:#B03A12; font-size:19pt; font-weight:700;
+    font-family:"Source Han Serif SC","Noto Serif SC","Microsoft YaHei",serif;
+    letter-spacing:.01em;
+  }
+  .sub{ margin:0 0 20pt; color:#69758F; font-size:10.5pt; }
+  .ver{
+    margin:20pt 0 8pt; color:#B03A12; font-size:14pt; font-weight:700;
+    line-height:1.55; page-break-after:avoid;
+  }
+  .ver:first-of-type{ margin-top:6pt; }
+  ul{ margin:0 0 4pt; padding-left:1.35em; }
+  li{ margin:0 0 5pt; padding-left:.15em; }
+  li::marker{ color:#B03A12; }
+  strong{ color:#B03A12; font-weight:700; }
+  code{ font-family:inherit; font-size:inherit; color:#8A3B1E; font-weight:600; }
+  .note{ color:#69758F; font-size:10pt; margin-top:14pt; }
+</style>
+</head>
+<body>
+
+<h1>星火次时代交互引擎 · 更新日志</h1>
+<p class="sub">by Esty · 心栖明月长明 🌙🐈🔥</p>
+
+<p class="ver">V1.7 — 可控教学动画 + S5 真实 AI 答疑接入（2026-11-28）</p>
+<ul>
+  <li>🎛 <strong>动画可控化：</strong>进度轨可拖拽，四拍可点击跳转，速度组支持 0.5× / 1× / 1.5× / 2×；键盘支持 ← → / Home / End / Space；重播从 0 重新跑。</li>
+  <li>🛠 <strong>修掉一个真实缺陷：</strong><code>createMotion</code> 没有 <code>abort</code>，全局暂停对 motion 实际是空操作，动画会继续跑；补 <code>abort: pause</code> 后暂停、恢复、快照、拖进度后恢复才真正对齐。</li>
+  <li>🤖 <strong>S5 自动接 AI：</strong>进入答疑页自动探测 <code>http://127.0.0.1:8788/health</code>，不再要求 <code>?ai=proxy</code>；状态条显示“已连接 / 公共演示模型 / 代理在线·缺 Key / 未启动 / 本地联调”。</li>
+  <li>🔌 <strong>代理 v1.1：</strong><code>ai_proxy.py</code> + <code>ai_config.json</code> + <code>启动AI接口.ps1</code>；支持 Pollinations 公共匿名、DeepSeek、OpenAI、custom 与 ollama；402 / 429 统一成带 <code>retryAfter</code> 的 429，不把上游 JSON 塞给页面。</li>
+  <li>🧠 <strong>对话与降级：</strong>回答带上最近 8 条对话与最近 3 条作答；硬超时 30s，公共匿名 60s；回复做纯文本公式 / 列表渲染；成功清空输入，失败保留原文并切离线卡。</li>
+  <li>🧪 <strong>验收：</strong>切线 <code>?flow=1&fast=1</code> <strong>9/9</strong>；static <strong>0 / 0 / 1 / 6</strong>；暂停 24.26% 稳定、拖 30% 后恢复 33.56%、第 4 拍 75.56%、键盘 30→24 / End 100、重播 0% 后重跑；两次真实 AI 回复，一次 402 降级，mock 两轮 3→5 条消息。</li>
+  <li>⚠️ <strong>边界：</strong>当前环境没有自有 Key；Pollinations 公共匿名约 45 秒一次，只适合演示与单轮验收，连续 8 轮课堂需换自有 Key；motion 仍不支持拖动参数。</li>
+</ul>
+
+<p class="ver">V1.6 — 教学动画引擎：第 14 种布局 motion、SVG 时间线与三份动画样张（2026-11-28）</p>
+<ul>
+  <li>🎬 <strong>第 14 种布局 motion：</strong>和 param 的“拖滑块看结果”分开，motion 负责“按时间线自动演一遍”；页面是左侧 16:9 SVG 舞台、右侧当前 beat 与四段讲解、底部重播/进度/继续。</li>
+  <li>🧩 <strong>anim.teach 原子：</strong>原子只允许 <code>type</code> + <code>target</code> 两个字段，动画数据全放 <code>scene.variant</code>；不扩原子契约，也不把 SVG 塞进交互层。</li>
+  <li>🎞 <strong>SVG 演员 + 时间线：</strong>支持 rect / circle / line / arrow / path / polygon / text / group；可动透明度、坐标、半径、宽高、缩放、旋转、虚线、路径进度等；每条时间线有 at / dur / prop / from / to / ease。</li>
+  <li>⏯ <strong>播放控制：</strong>play / pause / restore / replay / finish / apply(t) 接进 runStep 的四件套，暂停、恢复、快进、重播、static 定帧共用一个状态机。</li>
+  <li>📚 <strong>三份动画样张：</strong>圆的切线判定（17 actors / 29 timeline / 4 beats）、等差数列前 n 项和（16 / 17 / 4）、牛顿第三定律（12 / 9 / 4）；全部 <code>validate_s1_s6</code> PASS，<code>?flow=1&fast=1</code> 均 <strong>9/9</strong>。</li>
+  <li>🖨 <strong>static 与移动端：</strong>三份 static 均 button 0 / range 0 / svg 1 / 六段讲解，不生成播放控件；1600×900、1280×720、800×1600 均通过，≤900px 单列且页面可滚动。</li>
+  <li>🧪 <strong>真实浏览器：</strong>普通播放推进到 100%；暂停停在 65.26% 后恢复；快进 100% / 04 / 04；重播回 0% 后重新推进；headless 的虚拟时间不拿来验收 rAF 动画。</li>
+  <li>⚠️ <strong>边界：</strong>动画暂不支持拖动参数；M5 的 6 套 token 变体与学科骨架顺延；真实模型仍未联调。综合结论 <strong>PASS</strong>，但只对“教学动画”这条主线成立。</li>
+</ul>
+
+<p class="ver">V1.5 — 初高中数学样张库：6 个课题、8 份可讲课稿与 static 反馈修复（2026-11-28）</p>
+<ul>
+  <li>📚 <strong>六个课题：</strong>八年级「勾股定理」、八年级「一次函数与一元一次方程」、九年级「圆的切线判定」、高一「二次函数在闭区间上的最值」、高一「古典概型」、高二「等差数列前 n 项和」。三初中 + 三高中，覆盖几何、函数、概率与数列。</li>
+  <li>🧾 <strong>八份稿：</strong>六份概念课，加勾股定理 / 二次函数两份练习课；全部过 <code>validate_s1_s6</code>，<code>?flow=1</code> 均为 <strong>9/9</strong>；<code>?ir=samples/math/...</code> 子目录加载实测可用。</li>
+  <li>🧰 <strong>mock fixture 通用化：</strong><code>m4_brief_gen.py --mode mock</code> 不再只认牛顿，可读任意 <code>--fixture</code>；要求 <code>--topic</code> 与 fixture 标题互相包含，不匹配直接拒绝写盘；报告新增 <code>fixture</code> 字段。负例「主题与 fixture 不匹配」已实测返回 1 且不落盘。</li>
+  <li>🛠 <strong>修掉 static 判断页反馈错拿：</strong><code>feedbackTextOf</code> 原来用 <code>/对|正确|越陡/</code> 扫第一句，勾股 / 等差题干含「正确」，static 会把题干当反馈；现在优先取 <code>s3-feedback</code> 目标原子，兜底排除问号句。</li>
+  <li>🎨 <strong>版式收口：</strong>二次函数 S1 核心问题收短为单行，S2 lead 去掉「况。」孤行；六份 S5 输入提示统一收短，1600×900 下不再截断。</li>
+  <li>🧪 <strong>静态与证据：</strong>六份 math static 均 6 段、3 选项；button 0 / range 0 / stage 0；32 张 S1 / S2 / S3 / S4 / S5 / static / 练习截图归档。旧回归六幕 <strong>24/24</strong>、M3 <strong>11/11</strong>、V1.1 <strong>10/10</strong>、V1.2 <strong>8/8</strong>，四套校验器 <strong>6/6 · 5/5 · 4/4 · 5/5</strong>。</li>
+  <li>⚠️ <strong>边界：</strong>数学 brief 全部人工编写，经 mock 链路生成，不是模型输出；真实模型上游仍未联调，不能把本轮 9/9 当作模型质量证据。</li>
+</ul>
+
+<p class="ver">V1.4 — 课程 brief 生成 M4.1：主题 / 笔记 → brief → 六幕 IR（2026-11-28）</p>
+<ul>
+  <li>🧠 <strong>M4.1 brief 生成器：</strong>新增 <code>m4_brief_gen.py</code>，把主题或教师笔记变成结构化课程 brief；支持 <code>--mode offline</code>（骨架）、<code>--mode mock</code>（固定 fixture）、<code>--mode model</code>（本地代理 <code>/api/chat</code>）。</li>
+  <li>🔍 <strong>严格内容校验：</strong>brief 写盘前检查 4 条 points、3×4 table、3 行 compare、3 张答疑卡、2 个填空与选项答案索引；模型输出不合格时 <code>--repair 1</code> 再请求一次，仍不合格就拒绝写盘。</li>
+  <li>📝 <strong>笔记是事实来源：</strong><code>--notes-file</code> 会拼进 prompt，并明确要求模型不得改写笔记里的具体事实；生成后仍先过 <code>validate_s1_s6</code> 才进引擎。</li>
+  <li>🧪 <strong>牛顿两稿：</strong>牛顿第三定律概念课与练习课均 6 幕；<code>?flow=1</code> 均 <strong>9/9</strong>，概念稿 static 为 button 0 / range 0 / stage 0；旧回归六幕 <strong>24/24</strong>、M3 <strong>11/11</strong>、V1.1 <strong>10/10</strong>、V1.2 <strong>8/8</strong>。</li>
+  <li>🎨 <strong>视觉收口：</strong>static 封面同步渲染 <code>coverTags</code>；牛顿 S1 核心问题收短为单行，static 收束语收短，消掉「石头?」「现。」孤行。</li>
+  <li>⚠️ <strong>边界：</strong>真实模型上游未联调，牛顿 fixture 是人工编写；<code>--mode offline</code> 只出 <code>RESULT SKELETON</code>，不能当学科课程验收。综合结论 <strong>CONDITIONAL PASS</strong>。</li>
+</ul>
+
+<p class="ver">V1.3 — 生成管线 M4.0：brief / 主题 → 六幕 IR（2026-11-28）</p>
+<ul>
+  <li>🧭 <strong>M4.0 生成器：</strong>新增 <code>m4_generate.py</code>，把课程 brief 或主题编译成固定六幕：cover → 拆解 → 判断 → 边界 → 答疑 → 收束；生成后立即调用 <code>validate_s1_s6</code>，不通过不写文件。</li>
+  <li>📚 <strong>三份生成稿：</strong>光合作用概念课（S2 bullets + S4 table）、光合作用练习课（S2 table + S4 compare）、牛顿第三定律纯主题骨架稿；三份 <code>validate_s1_s6</code> 均 PASS，<code>?flow=1</code> 均 9/9。</li>
+  <li>🧱 <strong>引擎补三个通用能力：</strong><code>cover</code> 支持 <code>visual:'none'</code> + <code>coverTags</code>，不再给非数学课硬画斜率图；<code>chat</code> 支持无 canvas 的 <code>.chat-brief</code> 提问板；答错提示支持 <code>failHint</code>，不再固定讲 k/b。</li>
+  <li>🧪 <strong>通用六幕自测：</strong>新增 <code>?flow=1</code>，按交互类型自动点选 / 填空 / 发 AI / 进收束，9 项断言；M4 稿在 <code>?selftest=1</code> 下由标题路由。M4 改动后旧回归重跑：六幕 <strong>24/24</strong>、M3 <strong>11/11</strong>、V1.1 <strong>10/10</strong>、V1.2 <strong>8/8</strong>；四套校验器分别 <strong>6/6 · 5/5 · 4/4 · 5/5</strong> 反例拦截；M4 static 仍是 0 / 0 / 0。</li>
+  <li>⚠️ <strong>边界：</strong>M4.0 是零依赖、离线确定性编译器，不调真实模型；brief 仍靠人写，<code>--topic</code> 只出通用骨架，不等于学科内容。下一步才是模型写 brief。</li>
+</ul>
+
+<p class="ver">V1.2 — 表格版式 + 答疑记忆（2026-11-26）</p>
+<ul>
+  <li>▦ <strong>第 13 种版式 table：</strong>2–6 列、2–8 行的无竖线表格；表头重线、行间细线，首列作行标题，行级入场；<code>highlightCol</code> 用金色强调一列，<code>note</code> 落注脚。</li>
+  <li>🧩 <strong>模具从 12 种补到 13 种：</strong>新增 <code>table_v12.ir.json</code> 两幕样张（cover → table → done），交互与 static 同步支持。至此 13 种版式全部落地。</li>
+  <li>🧠 <strong>答疑记忆：</strong><code>S.quizLog</code> 最近 3 条会格式化成「S3 选择：平（答错后重试）」拼进 AI 的 <code>system</code>；输入区显示「AI 会带上最近 N 条作答」，无记录时显示「还没有作答记录」。</li>
+  <li>🛠 <strong>修掉一个真 bug：</strong>作答记录里的场景是数字索引，直接调用 <code>toUpperCase()</code> 会让答疑页初始化抛错，连带 AI 发送与作答按钮失效；现在数字索引映射成 <code>S1</code> 这类标签，六幕回归恢复 <strong>24/24</strong>。</li>
+  <li>🧪 <strong>验收：</strong>V1.2 <strong>8/8</strong>、V1.1 <strong>10/10</strong>、M3 <strong>11/11</strong>、六幕 <strong>24/24</strong>；<code>validate_v12.py</code> <strong>5/5</strong> 反例被拦截；static 仍是 0 / 0 / 0。</li>
+  <li>⚠️ <strong>边界：</strong><code>live</code> 语义与「逐条强调 / 对照擦除」动作原子仍未做；AI 记忆的拼接已离线验证，真实 Key 下的引用效果待联调。</li>
+</ul>
+
+<p class="ver">V1.1 — 表达力第二批：时间轴 · 对照 · 引语（2026-11-26）</p>
+<ul>
+  <li>🕒 <strong>时间轴 timeline：</strong>2–5 个节点横排，时间、标题、一句解释逐段入场；末节点可标当前态。适合项目沿革、实验步骤、事件复盘。</li>
+  <li>⚖️ <strong>两栏对照 compare：</strong>左右各一栏，中间按「结构 / 节奏 / 反馈」这类同一问题逐行对齐；行级入场，右栏金色标题标记课件侧。</li>
+  <li>❝ <strong>引语 quote：</strong>大字引语 + 署名 + 来源 + 一句注脚。不抢交互，只负责让结论停住。</li>
+  <li>🧩 <strong>模具从 9 种补到 12 种：</strong>新增 <code>expression_v11.ir.json</code> 四幕样张，交互与 static 同步支持；旧样张与数学六幕不动。</li>
+  <li>🧪 <strong>验收：</strong>V1.1 样张自测 <strong>10/10</strong>；M3 样张 <strong>11/11</strong>；六幕回归 <strong>24/24</strong>；<code>validate_v11.py</code> 合法 IR 通过、<strong>4/4</strong> 反例被拦截；static 仍是 button 0 / range 0 / stage 0。</li>
+  <li>⚠️ <strong>边界：</strong><code>live</code> 语义与「作答历史喂给 AI」仍未做；这三版式先解决表达，不冒充生成管线。</li>
+</ul>
+
+<p class="ver">V1.0 — 表达力补齐：三种新模具 + 作答轨迹（2026-11-26）</p>
+<ul>
+  <li>🧩 <strong>三种新页面模具：</strong>新增 <strong>要点页 bullets</strong>、<strong>对比卡阵 grid</strong>、<strong>指标页 kpi</strong>，页面模具从 6 种补到 9 种。要点页按编号逐条入场，适合“三条原则、四个步骤”；卡阵二到四列、点一张看详解、其余降饱和；指标页大数字滚动到位，带单位、口径注释与涨跌标记。</li>
+  <li>🗣 <strong>答疑收口为单老师：</strong>去掉老师 / 助教 / 同学的角色切换条，只保留一位提问引导型老师；开场白、输入提示、<code>system</code> 与 <code>slot</code> 统一走当前 IR，把注意力放回写课与版式。</li>
+  <li>🧾 <strong>作答轨迹：</strong>选择与填空都自动记录，终局回顾“这一遍你按过什么”；答错回实验重试也留痕，并标为“回到实验重试”。</li>
+  <li>🔗 <strong>IR 可替换：</strong>新增 <code>?ir=</code> 参数，同一引擎既能跑数学六幕标杆，也能跑表达力样张；样张在 <code>rich_blocks.ir.json</code>，不另做一套渲染器。</li>
+  <li>🛠 <strong>这批坑一起修了：</strong>空原子对话幕的学生开场消息为空白；KPI 数字在后台标签页或 rAF 被节流时停在 0；卡阵与页脚在 16:9 画布里溢出被裁；static 封面在没有变量的课件里硬画坐标系与错误提示；static 卡阵被挤成四列。</li>
+  <li>🧪 <strong>验收：</strong>M3 样张自测 <strong>11/11</strong> 通过；数学六幕回归 <strong>24/24</strong> 通过（原 21 项 + 新增作答轨迹 3 项）；<code>validate_m3.py</code> 合法 IR 通过、<strong>5/5</strong> 反例被拦截；<code>validate_s1_s6.py</code> 合法六幕通过、<strong>6/6</strong> 反例被拦截；前端脚本 <code>node --check</code> 通过；逐幕与自测截图已归档。</li>
+  <li>⚠️ <strong>边界说清楚：</strong>AI 仍只做本地代理与离线降级，未接真实上游 Key 做在线回复验证；60fps 的 avg/p95/max 仍缺真机数字；PPTX 按既定方向不做。</li>
+</ul>
+
+<p class="ver">V0.9 — 六幕引擎基线：本地代理 + 唯一工作区（2026-11-26）</p>
+<ul>
+  <li>🧱 <strong>六幕闭环：</strong>S1 悬念开场 → S2 拖动实验 → S3 分支判断 → S4 特殊值扫描 → S5 AI 答疑 → S6 填空收束 → done；五态、暂停/恢复、快进、static 投影全部可用，21 项自测通过。</li>
+  <li>🤖 <strong>本地 AI 代理：</strong>新增零依赖 <code>ai_proxy.py</code>，提供 <code>GET /health</code> 与 <code>POST /api/chat</code>，支持 CORS 与超时；Key 只留在进程环境变量，不进网页。无 Key 返回 503，课件按设计切离线问答卡，不假装成功；mock 模式已联调通过。</li>
+  <li>📦 <strong>唯一工作区：</strong>源码物理迁入 <code>星火次时代引擎-项目资料库\03_引擎实现与数据</code>，原 <code>产品\引擎</code> 已删除；启动端口统一 8767，文档与复现命令同步改路径。</li>
+  <li>🛟 <strong>回退备份：</strong><code>_备份</code> 保留迁移前、V1.0 与 V1.1 三份 zip，逐条核对条目，解压为平铺结构，可按 WORKSPACE 的步骤回退。</li>
+  <li>🧪 <strong>验收：</strong>校验器合法六幕通过、6/6 反例被拦截；工作区起服务后引擎、CSS、IR 三文件均返回 200，证明不依赖原项目路径。</li>
+</ul>
+
+<p class="ver" style="break-before: page">附：V1.7 复现与验收入口</p>
+<ul>
+  <li>📂 进入 <code>星火次时代引擎-项目资料库\03_引擎实现与数据</code>，运行 <code>python -m http.server 8767 --bind 127.0.0.1</code>。</li>
+  <li>🤖 起 AI 代理：运行 <code>启动AI接口.ps1</code>（或 <code>python ai_proxy.py</code>），再打开 <code>?ir=samples/m5/m5_tangent_motion.ir.json&at=s5</code>；状态条应显示“公共演示模型”。</li>
+  <li>🎬 切线动画控制：<code>?ir=samples/m5/m5_tangent_motion.ir.json&at=s2</code>；拖进度、点四拍、切 0.5–2×、键盘 ← → / Home / End。</li>
+  <li>🧪 结构流：同 URL 加 <code>&flow=1&fast=1</code>，切线预期 9/9；<code>&static=1</code> 预期 button 0 / range 0 / svg 1 / static-sec 6。</li>
+  <li>📄 完整结论：<code>04_验收与证据\V1.7AI答疑与动画控制验收报告.md</code>；截图在 <code>04_验收与证据\m6截图\</code>。</li>
+</ul>
+
+</body>
+</html>

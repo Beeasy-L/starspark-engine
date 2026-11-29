@@ -1,0 +1,12 @@
+{
+  "sample": "M5 牛顿第三定律",
+  "base": "m4_newton_full.ir.json",
+  "output": "samples\\m5\\m5_newton_motion.ir.json",
+  "spec": "samples\\m5\\specs\\m5_newton_s2.json",
+  "status": "PASS",
+  "errors": [],
+  "actors": 12,
+  "timeline": 9,
+  "beats": 4,
+  "duration_ms": 3200
+}

@@ -1,0 +1,494 @@
+{
+  "id": "s2",
+  "title": "教学动画",
+  "mold": "teach-demo",
+  "layout": "motion",
+  "variant": {
+    "kind": "motion",
+    "heading": "把直线推近圆，切线在哪里",
+    "stageTitle": "盯住 d 和 r，不要盯“碰到了没有”",
+    "lead": "看 d 和 r，不看“像不像碰到”。",
+    "beats": [
+      {
+        "at": 0,
+        "kicker": "01 · 先看距离",
+        "text": "直线在圆外：d > r，没有公共点，叫相离。"
+      },
+      {
+        "at": 1200,
+        "kicker": "02 · 推到临界",
+        "text": "直线推到 d = r：只有一个公共点，这条线才叫切线。"
+      },
+      {
+        "at": 2300,
+        "kicker": "03 · 再近一点",
+        "text": "d < r 时直线穿进圆里，出现两个交点，不再是切线。"
+      },
+      {
+        "at": 3400,
+        "kicker": "04 · 退回边界",
+        "text": "退回 d = r 收住：切线是临界位置，不是“看起来碰一下”。"
+      }
+    ],
+    "stage": {
+      "w": 1000,
+      "h": 560
+    },
+    "actors": [
+      {
+        "id": "halo",
+        "type": "circle",
+        "cx": 400,
+        "cy": 280,
+        "r": 172,
+        "stroke": "rgba(111,211,199,.16)",
+        "strokeWidth": 1,
+        "fill": "none"
+      },
+      {
+        "id": "circle",
+        "type": "circle",
+        "cx": 400,
+        "cy": 280,
+        "r": 150,
+        "stroke": "var(--ink3)",
+        "strokeWidth": 2.5,
+        "fill": "none"
+      },
+      {
+        "id": "center",
+        "type": "circle",
+        "cx": 400,
+        "cy": 280,
+        "r": 4.5,
+        "fill": "var(--gold)"
+      },
+      {
+        "id": "radius",
+        "type": "line",
+        "x1": 400,
+        "y1": 280,
+        "x2": 400,
+        "y2": 430,
+        "stroke": "#6FD3C7",
+        "strokeWidth": 2.5
+      },
+      {
+        "id": "radiusLabel",
+        "type": "text",
+        "x": 386,
+        "y": 374,
+        "text": "r",
+        "size": 24,
+        "fill": "#6FD3C7",
+        "font": "mono",
+        "anchor": "end"
+      },
+      {
+        "id": "line",
+        "type": "line",
+        "x1": 180,
+        "y1": 520,
+        "x2": 620,
+        "y2": 520,
+        "stroke": "var(--gold)",
+        "strokeWidth": 5,
+        "opacity": 0
+      },
+      {
+        "id": "perp",
+        "type": "line",
+        "x1": 400,
+        "y1": 280,
+        "x2": 400,
+        "y2": 520,
+        "stroke": "rgba(242,198,109,.8)",
+        "strokeWidth": 2,
+        "opacity": 0
+      },
+      {
+        "id": "dLabel",
+        "type": "text",
+        "x": 412,
+        "y": 505,
+        "text": "d",
+        "size": 24,
+        "fill": "var(--gold)",
+        "font": "mono",
+        "anchor": "start",
+        "opacity": 0
+      },
+      {
+        "id": "tangentDot",
+        "type": "circle",
+        "cx": 400,
+        "cy": 430,
+        "r": 6,
+        "fill": "var(--gold)",
+        "opacity": 0
+      },
+      {
+        "id": "rightAngle",
+        "type": "path",
+        "d": "M 400 430 L 424 430 L 424 406",
+        "stroke": "var(--gold)",
+        "strokeWidth": 2.4,
+        "fill": "none",
+        "opacity": 0
+      },
+      {
+        "id": "i1",
+        "type": "circle",
+        "cx": 273,
+        "cy": 360,
+        "r": 5,
+        "fill": "#6FD3C7",
+        "opacity": 0
+      },
+      {
+        "id": "i2",
+        "type": "circle",
+        "cx": 527,
+        "cy": 360,
+        "r": 5,
+        "fill": "#6FD3C7",
+        "opacity": 0
+      },
+      {
+        "id": "modeFar",
+        "type": "text",
+        "x": 500,
+        "y": 88,
+        "text": "相离 · d > r",
+        "size": 27,
+        "fill": "var(--gold)",
+        "font": "mono"
+      },
+      {
+        "id": "modeTangent",
+        "type": "text",
+        "x": 500,
+        "y": 88,
+        "text": "相切 · d = r",
+        "size": 27,
+        "fill": "var(--gold)",
+        "font": "mono",
+        "opacity": 0
+      },
+      {
+        "id": "modeSecant",
+        "type": "text",
+        "x": 500,
+        "y": 88,
+        "text": "相交 · d < r",
+        "size": 27,
+        "fill": "#6FD3C7",
+        "font": "mono",
+        "opacity": 0
+      },
+      {
+        "id": "modeFinal",
+        "type": "text",
+        "x": 500,
+        "y": 88,
+        "text": "相切 · d = r",
+        "size": 27,
+        "fill": "var(--gold)",
+        "font": "mono",
+        "opacity": 0
+      },
+      {
+        "id": "status",
+        "type": "text",
+        "x": 500,
+        "y": 54,
+        "text": "d = r 是切线的边界",
+        "size": 18,
+        "fill": "var(--ink2)",
+        "font": "mono",
+        "opacity": 0
+      }
+    ],
+    "timeline": [
+      {
+        "at": 0,
+        "dur": 420,
+        "target": "line",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 0,
+        "dur": 1200,
+        "target": "line",
+        "prop": "y",
+        "from": 520,
+        "to": 430,
+        "ease": "inOut"
+      },
+      {
+        "at": 0,
+        "dur": 1200,
+        "target": "perp",
+        "prop": "y2",
+        "from": 520,
+        "to": 430,
+        "ease": "inOut"
+      },
+      {
+        "at": 0,
+        "dur": 1200,
+        "target": "dLabel",
+        "prop": "y",
+        "from": 505,
+        "to": 410,
+        "ease": "inOut"
+      },
+      {
+        "at": 350,
+        "dur": 800,
+        "target": "perp",
+        "prop": "dash",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 350,
+        "dur": 450,
+        "target": "dLabel",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 1200,
+        "dur": 350,
+        "target": "tangentDot",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 1200,
+        "dur": 350,
+        "target": "rightAngle",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 1200,
+        "dur": 350,
+        "target": "modeFar",
+        "prop": "opacity",
+        "from": 1,
+        "to": 0,
+        "ease": "out"
+      },
+      {
+        "at": 1200,
+        "dur": 350,
+        "target": "modeTangent",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 2300,
+        "dur": 900,
+        "target": "line",
+        "prop": "y",
+        "from": 430,
+        "to": 360,
+        "ease": "inOut"
+      },
+      {
+        "at": 2300,
+        "dur": 900,
+        "target": "perp",
+        "prop": "y2",
+        "from": 430,
+        "to": 360,
+        "ease": "inOut"
+      },
+      {
+        "at": 2300,
+        "dur": 900,
+        "target": "dLabel",
+        "prop": "y",
+        "from": 410,
+        "to": 340,
+        "ease": "inOut"
+      },
+      {
+        "at": 2250,
+        "dur": 300,
+        "target": "tangentDot",
+        "prop": "opacity",
+        "from": 1,
+        "to": 0,
+        "ease": "out"
+      },
+      {
+        "at": 2250,
+        "dur": 300,
+        "target": "rightAngle",
+        "prop": "opacity",
+        "from": 1,
+        "to": 0,
+        "ease": "out"
+      },
+      {
+        "at": 2300,
+        "dur": 300,
+        "target": "modeTangent",
+        "prop": "opacity",
+        "from": 1,
+        "to": 0,
+        "ease": "out"
+      },
+      {
+        "at": 2300,
+        "dur": 300,
+        "target": "modeSecant",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 2350,
+        "dur": 350,
+        "target": "i1",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 2350,
+        "dur": 350,
+        "target": "i2",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 3400,
+        "dur": 800,
+        "target": "line",
+        "prop": "y",
+        "from": 360,
+        "to": 430,
+        "ease": "inOut"
+      },
+      {
+        "at": 3400,
+        "dur": 800,
+        "target": "perp",
+        "prop": "y2",
+        "from": 360,
+        "to": 430,
+        "ease": "inOut"
+      },
+      {
+        "at": 3400,
+        "dur": 800,
+        "target": "dLabel",
+        "prop": "y",
+        "from": 340,
+        "to": 410,
+        "ease": "inOut"
+      },
+      {
+        "at": 3350,
+        "dur": 300,
+        "target": "i1",
+        "prop": "opacity",
+        "from": 1,
+        "to": 0,
+        "ease": "out"
+      },
+      {
+        "at": 3350,
+        "dur": 300,
+        "target": "i2",
+        "prop": "opacity",
+        "from": 1,
+        "to": 0,
+        "ease": "out"
+      },
+      {
+        "at": 3400,
+        "dur": 300,
+        "target": "modeSecant",
+        "prop": "opacity",
+        "from": 1,
+        "to": 0,
+        "ease": "out"
+      },
+      {
+        "at": 3400,
+        "dur": 400,
+        "target": "tangentDot",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 3400,
+        "dur": 400,
+        "target": "rightAngle",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 3450,
+        "dur": 400,
+        "target": "modeFinal",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 3800,
+        "dur": 400,
+        "target": "status",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      }
+    ],
+    "duration": 4500,
+    "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进，不依赖外部动画库。"
+  },
+  "steps": [
+    {
+      "id": "s2-open",
+      "atoms": [
+        {
+          "type": "anim.teach",
+          "target": "motion-stage"
+        }
+      ],
+      "interaction": {
+        "type": "continue",
+        "go": "s3:s3-check"
+      }
+    }
+  ],
+  "onEnd": "s3:s3-check"
+}

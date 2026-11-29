@@ -1,0 +1,14 @@
+{
+  "source": "mock-fixture",
+  "fixture": "m4_math_linear_function.json",
+  "topic": "一次函数与一元一次方程",
+  "subject": "math",
+  "audience": "八年级",
+  "duration": "12min",
+  "brief": "m4_math_linear_function.json",
+  "deck": "m4_math_linear_function.ir.json",
+  "variant": "concept",
+  "brief_errors": [],
+  "deck_errors": [],
+  "result": "PASS"
+}

@@ -1,0 +1,336 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "光合作用：光反应与暗反应 · M4 生成稿",
+    "subject": "other",
+    "audience": "高一",
+    "duration": "12min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ]
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": true
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "开场",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "场所",
+          "能量",
+          "原料"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "光反应和暗反应，到底谁先谁后？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "title": "拆解",
+      "mold": "split-lab",
+      "layout": "bullets",
+      "variant": {
+        "heading": "别急着背“先光后暗”，先看三件事",
+        "lead": "先把“两个阶段”从时间顺序里拿出来，比较它们各自的场所、能量和原料。",
+        "points": [
+          {
+            "title": "场所不同",
+            "body": "光反应在类囊体薄膜上，暗反应在叶绿体基质里；先看位置，才能看懂物质怎么流动。"
+          },
+          {
+            "title": "能量在换手",
+            "body": "光反应把光能转成 ATP 与 NADPH；暗反应把这份能量用来固定 CO₂。"
+          },
+          {
+            "title": "它们不是两节课",
+            "body": "光反应供能和供原料，暗反应用它们造糖；这是同一循环的两端，不是先后排队。"
+          },
+          {
+            "title": "“暗”不代表关灯",
+            "body": "暗反应不直接需要光，但有光时也照常运转；别把“暗”理解成时间上的黑夜。"
+          }
+        ],
+        "aside": "把两个阶段放回同一张图里，比单独背两条定义更有用。",
+        "caption": "S2 · 先拆问题，再进入判断。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-check"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-check"
+    },
+    {
+      "id": "s3",
+      "title": "判断",
+      "mold": "quiz-checkpoint",
+      "layout": "steps",
+      "variant": {
+        "badge": "circle"
+      },
+      "steps": [
+        {
+          "id": "s3-check",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-question",
+              "text": "下面哪种说法，最接近光反应与暗反应的关系？"
+            }
+          ],
+          "interaction": {
+            "type": "choice",
+            "prompt": "下面哪种说法，最接近光反应与暗反应的关系？",
+            "options": [
+              {
+                "text": "光反应供能和供原料，暗反应用它们固定 CO₂",
+                "go": "s3:s3-correct"
+              },
+              {
+                "text": "光反应和暗反应必须一先一后，完全分开",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看“能量换手”和“它们不是两节课”两条。"
+              },
+              {
+                "text": "暗反应只在黑暗中才发生",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看“能量换手”和“它们不是两节课”两条。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3-correct",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-feedback",
+              "text": "对，两者是同一循环的两端：一边把光能变成化学能，一边把化学能存进糖。"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-end"
+          }
+        },
+        {
+          "id": "s3-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "title": "边界",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "把两个阶段排到同一条横线上",
+        "lead": "同一行只比较一个维度，横向看差异，纵向看整个循环。",
+        "columns": [
+          "维度",
+          "光反应",
+          "暗反应"
+        ],
+        "rows": [
+          [
+            "场所",
+            "类囊体薄膜",
+            "叶绿体基质"
+          ],
+          [
+            "能量变化",
+            "光能 → ATP / NADPH",
+            "ATP / NADPH → 有机物"
+          ],
+          [
+            "原料与产物",
+            "H₂O、光 → O₂",
+            "CO₂ → 糖"
+          ],
+          [
+            "常见误解",
+            "有光才发生",
+            "并非只在黑暗中发生"
+          ]
+        ],
+        "highlightCol": 1,
+        "note": "先读行标题，再沿同一列向下：这是对照，不是两段互不相干的定义。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "title": "答疑",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "kind": "chat",
+        "visual": "none",
+        "opener": "如果只能用一个词概括光反应和暗反应的关系，你会选“接力”还是“循环”？为什么？",
+        "boardKicker": "S5 · 接力还是循环",
+        "boardTitle": "接力，还是循环？",
+        "boardNote": "先说你的判断，再举一个证据；老师会顺着你的证据追问。",
+        "boardTags": [
+          "场所",
+          "能量",
+          "原料"
+        ],
+        "inputHint": "例如：光反应给的 ATP，暗反应拿去做什么？"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [],
+          "interaction": {
+            "type": "ai-chat",
+            "slot": "tutor",
+            "system": "你是高中生物老师，用提问引导学生比较光反应与暗反应的场所、能量和原料，不直接替学生下结论。",
+            "seed": "我知道它们不一样，但说不清为什么不是简单的先后关系。",
+            "maxTurns": 8,
+            "timeoutMs": 5000,
+            "offlineLabel": "离线预设 · 非实时 AI",
+            "fallbackCards": [
+              {
+                "question": "光反应给暗反应送了什么？",
+                "answer": "先看两条：ATP / NADPH 这类能量载体，以及 CO₂ 固定所需的还原力。"
+              },
+              {
+                "question": "暗反应只在黑暗中进行吗？",
+                "answer": "它不直接需要光，但有光时也在运转；别把“暗”当成“必须关灯”。"
+              },
+              {
+                "question": "为什么说它们是循环的两端？",
+                "answer": "一端把光能转成化学能，另一端把化学能存进糖；物质和能量都在循环里走。"
+              }
+            ],
+            "go": "s6:s6-summary"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-summary"
+    },
+    {
+      "id": "s6",
+      "title": "收束",
+      "mold": "summary-star",
+      "layout": "closing",
+      "variant": {
+        "kind": "action",
+        "staticSummary": "光反应先把{1}，暗反应再用{2}。",
+        "staticVerdict": "把问题、条件和例子串起来，才算真的理解。"
+      },
+      "steps": [
+        {
+          "id": "s6-summary",
+          "atoms": [
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-k",
+              "text": "光反应先把____"
+            },
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-b",
+              "text": "暗反应再用____"
+            }
+          ],
+          "interaction": {
+            "type": "quiz",
+            "prompt": "填空：用两句话把这堂课收住。",
+            "blanks": [
+              {
+                "id": "summary-energy",
+                "acceptedAnswers": [
+                  "光能转成化学能",
+                  "光能转化为化学能",
+                  "光能变化学能",
+                  "能量转换"
+                ],
+                "feedback": "第一空：光反应把光能转成 ATP / NADPH 里的化学能。"
+              },
+              {
+                "id": "summary-carbon",
+                "acceptedAnswers": [
+                  "这份能量固定CO₂",
+                  "固定CO₂",
+                  "固定二氧化碳",
+                  "把CO₂变成糖"
+                ],
+                "feedback": "第二空：暗反应用这份能量固定 CO₂，最终造出糖。"
+              }
+            ],
+            "failHint": "再看看表格里的“能量变化”和“原料与产物”两行。",
+            "go": "s6:s6-finale"
+          }
+        },
+        {
+          "id": "s6-finale",
+          "atoms": [
+            {
+              "type": "fx.starfield",
+              "target": "s6-starfield"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-end"
+          }
+        },
+        {
+          "id": "s6-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

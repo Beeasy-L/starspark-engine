@@ -1,0 +1,56 @@
+[
+  {
+    "sample": "slope_s1_s3.ir.json",
+    "expected": "PASS",
+    "actual": "PASS",
+    "errors": []
+  },
+  {
+    "sample": "01_ai_dependency_missing",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "S5 必须声明 aiNetwork=true"
+    ]
+  },
+  {
+    "sample": "02_wrong_ai_slot",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "AI 必须使用 tutor 槽位"
+    ]
+  },
+  {
+    "sample": "03_offline_not_disclosed",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "AI 降级必须明示离线"
+    ]
+  },
+  {
+    "sample": "04_missing_fallback_cards",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "AI 必须有离线问答卡"
+    ]
+  },
+  {
+    "sample": "05_s4_dead_branch",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "分支/场景跳转无法解析：s4:not-found"
+    ]
+  },
+  {
+    "sample": "06_empty_summary_answers",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "填空缺少可接受答案"
+    ]
+  }
+]

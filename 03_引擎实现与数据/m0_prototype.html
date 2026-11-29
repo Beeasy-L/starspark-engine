@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一次函数 y=kx+b · M0 最小原型</title>
+<link rel="stylesheet" href="m0_style.css">
+<style>
+  /* 原型布局桥接：xh-stage 为 16:9 画布，以下为内容区排布 */
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070a16}
+  .xh-stage{width:min(96vw,160vh)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .top h1{margin:0}
+  .workspace{display:grid;grid-template-columns:1.7fr 1fr;gap:3cqw;align-items:center;margin-top:2cqw}
+  #graph{width:100%;aspect-ratio:4/3;background:var(--bg-deep);border-radius:var(--r-sm)}
+  .controls h2{font-size:1.9cqw;margin:.2em 0 .6em}
+  output{display:block;color:var(--gold);font:600 1.3em var(--mono);margin:.4em 0;font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--gold)}
+  .anchors{display:flex;justify-content:space-between;color:var(--ink3);font-size:.72em}
+  .anchors .xh-anchor--zero{color:var(--gold);text-decoration:underline}
+  .note{color:var(--ink2);font-size:.85em}
+  #staticCharts{display:none;gap:8px}
+  #staticCharts canvas{background:var(--bg-deep);border-radius:var(--r-sm);width:100%}
+  .static #interactiveParam{display:none}
+  .static #staticCharts{display:grid;grid-template-columns:1fr 1fr}
+  .static button,.static input[type=range]{display:none !important}
+  /* 状态区 */
+  .xh-badge{position:absolute;top:2.2cqw;left:2.4cqw}
+  #choiceBox,#retryNote,#feedback,#endNote{margin-top:1.2cqw}
+  .xh-quiz-option{display:block;width:100%;text-align:left;margin:.3em 0}
+  .xh-quiz-option--correct{border-color:var(--gold);color:var(--gold)}
+  .xh-retry-note{border-left:3px solid var(--gold);padding:.5em .9em;background:rgba(242,198,109,.07);color:var(--gold);animation:xhIn .3s var(--spark);position:relative;z-index:6}
+  /* 角标绝对定位在左上，顶部标题区留出角标高度，避免与说明条/标题重叠 */
+  .top{padding-top:4.2cqw}
+  #feedback{color:var(--gold)}
+  .hidden{display:none !important}
+  @media(max-width:650px){.workspace{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="xh-stage xh-state-idle" id="stage">
+  <span class="xh-badge" id="badge"></span>
+  <div class="top">
+    <h1>一次函数 y=kx+b</h1>
+    <button class="xh-btn" id="mode" type="button">切换 static</button>
+  </div>
+
+  <div class="workspace">
+    <canvas id="graph" width="720" height="540" aria-label="一次函数图象"></canvas>
+    <section class="controls">
+      <h2 id="stepTitle">拖动 k，看直线怎样转动</h2>
+
+      <div id="interactiveParam">
+        <label for="k">斜率 k</label>
+        <output id="readout" for="k">k = 1.0</output>
+        <input id="k" type="range" min="-5" max="5" step="0.1" value="1">
+        <div class="anchors">
+          <span>-5</span><span>-1</span><span class="xh-anchor--zero">0 · 水平</span><span>1</span><span>5</span>
+        </div>
+      </div>
+      <div id="staticCharts" aria-label="关键值对比图"></div>
+
+      <p class="note" id="hint">固定 b = 1，观察斜率的符号与大小。</p>
+
+      <!-- choice 分支 -->
+      <div id="choiceBox" class="hidden">
+        <p id="question">k 越大，直线越——？</p>
+        <button class="xh-btn xh-quiz-option" data-go="correct">陡</button>
+        <button class="xh-btn xh-quiz-option" data-go="retry">平</button>
+      </div>
+      <div id="retryNote" class="xh-retry-note hidden">回到刚才的实验，你的 k 还是刚才的值，再试试。</div>
+      <p id="feedback" class="hidden">对，k 的绝对值越大，直线越陡。</p>
+      <p id="endNote" class="hidden" style="color:var(--gold)">本节结束。</p>
+
+      <div class="actions" style="margin-top:1.6cqw;display:flex;gap:10px">
+        <button class="xh-btn xh-btn--primary" id="playBtn" type="button">▶ 播放</button>
+        <button class="xh-btn xh-btn--ff" id="ffBtn" type="button">⏩ 快进</button>
+        <button class="xh-btn xh-btn--pause" id="pauseBtn" type="button">⏸ 暂停</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+"use strict";
+const stage=document.getElementById('stage'),canvas=document.getElementById('graph'),ctx=canvas.getContext('2d');
+const slider=document.getElementById('k'),readout=document.getElementById('readout'),badge=document.getElementById('badge');
+const playBtn=document.getElementById('playBtn'),ffBtn=document.getElementById('ffBtn'),pauseBtn=document.getElementById('pauseBtn');
+const choiceBox=document.getElementById('choiceBox'),retryNote=document.getElementById('retryNote'),
+      feedback=document.getElementById('feedback'),endNote=document.getElementById('endNote'),hint=document.getElementById('hint');
+
+let k=1;
+const State={IDLE:'idle',PLAYING:'playing',WAIT_INTERACTION:'wait-interaction',WAIT_AI:'wait-ai',PAUSED:'paused'};
+let state=State.IDLE;
+let step='experiment';          // experiment → check → retry/correct → end
+let currentAtom=null;           // 正在播放的原子（直线生长动画）
+let snap=null;                  // 快照：{k, step, progress}
+
+/* ---- 画线 ---- */
+function line(c,kk,b=1){const w=c.canvas.width,h=c.canvas.height;c.clearRect(0,0,w,h);
+  c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1;c.beginPath();
+  for(let x=-5;x<=5;x++){let px=(x+5)/10*w;c.moveTo(px,0);c.lineTo(px,h)}
+  for(let y=-4;y<=6;y++){let py=h-(y+4)/10*h;c.moveTo(0,py);c.lineTo(w,py)}c.stroke();
+  c.strokeStyle='#828AAF';c.beginPath();c.moveTo(w/2,0);c.lineTo(w/2,h);c.moveTo(0,h*.6);c.lineTo(w,h*.6);c.stroke();
+  c.strokeStyle='#F2C66D';c.lineWidth=4;c.beginPath();
+  for(let x=-5;x<=5;x+=.05){let y=kk*x+b,px=(x+5)/10*w,py=h-(y+4)/10*h;x===-5?c.moveTo(px,py):c.lineTo(px,py)}c.stroke()}
+function draw(){line(ctx,k);readout.value=`k = ${k.toFixed(1)}`}
+
+/* ---- 状态机 ---- */
+function setState(s){
+  state=s;
+  stage.className='xh-stage xh-state-'+s+(stage.classList.contains('static')?' static':'');
+  // 角标文案由 m0_style.css 的 .xh-state-* .xh-badge::after 注入，JS 不写 textContent，避免重复
+  badge.textContent='';
+  const playing=(s===State.PLAYING);
+  ffBtn.style.display=playing?'inline-flex':'none';
+  pauseBtn.style.display=playing?'inline-flex':'none';
+  playBtn.style.display=playing?'none':'inline-flex';
+  playBtn.textContent=(s===State.PAUSED)?'▶ 恢复':(s===State.WAIT_INTERACTION?'继续':'▶ 播放');
+}
+
+/* ---- 原子：直线生长动画（play/abort/fastForward/snapshot/restore）---- */
+class LineGrowAtom{
+  constructor(){this.progress=0;this._raf=null}
+  play(){return new Promise(res=>{const t0=Date.now();const tick=()=>{
+    const dt=(Date.now()-t0)/1000;this.progress=Math.min(1,dt/1.2);
+    drawPartial(this.progress);
+    if(this.progress>=1){res({done:true});return}
+    this._raf=setTimeout(tick,16)};tick();this._resolve=res})}
+  abort(){if(this._raf)clearTimeout(this._raf);if(this._resolve)this._resolve({aborted:true})}
+  fastForward(){if(this._raf)clearTimeout(this._raf);this.progress=1;draw();if(this._resolve)this._resolve({done:true,fast:true})}
+  snapshot(){return{progress:this.progress}}
+  restore(s){this.progress=s.progress;drawPartial(this.progress)}
+}
+function drawPartial(p){ // 生长：只画前 p 比例
+  line(ctx,k); // 简化：生长动画用透明度模拟
+  ctx.save();ctx.globalAlpha=Math.max(.15,p);ctx.restore();
+}
+
+/* ---- 步骤推进 ---- */
+function startPlay(){
+  if(step==='experiment'){
+    setState(State.PLAYING);
+    currentAtom=new LineGrowAtom();
+    snap={k,step,progress:0};
+    currentAtom.play().then(r=>{
+      if(r&&r.done){setState(State.WAIT_INTERACTION);hint.textContent='拖一拖 k，再点「继续」回答问题。'}
+    });
+  }else if(step==='check'){
+    // 已出选项，等待选择
+  }
+}
+function fastForward(){
+  if(currentAtom){currentAtom.fastForward();currentAtom=null}
+  setState(State.WAIT_INTERACTION);hint.textContent='已快进。拖一拖 k，再点「继续」。';
+}
+function pause(){if(currentAtom){currentAtom.abort()}setState(State.PAUSED)}
+
+playBtn.onclick=()=>{
+  if(state===State.PAUSED){startPlay();return}
+  if(step==='experiment'&&state===State.WAIT_INTERACTION){gotoCheck();return}
+  if(step==='experiment'&&state!==State.PLAYING){startPlay();return}
+  if(step==='retry'){gotoExperiment();return}
+  if(step==='correct'){gotoEnd();return}
+};
+ffBtn.onclick=fastForward;
+pauseBtn.onclick=pause;
+
+function gotoCheck(){step='check';choiceBox.classList.remove('hidden');hint.textContent='选一个答案。';setState(State.WAIT_INTERACTION)}
+function gotoExperiment(){step='experiment';retryNote.classList.add('hidden');choiceBox.classList.add('hidden');hint.textContent='固定 b = 1，观察斜率的符号与大小。';setState(State.WAIT_INTERACTION)}
+function gotoEnd(){step='end';feedback.classList.add('hidden');endNote.classList.remove('hidden');setState(State.IDLE)}
+
+choiceBox.querySelectorAll('.xh-quiz-option').forEach(btn=>{
+  btn.onclick=()=>{
+    const go=btn.dataset.go;
+    if(go==='correct'){step='correct';choiceBox.classList.add('hidden');feedback.classList.remove('hidden');setState(State.WAIT_INTERACTION);playBtn.textContent='结束'}
+    else{ // retry：快照回退，保留 k
+      step='retry';choiceBox.classList.add('hidden');retryNote.classList.remove('hidden');
+      if(snap){k=snap.k;slider.value=k;draw()} // 回退保留实验状态
+      setState(State.WAIT_INTERACTION);playBtn.textContent='再试一次';
+    }
+  };
+});
+
+slider.addEventListener('input',()=>{k=Number(slider.value);draw();if(snap)snap.k=k});
+
+/* ---- static / interactive ---- */
+document.getElementById('mode').addEventListener('click',()=>{
+  const isStatic=stage.classList.toggle('static');
+  if(isStatic){
+    document.getElementById('mode').remove();
+    document.querySelector('.actions').remove();
+    choiceBox.remove();retryNote.remove();feedback.remove();endNote.remove();
+    slider.remove();
+    const host=document.getElementById('staticCharts');
+    [-2,0,1,3].forEach(v=>{const c=document.createElement('canvas');c.width=240;c.height=180;
+      host.append(c);line(c.getContext('2d'),v);
+      const g=c.getContext('2d');g.fillStyle='#F2C66D';g.font='20px Consolas';g.fillText(`k = ${v}`,12,26)});
+    hint.textContent='静态投影：关键值对比图。';
+  }
+  draw();
+});
+
+draw();setState(State.IDLE);
+</script>
+</body>
+</html>

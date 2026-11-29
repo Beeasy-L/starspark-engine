@@ -1,0 +1,272 @@
+{
+  "id": "s2",
+  "title": "教学动画",
+  "mold": "teach-demo",
+  "layout": "motion",
+  "variant": {
+    "kind": "motion",
+    "heading": "牛顿第三定律：这对力为什么不能抵消",
+    "stageTitle": "两个力都画出来，再看它们作用在谁身上",
+    "lead": "“等大反向”只对一半；关键在作用在不同物体。",
+    "beats": [
+      {
+        "at": 0,
+        "kicker": "01 · A 推 B",
+        "text": "A 对 B 施加一个作用力，方向向右。"
+      },
+      {
+        "at": 900,
+        "kicker": "02 · B 推 A",
+        "text": "同时，B 对 A 施加反作用力，方向向左。"
+      },
+      {
+        "at": 1800,
+        "kicker": "03 · 等大反向",
+        "text": "两个力大小相等、方向相反，但分别作用在 B 和 A 上。"
+      },
+      {
+        "at": 2600,
+        "kicker": "04 · 不同物体",
+        "text": "作用在不同物体上的力不能抵消；它们同时产生、同时消失。"
+      }
+    ],
+    "stage": {
+      "w": 1000,
+      "h": 560
+    },
+    "actors": [
+      {
+        "id": "track",
+        "type": "line",
+        "x1": 170,
+        "y1": 432,
+        "x2": 830,
+        "y2": 432,
+        "stroke": "rgba(255,255,255,.14)",
+        "strokeWidth": 2
+      },
+      {
+        "id": "blockA",
+        "type": "rect",
+        "x": 240,
+        "y": 240,
+        "w": 180,
+        "h": 150,
+        "rx": 12,
+        "fill": "rgba(242,198,109,.10)",
+        "stroke": "rgba(242,198,109,.65)",
+        "strokeWidth": 2
+      },
+      {
+        "id": "blockB",
+        "type": "rect",
+        "x": 580,
+        "y": 240,
+        "w": 180,
+        "h": 150,
+        "rx": 12,
+        "fill": "rgba(111,211,199,.09)",
+        "stroke": "rgba(111,211,199,.65)",
+        "strokeWidth": 2
+      },
+      {
+        "id": "labelA",
+        "type": "text",
+        "x": 330,
+        "y": 315,
+        "text": "A",
+        "size": 46,
+        "fill": "var(--gold)",
+        "font": "serif",
+        "weight": 600
+      },
+      {
+        "id": "labelB",
+        "type": "text",
+        "x": 670,
+        "y": 315,
+        "text": "B",
+        "size": 46,
+        "fill": "#6FD3C7",
+        "font": "serif",
+        "weight": 600
+      },
+      {
+        "id": "forceAB",
+        "type": "arrow",
+        "x1": 430,
+        "y1": 292,
+        "x2": 555,
+        "y2": 292,
+        "stroke": "var(--gold)",
+        "fill": "var(--gold)",
+        "strokeWidth": 5
+      },
+      {
+        "id": "forceBA",
+        "type": "arrow",
+        "x1": 570,
+        "y1": 360,
+        "x2": 445,
+        "y2": 360,
+        "stroke": "#6FD3C7",
+        "fill": "#6FD3C7",
+        "strokeWidth": 5
+      },
+      {
+        "id": "labelAB",
+        "type": "text",
+        "x": 492,
+        "y": 258,
+        "text": "A 对 B",
+        "size": 18,
+        "fill": "var(--gold)",
+        "font": "mono",
+        "opacity": 0
+      },
+      {
+        "id": "labelBA",
+        "type": "text",
+        "x": 508,
+        "y": 398,
+        "text": "B 对 A",
+        "size": 18,
+        "fill": "#6FD3C7",
+        "font": "mono",
+        "opacity": 0
+      },
+      {
+        "id": "equal",
+        "type": "text",
+        "x": 500,
+        "y": 326,
+        "text": "等大 · 反向",
+        "size": 20,
+        "fill": "var(--ink2)",
+        "font": "mono",
+        "opacity": 0
+      },
+      {
+        "id": "badge",
+        "type": "text",
+        "x": 500,
+        "y": 500,
+        "text": "作用力与反作用力：等大、反向、作用在不同物体",
+        "size": 24,
+        "fill": "var(--gold)",
+        "opacity": 0
+      },
+      {
+        "id": "subBadge",
+        "type": "text",
+        "x": 500,
+        "y": 532,
+        "text": "所以不能说它们“相互抵消”",
+        "size": 18,
+        "fill": "var(--ink2)",
+        "opacity": 0
+      }
+    ],
+    "timeline": [
+      {
+        "at": 0,
+        "dur": 500,
+        "target": "labelA",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 120,
+        "dur": 500,
+        "target": "labelB",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 0,
+        "dur": 800,
+        "target": "forceAB",
+        "prop": "dash",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 350,
+        "dur": 400,
+        "target": "labelAB",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 850,
+        "dur": 800,
+        "target": "forceBA",
+        "prop": "dash",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 1150,
+        "dur": 400,
+        "target": "labelBA",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 1650,
+        "dur": 400,
+        "target": "equal",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 1900,
+        "dur": 450,
+        "target": "badge",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      },
+      {
+        "at": 2200,
+        "dur": 450,
+        "target": "subBadge",
+        "prop": "opacity",
+        "from": 0,
+        "to": 1,
+        "ease": "out"
+      }
+    ],
+    "duration": 3200,
+    "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进，不依赖外部动画库。"
+  },
+  "steps": [
+    {
+      "id": "s2-open",
+      "atoms": [
+        {
+          "type": "anim.teach",
+          "target": "motion-stage"
+        }
+      ],
+      "interaction": {
+        "type": "continue",
+        "go": "s3:s3-check"
+      }
+    }
+  ],
+  "onEnd": "s3:s3-check"
+}

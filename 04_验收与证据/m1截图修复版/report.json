@@ -1,0 +1,76 @@
+{
+  "screenshots": [
+    {
+      "file": "01_static.png",
+      "step": "走完 S1 进 S2 后点「切换 static」",
+      "obs": "static：DOM button=0，可见 button=0，input[range]=0，关键值图=4 张"
+    },
+    {
+      "file": "02_s2_first_click_playing.png",
+      "step": "S2 首次点主按钮",
+      "obs": "首次点击：step=s2，state=playing，快进可见=True，暂停可见=True"
+    },
+    {
+      "file": "03_end_state.png",
+      "step": "选对「陡」→点「结束」",
+      "obs": "终局：class=xh-stage xh-state-idle，角标=\"待播放\"，主按钮「▶ 播放」，结束提示「S1–S3 演示结束。」"
+    },
+    {
+      "file": "04_canvas_click_ff.png",
+      "step": "playing 中点击画布（测试画面点击=快进）",
+      "obs": "画面点击：playing → playing，提示「拖动 k 与 b，观察直线转动和平移。」"
+    },
+    {
+      "file": "05_space_ff.png",
+      "step": "playing 中按空格键（测试空格=快进）",
+      "obs": "空格键：playing → playing，提示「拖动 k 与 b，观察直线转动和平移。」"
+    },
+    {
+      "file": "06_s1_paused.png",
+      "step": "S1 打字机播放中触发暂停（按钮被 S1 浮层遮挡，JS 触发 onclick）",
+      "obs": "S1 暂停：playing → paused，角标=\"已暂停\"，主按钮「▶ 恢复」，标题文本=\"k 越大，直线越怎样？\"；真实点击被浮层拦截=True"
+    },
+    {
+      "file": "07_retry_no_overlap.png",
+      "step": "S3 选「平」→ 答错回退（测试说明条是否重叠）",
+      "obs": "答错回退：k/b ('3', '-2')→('3', '-2')（保留=True），说明条「回到刚才的实验，你的 k 和 b 还是刚才的值，再试试。」；与角标重叠=False，角标可见=True"
+    }
+  ],
+  "checks": {
+    "static_button_count_dom": 0,
+    "static_button_count_visible": 0,
+    "static_range_count": 0,
+    "static_charts_count": 4,
+    "static_pass_dom": true,
+    "static_chart_config": null,
+    "hasPlayed_first_click_playing": true,
+    "hasPlayed_second_click_check": true,
+    "hasPlayed_flow": [
+      {
+        "click": 1,
+        "step": "s2",
+        "state": "playing",
+        "ff_visible": true
+      },
+      {
+        "click": 2,
+        "step": "s3",
+        "state": "wait-interaction"
+      }
+    ],
+    "end_state_class": "xh-stage xh-state-idle",
+    "end_badge": "\"待播放\"",
+    "end_button_text": "▶ 播放",
+    "end_is_done_state": false,
+    "end_note_visible": true,
+    "canvas_click_fastforward": false,
+    "space_fastforward": false,
+    "s1_pause_state": "paused",
+    "s1_pause_is_paused": true,
+    "s1_pause_btn_clickable_by_user": false,
+    "retry_kb_preserved": true,
+    "retry_overlaps_badge": false,
+    "retry_badge_visible": true,
+    "page_errors": []
+  }
+}

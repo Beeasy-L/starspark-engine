@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "id": "starfire-marker-course",
+  "kind": "course",
+  "name": "星火标记 · 课件主题",
+  "description": "课件运行时主题：深墨蓝底、金色强调、青绿色辅助；保持现有 m2_engine 的 starfire-marker 视觉，不引入新框架。",
+  "tokens": {
+    "bg": "#0B1024",
+    "bgAlt": "#0D1226",
+    "panel": "#131A33",
+    "panelAlt": "#17203D",
+    "ink": "#ECEAF4",
+    "inkMuted": "#B7BDDA",
+    "line": "rgba(255,255,255,.16)",
+    "accent": "#F2C66D",
+    "accentStrong": "#FFD98A",
+    "accentTeal": "#6FD3C7",
+    "success": "#5CD68A",
+    "warning": "#E8915B",
+    "danger": "#E8915B",
+    "fontHeading": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", serif",
+    "fontBody": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "radius": "14px"
+  },
+  "constraints": {
+    "minContrast": 4.5,
+    "maxFonts": 2,
+    "staticSafe": true,
+    "mobileSingleColumn": true,
+    "maxDecorativeLayers": 2
+  },
+  "skillSource": {
+    "skill": "starfire-interactive / design-spec",
+    "promptVersion": "studio-course-v0.1",
+    "generatedAt": "2026-11-28T14:20:00+08:00"
+  }
+}

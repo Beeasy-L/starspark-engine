@@ -1,0 +1,1081 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "二次函数 · 十七页长课",
+    "subject": "math",
+    "audience": "九年级",
+    "duration": "17 页 · 45 min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ],
+    "lesson": "long-course",
+    "pages": 17,
+    "acts": 6
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "导入",
+      "title": "一条抛物线，三个参数，十七页",
+      "skin": "cinematic",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "17 页",
+          "6 段",
+          "1 个实验"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "一条抛物线，三个参数，能不能讲清它的每一次移动？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "act": "导入",
+      "title": "先别记公式",
+      "skin": "cinematic",
+      "mold": "teach-demo",
+      "layout": "quote",
+      "variant": {
+        "heading": "先别记公式",
+        "quote": "抛物线不是一条“弯线”，它是二次函数把每一个 x 的去向，画给你看。",
+        "author": "星火课堂",
+        "source": "二次函数 · 长课开场",
+        "note": "这一课只追三件事：开口、顶点、交点。",
+        "caption": "先看图像在做什么，再问式子怎么写。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-open"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-open"
+    },
+    {
+      "id": "s3",
+      "act": "讲解",
+      "title": "先抓住三件事",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "bullets",
+      "variant": {
+        "heading": "先抓住三件事",
+        "lead": "二次函数的所有图像问题，都可以回到这三件事。",
+        "points": [
+          {
+            "title": "开口方向",
+            "body": "a 的符号决定向上还是向下；|a| 越大，开口越窄。"
+          },
+          {
+            "title": "顶点与对称轴",
+            "body": "顶点是最高或最低点；对称轴是 x = −b/(2a)。"
+          },
+          {
+            "title": "与 x 轴的交点",
+            "body": "解的个数由判别式 Δ = b²−4ac 决定。"
+          }
+        ],
+        "aside": "先看 a，再找顶点，最后看交点；顺序不要反。",
+        "caption": "三件事，撑起一整章。"
+      },
+      "steps": [
+        {
+          "id": "s3-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s4:s4-open"
+          }
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "act": "讲解",
+      "title": "a > 0 与 a < 0",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "compare",
+      "variant": {
+        "heading": "a > 0 与 a < 0：同一条曲线，两个方向",
+        "lead": "只改一个符号，整条抛物线的“性格”就反过来。",
+        "left": {
+          "title": "a > 0",
+          "note": "开口向上"
+        },
+        "right": {
+          "title": "a < 0",
+          "note": "开口向下"
+        },
+        "rows": [
+          {
+            "label": "开口",
+            "left": "向上",
+            "right": "向下"
+          },
+          {
+            "label": "顶点",
+            "left": "最低点",
+            "right": "最高点"
+          },
+          {
+            "label": "值域",
+            "left": "y ≥ 顶点纵坐标",
+            "right": "y ≤ 顶点纵坐标"
+          },
+          {
+            "label": "两端",
+            "left": "两端一起升高",
+            "right": "两端一起降低"
+          }
+        ],
+        "verdict": "先看 a 的符号，再看顶点；顺序不要反。",
+        "caption": "符号不是细节，它决定整条图像的方向。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "act": "讲解",
+      "title": "一条抛物线，是怎么被三个参数拉动的？",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "一条抛物线，是怎么被三个参数拉动的？",
+        "stageTitle": "先看标准抛物线，再让它平移、翻转",
+        "lead": "a 决定开口，b 与 a 一起决定对称轴，c 决定与 y 轴的交点。",
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 先画出来",
+            "text": "从 y = x² 出发，向下平移 1 格，再左右平移 2 格。"
+          },
+          {
+            "at": 900,
+            "kicker": "02 · 找顶点",
+            "text": "顶点 (2, −1) 是这条抛物线的最低点。"
+          },
+          {
+            "at": 1800,
+            "kicker": "03 · 看交点",
+            "text": "与 x 轴交于 x = 1 和 x = 3；判别式 Δ = 4 > 0。"
+          },
+          {
+            "at": 2600,
+            "kicker": "04 · 连回式子",
+            "text": "y = (x − 2)² − 1，顶点式把“顶点在哪”直接写出来。"
+          }
+        ],
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "duration": 5600,
+        "actors": [
+          {
+            "id": "xAxis",
+            "type": "line",
+            "x1": 120,
+            "y1": 377.5,
+            "x2": 880,
+            "y2": 377.5,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "yAxis",
+            "type": "line",
+            "x1": 183.33333333333331,
+            "y1": 100,
+            "x2": 183.33333333333331,
+            "y2": 500,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "curve",
+            "type": "path",
+            "d": "M151.7,199.9 L169.1,221.7 L186.5,242.4 L203.9,262.0 L221.3,280.5 L238.8,297.8 L256.2,314.1 L273.6,329.2 L291.0,343.2 L308.4,356.0 L325.8,367.8 L343.2,378.4 L360.7,387.9 L378.1,396.3 L395.5,403.6 L412.9,409.8 L430.3,414.8 L447.8,418.7 L465.2,421.5 L482.6,423.2 L500.0,423.8 L517.4,423.2 L534.8,421.5 L552.2,418.7 L569.7,414.8 L587.1,409.8 L604.5,403.6 L621.9,396.3 L639.3,387.9 L656.8,378.4 L674.2,367.8 L691.6,356.0 L709.0,343.2 L726.4,329.2 L743.8,314.1 L761.2,297.8 L778.7,280.5 L796.1,262.0 L813.5,242.4 L830.9,221.7 L848.3,199.9",
+            "fill": "none",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2.8,
+            "opacity": 0
+          },
+          {
+            "id": "vertex",
+            "type": "circle",
+            "cx": 499.99999999999994,
+            "cy": 423.75,
+            "r": 7,
+            "fill": "#F2C66D",
+            "stroke": "#F2C66D",
+            "opacity": 0
+          },
+          {
+            "id": "vLabel",
+            "type": "text",
+            "x": 518.0,
+            "y": 431.75,
+            "text": "顶点 (2, −1)",
+            "size": 17,
+            "fill": "#F2C66D",
+            "opacity": 0
+          },
+          {
+            "id": "root1",
+            "type": "circle",
+            "cx": 341.66666666666663,
+            "cy": 377.5,
+            "r": 6,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "root2",
+            "type": "circle",
+            "cx": 658.3333333333333,
+            "cy": 377.5,
+            "r": 6,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "r1Label",
+            "type": "text",
+            "x": 325.66666666666663,
+            "y": 355.5,
+            "text": "x = 1",
+            "size": 16,
+            "fill": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "r2Label",
+            "type": "text",
+            "x": 642.3333333333333,
+            "y": 355.5,
+            "text": "x = 3",
+            "size": 16,
+            "fill": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "formula",
+            "type": "text",
+            "x": 640,
+            "y": 140,
+            "text": "y = x² − 4x + 3",
+            "size": 25,
+            "anchor": "start",
+            "fill": "#E8ECFF",
+            "opacity": 0
+          },
+          {
+            "id": "formulaSub",
+            "type": "text",
+            "x": 640,
+            "y": 176,
+            "text": "= (x − 2)² − 1",
+            "size": 19,
+            "anchor": "start",
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "openNote",
+            "type": "text",
+            "x": 640,
+            "y": 226,
+            "text": "a = 1 > 0 · 开口向上",
+            "size": 15,
+            "anchor": "start",
+            "fill": "#F2C66D",
+            "opacity": 0
+          },
+          {
+            "id": "axisNote",
+            "type": "text",
+            "x": 500,
+            "y": 520,
+            "text": "对称轴 x = 2",
+            "size": 16,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          }
+        ],
+        "timeline": [
+          {
+            "target": "xAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "curve",
+            "prop": "dash",
+            "at": 320,
+            "dur": 1700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "curve",
+            "prop": "opacity",
+            "at": 320,
+            "dur": 300,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "vertex",
+            "prop": "opacity",
+            "at": 1900,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "vertex",
+            "prop": "scale",
+            "at": 1900,
+            "dur": 520,
+            "from": 0.4,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "vLabel",
+            "prop": "opacity",
+            "at": 2050,
+            "dur": 360,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "root1",
+            "prop": "opacity",
+            "at": 2640,
+            "dur": 340,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "root2",
+            "prop": "opacity",
+            "at": 2760,
+            "dur": 340,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "r1Label",
+            "prop": "opacity",
+            "at": 2720,
+            "dur": 340,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "r2Label",
+            "prop": "opacity",
+            "at": 2840,
+            "dur": 340,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "formula",
+            "prop": "opacity",
+            "at": 3180,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "formulaSub",
+            "prop": "opacity",
+            "at": 3320,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "openNote",
+            "prop": "opacity",
+            "at": 3520,
+            "dur": 360,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "axisNote",
+            "prop": "opacity",
+            "at": 3700,
+            "dur": 360,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "caption": "先看形，再找点，最后回到式子；三个参数各自只改一件事。"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-open"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-open"
+    },
+    {
+      "id": "s6",
+      "act": "讲解",
+      "title": "a、b、c 各管什么",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "grid",
+      "variant": {
+        "heading": "a、b、c 各管什么？",
+        "lead": "三个参数不是三个孤立的旋钮；它们各自负责一件事，又会互相牵连。",
+        "cols": 3,
+        "activeFirst": true,
+        "detailHint": "点一个参数，查看它改变图像的方式。",
+        "cards": [
+          {
+            "tag": "a",
+            "title": "开口",
+            "body": "符号定方向，绝对值定胖瘦。",
+            "detail": "a=1 与 a=3：后者更窄；a=−1 直接翻面。a 不能为 0，否则就不是二次函数。"
+          },
+          {
+            "tag": "b",
+            "title": "对称轴",
+            "body": "和 a 一起决定 x = −b/(2a)。",
+            "detail": "只改 b，顶点会斜着移动，不是简单左右平移；对称轴位置由 a、b 共同决定。"
+          },
+          {
+            "tag": "c",
+            "title": "截距",
+            "body": "图像与 y 轴交于 (0,c)。",
+            "detail": "c 只上下平移，不改开口和胖瘦；它与判别式一起决定交点的个数。"
+          }
+        ],
+        "caption": "先分开看，再合起来看；参数才不是一团乱麻。"
+      },
+      "steps": [
+        {
+          "id": "s6-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s7:s7-open"
+          }
+        }
+      ],
+      "onEnd": "s7:s7-open"
+    },
+    {
+      "id": "s7",
+      "act": "讲解",
+      "title": "三种解析式，各看见什么",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "table",
+      "variant": {
+        "heading": "三种解析式，各看见什么",
+        "lead": "同一个函数可以有三张“脸”；选哪一张，看你需要看见什么。",
+        "columns": [
+          "形式",
+          "样子",
+          "一眼看出",
+          "适合"
+        ],
+        "rows": [
+          [
+            "一般式",
+            "y=ax²+bx+c",
+            "c 是与 y 轴交点",
+            "联立、代入"
+          ],
+          [
+            "顶点式",
+            "y=a(x−h)²+k",
+            "顶点 (h,k)",
+            "求最值、平移"
+          ],
+          [
+            "交点式",
+            "y=a(x−x₁)(x−x₂)",
+            "两根 x₁、x₂",
+            "求与 x 轴交点"
+          ]
+        ],
+        "highlightCol": 1,
+        "note": "形式不是套路；换形式，是为了让需要的信息自己露出来。",
+        "caption": "先问“我要看什么”，再选“写成哪一张脸”。"
+      },
+      "steps": [
+        {
+          "id": "s7-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s8:s8-open"
+          }
+        }
+      ],
+      "onEnd": "s8:s8-open"
+    },
+    {
+      "id": "s8",
+      "act": "例题",
+      "title": "例题一：把一般式配成顶点式",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "example",
+      "variant": {
+        "heading": "例题一：把一般式配成顶点式",
+        "prompt": "把 y = x² − 4x + 3 化成顶点式，并写出顶点。",
+        "given": [
+          "a = 1，b = −4，c = 3",
+          "目标：y = a(x − h)² + k"
+        ],
+        "visual": "none",
+        "kicker": "例题 · 配方法",
+        "focus": {
+          "kicker": "目标形式",
+          "formula": "y = a(x − h)² + k",
+          "note": "从一般式出发，先把二次项与一次项配成完全平方；常数项最后合并。"
+        },
+        "solutionKicker": "解法 · 配平方，不背公式",
+        "steps": [
+          {
+            "label": "找 a",
+            "eq": "a = 1",
+            "note": "二次项系数已经是 1，不用提取。"
+          },
+          {
+            "label": "配平方",
+            "eq": "x² − 4x + 3 = (x² − 4x + 4) − 4 + 3",
+            "note": "加上一次项系数一半的平方，再减掉。"
+          },
+          {
+            "label": "收拢",
+            "eq": "= (x − 2)² − 1",
+            "note": "前三项写成完全平方，剩下的常数合并。"
+          }
+        ],
+        "answer": "顶点 (2, −1)",
+        "check": "把 x=2 代回：4 − 8 + 3 = −1。",
+        "caption": "配方的每一步都要“加上再减掉”，否则值就变了。"
+      },
+      "steps": [
+        {
+          "id": "s8-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s9:s9-open"
+          }
+        }
+      ],
+      "onEnd": "s9:s9-open"
+    },
+    {
+      "id": "s9",
+      "act": "例题",
+      "title": "例题二：求与 x 轴的交点",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "example",
+      "variant": {
+        "heading": "例题二：求与 x 轴的交点",
+        "prompt": "求 y = x² − 4x + 3 与 x 轴的交点。",
+        "given": [
+          "与 x 轴相交，令 y = 0",
+          "x² − 4x + 3 = 0"
+        ],
+        "visual": "none",
+        "kicker": "例题 · 交点",
+        "focus": {
+          "kicker": "交点条件",
+          "formula": "y = 0",
+          "note": "与 x 轴相交，就是让函数值为 0；解出的 x 才是横坐标，交点写成 (x, 0)。"
+        },
+        "solutionKicker": "解法 · 先令 y=0，再解方程",
+        "steps": [
+          {
+            "label": "因式分解",
+            "eq": "(x − 1)(x − 3) = 0",
+            "note": "找两个数：和为 4，积为 3。"
+          },
+          {
+            "label": "令每个因式为 0",
+            "eq": "x − 1 = 0 或 x − 3 = 0",
+            "note": "乘积为 0，至少一个因式为 0。"
+          },
+          {
+            "label": "写交点",
+            "eq": "(1, 0)、(3, 0)",
+            "note": "交点要写成坐标，不只写 x 的值。"
+          }
+        ],
+        "answer": "x₁ = 1，x₂ = 3",
+        "check": "1 + 3 = 4 = −b/a；1×3 = 3 = c/a。",
+        "caption": "方程的解是 x；交点要写成 (x,0)。"
+      },
+      "steps": [
+        {
+          "id": "s9-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s10:s10-open"
+          }
+        }
+      ],
+      "onEnd": "s10:s10-open"
+    },
+    {
+      "id": "s10",
+      "act": "例题",
+      "title": "同一条抛物线，四个读数",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "kpi",
+      "variant": {
+        "heading": "同一条抛物线，四个读数",
+        "lead": "y = x² − 4x + 3 的顶点、根、判别式、对称轴，其实互相对得上。",
+        "cols": 4,
+        "metrics": [
+          {
+            "value": 2,
+            "label": "对称轴 x",
+            "note": "x = −b/(2a)"
+          },
+          {
+            "value": -1,
+            "label": "顶点纵坐标",
+            "note": "最小值"
+          },
+          {
+            "value": 2,
+            "unit": "个",
+            "label": "实根个数",
+            "note": "Δ > 0"
+          },
+          {
+            "value": 4,
+            "label": "判别式 Δ",
+            "note": "16−12=4"
+          }
+        ],
+        "insightLabel": "四个读数互相验证",
+        "insight": "顶点 (2, −1) 与对称轴 x = 2 是同一件事的两种写法；Δ = 4 > 0 说明有两个实根；开口向上，所以 −1 是最小值，不是最大值。",
+        "caption": "四个读数不是四件事；它们从不同角度描述同一条曲线。"
+      },
+      "steps": [
+        {
+          "id": "s10-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s11:s11-open"
+          }
+        }
+      ],
+      "onEnd": "s11:s11-open"
+    },
+    {
+      "id": "s11",
+      "act": "实验",
+      "title": "实验：只改一个参数，抛物线怎么动？",
+      "skin": "lab",
+      "mold": "sim",
+      "layout": "sim",
+      "variant": {
+        "kind": "sim",
+        "kernel": "math.quadratic-grapher",
+        "heading": "实验：只改一个参数，抛物线怎么动？",
+        "stageTitle": "先把 a 固定为 1，再改 b、c",
+        "lead": "先预测，再拖动；每次只改一个量，比较开口、顶点和实根怎么变。",
+        "caption": "拖动 a、b、c；开口方向、顶点和实根数量会告诉你答案。",
+        "predict": "先预测，再拖动；每次只改一个量。",
+        "params": {
+          "a": 1,
+          "b": -4,
+          "c": 3,
+          "showGrid": true
+        },
+        "controls": [
+          "a",
+          "b",
+          "c",
+          "showGrid"
+        ],
+        "staticNote": "static 投影固定展示 a>0、a<0、Δ<0 三种图像；交互版可拖动 a、b、c。"
+      },
+      "steps": [
+        {
+          "id": "s11-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s12:s12-open"
+          }
+        }
+      ],
+      "onEnd": "s12:s12-open"
+    },
+    {
+      "id": "s12",
+      "act": "实验",
+      "title": "实验记录：只改一个，别的先不动",
+      "skin": "lab",
+      "mold": "teach-demo",
+      "layout": "grid",
+      "variant": {
+        "heading": "实验记录：只改一个，别的先不动",
+        "lead": "控制变量，是把“感觉”变成“证据”的唯一办法。",
+        "cols": 3,
+        "activeFirst": true,
+        "detailHint": "点一条记录，查看参数变化与图像结果。",
+        "cards": [
+          {
+            "tag": "只改 a",
+            "title": "开口翻面",
+            "body": "a 从 1 变到 −1，开口向下，顶点从最低变最高。",
+            "detail": "a 只负责开口方向与胖瘦；符号一变，值域也跟着变。"
+          },
+          {
+            "tag": "只改 b",
+            "title": "对称轴移动",
+            "body": "b 从 −4 变到 0，对称轴从 x=2 移到 x=0。",
+            "detail": "b 与 a 一起决定对称轴；不要以为 b 只让图像左右平移。"
+          },
+          {
+            "tag": "只改 c",
+            "title": "整体上下",
+            "body": "c 从 3 变到 0，图像整体下移 3 格，根的位置改变。",
+            "detail": "c 是与 y 轴交点的纵坐标；它不改开口，也不改对称轴。"
+          }
+        ],
+        "caption": "一次只改一个，才知道是谁在动。"
+      },
+      "steps": [
+        {
+          "id": "s12-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s13:s13-open"
+          }
+        }
+      ],
+      "onEnd": "s13:s13-open"
+    },
+    {
+      "id": "s13",
+      "act": "实验",
+      "title": "抛物线为什么重要",
+      "skin": "lab",
+      "mold": "teach-demo",
+      "layout": "timeline",
+      "variant": {
+        "heading": "抛物线为什么重要：从圆锥到桥梁",
+        "lead": "同一条曲线，从几何、物理到工程，一直在换语言。",
+        "events": [
+          {
+            "time": "公元前 3 世纪",
+            "title": "圆锥曲线",
+            "body": "阿波罗尼奥斯用平面截圆锥，得到抛物线。"
+          },
+          {
+            "time": "17 世纪",
+            "title": "伽利略",
+            "body": "抛体运动轨迹被写成抛物线。"
+          },
+          {
+            "time": "17 世纪",
+            "title": "笛卡尔",
+            "body": "坐标系把“方程”与“曲线”接在一起。"
+          },
+          {
+            "time": "今天",
+            "title": "屏幕与桥梁",
+            "body": "卫星天线、拱桥、投篮轨迹都在用同一条曲线。",
+            "now": true
+          }
+        ],
+        "note": "同一个对象，换一种语言就多一种用途；这就是解析几何的力量。",
+        "caption": "抛物线不只是考题；它一直在现实里。"
+      },
+      "steps": [
+        {
+          "id": "s13-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s14:s14-open"
+          }
+        }
+      ],
+      "onEnd": "s14:s14-open"
+    },
+    {
+      "id": "s14",
+      "act": "总结",
+      "title": "一张图，三个问题",
+      "skin": "editorial",
+      "mold": "teach-demo",
+      "layout": "recap",
+      "variant": {
+        "heading": "一张图，三个问题",
+        "formulaKicker": "今天只带走一张图",
+        "formula": "y = a(x − h)² + k",
+        "formulaNote": "顶点 (h,k)；a 的符号决定开口，|a| 决定胖瘦。",
+        "points": [
+          {
+            "title": "先看 a",
+            "body": "开口方向与胖瘦。"
+          },
+          {
+            "title": "再找顶点",
+            "body": "配方，或用 x = −b/(2a)。"
+          },
+          {
+            "title": "最后看交点",
+            "body": "令 y=0，解方程。"
+          }
+        ],
+        "closing": "图先看懂，式子才有意义。",
+        "caption": "总结不是重复，是把三个问题压成一张图。"
+      },
+      "steps": [
+        {
+          "id": "s14-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s15:s15-open"
+          }
+        }
+      ],
+      "onEnd": "s15:s15-open"
+    },
+    {
+      "id": "s15",
+      "act": "总结",
+      "title": "三个常见错误",
+      "skin": "editorial",
+      "mold": "teach-demo",
+      "layout": "compare",
+      "variant": {
+        "heading": "三个常见错误：式子会写，图像却错",
+        "lead": "二次函数的错，常常不是算错，而是“式子和图像对不上”。",
+        "left": {
+          "title": "错误做法",
+          "note": "只看符号"
+        },
+        "right": {
+          "title": "修正",
+          "note": "回到图像"
+        },
+        "rows": [
+          {
+            "label": "顶点",
+            "left": "只记顶点公式，不看 a",
+            "right": "先判断开口，再写顶点"
+          },
+          {
+            "label": "对称轴",
+            "left": "把对称轴写成 x=b/(2a)",
+            "right": "x=−b/(2a)"
+          },
+          {
+            "label": "判别式",
+            "left": "Δ<0 说“没有图像”",
+            "right": "图像仍在，只是与 x 轴无交点"
+          }
+        ],
+        "verdict": "图像、式子、判别式，三件事要能互相翻译。",
+        "caption": "会写式子，不等于会看图像。"
+      },
+      "steps": [
+        {
+          "id": "s15-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s16:s16-open"
+          }
+        }
+      ],
+      "onEnd": "s16:s16-open"
+    },
+    {
+      "id": "s16",
+      "act": "发散",
+      "title": "三点能定一条抛物线吗？",
+      "skin": "poster",
+      "mold": "quiz-checkpoint",
+      "layout": "challenge",
+      "variant": {
+        "heading": "三点能定一条抛物线吗？",
+        "question": "如果一条抛物线经过 (1,0)、(3,0)、(2,−1)，它唯一吗？",
+        "prompts": [
+          {
+            "tag": "先设",
+            "title": "交点式",
+            "body": "设 y=a(x−1)(x−3)，只留一个未知 a。"
+          },
+          {
+            "tag": "再代",
+            "title": "代入第三点",
+            "body": "把 (2,−1) 代入，求 a。"
+          },
+          {
+            "tag": "最后",
+            "title": "改变 a",
+            "body": "还能经过另外两点吗？为什么？"
+          }
+        ],
+        "task": "写出两条经过 (1,0)、(3,0) 但顶点不同的抛物线。",
+        "stamp": "三点 · 一个参数",
+        "caption": "先找“已知”，再把未知压到最少。"
+      },
+      "steps": [
+        {
+          "id": "s16-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s17:s17-open"
+          }
+        }
+      ],
+      "onEnd": "s17:s17-open"
+    },
+    {
+      "id": "s17",
+      "act": "发散",
+      "title": "课后三问",
+      "skin": "poster",
+      "mold": "teach-demo",
+      "layout": "bullets",
+      "variant": {
+        "heading": "课后三问",
+        "lead": "不用刷十道题；把三个问题各回答一次。",
+        "points": [
+          {
+            "title": "化成顶点式",
+            "body": "把 y=2x²−8x+5 化成顶点式，顶点在哪？"
+          },
+          {
+            "title": "判别式",
+            "body": "如果 Δ=0，图像与 x 轴是什么关系？"
+          },
+          {
+            "title": "举反例",
+            "body": "举一个“a 相同、顶点不同”的例子。"
+          }
+        ],
+        "aside": "下一课：用抛物线解实际问题。",
+        "caption": "十七页结束，图像继续。"
+      },
+      "steps": [
+        {
+          "id": "s17-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "done"
+          }
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

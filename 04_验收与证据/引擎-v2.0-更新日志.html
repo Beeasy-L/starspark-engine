@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>星火次时代交互引擎 · 更新日志 V2.0</title>
+<style>
+  @page { size: A4; margin: 9mm 14mm 8mm 14mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body{
+    margin:0; color:#242E47;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:9.4pt; line-height:1.34;
+  }
+  h1{
+    margin:0 0 2pt; color:#B03A12; font-size:18pt; font-weight:700;
+    font-family:"Source Han Serif SC","Noto Serif SC","Microsoft YaHei",serif;
+    letter-spacing:.01em;
+  }
+  .sub{ margin:0 0 6pt; color:#69758F; font-size:9.2pt; }
+  .ver{
+    margin:5pt 0 1.5pt; color:#B03A12; font-size:14pt; font-weight:700;
+    line-height:1.32; page-break-after:avoid;
+  }
+  .ver:first-of-type{ margin-top:1pt; }
+  .ver.small{ font-size:14pt; }
+  ul{ margin:0 0 1.2pt; padding-left:1.2em; }
+  li{ margin:0 0 1.2pt; padding-left:.08em; }
+  li::marker{ color:#B03A12; }
+  strong{ color:#B03A12; font-weight:700; }
+  code{ font-family:inherit; font-size:inherit; color:#8A3B1E; font-weight:600; }
+  .note{ color:#69758F; font-size:8.7pt; margin-top:2.4pt; line-height:1.36; }
+  .divider{ border-top:1px solid #E2D8CF; margin:3pt 0 1pt; }
+</style>
+</head>
+<body>
+
+<h1>星火次时代交互引擎 · 更新日志</h1>
+<p class="sub">by Esty · 心栖明月长明 · 引擎线；studio 仍为 v0.9 / M9.2 基线</p>
+
+<p class="ver">V2.0 — M12.0 15–20 页长课与案例网页（2026-11-29）</p>
+<ul>
+  <li>📚 <strong>三门标杆长课：</strong>勾股定理 <strong>18 页</strong>、二次函数 <strong>17 页</strong>、牛顿第三定律 <strong>16 页</strong>，全部落在 15–20 页区间；新增 <code>samples/m12/*.ir.json</code> 与可重复运行的 <code>tools/build_m12_long_courses.py</code>，<code>meta.lesson='long-course'</code>。</li>
+  <li>🧭 <strong>章节导航：</strong>顶栏下新增 <code>#actBar</code>，按导入 / 讲解 / 例题 / 实验 / 总结 / 发散聚成 6 个 chip；当前章节高亮，点击跳到该章第一页；六段旧课自动隐藏，static 投影隐藏。</li>
+  <li>🧩 <strong>例题与结论条：</strong><code>example</code> 新增 <code>visual:'none'</code> 与 <code>focus</code> 卡，二次 / 牛顿例题不再硬画勾股图；<code>kpi</code> 新增 <code>insight</code> 结论条，把“顶点 / 对称轴 / 判别式 / 实根”与“两力大小 / 持续时间 / 受力物体 / 大小差”串成推导。</li>
+  <li>✅ <strong>自测口径：</strong><code>?selftest=1</code> 增加 <code>long-course</code> 与 <code>six-act</code> 分支；长课断言改为“15–20 页 / 实验控件可操作 / 每页经过 / done”；修复末页 <code>uiContinue</code> 误用未定义 <code>scenes</code> 的 <code>ReferenceError</code>，按钮改“完成 ✓”。</li>
+  <li>📱 <strong>响应式：</strong><code>paper</code> 皮肤补 actbar 对比度；actbar 字号 <code>clamp(10px,.82cqw,11px)</code>；移动端 KPI 改 2×2 卡 + 堆叠结论条；案例页“运行版”改 <code>ppt=0</code>，避免 1280×720 在 600px 视口被裁。</li>
+  <li>📦 <strong>导出与案例：</strong>3 门长课单文件 HTML 导出（272,095 / 269,824 / 268,413 B），<code>file://</code> 下 5/5 + done；<code>cases.html</code> 扩到 <strong>10 案例</strong>，新增“LONG COURSE / 15–20 PAGES”分区与 3 张全宽长课卡；<code>index.json</code> 10 条；徽标改 M12.0。</li>
+  <li>🧪 <strong>验证：</strong>结构校验 3/3；长课 flow 3/3 各 5/5；static 18 / 17 / 16 段（<code>bodyH</code> 9,085 / 8,485 / 7,999）；51 张逐页截图 <code>overflowX=false</code>；移动 9 页无横向溢出；六段旧课回归 5/5。</li>
+  <li>⚠️ <strong>边界：</strong>本轮只把勾股 / 二次 / 牛顿 3 门做成标杆长课；切线、一次函数、等差数列、古典概型仍是短案例；长课尚未进入 studio 正式 lesson 包，未走质量门 / PDF / PPTX。</li>
+</ul>
+
+<p class="note">V2.0 交付物：<code>m2_engine.html</code>（221,313 B / <code>5A09FD11…F694</code>）、<code>m0_style.css</code>（29,136 B / <code>D7957FA2…5FDD</code>）、3 份 M12 长课 IR、<code>tools/build_m12_long_courses.py</code>、<code>schema/validate_m12_long.py</code>、3 份单文件导出、<code>cases.html</code>、10 条 <code>index.json</code>、M12 验收报告与 51+ 张截图。</p>
+<p class="note">发布基线：<code>_备份/引擎_V2.0+M12.0-M12基线_*</code>（<code>03_引擎实现与数据</code> 全量；排除运行日志 / <code>__pycache__</code> / <code>*.pyc</code>；<code>testzip() None</code>；文件数、字节数与 SHA256 见 <code>WORKSPACE.md</code>）。</p>
+
+<div class="divider"></div>
+<p class="ver small">V1.9 — M11.0 课堂六段与视觉皮肤（2026-11-29）</p>
+<ul>
+  <li>🎬 新增六段完整课 <code>m5_pythagoras_lesson.ir.json</code>：导入 / 讲解 / 例题 / 实验 / 总结 / 发散，六套皮肤 <code>cinematic / blueprint / paper / lab / editorial / poster</code>，三套版式 <code>example / recap / challenge</code>，平方和实验内核 <code>geometry.pythagoras-squares</code>，案例页第七卡。</li>
+</ul>
+
+<p class="ver small">V1.8 — M10.0 教学动画语法与勾股面积重排（2026-11-29）</p>
+<ul>
+  <li>🎞 <code>motion</code> 新增 <code>keyframes</code> 多段插值 / 逐帧 <code>ease</code>、<code>targets+stagger</code>、<code>focus</code> 的 <code>dim / blur / hold</code>、<code>path</code> 的 <code>dash</code> 描边；新增 <code>?selftest=motion</code>，11/11；案例页第六卡。</li>
+</ul>
+
+<p class="ver small">V0.9 — M9 可编辑课件 + 真实质量门 + 课件库与分发（2026-11-28）</p>
+<ul>
+  <li>✏️ 77 字段白名单、diff、<code>history/rev-NNNN</code> 快照与回滚；最终包 revision 7，14/14；课件库 4 个课件全格式（HTML / PDF / PPTX / <code>.xhlesson</code>）。</li>
+</ul>
+
+<p class="ver small">V0.6 — M8 标准 PPT 与单文件导出（2026-11-28）</p>
+<ul>
+  <li>🖼 1280×720 标准 PPT 画布；<code>export_html.py</code> 合成单文件课件；<code>cases.html</code> + 五个案例导出；13 项检查。</li>
+</ul>
+
+<p class="note">更早的 V1.0–V1.9、studio v0.1–v0.4 见 <code>星火次时代交互引擎-更新日志.pdf</code>、<code>04_验收与证据/引擎-v1.9-更新日志.pdf</code> 与各版 <code>课件生成器-更新日志.pdf</code>。</p>
+
+</body>
+</html>
+</content>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>星火次世代交互课件生成器 · 更新日志 v0.3</title>
+<style>
+  @page { size: A4; margin: 14mm 18mm 12mm 18mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body{
+    margin:0; color:#242E47;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:9.6pt; line-height:1.5;
+  }
+  h1{
+    margin:0 0 2pt; color:#B03A12; font-size:18pt; font-weight:700;
+    font-family:"Source Han Serif SC","Noto Serif SC","Microsoft YaHei",serif;
+    letter-spacing:.01em;
+  }
+  .sub{ margin:0 0 12pt; color:#69758F; font-size:9.6pt; }
+  .ver{
+    margin:12pt 0 4pt; color:#B03A12; font-size:14pt; font-weight:700;
+    line-height:1.45; page-break-after:avoid;
+  }
+  .ver:first-of-type{ margin-top:2pt; }
+  ul{ margin:0 0 2pt; padding-left:1.35em; }
+  li{ margin:0 0 3pt; padding-left:.15em; }
+  li::marker{ color:#B03A12; }
+  strong{ color:#B03A12; font-weight:700; }
+  code{ font-family:inherit; font-size:inherit; color:#8A3B1E; font-weight:600; }
+  .note{ color:#69758F; font-size:9pt; margin-top:7pt; }
+  .tag{ display:inline-block; border:1px solid #D8B4A8; color:#8A3B1E; border-radius:999px; padding:1pt 7pt; font-size:9pt; margin-right:4pt; }
+</style>
+</head>
+<body>
+
+<h1>星火次世代交互课件生成器 · 更新日志</h1>
+<p class="sub">by Esty · 心栖明月长明 🌙🐈🔥</p>
+
+<p class="ver">v0.3 — 第二内核「一次函数图像」接入 sim（2026-11-28）</p>
+<ul>
+  <li>📈 <strong>一次函数真正可操作：</strong><code>m2_engine.html</code> 新增 <code>math.function-grapher</code> 内核；S2 左侧画网格、坐标轴与直线，右侧是 <code>a</code> / <code>b</code> 双滑块、网格开关和三个预设。</li>
+  <li>🧭 <strong>读图信息随拖动变化：</strong>状态条实时显示上升 / 下降 / 水平；读数区显示斜率、y 轴截距和 y 轴交点 <code>(0,b)</code>；x 轴交点按 <code>(-b/a,0)</code> 自动计算。</li>
+  <li>🧠 <strong>模型卡升级：</strong><code>math.function-grapher</code> 从 <code>planned</code> 变为 <code>experimental</code>；参数收敛为 <code>a / b / showGrid</code>，补 <code>runtime</code>、3 条测试和本轮截图；生成器只允许填参数，不允许塞任意 JS。</li>
+  <li>⚙️ <strong>生成器 v0.3：</strong>左栏新增模型下拉；<code>/api/plan</code> 与 <code>/api/generate</code> 都带 <code>modelId</code>；函数与切线各自生成六幕蓝图，函数包默认 <code>function-demo</code>。</li>
+  <li>🔗 <strong>直达与文案收口：</strong>studio 支持 <code>?model=math.function-grapher</code> 直达函数内核；<code>loadLesson()</code> 不再写死切线包；资料标签、修改提示与 footer 的 v0.2 遗留文案统一为 v0.3。</li>
+  <li>📦 <strong>函数课件包：</strong><code>function-demo</code> revision 2，<code>passed=true</code>，11 项检查通过；唯一 warning 是资料来源未绑定（UI 当前没有上传资料）。</li>
+  <li>🖨 <strong>static 三图卡：</strong><code>?static=1</code> 固定展示 <code>a&gt;0 / a&lt;0 / b=2</code> 三种图像；判据为 <code>button 0 / range 0 / stage 0</code>，窄屏自动单列。</li>
+  <li>🔁 <strong>切线回归：</strong><code>tangent-demo</code> revision 8，<code>passed=true</code>；切线 S2、static 三态与 <code>?flow=1&amp;fast=1</code> 9/9 均在新引擎上重跑，没有被函数内核改坏。</li>
+  <li>🧪 <strong>验收：</strong>a=1/b=0 → 上升；a=-1/b=2 → 下降；a=0/b=5 → 水平；函数与切线 flow 均 <strong>9/9</strong>；600px 视口无横向滚动；1440 桌面对称两栏。</li>
+  <li>🛠 <strong>顺手修掉：</strong>校验器不认 <code>sim</code> 导致的误报；<code>detect_model_id()</code> 对字符串 objectives 的逐字符处理；static 文案与 b=2 图卡不一致；引擎标题写死切线课题。</li>
+  <li>⚠️ <strong>边界：</strong>仍是本地规则编译器，<code>ai=not-wired-yet</code>；只有两个可执行内核；函数只覆盖一次函数 <code>y=ax+b</code>；风格 profile 尚未被引擎消费；修改仍只支持“改标题：…”。</li>
+</ul>
+
+<p class="ver">v0.2 — S2 接入 sim 可操作实验 + 模型卡驱动（2026-11-28）</p>
+<ul>
+  <li>🧪 <strong>第 15 种运行时布局 sim：</strong><code>BUILDERS.sim</code> 与 <code>motion</code> 分开；S2 是“拖动 d/r、实时看交点数量”的实验页。</li>
+  <li>🎛 <strong>切线实验：</strong>圆、圆心 O、半径 r、圆心到直线的距离 d；d/r 双滑块与相离 / 相切 / 相交三预设；实时显示公共点数量与 <code>d ? r</code> 关系。</li>
+  <li>🧠 <strong>模型卡驱动：</strong><code>geometry.tangent</code> 升到 0.2，补 <code>runtime</code> 与 3 条测试；生成器只允许选模型和填参数。</li>
+  <li>⚙️ <strong>生成器 v0.2：</strong><code>/api/plan</code> 的 S2 改为 <code>mold:"sim"</code>；<code>/api/generate</code> 用 <code>m5_tangent_sim.ir.json</code> 模板注入 <code>r/d</code>。</li>
+  <li>✅ <strong>验收：</strong>d=4/r=3 → 相离 0 点；d=3/r=3 → 相切 1 点；d=1.5/r=3 → 相交 2 点；切线包 revision 7，11 项检查，<code>passed=true</code>。</li>
+  <li>📱 <strong>移动端修复：</strong><code>.xh-stage{width:100vw}</code> 在 600px 视口多出 8px 横向滚动；改为 <code>width:100%;max-width:100%</code>。</li>
+  <li>⚠️ <strong>边界：</strong>仍是本地规则编译器；当时只有 <code>geometry.tangent</code> 一个可执行内核。</li>
+</ul>
+
+<p class="ver">v0.1 — 生成器控制台骨架 + 三张契约（2026-11-28）</p>
+<ul>
+  <li>🧭 <strong>新建独立 studio：</strong>三栏生成器控制台；左栏需求 / 中栏真实 <code>m2_engine.html</code> 预览 / 右栏结构、模型、风格、校验。</li>
+  <li>📐 <strong>三张契约：</strong><code>lesson-package</code>、<code>design-profile</code>、<code>model-card</code>；<code>validate_contracts.py</code> 输出 <code>ALL CONTRACT SMOKE PASS</code>。</li>
+  <li>🗂 <strong>模型与风格库：</strong>2 张 planned 模型卡、2 份风格 profile；生成包包含 <code>manifest.json / lesson.ir.json / report.json / sources/ / assets/</code>。</li>
+  <li>⚙️ <strong>API 骨架：</strong><code>/api/health</code>、<code>/api/models</code>、<code>/api/styles</code>、<code>/api/lesson</code>、<code>/api/plan</code>、<code>/api/generate</code>、<code>/api/revise</code>、<code>/api/ingest</code>。</li>
+  <li>⚠️ <strong>边界：</strong>只跑通“需求→蓝图→课件包→引擎预览”的本地规则链路；模型卡只有契约，没有可执行内核。</li>
+</ul>
+
+<p class="note">本轮交付物：<code>m2_engine.html</code> 函数图像内核、<code>samples/m5/m5_function_sim.ir.json</code>、<code>studio/models/math.function-grapher.json</code>、<code>studio/studio_server.py</code>、<code>studio/index.html</code>、<code>04_验收与证据/课件生成器-v0.3-函数图像内核验收.md</code> 与函数 / 切线截图。</p>
+
+</body>
+</html>

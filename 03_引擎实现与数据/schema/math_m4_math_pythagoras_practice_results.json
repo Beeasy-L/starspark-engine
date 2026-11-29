@@ -1,0 +1,39 @@
+{
+  "brief": "briefs\\math\\m4_math_pythagoras.json",
+  "variant": "practice",
+  "out": "m4_math_pythagoras_practice.ir.json",
+  "scenes": [
+    {
+      "id": "s1",
+      "layout": "cover",
+      "steps": 1
+    },
+    {
+      "id": "s2",
+      "layout": "table",
+      "steps": 1
+    },
+    {
+      "id": "s3",
+      "layout": "steps",
+      "steps": 3
+    },
+    {
+      "id": "s4",
+      "layout": "compare",
+      "steps": 1
+    },
+    {
+      "id": "s5",
+      "layout": "two_col",
+      "steps": 1
+    },
+    {
+      "id": "s6",
+      "layout": "closing",
+      "steps": 3
+    }
+  ],
+  "errors": [],
+  "result": "PASS"
+}

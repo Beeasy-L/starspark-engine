@@ -1,0 +1,343 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "二次函数 y=ax²+bx+c：a、b、c 怎么改变抛物线",
+    "subject": "math",
+    "audience": "九年级",
+    "duration": "12min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ]
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": true
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "三个参数的变化",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "开口方向",
+          "顶点位置",
+          "交点个数"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "改变a、b、c，抛物线会怎样变化？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "title": "动手观察参数",
+      "mold": "sim",
+      "layout": "sim",
+      "variant": {
+        "kind": "sim",
+        "kernel": "math.quadratic-grapher",
+        "heading": "动手观察参数",
+        "stageTitle": "先预测，再拖动",
+        "lead": "观察a、b、c变化时图像的变化",
+        "caption": "依次拖动 a、b、c，记录开口方向与顶点位置",
+        "predict": "猜一猜：a变号后开口会怎样？",
+        "params": {
+          "a": 1.0,
+          "b": 0.0,
+          "c": 0.0,
+          "showGrid": true
+        },
+        "controls": [
+          "a",
+          "b",
+          "c",
+          "showGrid"
+        ],
+        "staticNote": "static 投影固定展示 a>0、a<0、Δ<0 三种图像；交互版可拖动 a、b、c。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-check"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-check"
+    },
+    {
+      "id": "s3",
+      "title": "读出开口与顶点",
+      "mold": "quiz-checkpoint",
+      "layout": "steps",
+      "variant": {
+        "badge": "circle"
+      },
+      "steps": [
+        {
+          "id": "s3-check",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-question",
+              "text": "若a<0，且a、b不变时改变b，哪项正确？"
+            }
+          ],
+          "interaction": {
+            "type": "choice",
+            "prompt": "若a<0，且a、b不变时改变b，哪项正确？",
+            "options": [
+              {
+                "text": "开口向下，对称轴x=-b/(2a)随b改变",
+                "go": "s3:s3-correct"
+              },
+              {
+                "text": "开口向上，对称轴不变",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "先看a的符号，再代入对称轴公式。"
+              },
+              {
+                "text": "开口向下，对称轴始终是x=0",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "先看a的符号，再代入对称轴公式。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3-correct",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-feedback",
+              "text": "a<0时开口向下；b改变会改变-b/(2a)。"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-end"
+          }
+        },
+        {
+          "id": "s3-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "title": "参数与图像对照",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "从参数读图像",
+        "lead": "比较每个参数对应的图像信息",
+        "columns": [
+          "看什么",
+          "参数",
+          "变化"
+        ],
+        "rows": [
+          [
+            "开口方向",
+            "a",
+            "a>0向上，a<0向下"
+          ],
+          [
+            "对称轴位置",
+            "a、b",
+            "x=-b/(2a)，b变则位置变"
+          ],
+          [
+            "顶点位置",
+            "a、b",
+            "横坐标为-b/(2a)"
+          ],
+          [
+            "y轴截距",
+            "c",
+            "图像经过(0,c)"
+          ]
+        ],
+        "highlightCol": 1,
+        "note": "Δ=b²-4ac：正有两交点，零有一交点，负无交点。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "title": "b为何让顶点移动",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "kind": "chat",
+        "visual": "none",
+        "opener": "b变了，为什么顶点会左右移动？",
+        "boardKicker": "S5 · 二次函数",
+        "boardTitle": "看顶点横坐标",
+        "boardNote": "顶点横坐标是-b/(2a)；a固定时，b变会改变横坐标。",
+        "boardTags": [
+          "顶点",
+          "对称轴",
+          "x=-b/(2a)"
+        ],
+        "inputHint": "用对称轴公式解释你的想法"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [],
+          "interaction": {
+            "type": "ai-chat",
+            "slot": "tutor",
+            "system": "你是初中数学老师，用 y=ax²+bx+c 的 a、b、c 引导学生观察抛物线，不直接给答案。",
+            "seed": "二次函数 y=ax²+bx+c 中，a、b、c 分别改变抛物线的什么？",
+            "maxTurns": 8,
+            "timeoutMs": 5000,
+            "offlineLabel": "离线预设 · 非实时 AI",
+            "fallbackCards": [
+              {
+                "question": "a 是负的，抛物线为什么开口向下？",
+                "answer": "a 的符号决定开口方向；a<0 时开口向下。"
+              },
+              {
+                "question": "b 改变，顶点为什么左右移动？",
+                "answer": "顶点横坐标是 -b/(2a)，b 改变会改变对称轴的位置。"
+              },
+              {
+                "question": "判别式是什么？",
+                "answer": "Δ=b²-4ac；Δ>0 有 2 个实根，Δ=0 有 1 个，Δ<0 没有实根。"
+              }
+            ],
+            "go": "s6:s6-summary"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-summary"
+    },
+    {
+      "id": "s6",
+      "title": "用参数解释抛物线",
+      "mold": "summary-star",
+      "layout": "closing",
+      "variant": {
+        "kind": "action",
+        "staticSummary": "二次函数 y=ax²+bx+c 中，a 决定开口{1}，b 与对称轴{2}，c 是与 y 轴的{3}。",
+        "staticVerdict": "先认参数，再用公式和判别式读图。"
+      },
+      "steps": [
+        {
+          "id": "s6-summary",
+          "atoms": [
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-a",
+              "text": "a 决定开口的____"
+            },
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-axis",
+              "text": "b 与对称轴的位置____"
+            },
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-c",
+              "text": "c 是图像与 y 轴的____"
+            }
+          ],
+          "interaction": {
+            "type": "quiz",
+            "prompt": "填空：用三句话把这堂课收住。",
+            "blanks": [
+              {
+                "id": "summary-open",
+                "acceptedAnswers": [
+                  "方向",
+                  "开口方向"
+                ],
+                "feedback": "第一空：a的符号决定开口方向。"
+              },
+              {
+                "id": "summary-axis",
+                "acceptedAnswers": [
+                  "位置",
+                  "左右移动"
+                ],
+                "feedback": "第二空：b改变对称轴的位置。"
+              },
+              {
+                "id": "summary-c",
+                "acceptedAnswers": [
+                  "截距",
+                  "y轴截距"
+                ],
+                "feedback": "第三空：c是y轴截距。"
+              }
+            ],
+            "failHint": "回看a、b、c各自对应的图像特征。",
+            "go": "s6:s6-finale"
+          }
+        },
+        {
+          "id": "s6-finale",
+          "atoms": [
+            {
+              "type": "fx.starfield",
+              "target": "s6-starfield"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-end"
+          }
+        },
+        {
+          "id": "s6-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

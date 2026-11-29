@@ -1,0 +1,334 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "古典概型：为什么概率等于有利结果数除以总数 · M4 生成稿",
+    "subject": "math",
+    "audience": "高一",
+    "duration": "12min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ]
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": true
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "开场",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "等可能",
+          "样本空间",
+          "计数"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "掷两枚硬币，为什么“一正一反”的概率不是 1/3？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "title": "拆解",
+      "mold": "split-lab",
+      "layout": "bullets",
+      "variant": {
+        "heading": "先写样本空间，再数有利结果",
+        "lead": "古典概型的前提是每个基本事件等可能；先写全样本空间，再数有利结果。",
+        "points": [
+          {
+            "title": "先写样本空间",
+            "body": "掷两枚硬币要区分第一枚、第二枚，样本空间是 HH、HT、TH、TT 四个，而不是三个。"
+          },
+          {
+            "title": "等可能是前提",
+            "body": "每个基本事件概率相同，才能用有利结果数除以总数；不等可能不能直接除。"
+          },
+          {
+            "title": "有序和无序",
+            "body": "HT 和 TH 是两个不同结果；如果把两枚硬币看成无序，会漏掉一种。"
+          },
+          {
+            "title": "概率不是感觉",
+            "body": "“一正一反”有 HT、TH 两种，概率是 2/4=1/2，不是 1/3。"
+          }
+        ],
+        "aside": "先问：每个基本事件是不是等可能？",
+        "caption": "S2 · 先拆问题，再进入判断。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-check"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-check"
+    },
+    {
+      "id": "s3",
+      "title": "判断",
+      "mold": "quiz-checkpoint",
+      "layout": "steps",
+      "variant": {
+        "badge": "circle"
+      },
+      "steps": [
+        {
+          "id": "s3-check",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-question",
+              "text": "掷两枚均匀硬币，一正一反的概率是多少？"
+            }
+          ],
+          "interaction": {
+            "type": "choice",
+            "prompt": "掷两枚均匀硬币，一正一反的概率是多少？",
+            "options": [
+              {
+                "text": "1/2，因为样本空间有 4 个等可能结果，其中 2 个是一正一反",
+                "go": "s3:s3-correct"
+              },
+              {
+                "text": "1/3，因为结果只有两正、两反、一正一反三种",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看“先写样本空间”和“有序和无序”两条。"
+              },
+              {
+                "text": "1/4，因为一正一反只有一种",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看“先写样本空间”和“有序和无序”两条。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3-correct",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-feedback",
+              "text": "对，先分清两枚硬币，样本空间是 4 个，不是 3 个。"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-end"
+          }
+        },
+        {
+          "id": "s3-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "title": "边界",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "样本空间怎么写",
+        "lead": "同一行只比较一种写法。",
+        "columns": [
+          "写法",
+          "样本空间",
+          "一正一反的个数"
+        ],
+        "rows": [
+          [
+            "分两枚",
+            "HH、HT、TH、TT",
+            "2"
+          ],
+          [
+            "不分顺序",
+            "HH、HT、TT",
+            "1"
+          ],
+          [
+            "只写正反",
+            "正正、正反、反反",
+            "1"
+          ],
+          [
+            "正确前提",
+            "4 个等可能",
+            "2/4=1/2"
+          ]
+        ],
+        "highlightCol": 1,
+        "note": "先看“样本空间”这一列：不分顺序会把两个不同结果合成一个，破坏等可能。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "title": "答疑",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "kind": "chat",
+        "visual": "none",
+        "opener": "掷两枚硬币，如果只写“两正、两反、一正一反”，为什么会让概率算错？",
+        "boardKicker": "S5 · 古典概型",
+        "boardTitle": "先列全，再计数",
+        "boardNote": "把样本空间写清楚，才不会被“三种结果”骗到。",
+        "boardTags": [
+          "等可能",
+          "样本空间",
+          "计数"
+        ],
+        "inputHint": "例如：两枚硬币共有几个基本事件？"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [],
+          "interaction": {
+            "type": "ai-chat",
+            "slot": "tutor",
+            "system": "你是高中数学老师，用样本空间和等可能性引导学生理解古典概型，不直接给答案。",
+            "seed": "一正一反不是只有一种情况吗？",
+            "maxTurns": 8,
+            "timeoutMs": 5000,
+            "offlineLabel": "离线预设 · 非实时 AI",
+            "fallbackCards": [
+              {
+                "question": "为什么不能把 HT 和 TH 合成一种？",
+                "answer": "它们是两个不同基本事件，合成后不再等可能。"
+              },
+              {
+                "question": "古典概型什么时候不能用？",
+                "answer": "基本事件不等可能时不能用，比如掷不均匀的骰子。"
+              },
+              {
+                "question": "概率能大于 1 吗？",
+                "answer": "不能，有利结果数不会超过样本空间总数。"
+              }
+            ],
+            "go": "s6:s6-summary"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-summary"
+    },
+    {
+      "id": "s6",
+      "title": "收束",
+      "mold": "summary-star",
+      "layout": "closing",
+      "variant": {
+        "kind": "action",
+        "staticSummary": "古典概型先写全{1}，再用有利结果数除以{2}。",
+        "staticVerdict": "先列全样本空间，再数有利结果；等可能是前提。"
+      },
+      "steps": [
+        {
+          "id": "s6-summary",
+          "atoms": [
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-k",
+              "text": "古典概型先写全____"
+            },
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-b",
+              "text": "再用有利结果数除以____"
+            }
+          ],
+          "interaction": {
+            "type": "quiz",
+            "prompt": "填空：用两句话把这堂课收住。",
+            "blanks": [
+              {
+                "id": "summary-space",
+                "acceptedAnswers": [
+                  "样本空间",
+                  "所有基本事件",
+                  "全部结果"
+                ],
+                "feedback": "第一空：先把所有基本事件列全。"
+              },
+              {
+                "id": "summary-total",
+                "acceptedAnswers": [
+                  "总数",
+                  "样本空间总数",
+                  "结果总数"
+                ],
+                "feedback": "第二空：用有利结果数除以样本空间总数。"
+              }
+            ],
+            "failHint": "回到表格里的“样本空间”和“正确前提”两行看看。",
+            "go": "s6:s6-finale"
+          }
+        },
+        {
+          "id": "s6-finale",
+          "atoms": [
+            {
+              "type": "fx.starfield",
+              "target": "s6-starfield"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-end"
+          }
+        },
+        {
+          "id": "s6-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

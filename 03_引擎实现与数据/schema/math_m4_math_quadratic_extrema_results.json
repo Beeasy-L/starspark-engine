@@ -1,0 +1,14 @@
+{
+  "source": "mock-fixture",
+  "fixture": "m4_math_quadratic_extrema.json",
+  "topic": "二次函数在闭区间上的最值",
+  "subject": "math",
+  "audience": "高一",
+  "duration": "12min",
+  "brief": "m4_math_quadratic_extrema.json",
+  "deck": "m4_math_quadratic_extrema.ir.json",
+  "variant": "concept",
+  "brief_errors": [],
+  "deck_errors": [],
+  "result": "PASS"
+}

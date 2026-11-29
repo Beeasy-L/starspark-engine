@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>星火次世代交互课件生成器 · 更新日志</title>
+<style>
+  @page { size: A4; margin: 22mm 26mm 20mm 26mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body{
+    margin:0; color:#242E47;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:10.5pt; line-height:1.65;
+  }
+  h1{
+    margin:0 0 3pt; color:#B03A12; font-size:19pt; font-weight:700;
+    font-family:"Source Han Serif SC","Noto Serif SC","Microsoft YaHei",serif;
+    letter-spacing:.01em;
+  }
+  .sub{ margin:0 0 20pt; color:#69758F; font-size:10.5pt; }
+  .ver{
+    margin:20pt 0 8pt; color:#B03A12; font-size:14pt; font-weight:700;
+    line-height:1.55; page-break-after:avoid;
+  }
+  .ver:first-of-type{ margin-top:6pt; }
+  ul{ margin:0 0 4pt; padding-left:1.35em; }
+  li{ margin:0 0 5pt; padding-left:.15em; }
+  li::marker{ color:#B03A12; }
+  strong{ color:#B03A12; font-weight:700; }
+  code{ font-family:inherit; font-size:inherit; color:#8A3B1E; font-weight:600; }
+  .note{ color:#69758F; font-size:10pt; margin-top:14pt; }
+  .tag{ display:inline-block; border:1px solid #D8B4A8; color:#8A3B1E; border-radius:999px; padding:1pt 7pt; font-size:9pt; margin-right:4pt; }
+</style>
+</head>
+<body>
+
+<h1>星火次世代交互课件生成器 · 更新日志</h1>
+<p class="sub">by Esty · 心栖明月长明 🌙🐈🔥</p>
+
+<p class="ver">v0.2 — S2 接入 sim 可操作实验 + 模型卡驱动（2026-11-28）</p>
+<ul>
+  <li>🧪 <strong>第 15 种运行时布局 sim：</strong><code>m2_engine.html</code> 新增 <code>BUILDERS.sim</code>，和 <code>motion</code> 的“按时间线自动演”分开；S2 是“学生拖动 d/r、实时看交点数量”的实验页。</li>
+  <li>🎛 <strong>切线实验真正可操作：</strong>左侧 16:9 舞台画圆、圆心 O、半径 r、圆心到直线的距离 d；右侧 d/r 双滑块 + 相离/相切/相交三个预设；拖动时实时更新公共点数量与 <code>d ? r</code> 关系。</li>
+  <li>🧠 <strong>模型卡从 planned 变 experimental：</strong><code>geometry.tangent</code> 升到 0.2，补 <code>runtime</code>（engine / mold / kernel / preview / supportsStatic）与 3 条测试；生成器只允许 AI 选 <code>model_id</code> 和填 <code>r/d</code>，不允许塞任意 JS。</li>
+  <li>⚙️ <strong>生成器 v0.2：</strong><code>/api/plan</code> 的 S2 改为 <code>mold:"sim"</code>、<code>model:"geometry.tangent"</code>；<code>/api/generate</code> 用 <code>m5_tangent_sim.ir.json</code> 模板，把 <code>modelParams:{r,d}</code> 注入 IR 的 <code>variant.params</code>。</li>
+  <li>✅ <strong>校验报告加 6 项：</strong><code>engine-runtime</code>、<code>model-runtime</code>、<code>sim-scene</code>、<code>sim-kernel</code>、<code>sim-params</code>、<code>sim-tests</code>；切线包 revision 7 共 11 项检查，<code>passed=true</code>。</li>
+  <li>🖨 <strong>static 三态投影：</strong><code>?static=1</code> 固定展示 d&gt;r / d=r / d&lt;r 三张卡，每张有圆、直线、公共点与文字结论；移动端自动单列，不出现横向滚动。</li>
+  <li>📱 <strong>移动端修复：</strong>发现 <code>.xh-stage{width:100vw}</code> 在 600px 视口下多出 8px 横向滚动；改为 <code>width:100%;max-width:100%</code>，复验 <code>scrollWidth = clientWidth = 585</code>。</li>
+  <li>🧪 <strong>验收：</strong>d=4/r=3 → 相离 0 点；d=3/r=3 → 相切 1 点；d=1.5/r=3 → 相交 2 点；自定义 r=5/d=2 生成包同样显示“相交 / 2 个公共点”；<code>?flow=1&amp;fast=1</code> <strong>9/9</strong> 通过。</li>
+  <li>🛠 <strong>顺手修掉：</strong>sim 场景重复渲染场景标题导致顶部信息重复；右侧控件区在 1440×1000 出现内部滚动条；两处都已在 v0.2 收口。</li>
+  <li>⚠️ <strong>边界：</strong>仍是本地规则编译器，不是真实 AI；目前只有 <code>geometry.tangent</code> 一个可执行内核；<code>math.function-grapher</code> 仍是 planned；风格 profile 尚未被引擎消费；修改仍只支持“改标题：…”。</li>
+</ul>
+
+<p class="ver">v0.1 — 生成器控制台骨架 + 三张契约（2026-11-28）</p>
+<ul>
+  <li>🧭 <strong>新建独立 studio：</strong>保留星火 PPT 原项目只读，新建三栏生成器控制台；左栏需求 / 中栏真实 <code>m2_engine.html</code> 预览 / 右栏结构、模型、风格、校验。</li>
+  <li>📐 <strong>三张契约：</strong><code>lesson-package</code>、<code>design-profile</code>、<code>model-card</code>；<code>validate_contracts.py</code> 输出 <code>ALL CONTRACT SMOKE PASS</code>。</li>
+  <li>🗂 <strong>模型与风格库：</strong>2 张 planned 模型卡、2 份风格 profile；生成包包含 <code>manifest.json / lesson.ir.json / report.json / sources/ / assets/</code>。</li>
+  <li>⚙️ <strong>API 骨架：</strong><code>/api/health</code>、<code>/api/models</code>、<code>/api/styles</code>、<code>/api/lesson</code>、<code>/api/plan</code>、<code>/api/generate</code>、<code>/api/revise</code>、<code>/api/ingest</code>。</li>
+  <li>🧪 <strong>首轮验收：</strong>三栏控制台、S2 motion 预览、S5 答疑、生成按钮、标题补丁、刷新后标题同步均通过；最终切线包 revision 5，report <code>passed=true</code>。</li>
+  <li>⚠️ <strong>边界：</strong>v0.1 只跑通“需求→蓝图→课件包→引擎预览”的本地规则链路；预览复用 M5 motion 样张，模型卡只有契约，没有可执行内核。</li>
+</ul>
+
+<p class="note">本轮交付物：<code>studio/index.html</code>、<code>studio/studio_server.py</code>、<code>models/geometry.tangent.json</code>、<code>samples/m5/m5_tangent_sim.ir.json</code>、<code>04_验收与证据/课件生成器-v0.2-sim内核验收.md</code>，以及 sim 桌面 / 相切 / static / flow 截图。</p>
+
+</body>
+</html>

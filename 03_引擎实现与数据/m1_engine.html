@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一次函数的斜率到底在动什么 · M1 最小引擎</title>
+<link rel="stylesheet" href="m0_style.css">
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#070a16}
+  .xh-stage{width:min(96vw,160vh);position:relative}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:4.2cqw}
+  .top h1{margin:0}
+  .workspace{display:grid;grid-template-columns:1.7fr 1fr;gap:3cqw;align-items:center;margin-top:2cqw}
+  #graph{width:100%;aspect-ratio:4/3;background:var(--bg-deep);border-radius:var(--r-sm)}
+  .controls h2{font-size:1.9cqw;margin:.2em 0 .6em}
+  output{display:block;color:var(--gold);font:600 1.2em var(--mono);margin:.2em 0;font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--gold)}
+  .anchors{display:flex;justify-content:space-between;color:var(--ink3);font-size:.72em}
+  .anchors .xh-anchor--zero{color:var(--gold);text-decoration:underline}
+  .note{color:var(--ink2);font-size:.85em}
+  #staticCharts{display:none;gap:8px}
+  #staticCharts canvas{background:var(--bg-deep);border-radius:var(--r-sm);width:100%}
+  .static #interactiveParam{display:none}
+  .static #staticCharts{display:grid;grid-template-columns:1fr 1fr}
+  .static button,.static input[type=range]{display:none !important}
+  .xh-badge{position:absolute;top:2.2cqw;left:2.4cqw}
+  #choiceBox,#retryNote,#feedback,#endNote{margin-top:1.2cqw}
+  .xh-quiz-option{display:block;width:100%;text-align:left;margin:.3em 0}
+  .xh-quiz-option--correct{border-color:var(--gold);color:var(--gold)}
+  /* 回退说明条：放在 controls 流内，不再绝对定位压住左上角标/标题 */
+  .xh-retry-note{position:static;border-left:3px solid var(--gold);padding:.5em .9em;background:rgba(242,198,109,.07);color:var(--gold);animation:xhIn .3s var(--spark);z-index:1}
+  #feedback{color:var(--gold)}
+  .hidden{display:none !important}
+  /* S1 悬念开场 */
+  /* ⑤ S1 覆盖层让出底部控制条区域，使快进/暂停可点 */
+  #s1Scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3cqw;background:linear-gradient(180deg,#0D1226 0%,#0A0E20 60%,#0B1024 100%);z-index:8;border-radius:var(--r-md)}
+  /* S1 期间（含 playing/paused）按钮组需浮在覆盖层(z8)之上，可点可见 */
+  .xh-state-playing .actions,
+  .xh-state-paused .actions{position:absolute;bottom:2.2cqw;right:2.4cqw;z-index:10;margin-top:0}
+  #s1Title{font-family:var(--serif);font-size:3.6cqw;color:var(--ink);text-align:center;min-height:2em}
+  #s1Title .cursor{display:inline-block;width:.06em;background:var(--gold);animation:xhBreath 1s steps(1) infinite}
+  #s1Axis{opacity:0;transition:opacity .8s}
+  #s1Axis.show{opacity:1}
+  @media(max-width:650px){.workspace{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="xh-stage xh-state-idle" id="stage">
+  <span class="xh-badge" id="badge"></span>
+
+  <!-- S1 悬念开场 -->
+  <div id="s1Scene">
+    <h1 id="s1Title"></h1>
+    <svg id="s1Axis" width="360" height="240" viewBox="0 0 360 240" aria-label="坐标系">
+      <g stroke="#828AAF" stroke-width="2" fill="none">
+        <line id="axX" x1="40" y1="200" x2="330" y2="200"/>
+        <line id="axY" x1="60" y1="220" x2="60" y2="20"/>
+      </g>
+      <line id="s1Line" x1="60" y1="200" x2="300" y2="60" stroke="#F2C66D" stroke-width="4" fill="none"/>
+      <text x="300" y="222" fill="#B7BDDA" font-size="16">x</text>
+      <text x="66" y="30" fill="#B7BDDA" font-size="16">y</text>
+    </svg>
+    <button class="xh-btn xh-btn--primary" id="s1Next" type="button" style="opacity:0">开始实验 →</button>
+  </div>
+
+  <div class="top">
+    <h1>一次函数 y=kx+b</h1>
+    <button class="xh-btn" id="mode" type="button">切换 static</button>
+  </div>
+
+  <div class="workspace">
+    <canvas id="graph" width="720" height="540" aria-label="一次函数图象"></canvas>
+    <section class="controls">
+      <h2 id="stepTitle">拖动 k 与 b，看直线转动与平移</h2>
+      <div id="interactiveParam">
+        <label for="k">斜率 k</label>
+        <output id="readoutK" for="k">k = 1.0</output>
+        <input id="k" type="range" min="-5" max="5" step="0.1" value="1">
+        <label for="b">截距 b</label>
+        <output id="readoutB" for="b">b = 0.0</output>
+        <input id="b" type="range" min="-5" max="5" step="0.1" value="0">
+        <div class="anchors"><span>-5</span><span>-1</span><span class="xh-anchor--zero">0 · 水平</span><span>1</span><span>5</span></div>
+      </div>
+      <div id="staticCharts" aria-label="关键值对比图"></div>
+      <p class="note" id="hint">k 管方向与陡缓，b 管与 y 轴交点。拖一拖，再点「继续」。</p>
+
+      <div id="choiceBox" class="hidden">
+        <p id="question">k 越大，直线越——？</p>
+        <button class="xh-btn xh-quiz-option" data-go="correct">陡</button>
+        <button class="xh-btn xh-quiz-option" data-go="retry">平</button>
+      </div>
+      <div id="retryNote" class="xh-retry-note hidden">回到刚才的实验，你的 k 和 b 还是刚才的值，再试试。</div>
+      <p id="feedback" class="hidden">对，k 的绝对值越大，直线越陡。</p>
+      <p id="endNote" class="hidden" style="color:var(--gold)">S1–S3 演示结束。</p>
+
+      <div class="actions" style="margin-top:1.6cqw;display:flex;gap:10px">
+        <button class="xh-btn xh-btn--primary" id="playBtn" type="button">▶ 播放</button>
+        <button class="xh-btn xh-btn--ff" id="ffBtn" type="button">⏩ 快进</button>
+        <button class="xh-btn xh-btn--pause" id="pauseBtn" type="button">⏸ 暂停</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+"use strict";
+const stage=document.getElementById('stage'),canvas=document.getElementById('graph'),ctx=canvas.getContext('2d');
+const sliderK=document.getElementById('k'),sliderB=document.getElementById('b');
+const readoutK=document.getElementById('readoutK'),readoutB=document.getElementById('readoutB'),badge=document.getElementById('badge');
+const playBtn=document.getElementById('playBtn'),ffBtn=document.getElementById('ffBtn'),pauseBtn=document.getElementById('pauseBtn');
+const choiceBox=document.getElementById('choiceBox'),retryNote=document.getElementById('retryNote'),
+      feedback=document.getElementById('feedback'),endNote=document.getElementById('endNote'),hint=document.getElementById('hint');
+const s1Scene=document.getElementById('s1Scene'),s1Title=document.getElementById('s1Title'),
+      s1Axis=document.getElementById('s1Axis'),s1Next=document.getElementById('s1Next');
+
+let k=1,b=0;
+const State={IDLE:'idle',PLAYING:'playing',WAIT_INTERACTION:'wait-interaction',WAIT_AI:'wait-ai',PAUSED:'paused',DONE:'done'};
+let state=State.IDLE;
+let step='s1';                 // s1 → s2 → s3
+let currentAtom=null;
+let snap=null;
+let hasPlayed=false;   // 区分首次点=播动画 / 播过后再点=进检查
+
+/* ---- 画线 ---- */
+function line(c,kk,bb){const w=c.canvas.width,h=c.canvas.height;c.clearRect(0,0,w,h);
+  c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1;c.beginPath();
+  for(let x=-5;x<=5;x++){let px=(x+5)/10*w;c.moveTo(px,0);c.lineTo(px,h)}
+  for(let y=-4;y<=6;y++){let py=h-(y+4)/10*h;c.moveTo(0,py);c.lineTo(w,py)}c.stroke();
+  c.strokeStyle='#828AAF';c.beginPath();c.moveTo(w/2,0);c.lineTo(w/2,h);c.moveTo(0,h*.6);c.lineTo(w,h*.6);c.stroke();
+  c.strokeStyle='#F2C66D';c.lineWidth=4;c.beginPath();
+  for(let x=-5;x<=5;x+=.05){let y=kk*x+bb,px=(x+5)/10*w,py=h-(y+4)/10*h;x===-5?c.moveTo(px,py):c.lineTo(px,py)}c.stroke()}
+function draw(){line(ctx,k,b);readoutK.value=`k = ${k.toFixed(1)}`;readoutB.value=`b = ${b.toFixed(1)}`}
+
+/* ---- 状态机（角标由 CSS ::after 注入，JS 不写 textContent）---- */
+function setState(s){
+  state=s;
+  stage.className='xh-stage xh-state-'+s+(stage.classList.contains('static')?' static':'');
+  badge.textContent='';
+  const playing=(s===State.PLAYING);
+  ffBtn.style.display=playing?'inline-flex':'none';
+  pauseBtn.style.display=playing?'inline-flex':'none';
+  playBtn.style.display=playing?'none':'inline-flex';
+  playBtn.textContent=(s===State.PAUSED)?'▶ 恢复':(s===State.DONE?'再看一遍':(s===State.WAIT_INTERACTION?'继续':'▶ 播放'));
+}
+
+/* ---- 原子：打字机（四件套契约）---- */
+class TypeInAtom{
+  constructor(el,text,speed=45){this.el=el;this.text=text;this.speed=speed;this._raf=null}
+  play(){return new Promise(res=>{let i=0;this.el.innerHTML='';
+    const tick=()=>{i++;this.el.innerHTML=this.text.slice(0,i)+'<span class="cursor">&nbsp;</span>';
+      if(i>=this.text.length){this.el.textContent=this.text;res({done:true});return}
+      this._raf=setTimeout(tick,1000/this.speed)};
+    this._resolve=res;tick()})}
+  abort(){if(this._raf)clearTimeout(this._raf);if(this._resolve)this._resolve({aborted:true})}
+  fastForward(){if(this._raf)clearTimeout(this._raf);this.el.textContent=this.text;if(this._resolve)this._resolve({done:true,fast:true})}
+  snapshot(){return{progress:0}}
+  restore(){}
+}
+function typein(el,text,speed=45){
+  const a=new TypeInAtom(el,text,speed);currentAtom=a;return a.play();
+}
+
+/* ---- 原子：直线生长 ---- */
+class LineGrowAtom{
+  constructor(){this.progress=0;this._raf=null}
+  play(){return new Promise(res=>{const t0=Date.now();const tick=()=>{
+    const dt=(Date.now()-t0)/1000;this.progress=Math.min(1,dt/1.2);draw();
+    if(this.progress>=1){res({done:true});return}
+    this._raf=setTimeout(tick,16)};tick();this._resolve=res})}
+  abort(){if(this._raf)clearTimeout(this._raf);if(this._resolve)this._resolve({aborted:true})}
+  fastForward(){if(this._raf)clearTimeout(this._raf);this.progress=1;draw();if(this._resolve)this._resolve({done:true,fast:true})}
+  snapshot(){return{progress:this.progress,k,b,step}}
+  restore(s){this.progress=s.progress;k=s.k;b=s.b;draw()}
+}
+
+/* ---- S1 悬念开场 ---- */
+function runS1(){
+  step='s1';setState(State.PLAYING);
+  typein(s1Title,'k 越大，直线越怎样？',45).then(r=>{
+    if(!(r&&r.done))return;   // 缺陷#8：abort时保持paused，不覆盖
+    s1Axis.classList.add('show');
+    // 坐标系描边动画
+    const lines=[document.getElementById('axX'),document.getElementById('axY'),document.getElementById('s1Line')];
+    lines.forEach(l=>{const len=Math.hypot(l.x2.baseVal.value-l.x1.baseVal.value,l.y2.baseVal.value-l.y1.baseVal.value);
+      l.style.strokeDasharray=len;l.style.strokeDashoffset=len;l.style.transition='stroke-dashoffset 1s ease';
+      requestAnimationFrame(()=>{l.style.strokeDashoffset=0})});
+    s1Next.style.opacity=1;setState(State.WAIT_INTERACTION);
+  });
+}
+s1Next.onclick=()=>{s1Scene.style.display='none';step='s2';setState(State.WAIT_INTERACTION);hint.textContent='拖动 k 与 b，观察直线转动和平移。'};
+
+/* ---- 播放/快进/暂停 ---- */
+function startPlay(){
+  if(step==='s2'){
+    setState(State.PLAYING);currentAtom=new LineGrowAtom();snap={k,b,step,progress:0};hasPlayed=true;
+    currentAtom.play().then(r=>{if(r&&r.done){setState(State.WAIT_INTERACTION);hint.textContent='拖一拖，再点「继续」回答问题。'}});
+  }
+}
+function fastForward(){
+  if(step==='s1'){ // S1覆盖层：快进=直接完成S1进入S2
+    if(currentAtom){currentAtom.fastForward();currentAtom=null}
+    s1Scene.style.display='none';step='s2';setState(State.WAIT_INTERACTION);hint.textContent='拖动 k 与 b，观察直线转动和平移。';return;
+  }
+  if(currentAtom){currentAtom.fastForward();currentAtom=null}
+  setState(State.WAIT_INTERACTION);hint.textContent='已快进。点「继续」回答问题。';
+}
+function pause(){if(currentAtom&&currentAtom.abort){currentAtom.abort()}setState(State.PAUSED)}
+
+playBtn.onclick=()=>{
+  if(state===State.PAUSED){startPlay();return}
+  if(state===State.DONE){location.reload();return}
+  if(step==='s2'&&hasPlayed&&state===State.WAIT_INTERACTION){gotoCheck();return}
+  if(step==='s2'&&state!==State.PLAYING){startPlay();return}
+  if(step==='retry'){gotoExperiment();return}
+  if(step==='correct'){gotoEnd();return}
+};
+ffBtn.onclick=fastForward;pauseBtn.onclick=pause;
+// ③ 画布点击=快进
+canvas.addEventListener('click',()=>{if(state===State.PLAYING)fastForward()});
+// ④ 空格=快进
+window.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&state===State.PLAYING){e.preventDefault();fastForward()}
+});
+
+function gotoCheck(){step='s3';choiceBox.classList.remove('hidden');hint.textContent='选一个答案。';setState(State.WAIT_INTERACTION)}
+function gotoExperiment(){step='s2';retryNote.classList.add('hidden');choiceBox.classList.add('hidden');hint.textContent='拖动 k 与 b，观察直线。';setState(State.WAIT_INTERACTION)}
+function gotoEnd(){step='end';feedback.classList.add('hidden');endNote.classList.remove('hidden');setState(State.DONE)}
+
+choiceBox.querySelectorAll('.xh-quiz-option').forEach(btn=>{
+  btn.onclick=()=>{
+    const go=btn.dataset.go;
+    if(go==='correct'){step='correct';choiceBox.classList.add('hidden');feedback.classList.remove('hidden');setState(State.WAIT_INTERACTION);playBtn.textContent='结束'}
+    else{step='retry';choiceBox.classList.add('hidden');retryNote.classList.remove('hidden');
+      if(snap){k=snap.k;b=snap.b;sliderK.value=k;sliderB.value=b;draw()}
+      setState(State.WAIT_INTERACTION);playBtn.textContent='再试一次'}
+  };
+});
+
+sliderK.addEventListener('input',()=>{k=Number(sliderK.value);draw();if(snap)snap.k=k});
+sliderB.addEventListener('input',()=>{b=Number(sliderB.value);draw();if(snap)snap.b=b});
+
+/* ---- static / interactive ---- */
+document.getElementById('mode').addEventListener('click',()=>{
+  s1Scene.style.display='none';
+  const isStatic=stage.classList.toggle('static');
+  if(isStatic){
+    document.getElementById('s1Scene').remove();   // 阻塞缺陷2：static须移除S1覆盖层
+    document.getElementById('mode').remove();
+    document.querySelector('.actions').remove();
+    document.getElementById('s1Next')?.remove();   // 核对⑤：移除残留s1Next按钮，确保button DOM=0
+    choiceBox.remove();retryNote.remove();feedback.remove();endNote.remove();
+    sliderK.remove();sliderB.remove();
+    const host=document.getElementById('staticCharts');
+    [[1,-2],[1,0],[1,2],[3,0]].forEach(([kk,bb])=>{const c=document.createElement('canvas');c.width=240;c.height=180;
+      host.append(c);line(c.getContext('2d'),kk,bb);
+      const g=c.getContext('2d');g.fillStyle='#F2C66D';g.font='18px Consolas';g.fillText(`k=${kk} b=${bb}`,12,24)});
+    hint.textContent='静态投影：关键值对比图。';
+  }
+  draw();
+});
+
+draw();setState(State.IDLE);
+// 初始进入 S1
+runS1();
+</script>
+</body>
+</html>

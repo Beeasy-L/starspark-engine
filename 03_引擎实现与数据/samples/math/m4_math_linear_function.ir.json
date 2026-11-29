@@ -1,0 +1,333 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "一次函数与一元一次方程 · M4 生成稿",
+    "subject": "math",
+    "audience": "八年级",
+    "duration": "12min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ]
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": true
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "开场",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "图像",
+          "交点",
+          "解"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "方程的解，为什么藏在函数图像上？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "title": "拆解",
+      "mold": "split-lab",
+      "layout": "bullets",
+      "variant": {
+        "heading": "函数问变化，方程问特定值",
+        "lead": "把方程整理成 y=2x-4，令 y=0，方程的解就是直线与 x 轴交点的横坐标。",
+        "points": [
+          {
+            "title": "先看函数",
+            "body": "y=2x-4 是一条直线；x 变，y 跟着变，函数描述的是整条线上的点。"
+          },
+          {
+            "title": "交点即解",
+            "body": "令 y=0，得到 2x-4=0；直线与 x 轴交点的横坐标，就是方程的解。"
+          },
+          {
+            "title": "交点个数",
+            "body": "一次函数图像与 x 轴最多一个交点；对应的一元一次方程最多一个解。"
+          },
+          {
+            "title": "不等式也能看",
+            "body": "图像在 x 轴上方表示 y>0，下方表示 y<0；交点把 x 轴分成两段。"
+          }
+        ],
+        "aside": "先问：哪个 x 让 y 等于 0？",
+        "caption": "S2 · 先拆问题，再进入判断。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-check"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-check"
+    },
+    {
+      "id": "s3",
+      "title": "判断",
+      "mold": "quiz-checkpoint",
+      "layout": "steps",
+      "variant": {
+        "badge": "circle"
+      },
+      "steps": [
+        {
+          "id": "s3-check",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-question",
+              "text": "下面哪种说法，把方程和图像连对了？"
+            }
+          ],
+          "interaction": {
+            "type": "choice",
+            "prompt": "下面哪种说法，把方程和图像连对了？",
+            "options": [
+              {
+                "text": "方程 2x-4=0 的解，是直线 y=2x-4 与 x 轴交点的横坐标",
+                "go": "s3:s3-correct"
+              },
+              {
+                "text": "方程 2x-4=0 的解，是直线与 y 轴交点的纵坐标",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看“交点即解”和“交点个数”两条。"
+              },
+              {
+                "text": "一次方程有两个解，所以图像有两个 x 轴交点",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看“交点即解”和“交点个数”两条。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3-correct",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-feedback",
+              "text": "对，解方程就是令函数值为 0，交点横坐标才是解。"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-end"
+          }
+        },
+        {
+          "id": "s3-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "title": "边界",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "函数、方程、交点三件事",
+        "lead": "同一行只比较一个对象；先看函数值，再谈解。",
+        "columns": [
+          "看什么",
+          "函数 y=2x-4",
+          "方程 2x-4=0"
+        ],
+        "rows": [
+          [
+            "核心问题",
+            "y 随 x 怎么变",
+            "哪个 x 让 y=0"
+          ],
+          [
+            "图像语言",
+            "一条直线",
+            "直线与 x 轴交点"
+          ],
+          [
+            "答案形式",
+            "一对 (x,y)",
+            "一个 x 值"
+          ],
+          [
+            "解的个数",
+            "直线有无数个点",
+            "最多一个解"
+          ]
+        ],
+        "highlightCol": 2,
+        "note": "先看“核心问题”这一行：函数问变化，方程问特定值。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "title": "答疑",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "kind": "chat",
+        "visual": "none",
+        "opener": "方程 2x-4=0 和函数 y=2x-4，你觉得它们是两个问题，还是同一个问题的两种说法？",
+        "boardKicker": "S5 · 函数与方程",
+        "boardTitle": "同一条直线，两种问法",
+        "boardNote": "先说清楚是问“y 怎么变”，还是问“哪个 x 让 y=0”。",
+        "boardTags": [
+          "图像",
+          "交点",
+          "解"
+        ],
+        "inputHint": "例如：与 x 轴交点的横坐标是多少？"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [],
+          "interaction": {
+            "type": "ai-chat",
+            "slot": "tutor",
+            "system": "你是初中数学老师，用函数图像引导学生理解方程的解，不直接替学生算答案。",
+            "seed": "为什么交点的横坐标就是方程的解？",
+            "maxTurns": 8,
+            "timeoutMs": 5000,
+            "offlineLabel": "离线预设 · 非实时 AI",
+            "fallbackCards": [
+              {
+                "question": "为什么交点的横坐标是解？",
+                "answer": "交点处 y=0，代入函数式就得到方程 2x-4=0，所以横坐标就是解。"
+              },
+              {
+                "question": "图像与 y 轴交点有什么用？",
+                "answer": "那是 x=0 时的函数值，表示直线在 y 轴上的截距，不是方程的解。"
+              },
+              {
+                "question": "方程无解时图像什么样？",
+                "answer": "一元一次方程在 a≠0 时总有一个解；若化简成 0=3，则无解，这已经不是一次函数图像能直接对应的情况。"
+              }
+            ],
+            "go": "s6:s6-summary"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-summary"
+    },
+    {
+      "id": "s6",
+      "title": "收束",
+      "mold": "summary-star",
+      "layout": "closing",
+      "variant": {
+        "kind": "action",
+        "staticSummary": "方程的解是图像与{1}交点的横坐标，令 y 等于{2}。",
+        "staticVerdict": "函数问变化，方程问特定值；令 y=0 就接上了。"
+      },
+      "steps": [
+        {
+          "id": "s6-summary",
+          "atoms": [
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-k",
+              "text": "方程 2x-4=0 的解，是函数图像与____交点的横坐标"
+            },
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-b",
+              "text": "令函数值等于____，方程和图像就连起来了"
+            }
+          ],
+          "interaction": {
+            "type": "quiz",
+            "prompt": "填空：用两句话把这堂课收住。",
+            "blanks": [
+              {
+                "id": "summary-axis",
+                "acceptedAnswers": [
+                  "x轴",
+                  "x 轴",
+                  "横轴"
+                ],
+                "feedback": "第一空：交点落在 x 轴上，纵坐标为 0。"
+              },
+              {
+                "id": "summary-zero",
+                "acceptedAnswers": [
+                  "0",
+                  "零"
+                ],
+                "feedback": "第二空：令函数值等于 0，就得到对应的方程。"
+              }
+            ],
+            "failHint": "回到表格里的“核心问题”和“答案形式”两行看看。",
+            "go": "s6:s6-finale"
+          }
+        },
+        {
+          "id": "s6-finale",
+          "atoms": [
+            {
+              "type": "fx.starfield",
+              "target": "s6-starfield"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-end"
+          }
+        },
+        {
+          "id": "s6-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

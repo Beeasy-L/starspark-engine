@@ -1,0 +1,40 @@
+[
+  {
+    "sample": "expression_v11.ir.json",
+    "expected": "PASS",
+    "actual": "PASS",
+    "errors": []
+  },
+  {
+    "sample": "01_timeline_too_few_nodes",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "s2: timeline 需要 2–5 个节点"
+    ]
+  },
+  {
+    "sample": "02_compare_empty_cell",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "s3: 对照行缺 right"
+    ]
+  },
+  {
+    "sample": "03_quote_too_short",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "s4: quote 正文太短"
+    ]
+  },
+  {
+    "sample": "04_dead_branch",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "分支/场景跳转无法解析：s4:not-found"
+    ]
+  }
+]

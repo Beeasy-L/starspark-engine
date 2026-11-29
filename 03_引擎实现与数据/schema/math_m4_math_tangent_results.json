@@ -1,0 +1,14 @@
+{
+  "source": "mock-fixture",
+  "fixture": "m4_math_tangent.json",
+  "topic": "圆的切线判定",
+  "subject": "math",
+  "audience": "九年级",
+  "duration": "12min",
+  "brief": "m4_math_tangent.json",
+  "deck": "m4_math_tangent.ir.json",
+  "variant": "concept",
+  "brief_errors": [],
+  "deck_errors": [],
+  "result": "PASS"
+}

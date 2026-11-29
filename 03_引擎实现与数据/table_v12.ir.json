@@ -1,0 +1,66 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "星火次时代交互引擎 · V1.2 表格与答疑记忆样张",
+    "subject": "other",
+    "audience": "教师与产品评审",
+    "duration": "2min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": ["interactive", "static"]
+  },
+  "deps": {
+    "katex": false,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": true
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "V1.2 样张",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {"align": "center", "deco": "edge"},
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {"type": "text.typein", "target": "s1-title", "text": "把表格讲清楚，也让 AI 接着你刚才的错讲。", "speed": 36}
+          ],
+          "interaction": {"type": "continue", "go": "s2:s2-table"}
+        }
+      ],
+      "onEnd": "s2:s2-table"
+    },
+    {
+      "id": "s2",
+      "title": "表格",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "多行多列，先让读者找到同一维度",
+        "lead": "表格不是把话塞进格子，而是把可比较的东西排在同一条横线上。",
+        "columns": ["版式", "解决的问题", "典型场景"],
+        "rows": [
+          ["时间轴", "先后顺序", "项目沿革 / 实验步骤"],
+          ["两栏对照", "同一问题两边答", "方案取舍 / 前后差异"],
+          ["引语", "让结论停住", "收束 / 立场"],
+          ["表格", "多行多列的结构", "版本对比 / 参数清单"]
+        ],
+        "highlightCol": 1,
+        "note": "没有竖线也能读：表头重线、行间细线，视线沿着同一列往下走。",
+        "caption": "S2 · 行级入场；首列是行标题，第二列金色强调比较维度。"
+      },
+      "steps": [
+        {
+          "id": "s2-table",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "done"}
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

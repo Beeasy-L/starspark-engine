@@ -1,0 +1,23 @@
+[
+  {
+    "sample": "m12_pythagoras_long.ir.json",
+    "pages": 18,
+    "expected": "PASS",
+    "actual": "PASS",
+    "errors": []
+  },
+  {
+    "sample": "m12_quadratic_long.ir.json",
+    "pages": 17,
+    "expected": "PASS",
+    "actual": "PASS",
+    "errors": []
+  },
+  {
+    "sample": "m12_newton_long.ir.json",
+    "pages": 16,
+    "expected": "PASS",
+    "actual": "PASS",
+    "errors": []
+  }
+]

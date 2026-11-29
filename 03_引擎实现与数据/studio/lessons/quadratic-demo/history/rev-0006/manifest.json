@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "1.0",
+  "lessonId": "quadratic-demo",
+  "title": "二次函数 y=ax²+bx+c：a、b、c 怎么改变抛物线",
+  "subject": "math",
+  "grade": "九年级",
+  "durationMin": 12,
+  "objectives": [
+    "能根据a的正负判断抛物线开口方向",
+    "能求顶点与对称轴，并说明b对位置的影响",
+    "能用判别式判断图像与x轴交点个数"
+  ],
+  "irFile": "lesson.ir.json",
+  "reportFile": "report.json",
+  "exportFile": "export.html",
+  "export": {
+    "file": "export.html",
+    "bytes": 209583,
+    "sha256": "74454f5133083c27c80d46af4bd47e2b880aee697c58e7f8037947ad7a56cace",
+    "canvas": "1280x720",
+    "singleFile": true,
+    "embeddedIR": true,
+    "createdAt": "2026-11-28T19:29:34+08:00"
+  },
+  "designProfile": "starfire-marker-course",
+  "models": [
+    "math.quadratic-grapher"
+  ],
+  "modelParams": {
+    "a": 1.0,
+    "b": 0.0,
+    "c": 0.0,
+    "showGrid": true
+  },
+  "runtime": {
+    "engine": "03_引擎实现与数据/m2_engine.html",
+    "mold": "sim",
+    "kernel": "math.quadratic-grapher"
+  },
+  "sources": [
+    {
+      "id": "src-01",
+      "kind": "paste",
+      "title": "课堂备注",
+      "path": "sources/01-lesson-f0017ae8.txt",
+      "sha256": "8d4d2c9a0ad5438fcbfe1840869867d9b19d0199e9efe6824d0fa0f9702e8634",
+      "chars": 39
+    }
+  ],
+  "version": "1.0",
+  "createdAt": "2026-11-28T18:01:04+08:00",
+  "updatedAt": "2026-11-28T19:26:07+08:00",
+  "revision": 6,
+  "parentRevision": 5,
+  "scenes": [
+    {
+      "id": "s1",
+      "role": "opening",
+      "title": "三个参数的变化",
+      "mold": "title-hero",
+      "interactions": []
+    },
+    {
+      "id": "s2",
+      "role": "concept",
+      "title": "动手观察参数",
+      "mold": "sim",
+      "interactions": [
+        "math.quadratic-grapher"
+      ]
+    },
+    {
+      "id": "s3",
+      "role": "judge",
+      "title": "读出开口与顶点",
+      "mold": "bullets",
+      "interactions": []
+    },
+    {
+      "id": "s4",
+      "role": "data",
+      "title": "参数与图像对照",
+      "mold": "table",
+      "interactions": []
+    },
+    {
+      "id": "s5",
+      "role": "tutor",
+      "title": "b为何让顶点移动",
+      "mold": "chat",
+      "interactions": []
+    },
+    {
+      "id": "s6",
+      "role": "closure",
+      "title": "用参数解释抛物线",
+      "mold": "bullets",
+      "interactions": []
+    }
+  ],
+  "status": "review",
+  "tags": [
+    "0.6",
+    "compiler",
+    "quadratic-grapher",
+    "sim"
+  ]
+}

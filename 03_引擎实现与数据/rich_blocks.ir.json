@@ -1,0 +1,150 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "星火次时代交互引擎 · M3 表达力样张",
+    "subject": "other",
+    "audience": "教师与产品评审",
+    "duration": "3min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": ["interactive", "static"]
+  },
+  "deps": {
+    "katex": false,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": true
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "表达力样张",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {"align": "center", "deco": "edge"},
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {"type": "text.typein", "target": "s1-title", "text": "同一份 IR，长出三种新页面", "speed": 38}
+          ],
+          "interaction": {"type": "continue", "go": "s2:s2-bullets"}
+        }
+      ],
+      "onEnd": "s2:s2-bullets"
+    },
+    {
+      "id": "s2",
+      "title": "要点页",
+      "mold": "split-lab",
+      "layout": "bullets",
+      "variant": {
+        "heading": "M3 补上的不是动画，是“能把话讲清楚”的版式",
+        "lead": "过去六幕只有封面、实验、判断、对话、收束；知识点一多就只能塞进一张图。M3 先把三种最常用的表达模具补进 DSL。",
+        "points": [
+          {"title": "要点页 · bullets", "body": "编号 + 标题 + 一句解释，逐条入场。适合“三条原则”“四个步骤”这类线性知识，观众能跟着序号走。"},
+          {"title": "对比卡阵 · grid", "body": "二到四列卡片，点一张看详解，其余自动降饱和。适合概念辨析、方案对比、职责分工。"},
+          {"title": "指标页 · kpi", "body": "大数字滚动到位，单位、标签、注释、涨跌标记齐全。适合数据复盘、实验结论、项目进度。"},
+          {"title": "作答轨迹 · quizLog", "body": "选择与填空自动留痕，终局回顾这一遍按过什么；答错重试也记下来，不丢过程。"}
+        ],
+        "aside": "版式不是装饰，是把“讲什么”固定成观众能预期的结构。",
+        "caption": "S2 · 一页四点，逐条入场；右侧按钮由 IR 的 continue 交互生成。"
+      },
+      "steps": [
+        {
+          "id": "s2-bullets",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "s3:s3-grid"}
+        }
+      ],
+      "onEnd": "s3:s3-grid"
+    },
+    {
+      "id": "s3",
+      "title": "对比卡阵",
+      "mold": "split-lab",
+      "layout": "grid",
+      "variant": {
+        "heading": "三种模具，各管一类知识",
+        "lead": "点任意一张卡，下方详解会换成它适用的场景与注意点；这是页面内交互，不依赖额外 DSL 字段。",
+        "cols": 2,
+        "cards": [
+          {"tag": "线性", "title": "bullets", "body": "三条以上、彼此并列的要点。", "detail": "适合原则、清单、步骤。注意每点只讲一件事，标题控制在 12 字内。"},
+          {"tag": "辨析", "title": "grid", "body": "两到四张同权重的卡。", "detail": "适合 A/B 方案、易混概念、职责分工。详解放在卡外，避免卡片本身过长。"},
+          {"tag": "数据", "title": "kpi", "body": "三到四个关键数字。", "detail": "适合复盘与结论页。数字必须有单位与口径注释，涨跌色只表达方向，不代替解释。"},
+          {"tag": "记录", "title": "quizLog", "body": "选择与填空留痕。", "detail": "适合有判断与填空的课。终局把作答轨迹摊开，学生能看到自己这一遍怎么走。"}
+        ],
+        "detailHint": "点卡片，查看它对应的使用场景与注意点。",
+        "caption": "S3 · 卡阵 + 详解区；点击、键盘 Enter 都能选中。"
+      },
+      "steps": [
+        {
+          "id": "s3-grid",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "s4:s4-kpi"}
+        }
+      ],
+      "onEnd": "s4:s4-kpi"
+    },
+    {
+      "id": "s4",
+      "title": "指标页",
+      "mold": "split-lab",
+      "layout": "kpi",
+      "variant": {
+        "heading": "这一轮升级，能数出来的部分",
+        "lead": "数字只写已经落地的，不把计划当成果。",
+        "cols": 3,
+        "metrics": [
+          {"value": 9, "unit": " 种", "label": "页面模具", "note": "原 6 种 + 本轮 bullets / grid / kpi", "delta": "+3", "deltaTone": "up"},
+          {"value": 3, "unit": " 种", "label": "新增模具", "note": "bullets / grid / kpi，本轮补进 DSL", "delta": "+3", "deltaTone": "up"},
+          {"value": 0, "unit": " 个", "label": "新增依赖", "note": "仍是单文件引擎 + 一份 CSS + 一份 IR"}
+        ],
+        "caption": "S4 · 数字滚动 900ms；开启“减少动态”时直接落终值。"
+      },
+      "steps": [
+        {
+          "id": "s4-kpi",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "s5:s5-chat"}
+        }
+      ],
+      "onEnd": "s5:s5-chat"
+    },
+    {
+      "id": "s5",
+      "title": "答疑",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "ratio": "1:1",
+        "rule": "hairline",
+        "kind": "chat",
+        "opener": "先别急着要答案——你觉得这一页最想让人记住哪一句？"
+      },
+      "steps": [
+        {
+          "id": "s5-chat",
+          "atoms": [],
+          "interaction": {
+            "type": "ai-chat",
+            "slot": "tutor",
+            "system": "你是初中数学老师，只用提问引导，不直接给结论。",
+            "seed": "同一份 IR，为什么能长出不同的页面？",
+            "maxTurns": 8,
+            "timeoutMs": 5000,
+            "offlineLabel": "离线预设 · 非实时 AI",
+            "fallbackCards": [
+              {"question": "版式和内容是什么关系？", "answer": "版式固定“先看什么、再看什么”，内容只负责把每一格填满。"},
+              {"question": "三种模具怎么选？", "answer": "并列要点用 bullets，概念对比用 grid，关键数字用 kpi；一页只选一种主结构。"},
+              {"question": "为什么不做 PPTX？", "answer": "当前主线是交互式网页课件，PPTX 导出不在这一版范围内。"}
+            ],
+            "go": "done"
+          }
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

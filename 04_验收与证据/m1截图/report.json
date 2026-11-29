@@ -1,0 +1,110 @@
+{
+  "screenshots": [
+    {
+      "file": "01_s1_typewriter.png",
+      "step": "打开 m1_engine.html，120ms 时抓打字机进行中",
+      "obs": "S1 悬念开场打字机：标题逐字打出中，当前文本=\"k 越大，直线越怎 \"（未打完）；角标=\"正在播 · 点我快进\""
+    },
+    {
+      "file": "02_s1_done.png",
+      "step": "等打字机打完 + 坐标系描边动画结束",
+      "obs": "S1 完成：标题全字显示，「开始实验 →」按钮可见=True，坐标轴 opacity=1，金线描边完成"
+    },
+    {
+      "file": "03_s2_idle.png",
+      "step": "点击「开始实验 →」进入 S2",
+      "obs": "S2 自由实验：双滑块 k/b 就位，主按钮「继续」，提示「拖动 k 与 b，观察直线转动和平移。」"
+    },
+    {
+      "file": "04_s2_param.png",
+      "step": "S2 拖动 k→3.0、b→-2.0",
+      "obs": "S2 实时重算：k读数=k = 3.0，b读数=b = -2.0，直线同时转动（k）与平移（b）"
+    },
+    {
+      "file": "05_playing.png",
+      "step": "JS startPlay() 进入 playing（S2 走 UI 进不了 playing，见缺陷#1）",
+      "obs": "playing：class=xh-stage xh-state-playing，快进可见=True，暂停可见=True，播放按钮隐藏=True；角标=\"正在播 · 点我快进\""
+    },
+    {
+      "file": "06_paused.png",
+      "step": "playing 中点击「⏸ 暂停」",
+      "obs": "paused：class=xh-stage xh-state-paused，角标=\"已暂停\"，主按钮「▶ 恢复」，恢复按钮可见=True"
+    },
+    {
+      "file": "07_resumed.png",
+      "step": "暂停态点击「▶ 恢复」",
+      "obs": "恢复：class=xh-stage xh-state-playing，快进+暂停按钮组重现=True"
+    },
+    {
+      "file": "08_fastforward.png",
+      "step": "playing 中点击「⏩ 快进」",
+      "obs": "快进直达：class=xh-stage xh-state-wait-interaction，提示「拖一拖，再点「继续」回答问题。」"
+    },
+    {
+      "file": "09_s3_choice.png",
+      "step": "等待操作态点「继续」进 S3（真实 UI 路径）",
+      "obs": "S3 分支检验：选项可见=True，选项=['陡', '平']，问题「k 越大，直线越——？」"
+    },
+    {
+      "file": "10_s3_retry.png",
+      "step": "S3 选「平」（错误答案）",
+      "obs": "答错回退：k/b ('3', '-2')→('3', '-2')（保留=True），说明条「回到刚才的实验，你的 k 和 b 还是刚才的值，再试试。」，左边框色=rgb(242, 198, 109)，按钮「再试一次」"
+    },
+    {
+      "file": "11_s3_correct.png",
+      "step": "再试一次→继续→选「陡」（正确答案）",
+      "obs": "正确反馈「对，k 的绝对值越大，直线越陡。」，按钮「结束」，角标=\"试一试，再往下走\""
+    },
+    {
+      "file": "12_static.png",
+      "step": "走完 S1 进 S2 后点「切换 static」",
+      "obs": "static：DOM 中 button=1（含隐藏的 #s1Next，vis=False），可见 button=0，input[range]=0，关键值对比图=4 张"
+    }
+  ],
+  "checks": {
+    "s1_typewriter_partial": false,
+    "s1_complete": true,
+    "s2_state": "xh-stage xh-state-wait-interaction",
+    "param_k_live": true,
+    "param_b_live": true,
+    "playing_buttons": true,
+    "playing_class_exclusive": true,
+    "paused_class_exclusive": true,
+    "resume_playing": true,
+    "fastforward_wait": true,
+    "s3_choice_visible": true,
+    "retry_kb_preserved": true,
+    "retry_note_visible": true,
+    "correct_feedback_visible": true,
+    "static_button_count_dom": 1,
+    "static_button_count_visible": 0,
+    "static_range_count": 0,
+    "static_charts_count": 4,
+    "static_pass_dom": false,
+    "static_pass_visible": true,
+    "state_exclusive_idle": true,
+    "state_exclusive_playing": true,
+    "state_exclusive_wait-interaction": true,
+    "state_exclusive_wait-ai": true,
+    "state_exclusive_paused": true,
+    "defect_s2_ui_click_flow": [
+      {
+        "click": 1,
+        "step": "s3",
+        "state": "wait-interaction"
+      },
+      {
+        "click": 2,
+        "step": "s3",
+        "state": "wait-interaction"
+      },
+      {
+        "click": 3,
+        "step": "s3",
+        "state": "wait-interaction"
+      }
+    ],
+    "defect_s2_ui_cannot_reach_playing": true,
+    "page_errors": []
+  }
+}

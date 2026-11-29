@@ -1,0 +1,334 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "勾股定理：直角三角形的三边关系 · M4 生成稿",
+    "subject": "math",
+    "audience": "八年级",
+    "duration": "12min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ]
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": true
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "开场",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "直角",
+          "斜边",
+          "平方和"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "直角三角形的三边，为什么满足 a²+b²=c²？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "title": "拆解",
+      "mold": "split-lab",
+      "layout": "bullets",
+      "variant": {
+        "heading": "先认边，再用平方和",
+        "lead": "先别急着套公式，先认直角所对的斜边，再看平方和加的是哪两条边。",
+        "points": [
+          {
+            "title": "先认斜边",
+            "body": "直角所对的边才是斜边 c；另外两条直角边是 a、b，不能把最长边随随便便当成斜边。"
+          },
+          {
+            "title": "平方不是边长",
+            "body": "a² 表示以 a 为边长的正方形面积；勾股定理说的是两个小正方形面积之和等于大正方形面积。"
+          },
+          {
+            "title": "只对直角",
+            "body": "只有直角三角形才满足 a²+b²=c²；锐角三角形中 c² 小于 a²+b²，钝角三角形则大于。"
+          },
+          {
+            "title": "逆定理也成立",
+            "body": "若三边满足 a²+b²=c²，这个三角形就是直角三角形，可以用来判断一个角是不是直角。"
+          }
+        ],
+        "aside": "先问：哪条边对着直角？",
+        "caption": "S2 · 先拆问题，再进入判断。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-check"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-check"
+    },
+    {
+      "id": "s3",
+      "title": "判断",
+      "mold": "quiz-checkpoint",
+      "layout": "steps",
+      "variant": {
+        "badge": "circle"
+      },
+      "steps": [
+        {
+          "id": "s3-check",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-question",
+              "text": "下面哪种说法，正确使用了勾股定理？"
+            }
+          ],
+          "interaction": {
+            "type": "choice",
+            "prompt": "下面哪种说法，正确使用了勾股定理？",
+            "options": [
+              {
+                "text": "直角三角形中，两条直角边的平方和等于斜边的平方",
+                "go": "s3:s3-correct"
+              },
+              {
+                "text": "任意三角形中，最长边的平方等于另外两边平方和",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看“先认斜边”和“只对直角”两条。"
+              },
+              {
+                "text": "直角三角形中，两条直角边的和等于斜边",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看“先认斜边”和“只对直角”两条。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3-correct",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-feedback",
+              "text": "对，勾股定理管的是平方和，而且只对直角三角形成立。"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-end"
+          }
+        },
+        {
+          "id": "s3-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "title": "边界",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "把直角、斜边、平方和拆开看",
+        "lead": "同一行只比较一个维度；先确认直角，再谈公式。",
+        "columns": [
+          "看什么",
+          "直角三角形",
+          "非直角三角形"
+        ],
+        "rows": [
+          [
+            "斜边位置",
+            "直角所对的边",
+            "没有斜边"
+          ],
+          [
+            "三边关系",
+            "a²+b²=c²",
+            "不一定满足"
+          ],
+          [
+            "判定直角",
+            "满足平方和即可判定",
+            "不能直接套"
+          ],
+          [
+            "常见误用",
+            "把最长边都当斜边",
+            "不检查角就套公式"
+          ]
+        ],
+        "highlightCol": 1,
+        "note": "先看“斜边位置”这一行：先找直角，斜边自然对着它；只凭最长边容易在非直角三角形里误用。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "title": "答疑",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "kind": "chat",
+        "visual": "none",
+        "opener": "给你一个三角形，三边是 3、4、5。你会先套公式，还是先确认它是不是直角三角形？",
+        "boardKicker": "S5 · 勾股定理",
+        "boardTitle": "先找直角，再找斜边",
+        "boardNote": "把三条边和直角的位置说清楚，再决定能不能用公式。",
+        "boardTags": [
+          "直角",
+          "斜边",
+          "平方和"
+        ],
+        "inputHint": "例如：直角在哪条边对面？哪条边是斜边？"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [],
+          "interaction": {
+            "type": "ai-chat",
+            "slot": "tutor",
+            "system": "你是初中数学老师，用提问帮助学生先找直角和斜边，再使用勾股定理，不直接给答案。",
+            "seed": "3、4、5 一定是直角三角形吗？",
+            "maxTurns": 8,
+            "timeoutMs": 5000,
+            "offlineLabel": "离线预设 · 非实时 AI",
+            "fallbackCards": [
+              {
+                "question": "3、4、5 为什么是直角三角形？",
+                "answer": "因为 3²+4²=5²，满足勾股定理的逆定理。"
+              },
+              {
+                "question": "斜边一定是 5 吗？",
+                "answer": "在这个三角形里，5 最大且满足平方和关系，所以它是斜边；先确认直角更稳。"
+              },
+              {
+                "question": "钝角三角形也能用吗？",
+                "answer": "不能直接套；钝角三角形中最大边的平方大于另外两边平方和。"
+              }
+            ],
+            "go": "s6:s6-summary"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-summary"
+    },
+    {
+      "id": "s6",
+      "title": "收束",
+      "mold": "summary-star",
+      "layout": "closing",
+      "variant": {
+        "kind": "action",
+        "staticSummary": "勾股定理只适用于{1}，{2}等于斜边平方。",
+        "staticVerdict": "先认直角，再认斜边，最后写平方和。"
+      },
+      "steps": [
+        {
+          "id": "s6-summary",
+          "atoms": [
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-k",
+              "text": "勾股定理只适用于____"
+            },
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-b",
+              "text": "两条直角边的____等于斜边平方"
+            }
+          ],
+          "interaction": {
+            "type": "quiz",
+            "prompt": "填空：用两句话把这堂课收住。",
+            "blanks": [
+              {
+                "id": "summary-triangle",
+                "acceptedAnswers": [
+                  "直角三角形",
+                  "有直角的三角形",
+                  "直角三角"
+                ],
+                "feedback": "第一空：只有直角三角形才满足勾股定理。"
+              },
+              {
+                "id": "summary-squares",
+                "acceptedAnswers": [
+                  "平方和",
+                  "平方之和",
+                  "平方的和"
+                ],
+                "feedback": "第二空：两条直角边的平方和等于斜边平方。"
+              }
+            ],
+            "failHint": "回到表格里的“斜边位置”和“三边关系”两行看看。",
+            "go": "s6:s6-finale"
+          }
+        },
+        {
+          "id": "s6-finale",
+          "atoms": [
+            {
+              "type": "fx.starfield",
+              "target": "s6-starfield"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-end"
+          }
+        },
+        {
+          "id": "s6-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

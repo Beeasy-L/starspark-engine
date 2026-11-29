@@ -1,0 +1,1353 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "勾股定理 · 十八页长课",
+    "subject": "math",
+    "audience": "八年级",
+    "duration": "18 页 · 45 min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ],
+    "lesson": "long-course",
+    "pages": 18,
+    "acts": 6
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "导入",
+      "title": "一根绳子，能不能围出直角？",
+      "skin": "cinematic",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "18 页",
+          "6 段",
+          "3 个实验"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "一根绳子，十二个结，能不能围出一个直角？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "act": "导入",
+      "title": "先别急着背公式",
+      "skin": "cinematic",
+      "mold": "teach-demo",
+      "layout": "quote",
+      "variant": {
+        "heading": "先记住一句话",
+        "quote": "先别急着背 a² + b² = c²；先问：这个直角，是怎么被看见的？",
+        "author": "星火课堂",
+        "source": "勾股定理 · 长课开场",
+        "note": "这一课把定理拆成三个动作：看见、证明、使用。",
+        "caption": "问题先立住，公式才有落点。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-open"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-open"
+    },
+    {
+      "id": "s3",
+      "act": "讲解",
+      "title": "先看三个问题",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "bullets",
+      "variant": {
+        "heading": "先看三个问题",
+        "lead": "不要从公式开始；从“为什么需要这个公式”开始。",
+        "points": [
+          {
+            "title": "直角从哪里来？",
+            "body": "古埃及人把绳子打 12 个等距结，用 3-4-5 折出直角；先有操作，后有式子。"
+          },
+          {
+            "title": "为什么是平方和？",
+            "body": "不是三条边直接相加，而是三块正方形面积相等：a² + b² = c²。"
+          },
+          {
+            "title": "反过来还成立吗？",
+            "body": "若三边满足 a²+b²=c²，能否断定它是直角三角形？这是下一节课的入口。"
+          }
+        ],
+        "aside": "先建立问题，再给公式；公式才有地方落。",
+        "caption": "三个问题，对应三次“看见”。"
+      },
+      "steps": [
+        {
+          "id": "s3-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s4:s4-open"
+          }
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "act": "讲解",
+      "title": "面积重排：把 c² 露出来",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "为什么 a²+b² 一定等于 c²？",
+        "stageTitle": "把四个三角形放进同一个大正方形",
+        "lead": "大正方形的面积固定；移走四个三角形，剩下的那块就是 c²。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "duration": 6400,
+        "actors": [
+          {
+            "id": "frame",
+            "type": "path",
+            "fill": "none",
+            "stroke": "#C9943F",
+            "strokeWidth": 1.5,
+            "opacity": 0,
+            "d": "M90,60 L510,60 L510,480 L90,480 Z"
+          },
+          {
+            "id": "t1",
+            "type": "polygon",
+            "points": "90,60 270,60 90,300",
+            "fill": "#23406F",
+            "stroke": "#8FA9E8",
+            "strokeWidth": 1.35,
+            "opacity": 0
+          },
+          {
+            "id": "t2",
+            "type": "polygon",
+            "points": "270,60 510,60 510,240",
+            "fill": "#0D1A33",
+            "stroke": "#8FA9E8",
+            "strokeWidth": 1.35,
+            "opacity": 0
+          },
+          {
+            "id": "t3",
+            "type": "polygon",
+            "points": "510,240 510,480 330,480",
+            "fill": "#23406F",
+            "stroke": "#8FA9E8",
+            "strokeWidth": 1.35,
+            "opacity": 0
+          },
+          {
+            "id": "t4",
+            "type": "polygon",
+            "points": "90,300 330,480 90,480",
+            "fill": "#0D1A33",
+            "stroke": "#8FA9E8",
+            "strokeWidth": 1.35,
+            "opacity": 0
+          },
+          {
+            "id": "inner",
+            "type": "polygon",
+            "points": "270,60 510,240 330,480 90,300",
+            "fill": "rgba(242,198,109,0.075)",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2.2,
+            "opacity": 0
+          },
+          {
+            "id": "aTop",
+            "type": "text",
+            "x": 180,
+            "y": 38,
+            "text": "a",
+            "size": 19,
+            "weight": 600,
+            "fill": "#DCE3FF",
+            "opacity": 0
+          },
+          {
+            "id": "bTop",
+            "type": "text",
+            "x": 390,
+            "y": 38,
+            "text": "b",
+            "size": 19,
+            "weight": 600,
+            "fill": "#DCE3FF",
+            "opacity": 0
+          },
+          {
+            "id": "bLeft",
+            "type": "text",
+            "x": 68,
+            "y": 180,
+            "text": "b",
+            "size": 19,
+            "weight": 600,
+            "fill": "#DCE3FF",
+            "opacity": 0
+          },
+          {
+            "id": "aLeft",
+            "type": "text",
+            "x": 68,
+            "y": 390,
+            "text": "a",
+            "size": 19,
+            "weight": 600,
+            "fill": "#DCE3FF",
+            "opacity": 0
+          },
+          {
+            "id": "cLabel",
+            "type": "text",
+            "x": 404,
+            "y": 132,
+            "text": "c",
+            "size": 22,
+            "weight": 600,
+            "fill": "#F2C66D",
+            "opacity": 0
+          },
+          {
+            "id": "formulaKicker",
+            "type": "text",
+            "x": 610,
+            "y": 100,
+            "text": "面积重排",
+            "size": 13,
+            "anchor": "start",
+            "fill": "#F2C66D",
+            "letterSpacing": "0.18em",
+            "opacity": 0
+          },
+          {
+            "id": "formula1",
+            "type": "text",
+            "x": 610,
+            "y": 168,
+            "text": "S大 = (a+b)²",
+            "size": 27,
+            "anchor": "start",
+            "fill": "#E8ECFF",
+            "opacity": 0
+          },
+          {
+            "id": "formula2",
+            "type": "text",
+            "x": 610,
+            "y": 222,
+            "text": "− 4 × ½ab",
+            "size": 27,
+            "anchor": "start",
+            "fill": "#E8ECFF",
+            "opacity": 0
+          },
+          {
+            "id": "rule",
+            "type": "line",
+            "x1": 610,
+            "y1": 246,
+            "x2": 940,
+            "y2": 246,
+            "stroke": "#C9943F",
+            "strokeWidth": 1,
+            "opacity": 0
+          },
+          {
+            "id": "formula3",
+            "type": "text",
+            "x": 610,
+            "y": 285,
+            "text": "= c²",
+            "size": 27,
+            "anchor": "start",
+            "fill": "#E8ECFF",
+            "opacity": 0
+          },
+          {
+            "id": "formula4",
+            "type": "text",
+            "x": 610,
+            "y": 390,
+            "text": "a² + b² = c²",
+            "size": 36,
+            "anchor": "start",
+            "fill": "#F2C66D",
+            "weight": 600,
+            "opacity": 0
+          },
+          {
+            "id": "formula4sub",
+            "type": "text",
+            "x": 610,
+            "y": 430,
+            "text": "两条直角边的平方和，等于斜边的平方",
+            "size": 13,
+            "anchor": "start",
+            "fill": "#9FB7E8",
+            "letterSpacing": "0.02em",
+            "opacity": 0
+          },
+          {
+            "id": "cAreaLabel",
+            "type": "text",
+            "x": 300,
+            "y": 270,
+            "text": "c²",
+            "size": 25,
+            "weight": 600,
+            "fill": "#F2C66D",
+            "opacity": 0
+          }
+        ],
+        "timeline": [
+          {
+            "target": "frame",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 650,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ],
+            "prop": "opacity",
+            "at": 450,
+            "stagger": 120,
+            "dur": 520,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "t1",
+              "t2",
+              "t3",
+              "t4"
+            ],
+            "prop": "scale",
+            "at": 450,
+            "stagger": 120,
+            "dur": 520,
+            "from": 0.96,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "aTop",
+            "prop": "opacity",
+            "at": 1000,
+            "dur": 360,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "bTop",
+            "prop": "opacity",
+            "at": 1060,
+            "dur": 360,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "bLeft",
+            "prop": "opacity",
+            "at": 1120,
+            "dur": 360,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "aLeft",
+            "prop": "opacity",
+            "at": 1180,
+            "dur": 360,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "inner",
+            "prop": "opacity",
+            "at": 1420,
+            "dur": 680,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "inner",
+            "prop": "scale",
+            "at": 1420,
+            "dur": 680,
+            "from": 0.9,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "cLabel",
+            "prop": "opacity",
+            "at": 1840,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "formulaKicker",
+            "prop": "opacity",
+            "at": 2050,
+            "dur": 340,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "formula1",
+            "prop": "opacity",
+            "at": 2240,
+            "dur": 380,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "formula1",
+            "prop": "ty",
+            "at": 2240,
+            "dur": 380,
+            "from": 10,
+            "to": 0,
+            "ease": "out"
+          },
+          {
+            "target": "formula2",
+            "prop": "opacity",
+            "at": 2420,
+            "dur": 380,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "formula2",
+            "prop": "ty",
+            "at": 2420,
+            "dur": 380,
+            "from": 10,
+            "to": 0,
+            "ease": "out"
+          },
+          {
+            "target": "rule",
+            "prop": "opacity",
+            "at": 2600,
+            "dur": 360,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "rule",
+            "prop": "dash",
+            "at": 2600,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "formula3",
+            "prop": "opacity",
+            "at": 2740,
+            "dur": 380,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "formula3",
+            "prop": "ty",
+            "at": 2740,
+            "dur": 380,
+            "from": 10,
+            "to": 0,
+            "ease": "out"
+          },
+          {
+            "type": "focus",
+            "at": 3420,
+            "dur": 1800,
+            "fade": 420,
+            "dim": 0.28,
+            "targets": [
+              "inner",
+              "cAreaLabel",
+              "cLabel",
+              "formula4",
+              "formula4sub"
+            ],
+            "blur": 1.2
+          },
+          {
+            "target": "formula4",
+            "prop": "opacity",
+            "at": 3600,
+            "dur": 520,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "formula4",
+            "prop": "ty",
+            "at": 3600,
+            "dur": 520,
+            "from": 14,
+            "to": 0,
+            "ease": "out"
+          },
+          {
+            "target": "formula4sub",
+            "prop": "opacity",
+            "at": 3900,
+            "dur": 460,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "inner",
+            "prop": "scale",
+            "at": 4300,
+            "dur": 900,
+            "keyframes": [
+              {
+                "p": 0,
+                "v": 1
+              },
+              {
+                "p": 0.55,
+                "v": 1.025,
+                "ease": "out"
+              },
+              {
+                "p": 1,
+                "v": 1
+              }
+            ],
+            "ease": "inOut"
+          },
+          {
+            "target": "formula4",
+            "prop": "scale",
+            "at": 5600,
+            "dur": 760,
+            "keyframes": [
+              {
+                "p": 0,
+                "v": 1
+              },
+              {
+                "p": 0.45,
+                "v": 1.035,
+                "ease": "out"
+              },
+              {
+                "p": 1,
+                "v": 1
+              }
+            ],
+            "ease": "inOut"
+          },
+          {
+            "target": "formula4",
+            "prop": "opacity",
+            "at": 5600,
+            "dur": 760,
+            "keyframes": [
+              {
+                "p": 0,
+                "v": 1
+              },
+              {
+                "p": 0.45,
+                "v": 0.82,
+                "ease": "out"
+              },
+              {
+                "p": 1,
+                "v": 1
+              }
+            ],
+            "ease": "inOut"
+          },
+          {
+            "target": "cAreaLabel",
+            "prop": "opacity",
+            "at": 1900,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "frame",
+            "prop": "dash",
+            "at": 0,
+            "dur": 650,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          }
+        ],
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 外框",
+            "text": "先画一个边长为 a+b 的大正方形。"
+          },
+          {
+            "at": 1050,
+            "kicker": "02 · 四个三角形",
+            "text": "四角各放一个直角三角形，直角边分别是 a、b。"
+          },
+          {
+            "at": 1900,
+            "kicker": "03 · 中间的空",
+            "text": "中间空出的四边形，每一条边都是 c。"
+          },
+          {
+            "at": 2800,
+            "kicker": "04 · 面积相减",
+            "text": "大正方形面积减去四个三角形，剩下的就是 c²。"
+          },
+          {
+            "at": 3900,
+            "kicker": "05 · 结论",
+            "text": "所以 a²+b²=c²。"
+          }
+        ],
+        "caption": "面积重排不是装饰，它把“平方和”演成了一次减法。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "act": "讲解",
+      "title": "面积法，还是代数法？",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "compare",
+      "variant": {
+        "heading": "面积法，还是代数法？",
+        "lead": "两条路都能到结论，但先走哪一条，决定学生是“看见”还是“记住”。",
+        "left": {
+          "title": "面积重排",
+          "note": "看见，而不是算出"
+        },
+        "right": {
+          "title": "代数推导",
+          "note": "算给所有直角三角形看"
+        },
+        "rows": [
+          {
+            "label": "入口",
+            "left": "四个全等三角形 + 一个大正方形",
+            "right": "设 a、b、c，列面积等式"
+          },
+          {
+            "label": "关键动作",
+            "left": "移、拼、相减",
+            "right": "展开、消项、化简"
+          },
+          {
+            "label": "看到",
+            "left": "c² 正好是剩下的那块",
+            "right": "a²+b² 与 c² 恒等"
+          },
+          {
+            "label": "适合",
+            "left": "第一次理解定理",
+            "right": "复习与证明书写"
+          }
+        ],
+        "verdict": "先用面积法建立直觉，再用代数法把它写成可复制的证明。",
+        "caption": "两条路不是替代关系，是先后关系。"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-open"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-open"
+    },
+    {
+      "id": "s6",
+      "act": "讲解",
+      "title": "四条证明路径",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "grid",
+      "variant": {
+        "heading": "四条证明路径，你选哪一条？",
+        "lead": "同一个结论，可以有四种完全不同的“看见方式”。",
+        "cols": 2,
+        "activeFirst": true,
+        "detailHint": "点一张卡，查看这条证明的关键动作与易错点。",
+        "cards": [
+          {
+            "tag": "面积",
+            "title": "面积重排",
+            "body": "四个三角形拼进 (a+b)²；减掉 4×½ab，剩下 c²。",
+            "detail": "关键：大正方形边长是 a+b；四个三角形全等。易错：把中间那块当成 (a−b)²。"
+          },
+          {
+            "tag": "相似",
+            "title": "相似三角形",
+            "body": "作斜边上的高，得到两对相似三角形，对应边成比例。",
+            "detail": "关键：斜边上的高把原三角形分成两个相似三角形；用比例式消去高。"
+          },
+          {
+            "tag": "梯形",
+            "title": "总统证法",
+            "body": "用梯形面积两种算法：½(a+b)(a+b) = ab + ½c²。",
+            "detail": "关键：把两个全等直角三角形拼成梯形；两种面积算法必须算同一个图形。"
+          },
+          {
+            "tag": "拼图",
+            "title": "拼图法",
+            "body": "把两个小正方形剪开，重排成斜边正方形。",
+            "detail": "关键：剪拼前后面积不变；适合动手，但课堂讲解要配合编号。"
+          }
+        ],
+        "caption": "证明不是一条路；能换路，才算真的懂。"
+      },
+      "steps": [
+        {
+          "id": "s6-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s7:s7-open"
+          }
+        }
+      ],
+      "onEnd": "s7:s7-open"
+    },
+    {
+      "id": "s7",
+      "act": "讲解",
+      "title": "常见勾股数",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "table",
+      "variant": {
+        "heading": "常见勾股数：先认，再算",
+        "lead": "记住几组整数组，能帮你在考试里快速判断；但别把“整数”当成定理的前提。",
+        "columns": [
+          "三边 a, b, c",
+          "倍数",
+          "面积",
+          "一眼识别"
+        ],
+        "rows": [
+          [
+            "3, 4, 5",
+            "×1",
+            "6",
+            "最小整数组"
+          ],
+          [
+            "5, 12, 13",
+            "×1",
+            "30",
+            "斜边比长直角边大 1"
+          ],
+          [
+            "8, 15, 17",
+            "×1",
+            "60",
+            "斜边 17，常考"
+          ],
+          [
+            "7, 24, 25",
+            "×1",
+            "84",
+            "斜边 25，常考"
+          ]
+        ],
+        "highlightCol": 2,
+        "note": "勾股数可以整倍放大；但并非所有直角三角形三边都是整数。",
+        "caption": "先认整数组，再用平方和验算；不要只凭眼熟。"
+      },
+      "steps": [
+        {
+          "id": "s7-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s8:s8-open"
+          }
+        }
+      ],
+      "onEnd": "s8:s8-open"
+    },
+    {
+      "id": "s8",
+      "act": "例题",
+      "title": "例题一：已知两条直角边，求斜边",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "example",
+      "variant": {
+        "heading": "例题一：已知两条直角边，求斜边",
+        "prompt": "一个直角三角形的两条直角边分别是 6 和 8，斜边是多少？",
+        "given": [
+          "直角边 a = 6",
+          "直角边 b = 8",
+          "求斜边 c"
+        ],
+        "a": 6,
+        "b": 8,
+        "solutionKicker": "解法 · 先认斜边，再列等式",
+        "steps": [
+          {
+            "label": "认边",
+            "eq": "c 是斜边，6 和 8 是直角边",
+            "note": "斜边对着直角，是三条边里最长的一条。"
+          },
+          {
+            "label": "代入",
+            "eq": "6² + 8² = c²",
+            "note": "36 + 64 = 100。"
+          },
+          {
+            "label": "开方",
+            "eq": "c = √100 = 10",
+            "note": "取正数，因为长度不能为负。"
+          }
+        ],
+        "answer": "c = 10",
+        "check": "10² = 6² + 8²，100 = 36 + 64。",
+        "caption": "先认斜边，再代入；不要把斜边也平方后忘记开方。"
+      },
+      "steps": [
+        {
+          "id": "s8-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s9:s9-open"
+          }
+        }
+      ],
+      "onEnd": "s9:s9-open"
+    },
+    {
+      "id": "s9",
+      "act": "例题",
+      "title": "例题二：数字变大，方法不变",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "example",
+      "variant": {
+        "heading": "例题二：数字变大，方法不变",
+        "prompt": "直角边 9 和 12，斜边是多少？先估，再算。",
+        "given": [
+          "直角边 a = 9",
+          "直角边 b = 12",
+          "求斜边 c"
+        ],
+        "a": 9,
+        "b": 12,
+        "solutionKicker": "解法 · 先估范围，再算精确值",
+        "steps": [
+          {
+            "label": "估",
+            "eq": "c 一定大于 12，小于 9 + 12 = 21",
+            "note": "斜边最长，但小于两边之和。"
+          },
+          {
+            "label": "代入",
+            "eq": "9² + 12² = c²",
+            "note": "81 + 144 = 225。"
+          },
+          {
+            "label": "开方",
+            "eq": "c = √225 = 15",
+            "note": "15 正好落在估计范围内。"
+          }
+        ],
+        "answer": "c = 15",
+        "check": "15² = 225；9²+12² = 81+144 = 225。",
+        "caption": "3-4-5 的 3 倍，所以结果也是 5 的 3 倍；倍数关系能帮你验算。"
+      },
+      "steps": [
+        {
+          "id": "s9-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s10:s10-open"
+          }
+        }
+      ],
+      "onEnd": "s10:s10-open"
+    },
+    {
+      "id": "s10",
+      "act": "例题",
+      "title": "解题检查表",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "table",
+      "variant": {
+        "heading": "做完题，用四步检查",
+        "lead": "勾股定理的错，往往不在计算，而在“认错边”和“用错方向”。",
+        "columns": [
+          "步骤",
+          "要问自己",
+          "常见错"
+        ],
+        "rows": [
+          [
+            "1 认边",
+            "哪条边对着直角？",
+            "把直角边当成斜边"
+          ],
+          [
+            "2 代入",
+            "是加还是减？",
+            "已知斜边求直角边时写反"
+          ],
+          [
+            "3 开方",
+            "结果取正还是负？",
+            "长度取负值"
+          ],
+          [
+            "4 验算",
+            "平方和回到了 c² 吗？",
+            "只算一半就下结论"
+          ]
+        ],
+        "highlightCol": 2,
+        "note": "已知斜边求直角边时，用 c² − a²，不是 c² + a²。",
+        "caption": "四步检查，比多做十道题更有用。"
+      },
+      "steps": [
+        {
+          "id": "s10-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s11:s11-open"
+          }
+        }
+      ],
+      "onEnd": "s11:s11-open"
+    },
+    {
+      "id": "s11",
+      "act": "实验",
+      "title": "实验：拖动 a、b，三块正方形还相等吗？",
+      "skin": "lab",
+      "mold": "sim",
+      "layout": "sim",
+      "variant": {
+        "kind": "sim",
+        "kernel": "geometry.pythagoras-squares",
+        "stageTitle": "先预测，再拖动",
+        "lead": "固定一个量，只改另一个；看两块小正方形面积和是否始终等于大正方形。",
+        "params": {
+          "a": 4,
+          "b": 3
+        },
+        "caption": "拖动 a、b；面积和会实时告诉你答案。",
+        "staticNote": "static 投影固定展示三组勾股数；交互版可拖动 a、b，观察 a²+b² 与 c² 的读数始终相等。",
+        "heading": "实验：拖动 a、b，三块正方形还相等吗？"
+      },
+      "steps": [
+        {
+          "id": "s11-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s12:s12-open"
+          }
+        }
+      ],
+      "onEnd": "s12:s12-open"
+    },
+    {
+      "id": "s12",
+      "act": "实验",
+      "title": "实验记录：三组数，同一个结论",
+      "skin": "lab",
+      "mold": "teach-demo",
+      "layout": "grid",
+      "variant": {
+        "heading": "实验记录：三组数，同一个结论",
+        "lead": "不要只记“相等”；要记下每一组的具体面积。",
+        "cols": 3,
+        "activeFirst": true,
+        "detailHint": "点一组数，展开它的面积验算。",
+        "cards": [
+          {
+            "tag": "3-4-5",
+            "title": "最小组",
+            "body": "9 + 16 = 25",
+            "detail": "a=3、b=4、c=5；三块正方形面积分别是 9、16、25。"
+          },
+          {
+            "tag": "6-8-10",
+            "title": "整体放大 2 倍",
+            "body": "36 + 64 = 100",
+            "detail": "每条边乘 2，面积乘 4；平方和关系不变。"
+          },
+          {
+            "tag": "5-12-13",
+            "title": "斜边 13",
+            "body": "25 + 144 = 169",
+            "detail": "a=5、b=12、c=13；169 正好是 13²。"
+          }
+        ],
+        "caption": "实验不是看热闹；每一组都要留下可复查的数字。"
+      },
+      "steps": [
+        {
+          "id": "s12-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s13:s13-open"
+          }
+        }
+      ],
+      "onEnd": "s13:s13-open"
+    },
+    {
+      "id": "s13",
+      "act": "实验",
+      "title": "从绳子到定理",
+      "skin": "lab",
+      "mold": "teach-demo",
+      "layout": "timeline",
+      "variant": {
+        "heading": "从绳子到定理：一条很长的路",
+        "lead": "定理不是一次发明的；它是测量、证明、教学三层累积。",
+        "events": [
+          {
+            "time": "公元前 1800",
+            "title": "埃及绳结",
+            "body": "12 个等距结折出直角，先有工地经验。"
+          },
+          {
+            "time": "公元前 6 世纪",
+            "title": "毕达哥拉斯学派",
+            "body": "把特例上升为普遍命题，并给出证明传统。"
+          },
+          {
+            "time": "公元前 300 年",
+            "title": "《几何原本》",
+            "body": "命题 I.47 给出面积拼图证明。"
+          },
+          {
+            "time": "今天",
+            "title": "课堂实验",
+            "body": "拖动 a、b，让面积和当场可见。",
+            "now": true
+          }
+        ],
+        "note": "先有“能用”，再有“为什么”；今天的证明，是为了让经验变成可传递的知识。",
+        "caption": "一条定理，走了两千年才走到你的课本上。"
+      },
+      "steps": [
+        {
+          "id": "s13-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s14:s14-open"
+          }
+        }
+      ],
+      "onEnd": "s14:s14-open"
+    },
+    {
+      "id": "s14",
+      "act": "总结",
+      "title": "一张图，把今天收束",
+      "skin": "editorial",
+      "mold": "teach-demo",
+      "layout": "recap",
+      "variant": {
+        "heading": "一张图，把今天收束",
+        "formulaKicker": "今天只带走一张图",
+        "formula": "a² + b² = c²",
+        "formulaNote": "c 必须是斜边；只有直角三角形才能直接用。",
+        "points": [
+          {
+            "title": "条件",
+            "body": "先找直角，斜边是直角对面那条边。"
+          },
+          {
+            "title": "证明",
+            "body": "面积重排把三块正方形放进同一个大正方形。"
+          },
+          {
+            "title": "使用",
+            "body": "已知两边求第三边；已知斜边求直角边要相减。"
+          }
+        ],
+        "closing": "把图带走，比把公式背走更稳。",
+        "caption": "总结不是重复，是把三件事压成一张图。"
+      },
+      "steps": [
+        {
+          "id": "s14-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s15:s15-open"
+          }
+        }
+      ],
+      "onEnd": "s15:s15-open"
+    },
+    {
+      "id": "s15",
+      "act": "总结",
+      "title": "三个常见误用",
+      "skin": "editorial",
+      "mold": "teach-demo",
+      "layout": "compare",
+      "variant": {
+        "heading": "三个常见误用：看起来对，其实错",
+        "lead": "定理用错，通常不是算错，而是条件、边、方向三件事里有一件没确认。",
+        "left": {
+          "title": "看起来像",
+          "note": "表面动作"
+        },
+        "right": {
+          "title": "实际上",
+          "note": "必须先确认"
+        },
+        "rows": [
+          {
+            "label": "适用条件",
+            "left": "任意三角形都写 a²+b²=c²",
+            "right": "只有直角三角形才能直接用"
+          },
+          {
+            "label": "认边",
+            "left": "把斜边当成直角边",
+            "right": "先认直角对面的那条边"
+          },
+          {
+            "label": "运算方向",
+            "left": "已知斜边求直角边还用 c²+a²",
+            "right": "应该用 c²−a²"
+          }
+        ],
+        "verdict": "先判断条件，再决定公式方向；两步都不能省。",
+        "caption": "错误不是“不认真”，而是“没先确认”。"
+      },
+      "steps": [
+        {
+          "id": "s15-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s16:s16-open"
+          }
+        }
+      ],
+      "onEnd": "s16:s16-open"
+    },
+    {
+      "id": "s16",
+      "act": "发散",
+      "title": "反过来，还成立吗？",
+      "skin": "poster",
+      "mold": "quiz-checkpoint",
+      "layout": "challenge",
+      "variant": {
+        "heading": "反过来，还成立吗？",
+        "question": "如果三边满足 a²+b²=c²，它一定是直角三角形吗？",
+        "prompts": [
+          {
+            "tag": "先试",
+            "title": "画一个 5-12-13",
+            "body": "量一量最大的角，看看是不是 90°。"
+          },
+          {
+            "tag": "再想",
+            "title": "把定理反过来",
+            "body": "原命题成立，逆命题是否也成立？需要什么条件？"
+          },
+          {
+            "tag": "最后",
+            "title": "找一个反例",
+            "body": "如果三边不满足平方和，能不能仍然是直角三角形？"
+          }
+        ],
+        "task": "下课前，用一句话说清“定理”和“逆定理”的区别。",
+        "stamp": "逆定理 · 下一站",
+        "caption": "会正着用，也要会反着问。"
+      },
+      "steps": [
+        {
+          "id": "s16-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s17:s17-open"
+          }
+        }
+      ],
+      "onEnd": "s17:s17-open"
+    },
+    {
+      "id": "s17",
+      "act": "发散",
+      "title": "定理的价值",
+      "skin": "poster",
+      "mold": "teach-demo",
+      "layout": "quote",
+      "variant": {
+        "heading": "定理的价值",
+        "quote": "定理的价值，不在背下来，而在你遇到新图形时，知道该先找什么。",
+        "author": "星火课堂",
+        "source": "勾股定理 · 第 17 页",
+        "note": "从一根绳子开始，到能判断一个三角形，这才是“学会”。",
+        "caption": "把方法带走，把题目留下。"
+      },
+      "steps": [
+        {
+          "id": "s17-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s18:s18-open"
+          }
+        }
+      ],
+      "onEnd": "s18:s18-open"
+    },
+    {
+      "id": "s18",
+      "act": "发散",
+      "title": "课后三件事",
+      "skin": "poster",
+      "mold": "teach-demo",
+      "layout": "bullets",
+      "variant": {
+        "heading": "课后三件事",
+        "lead": "不用刷十道题；把三件事各做一次。",
+        "points": [
+          {
+            "title": "量一次",
+            "body": "在教室里找一块矩形，量长、宽、对角线，验算平方和。"
+          },
+          {
+            "title": "证一次",
+            "body": "不看讲义，用面积重排把 a²+b²=c² 讲给同学听。"
+          },
+          {
+            "title": "找一次",
+            "body": "找一个“看起来像直角三角形、其实不是”的反例。"
+          }
+        ],
+        "aside": "下一课：逆定理与距离公式。",
+        "caption": "长课结束，问题继续。"
+      },
+      "steps": [
+        {
+          "id": "s18-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "done"
+          }
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>典型案例 · 星火次世代交互课件</title>
+<style>
+:root{
+  --bg:#070A16;--bg2:#0A0E20;--panel:rgba(255,255,255,.065);--line:rgba(255,255,255,.13);
+  --line2:rgba(255,255,255,.09);--ink:#F1EEE4;--ink2:#B7BDDA;--ink3:#7E86A6;
+  --gold:#F2C66D;--gold-hi:#FFD98A;--gold-deep:#C9943F;--blue:#82A6FF;--green:#5CD68A;
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --sans:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  color:var(--ink);font-family:var(--sans);line-height:1.65;
+  background:
+    radial-gradient(1200px 700px at 88% -8%,rgba(130,166,255,.12),transparent 60%),
+    radial-gradient(900px 700px at 0 8%,rgba(242,198,109,.07),transparent 55%),
+    linear-gradient(180deg,#0D1226 0%,#0A0E20 48%,#0B1024 100%);
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.6) 0 1px,transparent 1px),
+    radial-gradient(1px 1px at 74% 12%,rgba(255,217,138,.55) 0 1px,transparent 1px),
+    radial-gradient(1.5px 1.5px at 38% 72%,rgba(130,166,255,.45) 0 1px,transparent 1px),
+    radial-gradient(1px 1px at 90% 64%,rgba(255,255,255,.35) 0 1px,transparent 1px);
+}
+.wrap{position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:0 22px 46px}
+a{color:var(--blue);text-decoration:none}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:26px 0 18px;border-bottom:1px solid var(--line2)}
+.brand .kicker{font-size:11px;letter-spacing:4px;color:var(--ink3);text-transform:uppercase}
+.brand h1{font-family:var(--serif);font-size:32px;margin:6px 0 2px;letter-spacing:1px;
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold-deep));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.brand p{margin:0;font-size:12px;letter-spacing:2px;color:var(--ink3);text-transform:uppercase}
+.top-right{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-bottom:3px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:11.5px;color:var(--ink2);background:rgba(255,255,255,.055);white-space:nowrap}
+.pill.gold{color:var(--gold-hi);border-color:rgba(242,198,109,.35);background:rgba(242,198,109,.07)}
+.pill.back{color:var(--gold-hi);border-color:rgba(242,198,109,.35);background:rgba(242,198,109,.07)}
+.pill.back:hover{background:rgba(242,198,109,.14);border-color:rgba(242,198,109,.6)}
+.hero{display:grid;grid-template-columns:1fr 330px;gap:26px;align-items:end;padding:44px 0 28px}
+.hero .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin:0 0 10px}
+.hero h2{font-family:var(--serif);font-size:44px;line-height:1.22;margin:0 0 14px;letter-spacing:.5px}
+.hero h2 em{font-style:normal;color:var(--gold-hi);border-bottom:2px solid rgba(201,148,63,.65);padding:0 .08em}
+.hero .lead{max-width:780px;margin:0;color:var(--ink2);font-size:14.5px;line-height:1.85}
+.hero-note{border-left:2px solid var(--gold-deep);padding:8px 0 8px 16px;color:var(--ink3);font-size:12px;line-height:1.8}
+.hero-note b{display:block;font-family:var(--serif);font-size:18px;color:var(--gold-hi);margin-bottom:5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 26px}
+.stat{border:1px solid var(--line2);border-radius:12px;background:rgba(255,255,255,.04);padding:12px 14px}
+.stat b{display:block;font-family:var(--mono);font-size:19px;color:var(--gold-hi);letter-spacing:.02em}
+.stat span{font-size:10.5px;color:var(--ink3);letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.case{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.068),rgba(255,255,255,.035));box-shadow:0 18px 50px rgba(0,0,0,.26);transition:.2s}
+.case:hover{transform:translateY(-3px);border-color:rgba(242,198,109,.38);box-shadow:0 24px 65px rgba(0,0,0,.34)}
+.case.feature{grid-column:1/-1;display:grid;grid-template-columns:1.32fr 1fr;align-items:stretch}
+.case.long.feature{grid-template-columns:1.45fr 1fr;border-color:rgba(242,198,109,.28)}
+.case.long .thumb img{aspect-ratio:2.15/1}
+.section-head{padding:8px 0 14px;margin-top:6px;border-top:1px solid var(--line2)}
+.section-head .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--gold);margin:0 0 6px;text-transform:uppercase}
+.section-head h3{font-family:var(--serif);font-size:26px;line-height:1.35;margin:0 0 6px}
+.section-head h3 em{font-style:normal;color:var(--gold-hi)}
+.section-head p{margin:0;color:var(--ink3);font-size:12px;line-height:1.75;max-width:820px}
+.long-grid{margin-bottom:10px}
+.thumb{position:relative;display:block;background:#0A0E20;overflow:hidden}
+.thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;filter:saturate(1.02) contrast(1.02);transition:.3s}
+.case:hover .thumb img{transform:scale(1.015)}
+.thumb .tag{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#3A2A0E;background:linear-gradient(180deg,var(--gold-hi),var(--gold));border-radius:999px;padding:4px 9px;box-shadow:0 5px 18px rgba(0,0,0,.25);white-space:nowrap}
+.thumb .size{position:absolute;right:12px;top:12px;font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink2);background:rgba(7,10,22,.78);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 8px;backdrop-filter:blur(8px)}
+.case .body{padding:17px 18px 16px;display:flex;flex-direction:column;min-width:0}
+.case.feature .body{padding:26px 28px 24px;justify-content:center}
+.meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:7px}
+.meta span{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--ink3);border:1px solid var(--line2);border-radius:999px;padding:2px 7px}
+.meta .hot{color:var(--gold);border-color:rgba(242,198,109,.3)}
+.outline{display:flex;flex-wrap:wrap;gap:4px 10px;margin:9px 0 11px;color:var(--ink3);font-family:var(--mono);font-size:9px;letter-spacing:.03em}
+.outline span{border-left:2px solid rgba(242,198,109,.32);padding:2px 0 2px 7px;white-space:nowrap}
+.outline b{color:var(--gold);font-weight:400}
+.case h3{font-family:var(--serif);font-size:19px;line-height:1.45;margin:0 0 8px;color:var(--ink)}
+.case.feature h3{font-size:27px;line-height:1.35;margin-bottom:10px}
+.case p{margin:0;color:var(--ink3);font-size:12.5px;line-height:1.75}
+.case.feature p{font-size:13.5px;line-height:1.85;max-width:520px}
+.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1.5px solid var(--line);border-radius:10px;padding:8px 13px;font-size:12px;color:var(--ink2);background:rgba(255,255,255,.045);transition:.16s;cursor:pointer}
+.btn:hover{color:var(--gold-hi);border-color:rgba(242,198,109,.5);background:rgba(242,198,109,.075)}
+.btn.primary{color:#3A2A0E;background:linear-gradient(180deg,var(--gold-hi),var(--gold));border-color:var(--gold-deep);font-weight:700}
+.btn.primary:hover{filter:brightness(1.04);color:#3A2A0E}
+.download{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--ink3);border-bottom:1px dashed rgba(255,255,255,.2);padding-bottom:1px}
+.download:hover{color:var(--gold)}
+.case-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-family:var(--mono);font-size:9.5px;color:var(--ink3);border-top:1px solid var(--line2);padding-top:9px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:30px;padding:16px 2px 0;border-top:1px solid var(--line2);color:var(--ink3);font-size:10.5px}
+.foot code{font-family:var(--mono);color:var(--ink3)}
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr}
+  .hero-note{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:820px){
+  .wrap{padding:0 14px 34px}
+  .top{align-items:flex-start;flex-direction:column;gap:10px}
+  .hero{padding:30px 0 22px}
+  .hero h2{font-size:30px}
+  .grid{grid-template-columns:1fr}
+  .case.feature{grid-template-columns:1fr}
+  .case.long.feature{grid-template-columns:1fr}
+  .case.feature .body{padding:17px 18px 16px}
+  .case.feature h3{font-size:19px}
+  .case.feature p{font-size:12.5px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="kicker">星火三部曲 · 第三部 · 进化</div>
+      <h1>典型案例 · 交互课件</h1>
+      <p>CASE GALLERY · 10 个可上课的课件切片 · 3 门长课标杆</p>
+    </div>
+    <div class="top-right">
+      <span class="pill gold">M12.0 · 长课标杆与章节叙事</span>
+      <span class="pill">单文件 HTML</span>
+      <a class="pill back" href="library.html">课件库 →</a>
+      <a class="pill back" href="index.html">← 返回生成器</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">SPARK COURSEWARE / M12.0 LONGFORM SHOWCASE</p>
+      <h2>十个案例，<em>十种上课方式</em></h2>
+      <p class="lead">七个单点案例，加上三门 16–18 页长课标杆。短案例用来验证单个机制：AI 生成、几何实验、代数实验、静态推导、双力动画、面积重排、课堂六段；长课用来验证“一门课”的节奏：导入、讲解、例题、实验、总结、发散各自展开，章节导航可跳段，页数落在 15–20 页。全部锁定 1280×720 标准 PPT 画布，并可在编辑器里逐字段修改、回滚版本，再导出为单文件 HTML、PDF 讲义、PPTX 静态放映版或 .xhlesson 归档。</p>
+    </div>
+    <aside class="hero-note">
+      <b>长课不是把六页拉长</b>
+      每一门长课都有章节导航、页内换气与至少一个可操作实验；不是截图，是能逐页上课的真实课件。
+    </aside>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><b>10</b><span>案例总数 / 7 短 + 3 长</span></div>
+    <div class="stat"><b>16–18 页</b><span>长课标杆页数</span></div>
+    <div class="stat"><b>6 段</b><span>导入 / 讲解 / 例题 / 实验 / 总结 / 发散</span></div>
+    <div class="stat"><b>1 file</b><span>HTML 单文件，可离线打开</span></div>
+  </section>
+
+  <section class="section-head">
+    <p class="eyebrow">LONG COURSE / 15–20 PAGES</p>
+    <h3>三门长课，<em>三种节奏</em></h3>
+    <p>不是把六页拉成十八页，而是让每一段都长出“讲解—例题—实验—收束”的完整呼吸。每门课都带六段章节导航，可从任意一段跳入；页数 16–18，正好落在 15–20 页的标杆区间。</p>
+  </section>
+
+  <section class="grid long-grid">
+    <article class="case feature long">
+      <a class="thumb" href="case-exports/pythagoras-long.html" target="_blank" rel="noopener">
+        <img src="../../04_验收与证据/studio截图/m12_pythagoras_contact.png" alt="勾股定理十八页长课六页拼图">
+        <span class="tag">M12 · 长课标杆 · 18 页</span>
+        <span class="size">单文件 · 1280×720</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="hot">八年级数学</span><span>18 页</span><span>6 段</span><span>3 个实验</span></div>
+        <h3>勾股定理 · 十八页：从绳结、面积重排，到逆定理</h3>
+        <p>先用 12 个绳结折出直角，再用面积重排把 c² 露出来；中间插入四条证明路径、两组例题、一张常见勾股数表；实验页拖动 a、b，看三块正方形面积实时相加；最后用“三个误用”和“逆定理”把问题抛出课堂。18 页里有三次换气，不是一路讲到底。</p>
+        <div class="outline"><span><b>01–02</b> 导入</span><span><b>03–07</b> 讲解</span><span><b>08–10</b> 例题</span><span><b>11–13</b> 实验</span><span><b>14–15</b> 总结</span><span><b>16–18</b> 发散</span></div>
+        <div class="actions">
+          <a class="btn primary" href="case-exports/pythagoras-long.html" target="_blank" rel="noopener">打开长课 →</a>
+          <a class="btn" href="../m2_engine.html?ir=samples/m12/m12_pythagoras_long.ir.json&amp;at=s1&amp;ppt=0" target="_blank" rel="noopener">运行版</a>
+          <a class="download" href="../../04_验收与证据/studio截图/m12_pythagoras_pages.png" target="_blank" rel="noopener">18 页全览</a>
+          <a class="download" href="case-exports/pythagoras-long.html" download>下载 .html</a>
+        </div>
+        <div class="case-foot"><span>M12 · 18 PAGES / 6 ACTS / 3 LABS</span><span>flow 5/5 · static 18/18</span></div>
+      </div>
+    </article>
+
+    <article class="case feature long">
+      <a class="thumb" href="case-exports/quadratic-long.html" target="_blank" rel="noopener">
+        <img src="../../04_验收与证据/studio截图/m12_quadratic_contact.png" alt="二次函数十七页长课六页拼图">
+        <span class="tag">M12 · 长课标杆 · 17 页</span>
+        <span class="size">单文件 · 1280×720</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="hot">九年级数学</span><span>17 页</span><span>6 段</span><span>3 个实验</span></div>
+        <h3>二次函数 · 十七页：参数、配方、交点与真实世界</h3>
+        <p>从“开口、顶点、交点”三条主线出发，先用参数动画看 a、b、c 各改哪一件事；再把一般式、顶点式、交点式摆成一张表；两组例题分别练配方与交点；实验页只改一个参数，记录图像怎么动；最后用判别式、常见错误和“三点定抛物线”收束。</p>
+        <div class="outline"><span><b>01–02</b> 导入</span><span><b>03–07</b> 讲解</span><span><b>08–10</b> 例题</span><span><b>11–13</b> 实验</span><span><b>14–15</b> 总结</span><span><b>16–17</b> 发散</span></div>
+        <div class="actions">
+          <a class="btn primary" href="case-exports/quadratic-long.html" target="_blank" rel="noopener">打开长课 →</a>
+          <a class="btn" href="../m2_engine.html?ir=samples/m12/m12_quadratic_long.ir.json&amp;at=s1&amp;ppt=0" target="_blank" rel="noopener">运行版</a>
+          <a class="download" href="../../04_验收与证据/studio截图/m12_quadratic_pages.png" target="_blank" rel="noopener">17 页全览</a>
+          <a class="download" href="case-exports/quadratic-long.html" download>下载 .html</a>
+        </div>
+        <div class="case-foot"><span>M12 · 17 PAGES / 6 ACTS / 3 LABS</span><span>flow 5/5 · static 17/17</span></div>
+      </div>
+    </article>
+
+    <article class="case feature long">
+      <a class="thumb" href="case-exports/newton-long.html" target="_blank" rel="noopener">
+        <img src="../../04_验收与证据/studio截图/m12_newton_contact.png" alt="牛顿第三定律十六页长课六页拼图">
+        <span class="tag">M12 · 长课标杆 · 16 页</span>
+        <span class="size">单文件 · 1280×720</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="hot">八年级物理</span><span>16 页</span><span>6 段</span><span>1 个实验</span></div>
+        <h3>牛顿第三定律 · 十六页：从“谁推谁”到火箭真空飞行</h3>
+        <p>先拆三个误解：等大不等于效果相同，同时不等于先后，反向不等于抵消；再用双力动画、受力分析表和苹果例题，把“谁对谁”练成固定句式；碰撞时间轴、生活反作用力与火箭真空飞行，让学生把一句话带出课堂。</p>
+        <div class="outline"><span><b>01–02</b> 导入</span><span><b>03–07</b> 讲解</span><span><b>08–09</b> 例题</span><span><b>10–12</b> 实验</span><span><b>13–14</b> 总结</span><span><b>15–16</b> 发散</span></div>
+        <div class="actions">
+          <a class="btn primary" href="case-exports/newton-long.html" target="_blank" rel="noopener">打开长课 →</a>
+          <a class="btn" href="../m2_engine.html?ir=samples/m12/m12_newton_long.ir.json&amp;at=s1&amp;ppt=0" target="_blank" rel="noopener">运行版</a>
+          <a class="download" href="../../04_验收与证据/studio截图/m12_newton_pages.png" target="_blank" rel="noopener">16 页全览</a>
+          <a class="download" href="case-exports/newton-long.html" download>下载 .html</a>
+        </div>
+        <div class="case-foot"><span>M12 · 16 PAGES / 6 ACTS / 1 LAB</span><span>flow 5/5 · static 16/16</span></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section-head">
+    <p class="eyebrow">SINGLE MECHANISM / 7 CASES</p>
+    <h3>七个短案例，<em>七个单点机制</em></h3>
+    <p>每个短案例只回答一个问题：AI 能不能写课、切线怎么判定、斜率怎么动、面积怎么重排、六幕怎么换肤。它们负责把单个机制跑通，长课负责把机制组织成一门课。</p>
+  </section>
+
+  <main class="grid">
+    <article class="case feature">
+      <a class="thumb" href="case-exports/quadratic-ai.html" target="_blank" rel="noopener">
+        <img src="../../04_验收与证据/studio截图/m9_quadratic_s2_1440.png" alt="二次函数课件 S2 实验截图">
+        <span class="tag">AI 生成 · 推荐</span>
+        <span class="size">单文件 · 1280×720</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="hot">九年级</span><span>12 min</span><span>quadratic-grapher</span><span>AI + 本地契约</span></div>
+        <h3>二次函数 y=ax²+bx+c：a、b、c 怎么改变抛物线</h3>
+        <p>AI 只写六幕教学文案，场景结构、模具、S2 参数仍由本地契约锁定。拖动 a / b / c，观察开口、对称轴、顶点与截距；最后用一句话收束。</p>
+        <div class="actions">
+          <a class="btn primary" href="case-exports/quadratic-ai.html" target="_blank" rel="noopener">打开课件 →</a>
+          <a class="btn" href="../m2_engine.html?ir=studio/lessons/quadratic-demo/lesson.ir.json&amp;at=s2&amp;ppt=1" target="_blank" rel="noopener">运行版</a>
+          <a class="download" href="case-exports/quadratic-ai.html" download>下载 .html</a>
+        </div>
+        <div class="case-foot"><span>REV 7 · AI-PROXY · M9.1</span><span>14/14 · 质量门通过</span></div>
+      </div>
+    </article>
+
+    <article class="case">
+      <a class="thumb" href="case-exports/tangent.html" target="_blank" rel="noopener">
+        <img src="../../04_验收与证据/m5截图/tangent_s2.png" alt="圆的切线判定 S2 实验截图">
+        <span class="tag">几何实验</span>
+        <span class="size">单文件 · 1280×720</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span>九年级</span><span>geometry.tangent</span><span>d / r</span></div>
+        <h3>圆的切线判定：一条直线什么时候相切</h3>
+        <p>拖动 d 与 r，先预测再验证相离、相切、相交；S5 追问“为什么 d=r 只交于一点”。</p>
+        <div class="actions">
+          <a class="btn primary" href="case-exports/tangent.html" target="_blank" rel="noopener">打开课件 →</a>
+          <a class="btn" href="../m2_engine.html?ir=studio/lessons/tangent-demo/lesson.ir.json&amp;at=s2&amp;ppt=1" target="_blank" rel="noopener">运行版</a>
+          <a class="download" href="case-exports/tangent.html" download>下载 .html</a>
+        </div>
+        <div class="case-foot"><span>REV 9 · SIM</span><span>flow 10/10</span></div>
+      </div>
+    </article>
+
+    <article class="case">
+      <a class="thumb" href="case-exports/function.html" target="_blank" rel="noopener">
+        <img src="../../04_验收与证据/studio截图/function_s2_desktop_1440.png" alt="一次函数 S2 实验截图">
+        <span class="tag">代数实验</span>
+        <span class="size">单文件 · 1280×720</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span>八年级</span><span>function-grapher</span><span>a / b</span></div>
+        <h3>一次函数 y=ax+b：a 与 b 怎么改变图像</h3>
+        <p>只改一个参数：a 控制倾斜与方向，b 控制与 y 轴的交点。用对照实验代替口头解释。</p>
+        <div class="actions">
+          <a class="btn primary" href="case-exports/function.html" target="_blank" rel="noopener">打开课件 →</a>
+          <a class="btn" href="../m2_engine.html?ir=studio/lessons/function-demo/lesson.ir.json&amp;at=s2&amp;ppt=1" target="_blank" rel="noopener">运行版</a>
+          <a class="download" href="case-exports/function.html" download>下载 .html</a>
+        </div>
+        <div class="case-foot"><span>REV 2 · SIM</span><span>flow 9/9</span></div>
+      </div>
+    </article>
+
+    <article class="case">
+      <a class="thumb" href="case-exports/pythagoras.html" target="_blank" rel="noopener">
+        <img src="../../04_验收与证据/math截图/S2_勾股定理.png" alt="勾股定理 S2 截图">
+        <span class="tag">静态推导</span>
+        <span class="size">单文件 · 1280×720</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span>八年级</span><span>M4 样张</span><span>a² + b² = c²</span></div>
+        <h3>勾股定理：直角三角形的三边关系</h3>
+        <p>从方格面积到代数表达式，S4 用 3×4 对照表把“面积和”落到可检查的数字上。</p>
+        <div class="actions">
+          <a class="btn primary" href="case-exports/pythagoras.html" target="_blank" rel="noopener">打开课件 →</a>
+          <a class="btn" href="../m2_engine.html?ir=samples/math/m4_math_pythagoras.ir.json&amp;at=s2&amp;ppt=1" target="_blank" rel="noopener">运行版</a>
+          <a class="download" href="case-exports/pythagoras.html" download>下载 .html</a>
+        </div>
+        <div class="case-foot"><span>M4 · STATIC</span><span>3×4 对照</span></div>
+      </div>
+    </article>
+
+    <article class="case">
+      <a class="thumb" href="case-exports/newton.html" target="_blank" rel="noopener">
+        <img src="../../04_验收与证据/m5截图/newton_s2.png" alt="牛顿第三定律 S2 动画截图">
+        <span class="tag">教学动画</span>
+        <span class="size">单文件 · 1280×720</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span>八年级物理</span><span>anim.teach</span><span>motion</span></div>
+        <h3>牛顿第三定律：作用力与反作用力</h3>
+        <p>双力矢量同时出现、同时消失；用时间线讲清“同时、反向、同性质”，而不是只背一句话。</p>
+        <div class="actions">
+          <a class="btn primary" href="case-exports/newton.html" target="_blank" rel="noopener">打开课件 →</a>
+          <a class="btn" href="../m2_engine.html?ir=samples/m5/m5_newton_motion.ir.json&amp;at=s2&amp;ppt=1" target="_blank" rel="noopener">运行版</a>
+          <a class="download" href="case-exports/newton.html" download>下载 .html</a>
+        </div>
+        <div class="case-foot"><span>M5 · MOTION</span><span>双力时间线</span></div>
+      </div>
+    </article>
+
+    <article class="case feature">
+      <a class="thumb" href="case-exports/pythagoras-motion.html" target="_blank" rel="noopener">
+        <img src="../../04_验收与证据/studio截图/m10_pythagoras_s2.png" alt="勾股定理面积重排 S2 教学动画截图">
+        <span class="tag">M10 · 新动效 · 面积重排</span>
+        <span class="size">单文件 · 1280×720</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="hot">八年级数学</span><span>anim.teach</span><span>keyframes / stagger / focus</span></div>
+        <h3>勾股定理：把四个三角形，移进同一个大正方形</h3>
+        <p>外框先描边，四个三角形用 stagger 依次落位；面积相减时 focus 把非目标压暗、虚化，只留下中间的 c²；最后用 keyframes 脉冲把 a²+b²=c² 推到结论。动画不是装饰，是把“面积重排”这一步演给学生看。</p>
+        <div class="actions">
+          <a class="btn primary" href="case-exports/pythagoras-motion.html" target="_blank" rel="noopener">打开课件 →</a>
+          <a class="btn" href="../m2_engine.html?ir=samples/m5/m5_pythagoras_motion.ir.json&amp;at=s2&amp;ppt=1" target="_blank" rel="noopener">运行版</a>
+          <a class="download" href="case-exports/pythagoras-motion.html" download>下载 .html</a>
+        </div>
+        <div class="case-foot"><span>M10 · MOTION SYNTAX</span><span>19 actors / 28 timeline · selftest 11/11</span></div>
+      </div>
+    </article>
+
+    <article class="case feature">
+      <a class="thumb" href="case-exports/pythagoras-lesson.html" target="_blank" rel="noopener">
+        <img src="../../04_验收与证据/studio截图/m11_lesson_contact.png" alt="勾股定理六段课堂六幕视觉拼图">
+        <span class="tag">M11 · 课堂六段 · 六套皮肤</span>
+        <span class="size">单文件 · 1280×720</span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="hot">八年级数学</span><span>45 min</span><span>6 scenes · 6 skins</span></div>
+        <h3>勾股定理 · 六段课堂：从一根绳子，到一次真正的发散</h3>
+        <p>导入用“十二个结能不能围出直角”开场；讲解沿用面积重排动画；例题用讲义纸版式拆成四步；实验让学生拖动 a、b，看三块正方形的面积实时相加；总结只带走一张图；最后把问题抛出课堂。六幕不是同一套深色模板，而是六种上课气质：夜航、蓝图、讲义纸、实验台、编辑台、海报。</p>
+        <div class="actions">
+          <a class="btn primary" href="case-exports/pythagoras-lesson.html" target="_blank" rel="noopener">打开课件 →</a>
+          <a class="btn" href="../m2_engine.html?ir=samples/m5/m5_pythagoras_lesson.ir.json&amp;at=s1&amp;ppt=1" target="_blank" rel="noopener">运行版</a>
+          <a class="download" href="case-exports/pythagoras-lesson.html" download>下载 .html</a>
+        </div>
+        <div class="case-foot"><span>M11 · SIX-ACT LESSON</span><span>6 skins / 6 scenes · static 6/6 · 0 exceptions</span></div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <span>案例来自真实课件包与 M4 / M5 / M10 / M11 / M12 样张；单文件由 <code>studio/export_cases.py</code> 生成，内嵌 CSS、引擎与 IR，不依赖服务器。</span>
+    <a href="index.html">回到生成器 →</a>
+  </footer>
+</div>
+</body>
+</html>
+
+

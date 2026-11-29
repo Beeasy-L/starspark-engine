@@ -1,0 +1,122 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "一次函数斜率：M0 最小原型",
+    "subject": "math",
+    "audience": "八年级",
+    "duration": "3min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": ["interactive", "static"]
+  },
+  "deps": {
+    "katex": false,
+    "three": false,
+    "chart": "builtin"
+  },
+  "vars": {
+    "k": 1
+  },
+  "scenes": [
+    {
+      "id": "slope-lab",
+      "layout": "two_col",
+      "variant": {
+        "ratio": "1:1",
+        "rule": "hairline"
+      },
+      "steps": [
+        {
+          "id": "experiment",
+          "next": "check",
+          "atoms": [
+            {
+              "type": "shape.draw",
+              "target": "axis",
+              "anim": "stroke"
+            },
+            {
+              "type": "chart.plot",
+              "target": "line",
+              "fn": "y = k*x",
+              "vars": ["k"],
+              "anim": "grow"
+            }
+          ],
+          "interaction": {
+            "type": "param",
+            "controls": [
+              {
+                "id": "slider-k",
+                "bind": "k",
+                "min": -5,
+                "max": 5,
+                "step": 0.1
+              }
+            ],
+            "anchors": [-1, 0, 1],
+            "staticValues": [-2, 0, 1, 3],
+            "hint": "拖动 k，观察直线方向与陡缓"
+          }
+        },
+        {
+          "id": "check",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "question",
+              "text": "k 越大，直线越——？"
+            }
+          ],
+          "interaction": {
+            "type": "choice",
+            "prompt": "k 越大，直线越——？",
+            "options": [
+              {
+                "text": "陡",
+                "go": "correct"
+              },
+              {
+                "text": "平",
+                "go": "retry"
+              }
+            ]
+          }
+        },
+        {
+          "id": "retry",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "retry-note",
+              "text": "回到刚才的实验，你的 k 还是刚才的值，再试试"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "experiment"
+          }
+        },
+        {
+          "id": "correct",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "feedback",
+              "text": "对，k 的绝对值越大，直线越陡。"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "end"
+          }
+        },
+        {
+          "id": "end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

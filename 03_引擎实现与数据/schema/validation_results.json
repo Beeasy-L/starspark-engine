@@ -1,0 +1,55 @@
+[
+  {
+    "sample": "slope_s1_s3.ir.json",
+    "expected": "PASS",
+    "actual": "FAIL",
+    "errors": [
+      "deps 声明不符合 M1 无 KaTeX/3D 基线"
+    ]
+  },
+  {
+    "sample": "01_missing_meta_title",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "缺少 meta.title",
+      "deps 声明不符合 M1 无 KaTeX/3D 基线"
+    ]
+  },
+  {
+    "sample": "02_scenes_wrong_type",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "deps 声明不符合 M1 无 KaTeX/3D 基线",
+      "scenes 必须为非空数组"
+    ]
+  },
+  {
+    "sample": "03_unregistered_atom",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "deps 声明不符合 M1 无 KaTeX/3D 基线",
+      "s1:s1-question: 未注册原子 invented.animation"
+    ]
+  },
+  {
+    "sample": "04_undeclared_variable",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "deps 声明不符合 M1 无 KaTeX/3D 基线",
+      "s2:s2-experiment: 引用未声明变量 undeclared"
+    ]
+  },
+  {
+    "sample": "05_dead_branch",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "deps 声明不符合 M1 无 KaTeX/3D 基线",
+      "分支/场景跳转无法解析：s3:not-found"
+    ]
+  }
+]

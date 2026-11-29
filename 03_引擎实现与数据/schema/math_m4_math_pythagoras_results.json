@@ -1,0 +1,14 @@
+{
+  "source": "mock-fixture",
+  "fixture": "m4_math_pythagoras.json",
+  "topic": "勾股定理",
+  "subject": "math",
+  "audience": "八年级",
+  "duration": "12min",
+  "brief": "m4_math_pythagoras.json",
+  "deck": "m4_math_pythagoras.ir.json",
+  "variant": "concept",
+  "brief_errors": [],
+  "deck_errors": [],
+  "result": "PASS"
+}

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0",
+  "lessonId": "sim-params-demo",
+  "title": "参数测试：r=5，d=2",
+  "subject": "math",
+  "grade": "高一",
+  "durationMin": 10,
+  "objectives": [
+    "验证模型卡参数注入"
+  ],
+  "irFile": "lesson.ir.json",
+  "reportFile": "report.json",
+  "designProfile": "starfire-marker-course",
+  "models": [
+    "geometry.tangent"
+  ],
+  "modelParams": {
+    "r": 5.0,
+    "d": 2.0
+  },
+  "runtime": {
+    "engine": "03_引擎实现与数据/m2_engine.html",
+    "mold": "sim",
+    "kernel": "geometry.tangent"
+  },
+  "sources": [],
+  "version": "1.0",
+  "createdAt": "2026-11-28T15:45:46+08:00",
+  "updatedAt": "2026-11-28T21:24:45+08:00",
+  "revision": 1,
+  "parentRevision": null,
+  "scenes": [
+    {
+      "id": "s1",
+      "role": "opening",
+      "title": "开场：直线经过圆上一点，一定是切线吗？",
+      "mold": "title-hero",
+      "interactions": []
+    },
+    {
+      "id": "s2",
+      "role": "concept",
+      "title": "实验：拖动 d，观察交点数量",
+      "mold": "sim",
+      "interactions": [
+        "geometry.tangent"
+      ]
+    },
+    {
+      "id": "s3",
+      "role": "judge",
+      "title": "判断：哪些情况是切线？",
+      "mold": "bullets",
+      "interactions": []
+    },
+    {
+      "id": "s4",
+      "role": "data",
+      "title": "对照：d、r 与交点数量",
+      "mold": "table",
+      "interactions": []
+    },
+    {
+      "id": "s5",
+      "role": "tutor",
+      "title": "答疑：为什么 d=r 只交于一点？",
+      "mold": "chat",
+      "interactions": []
+    },
+    {
+      "id": "s6",
+      "role": "closure",
+      "title": "收束：用自己的话解释相切",
+      "mold": "bullets",
+      "interactions": []
+    }
+  ],
+  "status": "review",
+  "tags": [
+    "0.9",
+    "compiler",
+    "geometry",
+    "sim"
+  ],
+  "exports": {
+    "pdf": {
+      "file": "teaching.pdf",
+      "bytes": 1100747,
+      "sha256": "715a8d71f4ac08b476b8b71683f9b0a2676bf14f50a8580ca87bc150884ea91f",
+      "pages": 6,
+      "at": "2026-11-28T21:19:46+08:00"
+    },
+    "pptx": {
+      "file": "slides.pptx",
+      "bytes": 1578004,
+      "sha256": "5e7060962e663bf291a85f144ad9572feb5c3286631d9660c6c515e4737498b6",
+      "slides": 6,
+      "mode": "static-screening",
+      "at": "2026-11-28T21:19:48+08:00"
+    },
+    "xhlesson": {
+      "file": "sim-params-demo.xhlesson",
+      "bytes": 4378999,
+      "sha256": "199becefaf0aec3364b1e1e157c33183a717167516d9610f93016820c6b23f20",
+      "at": "2026-11-28T21:41:38+08:00"
+    }
+  },
+  "quality": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 1
+  },
+  "exportFile": "export.html",
+  "export": {
+    "file": "export.html",
+    "bytes": 209508,
+    "sha256": "cf5877b8b52edf7355f80169ae3204d8a017a2986b7e3087a3c156539ffd64df",
+    "canvas": "1280x720",
+    "singleFile": true,
+    "embeddedIR": true,
+    "createdAt": "2026-11-28T21:23:49+08:00"
+  },
+  "studioVersion": "0.9",
+  "generatedWith": "v0.2 / compiler"
+}

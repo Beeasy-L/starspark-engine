@@ -1,0 +1,13 @@
+星火次世代交互课件生成器 · studio v0.9 / M9.2 编辑 + 质量门 + 课件库 + 分发
+http://127.0.0.1:8790/03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/index.html
+[studio] "GET /api/health HTTP/1.1" 200 -
+[studio] "POST /api/export-bundle HTTP/1.1" 200 -
+[studio] "POST /api/export-bundle HTTP/1.1" 200 -
+[studio] "POST /api/export-bundle HTTP/1.1" 200 -
+[studio] "POST /api/export-bundle HTTP/1.1" 200 -
+[studio] "GET /api/lessons HTTP/1.1" 200 -
+[studio] "GET /api/lesson?lessonId=quadratic-demo HTTP/1.1" 200 -
+[studio] "GET /api/lessons HTTP/1.1" 200 -
+[studio] "POST /api/import HTTP/1.1" 200 -
+[studio] "POST /api/delete HTTP/1.1" 200 -
+[studio] "HEAD /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/bundles/quadratic-demo.xhlesson HTTP/1.1" 200 -

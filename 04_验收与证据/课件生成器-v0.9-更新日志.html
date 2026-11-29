@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>星火次世代交互课件生成器 · 更新日志 v0.9</title>
+<style>
+  @page { size: A4; margin: 10mm 15mm 9mm 15mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body{
+    margin:0; color:#242E47;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:8.5pt; line-height:1.32;
+  }
+  h1{
+    margin:0 0 2pt; color:#B03A12; font-size:18pt; font-weight:700;
+    font-family:"Source Han Serif SC","Noto Serif SC","Microsoft YaHei",serif;
+    letter-spacing:.01em;
+  }
+  .sub{ margin:0 0 6pt; color:#69758F; font-size:9pt; }
+  .ver{
+    margin:6pt 0 2pt; color:#B03A12; font-size:14pt; font-weight:700;
+    line-height:1.4; page-break-after:avoid;
+  }
+  .ver:first-of-type{ margin-top:2pt; }
+  ul{ margin:0 0 1pt; padding-left:1.3em; }
+  li{ margin:0 0 1.2pt; padding-left:.12em; }
+  li::marker{ color:#B03A12; }
+  strong{ color:#B03A12; font-weight:700; }
+  code{ font-family:inherit; font-size:inherit; color:#8A3B1E; font-weight:600; }
+  .note{ color:#69758F; font-size:8pt; margin-top:3pt; line-height:1.38; }
+</style>
+</head>
+<body>
+
+<h1>星火次世代交互课件生成器 · 更新日志</h1>
+<p class="sub">by Esty · 心栖明月长明 🌙🐈🔥 · 本页只记 M9 增量，v0.1–v0.6 见上一版</p>
+
+<p class="ver">v0.9 — M9 可编辑课件 + 真实 AI 质量门 + 课件库与分发（2026-11-28）</p>
+<ul>
+  <li>✏️ <strong>M9.0 字段级编辑：</strong>新增 <code>studio/edit_patch.py</code>，77 个字段白名单 schema，支持 <code>get/set</code> 路径、类型 / 长度 / 范围校验、diff、<code>apply_ops()</code>；不再靠整篇重生成改一个字。</li>
+  <li>🕘 <strong>版本历史与回滚：</strong>每次写盘前存 <code>history/rev-NNNN/</code> 快照；<code>/api/history</code>、<code>/api/restore</code> 可回到任一旧版。回滚本身生成新 revision，旧版不删除。</li>
+  <li>🧱 <strong>坏补丁先拦：</strong><code>commit_edit()</code> 改为 apply 后、快照与写盘前过质量门；实测把 S3 正确项改成“开口向上，对称轴始终是 x=0”返回 HTTP 422，3 项阻断，revision 前后都是 3，磁盘未动。</li>
+  <li>🖥 <strong>三栏编辑器：</strong>新增 <code>studio/editor.html</code>；左栏六幕 + 历史，中栏 1280×720 iframe 预览 + 本次修改 + 局部 AI，右栏“课件信息 + 当前场景字段”合并表单、质量门、保存 / 预演 / 撤销。默认加载 S1，不再出现进场景后改不了标题。</li>
+  <li>🤖 <strong>局部 AI 改写：</strong><code>/api/patch-ai</code> 只针对单个场景字段给补丁，返回可审阅 ops；实测 S3 B 选项改写 7.03s、1 op，应用后 quality 通过；不通过时仍可 dryRun 预演。</li>
+  <li>🛡 <strong>M9.1 真实质量门：</strong>新增 <code>studio/content_guard.py</code>，检查六幕结构、S2 参数范围、S3 选项 / 正确项 / retryNote、S4 3×4 空格子、S5 配置、S6 填空与答案数量；新增可判定事实校验：二次函数 a&lt;0 必须“开口向下”，一次函数按 a 正负判“上升 / 下降”，切线正确项必须落到 <code>d=r</code> 或“距离 + 半径 + 等于”或“相切”。</li>
+  <li>🔑 <strong>自有 Key 与 429：</strong><code>ai_proxy.py</code> 支持 <code>XH_AI_KEY</code> / <code>ai_config.json</code>（openai / deepseek / custom）；pollinations 匿名通道强制不带 Key。<code>ai_compiler.py</code> 解析 <code>Retry-After</code> / <code>retryAfter</code>，429 / 402 / 503 有限退避、上限 8s，不盲等；<code>/api/health</code> 暴露 <code>keyConfigured / anonymous</code>。</li>
+  <li>🧹 <strong>warning 去重：</strong>AI 编译器的教师复核提醒与包构建提醒合并为 1 条；最终包 <code>quadratic-demo</code> revision 7，<strong>14/14</strong> 检查通过，14 项含新增 <code>quality-gate</code>。</li>
+  <li>📚 <strong>M9.2 课件库：</strong>新增 <code>studio/library.html</code> 与 <code>lesson_archive.py</code>；4 个课件统一显示 HTML / PDF / PPTX / .xhlesson 四种格式，支持搜索、编辑、预览、下载、复制、删除、导入与移入 <code>_回收站</code>。</li>
+  <li>📦 <strong>.xhlesson 归档：</strong>zip 内含 manifest / IR / report / export / sources / assets / cover / slides / PDF / PPTX / <code>archive.json</code>，不含 <code>history</code>；导入校验路径穿越、大小、条目数与质量门，id 冲突自动加后缀。最终包 4,507,331 B / 15 entries，<code>archive.json</code> 14 个文件字节与 SHA256 全匹配；包内 manifest 不再记录自身旧体积 / 哈希。</li>
+  <li>📄 <strong>PDF 讲义：</strong><code>studio_export.py</code> 用 Edge headless 逐幕截图 6 张 1280×720，合成 <code>teaching.pdf</code> 6 页；最终包 1,134,595 B。</li>
+  <li>🖼 <strong>PPTX 静态放映版：</strong>每幕一张 1280×720 截图放进 16:9 幻灯片，并写标题 / 引导 / 操作提示备注；最终包 6 页 960×540，1,622,267 B。边界：这是静态放映版，不是原生可编辑 PPTX，依赖本机 PowerPoint COM。</li>
+  <li>🧪 <strong>导入回环：</strong>最终 <code>.xhlesson</code> 导入生成 <code>quadratic-demo-2</code>，质量通过、id 冲突后缀正常；测试包与副本已移入 <code>_回收站</code>。</li>
+  <li>🗂 <strong>案例页同步：</strong><code>cases.html</code> 从 M8 文案改为 <strong>M9.2</strong>，首卡 <strong>REV 7 · AI-PROXY · M9.1</strong>、<strong>14/14 · 质量门通过</strong>；新增“课件库”入口；五个 <code>case-exports/*.html</code> 全部重导出，生成器 meta 改为 <code>studio v0.9 / M9.2</code>。</li>
+  <li>🛠 <strong>顺手修掉：</strong>commit 失败仍写盘；restore 不校验旧版质量；<code>archive.json</code> 与包内 manifest 的 xhlesson 自引用哈希；PPTX <code>AddPicture</code> 相对路径找不到文件；编辑器 1320px 以下左栏遮挡；600px 窄屏六幕横排把整页撑到 933px、预览只缩放 0.73；右栏只显示当前 group；三栏高度失衡、AI 面板被挤出首屏、预览 URL 显示成百分号乱码。</li>
+  <li>⚠️ <strong>边界：</strong>当前 AI 仍为 pollinations 匿名通道，<code>keyConfigured=false</code>；自有 Key 走服务端配置，不写进课件包。导出 / 分发不覆盖 <code>data/</code> 与登录态。最终报告保留生成时 <code>compiler 0.6</code> provenance，不伪造为 0.9。</li>
+</ul>
+
+<p class="note">v0.9 交付物：<code>content_guard.py</code>、<code>edit_patch.py</code>、<code>lesson_archive.py</code>、<code>studio_export.py</code>、<code>editor.html</code>、<code>library.html</code>、<code>studio_server.py</code> v0.9、<code>ai_compiler.py</code> v0.9；<code>quadratic-demo</code> revision 7（14/14、PDF 6 页、PPTX 6 页、.xhlesson）；4 个课件全格式覆盖；<code>04_验收与证据/课件生成器-v0.9-M9可编辑课件与分发验收.md</code> 与 M9 截图。</p>
+<p class="note">发布基线：<code>_备份/引擎_V1.7+studio0.9-M9基线_20261128_2157.zip</code>（170 文件 / 38,685,400 B；zip 36,140,743 B；SHA256 <code>495A6577…2B18</code>；含 4 个 .xhlesson、PDF / PPTX 与 history 快照；已排除运行日志、<code>__pycache__</code> 与测试副本；<code>testzip() None</code>）。</p>
+
+</body>
+</html>

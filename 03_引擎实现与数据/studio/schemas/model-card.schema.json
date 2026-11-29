@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "xh://schemas/model-card.schema.json",
+  "title": "星火教学模型卡",
+  "description": "可复用教学模型/仿真内核的登记契约。AI 只能选 model_id 并填 params；不能在该字段里塞任意代码。",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "subject", "grades", "version", "kernel", "summary", "params", "controls", "outputs", "tasks", "status", "tests"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$" },
+    "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+    "subject": { "type": "string", "minLength": 1, "maxLength": 32 },
+    "grades": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+(\\d+)?$" },
+    "kernel": { "type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$" },
+    "summary": { "type": "string", "minLength": 8, "maxLength": 240 },
+    "params": {
+      "type": "object",
+      "description": "内核参数 schema 的扁平描述；具体由内核实现校验。",
+      "additionalProperties": true
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "label"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": { "enum": ["slider", "toggle", "select", "button", "drag"] },
+          "label": { "type": "string" },
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "step": { "type": "number" },
+          "default": {},
+          "options": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": true
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "prompt", "type"],
+        "properties": {
+          "id": { "type": "string" },
+          "prompt": { "type": "string" },
+          "type": { "enum": ["predict", "observe", "record", "conclude", "explain", "compare"] },
+          "successCriteria": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "status": { "enum": ["planned", "experimental", "stable", "deprecated"] },
+    "tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "input": { "type": "object" },
+          "expect": {}
+        },
+        "additionalProperties": true
+      }
+    },
+    "screenshots": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}

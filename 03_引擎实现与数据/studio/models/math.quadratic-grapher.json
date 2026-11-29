@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "1.0",
+  "id": "math.quadratic-grapher",
+  "name": "二次函数图像观察器",
+  "subject": "math",
+  "grades": [
+    "九年级",
+    "高一"
+  ],
+  "version": "0.2",
+  "kernel": "math.quadratic-grapher",
+  "summary": "拖动 a、b、c，观察二次函数 y=ax²+bx+c 的开口方向、顶点、对称轴、判别式和与 x 轴的交点；用于二次函数概念课和参数实验。",
+  "params": {
+    "a": {
+      "type": "number",
+      "default": 1,
+      "min": -2,
+      "max": 2,
+      "step": 0.1
+    },
+    "b": {
+      "type": "number",
+      "default": 0,
+      "min": -5,
+      "max": 5,
+      "step": 0.1
+    },
+    "c": {
+      "type": "number",
+      "default": 0,
+      "min": -5,
+      "max": 5,
+      "step": 0.1
+    },
+    "showGrid": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "controls": [
+    {
+      "id": "a",
+      "type": "slider",
+      "label": "参数 a · 开口",
+      "min": -2,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    {
+      "id": "b",
+      "type": "slider",
+      "label": "参数 b · 对称轴",
+      "min": -5,
+      "max": 5,
+      "step": 0.1,
+      "default": 0
+    },
+    {
+      "id": "c",
+      "type": "slider",
+      "label": "参数 c · y 轴截距",
+      "min": -5,
+      "max": 5,
+      "step": 0.1,
+      "default": 0
+    },
+    {
+      "id": "showGrid",
+      "type": "toggle",
+      "label": "显示网格",
+      "default": true
+    }
+  ],
+  "outputs": [
+    "抛物线图像",
+    "开口方向",
+    "顶点与对称轴",
+    "判别式与实根"
+  ],
+  "tasks": [
+    {
+      "id": "predict-open",
+      "prompt": "先预测 a 从 1 变到 -1 时开口会怎么变，再拖动验证。",
+      "type": "predict",
+      "successCriteria": "说出抛物线从开口向上变成开口向下。"
+    },
+    {
+      "id": "compare-abc",
+      "prompt": "固定 b、c，只改变 a，记录顶点与开口的变化；再分别改 b、c。",
+      "type": "compare",
+      "successCriteria": "能归纳 a、b、c 对抛物线的不同影响。"
+    }
+  ],
+  "status": "experimental",
+  "runtime": {
+    "engine": "03_引擎实现与数据/m2_engine.html",
+    "mold": "sim",
+    "kernel": "math.quadratic-grapher",
+    "preview": "03_引擎实现与数据/samples/m5/m5_quadratic_sim.ir.json",
+    "supportsStatic": true,
+    "implementedIn": "studio v0.4 / m2_engine sim"
+  },
+  "tests": [
+    {
+      "id": "vertex-origin",
+      "description": "y=x² 的顶点应为 (0,0)",
+      "input": {
+        "a": 1,
+        "b": 0,
+        "c": 0,
+        "x": 0
+      },
+      "expect": {
+        "y": 0,
+        "vertex": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "open-down",
+      "description": "y=-x²+1 开口向下，且有 ±1 两个实根",
+      "input": {
+        "a": -1,
+        "b": 0,
+        "c": 1
+      },
+      "expect": {
+        "opensUp": false,
+        "roots": [
+          -1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "no-real-roots",
+      "description": "y=x²+1 的判别式为 -4，无实根",
+      "input": {
+        "a": 1,
+        "b": 0,
+        "c": 1
+      },
+      "expect": {
+        "discriminant": -4,
+        "roots": 0
+      }
+    }
+  ],
+  "screenshots": [
+    "04_验收与证据/studio截图/quadratic_s2_desktop_1440.png",
+    "04_验收与证据/studio截图/quadratic_s2_mobile.png",
+    "04_验收与证据/studio截图/quadratic_static_desktop.png"
+  ],
+  "notes": "v0.4 接入 m2_engine.html 的 sim 内核：a/b/c 三滑块、开口方向、顶点、对称轴、判别式与实根读数、static 三图卡；生成器可用 modelId=math.quadratic-grapher 选择本卡并写入 S2。"
+}

@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "1.0",
+  "lessonId": "function-demo",
+  "title": "一次函数 y=ax+b：a 与 b 怎么改变图像",
+  "subject": "math",
+  "grade": "八年级",
+  "durationMin": 12,
+  "objectives": [
+    "能说出 a 的符号如何决定图像的上升或下降",
+    "能说出 b 是 y 轴截距，并解释图像的上下平移",
+    "能根据 y=ax+b 读出斜率、截距和与 x 轴的交点"
+  ],
+  "irFile": "lesson.ir.json",
+  "reportFile": "report.json",
+  "designProfile": "starfire-marker-course",
+  "models": [
+    "math.function-grapher"
+  ],
+  "modelParams": {
+    "a": 1.0,
+    "b": 0.0,
+    "showGrid": true
+  },
+  "runtime": {
+    "engine": "03_引擎实现与数据/m2_engine.html",
+    "mold": "sim",
+    "kernel": "math.function-grapher"
+  },
+  "sources": [],
+  "version": "1.0",
+  "createdAt": "2026-11-28T16:14:19+08:00",
+  "updatedAt": "2026-11-28T21:24:45+08:00",
+  "revision": 2,
+  "parentRevision": 1,
+  "scenes": [
+    {
+      "id": "s1",
+      "role": "opening",
+      "title": "开场：a 和 b 分别改变了图像的什么？",
+      "mold": "title-hero",
+      "interactions": []
+    },
+    {
+      "id": "s2",
+      "role": "concept",
+      "title": "实验：拖动 a / b，观察图像变化",
+      "mold": "sim",
+      "interactions": [
+        "math.function-grapher"
+      ]
+    },
+    {
+      "id": "s3",
+      "role": "judge",
+      "title": "判断：截距和斜率怎么看？",
+      "mold": "bullets",
+      "interactions": []
+    },
+    {
+      "id": "s4",
+      "role": "data",
+      "title": "对照：a、b 与图像",
+      "mold": "table",
+      "interactions": []
+    },
+    {
+      "id": "s5",
+      "role": "tutor",
+      "title": "答疑：为什么 b 改变时图像上下平移？",
+      "mold": "chat",
+      "interactions": []
+    },
+    {
+      "id": "s6",
+      "role": "closure",
+      "title": "收束：用自己的话解释 a、b",
+      "mold": "bullets",
+      "interactions": []
+    }
+  ],
+  "status": "review",
+  "tags": [
+    "0.9",
+    "compiler",
+    "function-grapher",
+    "sim"
+  ],
+  "exportFile": "export.html",
+  "export": {
+    "file": "export.html",
+    "bytes": 209377,
+    "sha256": "e0b82796f47cc5d6638ee8fc63c32bff1f3db7d1c266dc162f02134ee4821d24",
+    "canvas": "1280x720",
+    "singleFile": true,
+    "embeddedIR": true,
+    "createdAt": "2026-11-28T21:23:49+08:00"
+  },
+  "exports": {
+    "pdf": {
+      "file": "teaching.pdf",
+      "bytes": 1126787,
+      "sha256": "48ee0584c22bd4f108998cb221c6230651067ce08e3810cb12d2bb1b56be82c7",
+      "pages": 6,
+      "at": "2026-11-28T21:19:37+08:00"
+    },
+    "pptx": {
+      "file": "slides.pptx",
+      "bytes": 1597231,
+      "sha256": "22b311a1102a7f87cc0f9ba1395771e29f217cd24a38cdcbfc56ac43b5daf75d",
+      "slides": 6,
+      "mode": "static-screening",
+      "at": "2026-11-28T21:19:39+08:00"
+    },
+    "xhlesson": {
+      "file": "function-demo.xhlesson",
+      "bytes": 4454747,
+      "sha256": "dc724f3313788f6c0fc691e7c9cb77623daf11274414ad6945653c47fb45a3fe",
+      "at": "2026-11-28T21:41:38+08:00"
+    }
+  },
+  "quality": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 1
+  },
+  "studioVersion": "0.9",
+  "generatedWith": "v0.3 / compiler"
+}

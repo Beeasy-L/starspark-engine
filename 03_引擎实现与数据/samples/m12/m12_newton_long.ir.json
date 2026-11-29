@@ -1,0 +1,1010 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "牛顿第三定律 · 十六页长课",
+    "subject": "physics",
+    "audience": "八年级",
+    "duration": "16 页 · 40 min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ],
+    "lesson": "long-course",
+    "pages": 16,
+    "acts": 6
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "导入",
+      "title": "推一下，谁在推你？",
+      "skin": "cinematic",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "16 页",
+          "6 段",
+          "1 个实验"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "你推墙的时候，墙是不是也在推你？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "act": "导入",
+      "title": "先拆一句话",
+      "skin": "cinematic",
+      "mold": "teach-demo",
+      "layout": "quote",
+      "variant": {
+        "heading": "先拆一句话",
+        "quote": "每一个作用，总有一个大小相等、方向相反的反作用。",
+        "author": "牛顿",
+        "source": "《自然哲学的数学原理》",
+        "note": "这句话最容易被背错，也最容易被用错。",
+        "caption": "先别背；先问“谁对谁”。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-open"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-open"
+    },
+    {
+      "id": "s3",
+      "act": "讲解",
+      "title": "先拆三个误解",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "bullets",
+      "variant": {
+        "heading": "先拆三个误解",
+        "lead": "“等大反向”只是开头；真正难的是“作用在不同物体”。",
+        "points": [
+          {
+            "title": "“大小相等”不等于“效果相同”",
+            "body": "两个力大小相等，但作用在不同物体上，产生的加速度可以完全不同。"
+          },
+          {
+            "title": "“同时产生”不等于“先后出现”",
+            "body": "作用力与反作用力同时产生、同时变化、同时消失。"
+          },
+          {
+            "title": "“方向相反”不等于“可以抵消”",
+            "body": "它们不在同一个物体上，不能在同一个受力分析里相加为零。"
+          }
+        ],
+        "aside": "判断一对力，先问：它们作用在几个物体上？",
+        "caption": "三句话，拆掉三个最常见的错。"
+      },
+      "steps": [
+        {
+          "id": "s3-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s4:s4-open"
+          }
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "act": "讲解",
+      "title": "两个力，为什么不能抵消",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "牛顿第三定律：这对力为什么不能抵消",
+        "stageTitle": "两个力都画出来，再看它们作用在谁身上",
+        "lead": "“等大反向”只对一半；关键在作用在不同物体。",
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · A 推 B",
+            "text": "A 对 B 施加一个作用力，方向向右。"
+          },
+          {
+            "at": 900,
+            "kicker": "02 · B 推 A",
+            "text": "同时，B 对 A 施加反作用力，方向向左。"
+          },
+          {
+            "at": 1800,
+            "kicker": "03 · 等大反向",
+            "text": "两个力大小相等、方向相反，但分别作用在 B 和 A 上。"
+          },
+          {
+            "at": 2600,
+            "kicker": "04 · 不同物体",
+            "text": "作用在不同物体上的力不能抵消；它们同时产生、同时消失。"
+          }
+        ],
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "track",
+            "type": "line",
+            "x1": 170,
+            "y1": 432,
+            "x2": 830,
+            "y2": 432,
+            "stroke": "rgba(255,255,255,.14)",
+            "strokeWidth": 2
+          },
+          {
+            "id": "blockA",
+            "type": "rect",
+            "x": 240,
+            "y": 240,
+            "w": 180,
+            "h": 150,
+            "rx": 12,
+            "fill": "rgba(242,198,109,.10)",
+            "stroke": "rgba(242,198,109,.65)",
+            "strokeWidth": 2
+          },
+          {
+            "id": "blockB",
+            "type": "rect",
+            "x": 580,
+            "y": 240,
+            "w": 180,
+            "h": 150,
+            "rx": 12,
+            "fill": "rgba(111,211,199,.09)",
+            "stroke": "rgba(111,211,199,.65)",
+            "strokeWidth": 2
+          },
+          {
+            "id": "labelA",
+            "type": "text",
+            "x": 330,
+            "y": 315,
+            "text": "A",
+            "size": 46,
+            "fill": "var(--gold)",
+            "font": "serif",
+            "weight": 600
+          },
+          {
+            "id": "labelB",
+            "type": "text",
+            "x": 670,
+            "y": 315,
+            "text": "B",
+            "size": 46,
+            "fill": "#6FD3C7",
+            "font": "serif",
+            "weight": 600
+          },
+          {
+            "id": "forceAB",
+            "type": "arrow",
+            "x1": 430,
+            "y1": 292,
+            "x2": 555,
+            "y2": 292,
+            "stroke": "var(--gold)",
+            "fill": "var(--gold)",
+            "strokeWidth": 5
+          },
+          {
+            "id": "forceBA",
+            "type": "arrow",
+            "x1": 570,
+            "y1": 360,
+            "x2": 445,
+            "y2": 360,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 5
+          },
+          {
+            "id": "labelAB",
+            "type": "text",
+            "x": 492,
+            "y": 258,
+            "text": "A 对 B",
+            "size": 18,
+            "fill": "var(--gold)",
+            "font": "mono",
+            "opacity": 0
+          },
+          {
+            "id": "labelBA",
+            "type": "text",
+            "x": 508,
+            "y": 398,
+            "text": "B 对 A",
+            "size": 18,
+            "fill": "#6FD3C7",
+            "font": "mono",
+            "opacity": 0
+          },
+          {
+            "id": "equal",
+            "type": "text",
+            "x": 500,
+            "y": 326,
+            "text": "等大 · 反向",
+            "size": 20,
+            "fill": "var(--ink2)",
+            "font": "mono",
+            "opacity": 0
+          },
+          {
+            "id": "badge",
+            "type": "text",
+            "x": 500,
+            "y": 500,
+            "text": "作用力与反作用力：等大、反向、作用在不同物体",
+            "size": 24,
+            "fill": "var(--gold)",
+            "opacity": 0
+          },
+          {
+            "id": "subBadge",
+            "type": "text",
+            "x": 500,
+            "y": 532,
+            "text": "所以不能说它们“相互抵消”",
+            "size": 18,
+            "fill": "var(--ink2)",
+            "opacity": 0
+          }
+        ],
+        "timeline": [
+          {
+            "at": 0,
+            "dur": 500,
+            "target": "labelA",
+            "prop": "opacity",
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "at": 120,
+            "dur": 500,
+            "target": "labelB",
+            "prop": "opacity",
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "at": 0,
+            "dur": 800,
+            "target": "forceAB",
+            "prop": "dash",
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "at": 350,
+            "dur": 400,
+            "target": "labelAB",
+            "prop": "opacity",
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "at": 850,
+            "dur": 800,
+            "target": "forceBA",
+            "prop": "dash",
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "at": 1150,
+            "dur": 400,
+            "target": "labelBA",
+            "prop": "opacity",
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "at": 1650,
+            "dur": 400,
+            "target": "equal",
+            "prop": "opacity",
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "at": 1900,
+            "dur": 450,
+            "target": "badge",
+            "prop": "opacity",
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "at": 2200,
+            "dur": 450,
+            "target": "subBadge",
+            "prop": "opacity",
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 3200,
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进，不依赖外部动画库。",
+        "caption": "两个力同时出现、同时消失；不是先有作用、后有反作用。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "act": "讲解",
+      "title": "作用力 / 反作用力",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "compare",
+      "variant": {
+        "heading": "作用力 / 反作用力：一张表看清",
+        "lead": "不是所有“等大反向”的力都是作用力与反作用力；先看物体。",
+        "left": {
+          "title": "作用力",
+          "note": "A 对 B"
+        },
+        "right": {
+          "title": "反作用力",
+          "note": "B 对 A"
+        },
+        "rows": [
+          {
+            "label": "施力物体",
+            "left": "A",
+            "right": "B"
+          },
+          {
+            "label": "受力物体",
+            "left": "B",
+            "right": "A"
+          },
+          {
+            "label": "方向",
+            "left": "与 B 对 A 相反",
+            "right": "与 A 对 B 相反"
+          },
+          {
+            "label": "大小",
+            "left": "相等",
+            "right": "相等"
+          },
+          {
+            "label": "性质",
+            "left": "同一种性质",
+            "right": "同一种性质"
+          },
+          {
+            "label": "效果",
+            "left": "作用在 B 上",
+            "right": "作用在 A 上"
+          }
+        ],
+        "verdict": "四个“同”里，最重要的是“作用在不同物体”；否则就会把它们当成平衡力。",
+        "caption": "先写“谁对谁”，再写大小和方向。"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-open"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-open"
+    },
+    {
+      "id": "s6",
+      "act": "讲解",
+      "title": "三对力，三个场景",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "grid",
+      "variant": {
+        "heading": "三对力，三个场景",
+        "lead": "同一个规律，在墙、水、燃气里各说各话；但“谁对谁”不变。",
+        "cols": 3,
+        "activeFirst": true,
+        "detailHint": "点一个场景，查看它的两力方向。",
+        "cards": [
+          {
+            "tag": "人推墙",
+            "title": "墙也推人",
+            "body": "人对墙的推力；墙对人的反作用力。",
+            "detail": "人推墙向右，墙推人向左；两个力作用在不同物体，不能抵消。"
+          },
+          {
+            "tag": "桨划水",
+            "title": "水也推桨",
+            "body": "桨对水向后；水对桨向前。",
+            "detail": "船前进的动力来自水对桨的反作用力，不是桨“自己推自己”。"
+          },
+          {
+            "tag": "火箭喷气",
+            "title": "燃气推火箭",
+            "body": "火箭对燃气向下；燃气对火箭向上。",
+            "detail": "真空中没有空气可推，但火箭仍可依靠喷出的燃气获得反作用力。"
+          }
+        ],
+        "caption": "场景在换，句式不换：A 对 B，B 对 A。"
+      },
+      "steps": [
+        {
+          "id": "s6-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s7:s7-open"
+          }
+        }
+      ],
+      "onEnd": "s7:s7-open"
+    },
+    {
+      "id": "s7",
+      "act": "讲解",
+      "title": "受力分析表",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "table",
+      "variant": {
+        "heading": "受力分析表：先把物体分清",
+        "lead": "同一物体上的力才能谈平衡；不同物体之间的一对力，谈的是作用与反作用。",
+        "columns": [
+          "研究对象",
+          "受到的力",
+          "施力物体",
+          "方向"
+        ],
+        "rows": [
+          [
+            "书",
+            "重力",
+            "地球",
+            "竖直向下"
+          ],
+          [
+            "书",
+            "桌面的支持力",
+            "桌面",
+            "竖直向上"
+          ],
+          [
+            "桌面",
+            "书对桌面的压力",
+            "书",
+            "竖直向下"
+          ],
+          [
+            "书 + 桌面",
+            "压力与支持力",
+            "彼此",
+            "等大反向，作用在不同物体"
+          ]
+        ],
+        "highlightCol": 2,
+        "note": "先把研究对象圈出来；不然“平衡”和“反作用”一定会混。",
+        "caption": "受力分析的第一步，不是画箭头，是选物体。"
+      },
+      "steps": [
+        {
+          "id": "s7-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s8:s8-open"
+          }
+        }
+      ],
+      "onEnd": "s8:s8-open"
+    },
+    {
+      "id": "s8",
+      "act": "例题",
+      "title": "例题：苹果放在桌面上，哪两对力？",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "example",
+      "variant": {
+        "heading": "例题：苹果放在桌面上，哪两对力？",
+        "prompt": "一个苹果静止在水平桌面上。请区分“平衡力”和“作用力与反作用力”。",
+        "given": [
+          "苹果受重力 G 与桌面支持力 N",
+          "苹果对桌面有压力 F",
+          "桌面对苹果有支持力 N"
+        ],
+        "visual": "none",
+        "kicker": "例题 · 受力分析",
+        "focus": {
+          "kicker": "判断句式",
+          "formula": "A 对 B，B 对 A",
+          "note": "先写施力物体与受力物体，再比较大小和方向；不是所有等大反向的力都成对。"
+        },
+        "solutionKicker": "解法 · 先定研究对象，再找施力物体",
+        "steps": [
+          {
+            "label": "看苹果",
+            "eq": "G 与 N 都作用在苹果上，大小相等、方向相反，是一对平衡力。",
+            "note": "平衡力必须作用在同一个物体上。"
+          },
+          {
+            "label": "看苹果与桌面",
+            "eq": "苹果对桌面的压力 F 与桌面对苹果的支持力 N，作用在两个物体上，是一对作用力与反作用力。",
+            "note": "施力物体与受力物体正好互换。"
+          },
+          {
+            "label": "别混",
+            "eq": "G 与 F 不是一对：G 的施力物体是地球，F 的受力物体是桌面。",
+            "note": "先看“谁施、谁受”，再看大小方向。"
+          }
+        ],
+        "answer": "两对力：G/N 平衡；F/N 作用与反作用。",
+        "check": "先定研究对象，再找施力物体；每一步都写清楚。",
+        "caption": "“平衡”看一个物体，“反作用”看两个物体。"
+      },
+      "steps": [
+        {
+          "id": "s8-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s9:s9-open"
+          }
+        }
+      ],
+      "onEnd": "s9:s9-open"
+    },
+    {
+      "id": "s9",
+      "act": "例题",
+      "title": "一对力的四个数字",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "kpi",
+      "variant": {
+        "heading": "一对力的四个数字",
+        "lead": "等大、同时、两个物体、大小差为零；四个数字，缺一不可。",
+        "cols": 4,
+        "metrics": [
+          {
+            "value": 1,
+            "unit": "N",
+            "label": "两力大小",
+            "note": "A 对 B 与 B 对 A 等大"
+          },
+          {
+            "value": 0.5,
+            "decimals": 1,
+            "unit": "s",
+            "label": "同时持续",
+            "note": "同时产生、同时消失"
+          },
+          {
+            "value": 2,
+            "unit": "个",
+            "label": "受力物体",
+            "note": "分别作用在 A、B"
+          },
+          {
+            "value": 0,
+            "unit": "N",
+            "label": "大小差",
+            "note": "两力等大，差值为 0"
+          }
+        ],
+        "insightLabel": "不能求合力",
+        "insight": "1 N 是两力各自的大小，0.5 s 是共同持续时间，2 个是受力物体，0 N 是两力大小之差。它们作用在不同物体上，所以不能相加求“合力”。",
+        "caption": "四个数字不是装饰；它们对应四个判断条件。"
+      },
+      "steps": [
+        {
+          "id": "s9-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s10:s10-open"
+          }
+        }
+      ],
+      "onEnd": "s10:s10-open"
+    },
+    {
+      "id": "s10",
+      "act": "实验",
+      "title": "一次碰撞的五个瞬间",
+      "skin": "lab",
+      "mold": "teach-demo",
+      "layout": "timeline",
+      "variant": {
+        "heading": "一次碰撞的五个瞬间",
+        "lead": "把时间轴对齐，才能看见“同时”到底是什么意思。",
+        "events": [
+          {
+            "time": "0.00 s",
+            "title": "接触前",
+            "body": "两球各自运动，还没有相互作用。"
+          },
+          {
+            "time": "0.01 s",
+            "title": "开始接触",
+            "body": "A 对 B、B 对 A 同时出现。"
+          },
+          {
+            "time": "0.02 s",
+            "title": "形变最大",
+            "body": "两个力同时达到最大。"
+          },
+          {
+            "time": "0.03 s",
+            "title": "开始分离",
+            "body": "两个力同时减小。"
+          },
+          {
+            "time": "0.04 s",
+            "title": "完全分离",
+            "body": "两个力同时消失。",
+            "now": true
+          }
+        ],
+        "note": "不是先有作用、后有反作用；五个瞬间必须成对读。",
+        "caption": "时间轴是“同时”的证据。"
+      },
+      "steps": [
+        {
+          "id": "s10-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s11:s11-open"
+          }
+        }
+      ],
+      "onEnd": "s11:s11-open"
+    },
+    {
+      "id": "s11",
+      "act": "实验",
+      "title": "实验记录：谁对谁",
+      "skin": "lab",
+      "mold": "teach-demo",
+      "layout": "table",
+      "variant": {
+        "heading": "实验记录：每一行都写“谁对谁”",
+        "lead": "只写“推力”不够；必须写清施力物体和受力物体。",
+        "columns": [
+          "实验",
+          "观察到的两力",
+          "结论"
+        ],
+        "rows": [
+          [
+            "两弹簧测力计对拉",
+            "读数始终相同，方向相反",
+            "作用力与反作用力等大反向"
+          ],
+          [
+            "气球放气",
+            "气球向上，气体向下",
+            "反作用力推动气球"
+          ],
+          [
+            "滑板互推",
+            "两人同时后退",
+            "两个力同时作用在不同物体"
+          ],
+          [
+            "小车撞墙",
+            "小车受墙的力，墙也受小车的力",
+            "作用与反作用成对出现"
+          ]
+        ],
+        "highlightCol": 1,
+        "note": "记录时写“A 对 B”，不要只写“A 受力”。",
+        "caption": "实验记录的第一列，永远是“谁对谁”。"
+      },
+      "steps": [
+        {
+          "id": "s11-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s12:s12-open"
+          }
+        }
+      ],
+      "onEnd": "s12:s12-open"
+    },
+    {
+      "id": "s12",
+      "act": "实验",
+      "title": "生活里的反作用力",
+      "skin": "lab",
+      "mold": "teach-demo",
+      "layout": "grid",
+      "variant": {
+        "heading": "生活里的反作用力",
+        "lead": "走路、游泳、发射；三个动作，同一个句式。",
+        "cols": 3,
+        "activeFirst": true,
+        "detailHint": "点一个动作，查看它的“反作用力”方向。",
+        "cards": [
+          {
+            "tag": "走路",
+            "title": "脚向后蹬地",
+            "body": "地向前推人。",
+            "detail": "脚对地的力向后，地对脚的力向前；人前进靠的是后者。"
+          },
+          {
+            "tag": "游泳",
+            "title": "手向后划水",
+            "body": "水向前推人。",
+            "detail": "手对水向后，水对手向前；两个力作用在不同物体。"
+          },
+          {
+            "tag": "发射",
+            "title": "火箭向下喷气",
+            "body": "燃气向上推火箭。",
+            "detail": "火箭对燃气向下，燃气对火箭向上；真空中同样成立。"
+          }
+        ],
+        "caption": "生活里到处都是“A 对 B，B 对 A”。"
+      },
+      "steps": [
+        {
+          "id": "s12-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s13:s13-open"
+          }
+        }
+      ],
+      "onEnd": "s13:s13-open"
+    },
+    {
+      "id": "s13",
+      "act": "总结",
+      "title": "三句话，收束今天",
+      "skin": "editorial",
+      "mold": "teach-demo",
+      "layout": "recap",
+      "variant": {
+        "heading": "三句话，收束今天",
+        "formulaKicker": "今天只带走一个句式",
+        "formula": "F_AB = −F_BA",
+        "formulaNote": "等大、反向、同性质、同时、作用在不同物体。",
+        "points": [
+          {
+            "title": "等大反向",
+            "body": "大小相等，方向相反。"
+          },
+          {
+            "title": "不同物体",
+            "body": "不能在同一受力分析里抵消。"
+          },
+          {
+            "title": "同时",
+            "body": "同时产生、同时消失。"
+          }
+        ],
+        "closing": "先问“谁对谁”，再谈大小方向。",
+        "caption": "一句话，五个条件；少一个都不算。"
+      },
+      "steps": [
+        {
+          "id": "s13-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s14:s14-open"
+          }
+        }
+      ],
+      "onEnd": "s14:s14-open"
+    },
+    {
+      "id": "s14",
+      "act": "总结",
+      "title": "三个常见错误",
+      "skin": "editorial",
+      "mold": "teach-demo",
+      "layout": "compare",
+      "variant": {
+        "heading": "三个常见错误：背对了，还是用错了",
+        "lead": "错误通常不在定义，而在“把一对力放进了同一个物体”。",
+        "left": {
+          "title": "错误说法",
+          "note": "听起来很顺"
+        },
+        "right": {
+          "title": "修正",
+          "note": "回到物体"
+        },
+        "rows": [
+          {
+            "label": "抵消",
+            "left": "作用力与反作用力可以抵消",
+            "right": "作用在不同物体，不能抵消"
+          },
+          {
+            "label": "先后",
+            "left": "先有作用力，后有反作用力",
+            "right": "同时产生、同时消失"
+          },
+          {
+            "label": "效果",
+            "left": "大小相等，效果一定相同",
+            "right": "效果取决于受力物体与质量"
+          }
+        ],
+        "verdict": "一对力是否“成对”，看物体，不看方向。",
+        "caption": "定义背对，不等于会用。"
+      },
+      "steps": [
+        {
+          "id": "s14-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s15:s15-open"
+          }
+        }
+      ],
+      "onEnd": "s15:s15-open"
+    },
+    {
+      "id": "s15",
+      "act": "发散",
+      "title": "火箭在真空中为什么能飞？",
+      "skin": "poster",
+      "mold": "quiz-checkpoint",
+      "layout": "challenge",
+      "variant": {
+        "heading": "火箭在真空中为什么能飞？",
+        "question": "没有空气可推，火箭为什么还能前进？",
+        "prompts": [
+          {
+            "tag": "先找",
+            "title": "喷出的燃气",
+            "body": "火箭对燃气施加向下的力。"
+          },
+          {
+            "tag": "再找",
+            "title": "燃气的反作用力",
+            "body": "燃气对火箭施加向上的力。"
+          },
+          {
+            "tag": "最后",
+            "title": "为什么不需要空气",
+            "body": "火箭推的是自己喷出的燃气，不是外面的空气。"
+          }
+        ],
+        "task": "用“谁对谁”的句式，写出火箭与燃气之间的一对力。",
+        "stamp": "真空也能飞",
+        "caption": "把“推空气”的错误直觉换掉。"
+      },
+      "steps": [
+        {
+          "id": "s15-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s16:s16-open"
+          }
+        }
+      ],
+      "onEnd": "s16:s16-open"
+    },
+    {
+      "id": "s16",
+      "act": "发散",
+      "title": "课后三件事",
+      "skin": "poster",
+      "mold": "teach-demo",
+      "layout": "bullets",
+      "variant": {
+        "heading": "课后三件事",
+        "lead": "不用背十遍；把三件事各做一次。",
+        "points": [
+          {
+            "title": "画一次",
+            "body": "画出苹果与桌面的两对力，标清施力物体。"
+          },
+          {
+            "title": "找一次",
+            "body": "在操场找一个反作用力的例子，说清“谁对谁”。"
+          },
+          {
+            "title": "改一次",
+            "body": "把“作用力与反作用力抵消”改成正确说法。"
+          }
+        ],
+        "aside": "下一课：牛顿第二定律与受力分析。",
+        "caption": "十六页结束，力还在成对出现。"
+      },
+      "steps": [
+        {
+          "id": "s16-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "done"
+          }
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

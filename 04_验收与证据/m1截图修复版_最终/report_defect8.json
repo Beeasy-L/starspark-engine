@@ -1,0 +1,40 @@
+{
+  "screenshots": [
+    {
+      "file": "10_s1_pause_fixed.png",
+      "step": "S1 打字机播放中真实鼠标点击「⏸ 暂停」",
+      "obs": "S1 暂停：playing → paused；角标=\"已暂停\"，主按钮「▶ 恢复」；点击时标题仅打出\"k 越大， \"；setState 时序=[('paused', 0)]"
+    },
+    {
+      "file": "11_s1_resume.png",
+      "step": "S1 暂停后点「▶ 恢复」",
+      "obs": "恢复：paused → paused，角标=\"已暂停\"，标题=\"k 越 \""
+    },
+    {
+      "file": "12_s1_natural_end.png",
+      "step": "不干预，等 S1 打字机自然播完",
+      "obs": "自然播完：state=wait-interaction，角标=\"试一试，再往下走\"，「开始实验 →」按钮可见=True"
+    }
+  ],
+  "checks": {
+    "s1_state_before": "playing",
+    "s1_state_after_pause": "paused",
+    "s1_pause_is_paused": true,
+    "s1_badge": "\"已暂停\"",
+    "s1_badge_ok": true,
+    "s1_button_text": "▶ 恢复",
+    "s1_button_ok": true,
+    "s1_setstate_sequence": [
+      [
+        "paused",
+        0
+      ]
+    ],
+    "s1_not_overwritten_to_wait": true,
+    "s1_resume_state": "paused",
+    "s1_resume_ok": false,
+    "s1_natural_finish_state": "wait-interaction",
+    "s1_natural_finish_ok": true,
+    "page_errors": []
+  }
+}

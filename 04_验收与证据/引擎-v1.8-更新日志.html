@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>星火次时代交互引擎 · 更新日志 V1.8</title>
+<style>
+  @page { size: A4; margin: 9mm 14mm 8mm 14mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body{
+    margin:0; color:#242E47;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:8.2pt; line-height:1.3;
+  }
+  h1{
+    margin:0 0 2pt; color:#B03A12; font-size:18pt; font-weight:700;
+    font-family:"Source Han Serif SC","Noto Serif SC","Microsoft YaHei",serif;
+    letter-spacing:.01em;
+  }
+  .sub{ margin:0 0 5pt; color:#69758F; font-size:8.8pt; }
+  .ver{
+    margin:5pt 0 1.5pt; color:#B03A12; font-size:14pt; font-weight:700;
+    line-height:1.35; page-break-after:avoid;
+  }
+  .ver:first-of-type{ margin-top:1pt; }
+  .ver.small{ font-size:14pt; }
+  ul{ margin:0 0 1pt; padding-left:1.25em; }
+  li{ margin:0 0 1pt; padding-left:.1em; }
+  li::marker{ color:#B03A12; }
+  strong{ color:#B03A12; font-weight:700; }
+  code{ font-family:inherit; font-size:inherit; color:#8A3B1E; font-weight:600; }
+  .note{ color:#69758F; font-size:7.7pt; margin-top:2pt; line-height:1.34; }
+  .divider{ border-top:1px solid #E2D8CF; margin:3pt 0 1pt; }
+</style>
+</head>
+<body>
+
+<h1>星火次时代交互引擎 · 更新日志</h1>
+<p class="sub">by Esty · 心栖明月长明 🌙🐈🔥 · 引擎线；studio 仍为 v0.9 / M9.2 基线</p>
+
+<p class="ver">V1.8 — M10.0 教学动画语法与勾股面积重排（2026-11-29）</p>
+<ul>
+  <li>🎞 <strong>多段关键帧：</strong><code>motion</code> 时间线条目新增 <code>keyframes:[{p,v,ease?}]</code>，按进度在 <code>from → to</code> 间分段插值；没写关键帧的旧条目继续走原 <code>from/to</code>，旧样张零改动。</li>
+  <li>🪶 <strong>逐帧缓动：</strong>每个关键帧可单独写 <code>ease</code>，覆盖条目级缓动；支持 <code>linear / easeIn / easeOut / easeInOut / backOut</code>。公式脉冲不再只能整段匀速。</li>
+  <li>🧩 <strong>错峰编排：</strong>时间线支持 <code>targets:["t1","t2","t3"]</code> + <code>stagger:120</code>，自动展开为按 <code>at + i*stagger</code> 错开的多条；勾股样张四个三角形的透明度 / 缩放从 8 条重复条目压成 2 条。</li>
+  <li>🔦 <strong>聚焦窗口：</strong>新增 <code>{type:'focus', at, dur, fade, dim, blur, hold, targets}</code>；窗口内非目标 actor 透明度乘 <code>dim</code>、加 <code>filter: blur(Npx)</code>，目标保持原亮度，<code>hold:true</code> 延续到下一个 focus。每帧重置 <code>filter</code>，无残留。</li>
+  <li>✏️ <strong>路径描边：</strong><code>type:'path'</code> 支持 <code>dash</code>，用 <code>getTotalLength()</code> 取路径长度，按进度收束 <code>stroke-dasharray</code>；旧 <code>line</code> 的 dash 保持兼容。</li>
+  <li>📐 <strong>勾股面积重排版：</strong>新增 <code>samples/m5/m5_pythagoras_motion.ir.json</code>，<strong>19 actors / 28 timeline / 5 beats / 6400ms</strong>；420×420 大正方形、四角四三角形、中心 c² 菱形、右侧四行公式；S1/S3/S4/S5/S6 沿用数学稿，只把 S2 改成 <code>motion</code>。</li>
+  <li>🎨 <strong>画面修正：</strong>四个三角形改交替深蓝 <code>#23406F</code> / <code>#0D1A33</code>，四块不再糊成一片；中心标签从误放的 x=390 改到真正中心 <code>(300,270)</code>；外框从 <code>rect</code> 改 <code>path</code>，用 dash 从 0 描到 1484.24px。</li>
+  <li>🧪 <strong>专项自测：</strong>新增 <code>?selftest=motion</code>，覆盖播放器建立、t=0 外框、path 描边、stagger 四三角形、focus 目标 / 压暗 / 模糊、终帧恢复、公式与中心标签、描边收束，<strong>11/11 通过</strong>，<code>hasXH=true</code>，无 JS 异常。</li>
+  <li>✅ <strong>结构校验：</strong><code>validate(deck)</code> 返回 <code>[]</code>；旧动画 <code>m5_newton_motion</code> / <code>m5_series_motion</code> / <code>m5_tangent_motion</code> 正常渲染，证明语法向后兼容。</li>
+  <li>📦 <strong>单文件导出：</strong>新增 <code>studio/case-exports/pythagoras-motion.html</code>，<strong>219,985 B</strong> / SHA256 <code>DB5DECB6…4D61</code>；<code>file://</code> 离线打开正常，S2 截图与运行时同源（1440×1000 / 371,318 B），不依赖 8790 或 AI 代理。</li>
+  <li>🖼 <strong>案例页扩到六个：</strong><code>cases.html</code> 顶栏“6 个可上课的课件切片”、标题“六个案例，六种上课方式”、stats=6；末尾新增第二张全宽 feature 卡“M10 · 新动效 · 面积重排 / 19 actors / 28 timeline / selftest 11/11”；页脚改“M4 / M5 / M10 样张”。</li>
+  <li>🗂 <strong>批量导出同步：</strong><code>export_cases.py</code> 的 <code>CASES</code> 从 5 个改为 6 个，新增 <code>pythagoras-motion</code>；<code>index.json</code> 重写为 6 条；六个导出件 214,100–219,985 B。</li>
+  <li>🧭 <strong>入口可用性：</strong>修正历史错误编码，统一用 <code>03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE</code>；编辑器入口 <code>studio/editor.html?lessonId=quadratic-demo</code> 实测 200。</li>
+  <li>🛠 <strong>顺手修掉：</strong>三角形初始填充过暗导致四块分不清；<code>cAreaLabel</code> 中心标签错位；外框 <code>rect</code> 无描边动画；<code>focus</code> 的 blur 残留在非目标 actor 上；关键帧只支持整段缓动；<code>static</code> 构建时 SVG 尚未入文档，<code>path dash</code> 调 <code>getTotalLength()</code> 抛 <code>InvalidStateError</code>，已改为先挂 <code>static-sec</code> 再建场景，复验 <code>button 0 / range 0 / svg 1 / staticSec 6</code>。</li>
+  <li>⚠️ <strong>边界：</strong>本轮是“运行时语法 + 样张 + 案例”，不是可视化时间线编排台，<code>keyframes</code> 仍需手写 IR；勾股样张是 case-only，未进 studio 的 4 个 <code>lessons</code> 包 / 课件库 / 质量门，也未生成 PDF / PPTX 静态放映；导出件固定 1280×720，移动端只在运行时 <code>?ir=</code> 验收。</li>
+</ul>
+
+<p class="note">V1.8 交付物：<code>m2_engine.html</code>（V1.8 / M10.0，179,872 B / <code>93F43414…CAC9</code>）、<code>samples/m5/m5_pythagoras_motion.ir.json</code>（23,095 B / <code>80C91613…F4656</code>）、<code>case-exports/pythagoras-motion.html</code>、<code>cases.html</code>、<code>export_cases.py</code>、<code>export_html.py</code>、M10 验收报告与 8 张截图。</p>
+<p class="note">发布基线：<code>_备份/引擎_V1.8+M10.0-M10基线_20261129_1130.zip</code>（172 文件 / 38,962,703 B；zip 36,213,769 B；SHA256 <code>7F65BAE2…2EAD</code>；含引擎、勾股样张、六案例导出、studio 源码与 history 快照；已排除运行日志与 <code>__pycache__</code>；<code>testzip() None</code>）。</p>
+
+<div class="divider"></div>
+<p class="ver small">V0.9 — M9 可编辑课件 + 真实 AI 质量门 + 课件库与分发（2026-11-28）</p>
+<ul>
+  <li>✏️ 字段级编辑 77 字段白名单、diff、<code>history/rev-NNNN</code> 快照与回滚；坏补丁写盘前过质量门，实测 422 拦截且 revision 不变。</li>
+  <li>🛡 真实质量门：六幕结构、S2 参数、S3 选项 / 正确项、S4 空格、S5 配置、S6 填空；二次函数 / 一次函数 / 切线可判定事实校验；最终包 revision 7，<strong>14/14</strong>。</li>
+  <li>📚 课件库 4 个课件全格式（HTML / PDF / PPTX / <code>.xhlesson</code>）；<code>.xhlesson</code> 15 entries、4,507,331 B；PDF 6 页、PPTX 6 页静态放映。</li>
+  <li>🖥 三栏编辑器：左六幕 + 历史、中 1280×720 预览 + 本次修改 + 局部 AI、右字段 + 质量门 + 保存；窄屏改单列，AI 面板留在首屏。</li>
+  <li>⚠️ 边界：AI 仍走 pollinations 匿名通道，<code>keyConfigured=false</code>；PPTX 是静态放映版，依赖本机 PowerPoint COM。</li>
+</ul>
+
+<p class="ver small">V0.6 — M8 标准 PPT 与单文件导出（2026-11-28）</p>
+<ul>
+  <li>🖼 1280×720 标准 PPT 画布；<code>export_html.py</code> 合成单文件课件；<code>cases.html</code> + 五个案例导出；13 项检查。</li>
+</ul>
+
+<p class="ver small">V0.5 — M7 真实 AI 编译器（2026-11-28）</p>
+<ul>
+  <li>🤖 <code>ai_compiler.py</code> + <code>/api/plan</code> 的 <code>compilerMode</code> 分流；AI 只写六幕标题 / 意图 / 展示内容，结构、模具、S2 参数仍由本地契约锁定；失败修复一次，仍失败显式 <code>local-fallback</code>。</li>
+  <li>🔑 代理 v1.2 支持 pollinations / deepseek / openai / custom / ollama；<code>/health</code> 不回显 Key；402 / 429 带 <code>retryAfter</code>。</li>
+</ul>
+
+<p class="note">更早的 V1.0–V1.7、studio v0.1–v0.4 见 <code>星火次时代交互引擎-更新日志.pdf</code> 与各版 <code>课件生成器-更新日志.pdf</code>。</p>
+
+</body>
+</html>

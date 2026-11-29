@@ -1,0 +1,363 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "一次函数的斜率到底在动什么 · S1–S6",
+    "subject": "math",
+    "audience": "八年级",
+    "duration": "12min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": ["interactive", "static"]
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": true
+  },
+  "vars": {
+    "k": 1,
+    "b": 0
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "悬念开场",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge"
+      },
+      "steps": [
+        {
+          "id": "s1-question",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "k 越大，直线越怎样？",
+              "speed": 45
+            },
+            {
+              "type": "shape.draw",
+              "target": "s1-axis",
+              "anim": "stroke"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-experiment"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-experiment"
+    },
+    {
+      "id": "s2",
+      "title": "自由实验",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "ratio": "1:1",
+        "rule": "hairline",
+        "kind": "param"
+      },
+      "steps": [
+        {
+          "id": "s2-experiment",
+          "atoms": [
+            {
+              "type": "shape.draw",
+              "target": "s2-axis",
+              "anim": "stroke"
+            },
+            {
+              "type": "chart.plot",
+              "target": "s2-line",
+              "fn": "y = k*x + b",
+              "vars": ["k", "b"],
+              "anim": "grow",
+              "readout": ["k", "b"]
+            }
+          ],
+          "interaction": {
+            "type": "param",
+            "controls": [
+              {
+                "id": "slider-k",
+                "bind": "k",
+                "min": -5,
+                "max": 5,
+                "step": 0.1
+              },
+              {
+                "id": "slider-b",
+                "bind": "b",
+                "min": -5,
+                "max": 5,
+                "step": 0.1
+              }
+            ],
+            "anchors": {
+              "k": [-1, 0, 1],
+              "b": [0]
+            },
+            "staticValues": {
+              "k": [-2, 0, 1, 3],
+              "b": [-2, 0, 2]
+            },
+            "hint": "拖动 k 与 b，观察直线转动和平移；当前数值始终可见"
+          }
+        },
+        {
+          "id": "s2-to-check",
+          "atoms": [
+            {
+              "type": "focus.spotlight",
+              "target": "slider-k"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-check"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-check"
+    },
+    {
+      "id": "s3",
+      "title": "分支检验",
+      "mold": "quiz-checkpoint",
+      "layout": "steps",
+      "variant": {
+        "badge": "circle"
+      },
+      "steps": [
+        {
+          "id": "s3-check",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-question",
+              "text": "k 越大，直线越——？"
+            }
+          ],
+          "interaction": {
+            "type": "choice",
+            "prompt": "k 越大，直线越——？",
+            "options": [
+              {
+                "text": "陡",
+                "go": "s3:s3-correct"
+              },
+              {
+                "text": "平",
+                "go": "s2:s2-experiment",
+                "preserveVars": true,
+                "retryNote": "回到刚才的实验，你的 k 和 b 还是刚才的值，再试试"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3-correct",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-feedback",
+              "text": "对，k 的绝对值越大，直线越陡。"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-end"
+          }
+        },
+        {
+          "id": "s3-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "s4:s4-presets"
+    },
+    {
+      "id": "s4",
+      "title": "特殊值扫描",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "ratio": "1:1",
+        "rule": "hairline",
+        "kind": "scan"
+      },
+      "steps": [
+        {
+          "id": "s4-presets",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s4-guide",
+              "text": "你刚才可能已经试出来了——k=0 时直线是水平的。选三个特殊值对比看看。"
+            }
+          ],
+          "interaction": {
+            "type": "choice",
+            "prompt": "选择一个 k，回到对比图",
+            "options": [
+              {
+                "text": "k = 1",
+                "go": "s4:s4-compare",
+                "setVars": {"k": 1}
+              },
+              {
+                "text": "k = -1",
+                "go": "s4:s4-compare",
+                "setVars": {"k": -1}
+              },
+              {
+                "text": "k = 0",
+                "go": "s4:s4-compare",
+                "setVars": {"k": 0}
+              }
+            ]
+          }
+        },
+        {
+          "id": "s4-compare",
+          "atoms": [
+            {
+              "type": "shape.morph",
+              "target": "s4-line",
+              "fn": "y = k*x + b",
+              "vars": ["k", "b"],
+              "readout": ["k", "b"],
+              "anim": "morph"
+            },
+            {
+              "type": "focus.highlight",
+              "target": "s4-horizontal",
+              "when": "k == 0"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-ask"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-ask"
+    },
+    {
+      "id": "s5",
+      "title": "AI 答疑",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "ratio": "1:1",
+        "rule": "hairline",
+        "kind": "chat",
+        "opener": "先别急着记结论——你拖 k 的时候，直线是绕着哪一点转的？"
+      },
+      "steps": [
+        {
+          "id": "s5-ask",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s5-seed",
+              "text": "我拖了 k，但还是没看懂"
+            }
+          ],
+          "interaction": {
+            "type": "ai-chat",
+            "slot": "tutor",
+            "system": "你是初中数学老师，只用提问引导学生观察 k、b 与直线变化，不直接给答案。",
+            "seed": "我拖了 k，但还是没看懂",
+            "maxTurns": 8,
+            "timeoutMs": 5000,
+            "offlineLabel": "离线预设 · 非实时 AI",
+            "fallbackCards": [
+              {
+                "question": "k 的正负改变了什么？",
+                "answer": "先看直线从左到右是向上还是向下，再说说你的发现。"
+              },
+              {
+                "question": "k=0 时发生了什么？",
+                "answer": "这时 x 改变，y 还变吗？水平线的 b 由谁决定？"
+              },
+              {
+                "question": "b 改变了什么？",
+                "answer": "固定 k，只改 b，直线与 y 轴的交点怎样移动？"
+              }
+            ],
+            "go": "s6:s6-summary"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-summary"
+    },
+    {
+      "id": "s6",
+      "title": "收束",
+      "mold": "summary-star",
+      "layout": "closing",
+      "variant": {
+        "kind": "action"
+      },
+      "steps": [
+        {
+          "id": "s6-summary",
+          "atoms": [
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-k",
+              "text": "k 管____"
+            },
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-b",
+              "text": "b 管____"
+            }
+          ],
+          "interaction": {
+            "type": "quiz",
+            "prompt": "填空：k 管____，b 管____",
+            "blanks": [
+              {
+                "id": "summary-k",
+                "acceptedAnswers": ["方向与陡缓", "方向和陡缓", "斜率"],
+                "feedback": "k 管直线的方向与陡缓"
+              },
+              {
+                "id": "summary-b",
+                "acceptedAnswers": ["与y轴的交点", "y轴交点", "截距"],
+                "feedback": "b 管直线与 y 轴的交点"
+              }
+            ],
+            "go": "s6:s6-finale"
+          }
+        },
+        {
+          "id": "s6-finale",
+          "atoms": [
+            {
+              "type": "fx.starfield",
+              "target": "s6-starfield"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-end"
+          }
+        },
+        {
+          "id": "s6-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

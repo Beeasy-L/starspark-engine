@@ -1,0 +1,333 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "圆的切线判定：一条直线什么时候相切 · M4 生成稿",
+    "subject": "math",
+    "audience": "九年级",
+    "duration": "12min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ]
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": true
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "开场",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "距离",
+          "半径",
+          "垂直"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "一条直线满足什么条件，才算圆的切线？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "title": "拆解",
+      "mold": "split-lab",
+      "layout": "bullets",
+      "variant": {
+        "heading": "先量距离，再下结论",
+        "lead": "别只看“碰到圆”，切线要用圆心到直线的距离 d 与半径 r 的关系来判定。",
+        "points": [
+          {
+            "title": "定义先看交点",
+            "body": "直线与圆只有一个公共点时叫切线；但作图容易看错，判定要找更硬的条件。"
+          },
+          {
+            "title": "距离等于半径",
+            "body": "圆心到直线的距离 d 等于半径 r 时相切；d>r 相离，d<r 相交。"
+          },
+          {
+            "title": "切点连半径",
+            "body": "切线垂直于过切点的半径；证明切线时常连半径，再证垂直。"
+          },
+          {
+            "title": "别把相交当相切",
+            "body": "直线与圆有两个公共点就是割线；图上“擦边”也可能只是近似。"
+          }
+        ],
+        "aside": "先算 d，再和 r 比。",
+        "caption": "S2 · 先拆问题，再进入判断。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-check"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-check"
+    },
+    {
+      "id": "s3",
+      "title": "判断",
+      "mold": "quiz-checkpoint",
+      "layout": "steps",
+      "variant": {
+        "badge": "circle"
+      },
+      "steps": [
+        {
+          "id": "s3-check",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-question",
+              "text": "下面哪种条件，能判定直线是圆的切线？"
+            }
+          ],
+          "interaction": {
+            "type": "choice",
+            "prompt": "下面哪种条件，能判定直线是圆的切线？",
+            "options": [
+              {
+                "text": "圆心到直线的距离等于圆的半径",
+                "go": "s3:s3-correct"
+              },
+              {
+                "text": "直线与圆有两个公共点",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看“距离等于半径”和“别把相交当相切”两条。"
+              },
+              {
+                "text": "直线经过圆上一点",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看“距离等于半径”和“别把相交当相切”两条。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3-correct",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-feedback",
+              "text": "对，d=r 是判定核心；只有一个公共点是定义，但作图判断不如距离可靠。"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-end"
+          }
+        },
+        {
+          "id": "s3-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "title": "边界",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "相离、相切、相交怎么分",
+        "lead": "同一行只比较 d 与 r 的关系。",
+        "columns": [
+          "看什么",
+          "d 与 r",
+          "直线与圆"
+        ],
+        "rows": [
+          [
+            "相离",
+            "d>r",
+            "没有公共点"
+          ],
+          [
+            "相切",
+            "d=r",
+            "一个公共点"
+          ],
+          [
+            "相交",
+            "d<r",
+            "两个公共点"
+          ],
+          [
+            "判定顺序",
+            "先算距离",
+            "再比半径"
+          ]
+        ],
+        "highlightCol": 1,
+        "note": "先把 d 算出来，再和 r 比；不要凭图判断。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "title": "答疑",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "kind": "chat",
+        "visual": "none",
+        "opener": "一条直线从圆外慢慢移向圆心，什么时候它才从相离变成相切？",
+        "boardKicker": "S5 · 直线与圆",
+        "boardTitle": "先量距离，再谈相切",
+        "boardNote": "把 d 和 r 写出来，位置关系就不会靠猜。",
+        "boardTags": [
+          "距离",
+          "半径",
+          "垂直"
+        ],
+        "inputHint": "例如：圆心到直线的距离和半径谁大？"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [],
+          "interaction": {
+            "type": "ai-chat",
+            "slot": "tutor",
+            "system": "你是初中数学老师，用 d 与 r 的关系引导学生判断直线与圆的位置关系，不直接给答案。",
+            "seed": "直线经过圆上一点，就一定是切线吗？",
+            "maxTurns": 8,
+            "timeoutMs": 5000,
+            "offlineLabel": "离线预设 · 非实时 AI",
+            "fallbackCards": [
+              {
+                "question": "切线和半径为什么垂直？",
+                "answer": "切线垂直于过切点的半径，这是切线性质；证明时常用它。"
+              },
+              {
+                "question": "直线经过圆上一点就相切吗？",
+                "answer": "不一定，还要看它是否与过该点的半径垂直，或圆心到直线的距离是否等于半径。"
+              },
+              {
+                "question": "d<r 是什么关系？",
+                "answer": "相交，直线与圆有两个公共点，不是切线。"
+              }
+            ],
+            "go": "s6:s6-summary"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-summary"
+    },
+    {
+      "id": "s6",
+      "title": "收束",
+      "mold": "summary-star",
+      "layout": "closing",
+      "variant": {
+        "kind": "action",
+        "staticSummary": "判定切线先算圆心到直线的{1}，当 d 等于{2}时相切。",
+        "staticVerdict": "先算 d，再和 r 比；d=r 才是切线。"
+      },
+      "steps": [
+        {
+          "id": "s6-summary",
+          "atoms": [
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-k",
+              "text": "判定切线，先算圆心到直线的____"
+            },
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-b",
+              "text": "当 d 等于____时，直线与圆相切"
+            }
+          ],
+          "interaction": {
+            "type": "quiz",
+            "prompt": "填空：用两句话把这堂课收住。",
+            "blanks": [
+              {
+                "id": "summary-distance",
+                "acceptedAnswers": [
+                  "距离",
+                  "圆心到直线的距离",
+                  "d"
+                ],
+                "feedback": "第一空：判定切线的核心量是圆心到直线的距离。"
+              },
+              {
+                "id": "summary-radius",
+                "acceptedAnswers": [
+                  "半径",
+                  "r"
+                ],
+                "feedback": "第二空：d 等于半径时，直线与圆相切。"
+              }
+            ],
+            "failHint": "回到表格里的“相切”和“判定顺序”两行看看。",
+            "go": "s6:s6-finale"
+          }
+        },
+        {
+          "id": "s6-finale",
+          "atoms": [
+            {
+              "type": "fx.starfield",
+              "target": "s6-starfield"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-end"
+          }
+        },
+        {
+          "id": "s6-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

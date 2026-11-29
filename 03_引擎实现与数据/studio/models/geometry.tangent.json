@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0",
+  "id": "geometry.tangent",
+  "name": "圆的切线判定实验",
+  "subject": "math",
+  "grades": ["九年级", "高一"],
+  "version": "0.2",
+  "kernel": "geometry.tangent",
+  "summary": "固定圆半径 r，拖动直线到圆心的距离 d，观察交点数量与相切条件；支持先预测、再操作、记录数据、归纳结论。",
+  "params": {
+    "radius": { "type": "number", "default": 3, "min": 1, "max": 8, "unit": "格" },
+    "distance": { "type": "number", "default": 4, "min": 0, "max": 10, "unit": "格" }
+  },
+  "controls": [
+    { "id": "d", "type": "slider", "label": "直线到圆心的距离 d", "min": 0, "max": 10, "step": 0.1, "default": 4 },
+    { "id": "r", "type": "slider", "label": "圆半径 r", "min": 1, "max": 8, "step": 0.1, "default": 3 }
+  ],
+  "outputs": ["交点数量", "d 与 r 的大小关系", "是否相切", "切点位置"],
+  "tasks": [
+    {
+      "id": "predict",
+      "prompt": "先不拖动，预测 d 从 3.2 变到 2.9 时交点数量会怎么变。",
+      "type": "predict",
+      "successCriteria": "学生先给出预测，再操作验证。"
+    },
+    {
+      "id": "observe",
+      "prompt": "拖动 d，记录 d>r、d=r、d<r 三种情况下的交点数量。",
+      "type": "observe",
+      "successCriteria": "至少记录三组 d 值与对应交点数量。"
+    },
+    {
+      "id": "conclude",
+      "prompt": "用自己的话解释为什么 d=r 时直线是切线。",
+      "type": "conclude",
+      "successCriteria": "提到垂线段等于半径、且只有一个交点。"
+    }
+  ],
+  "status": "experimental",
+  "runtime": {
+    "engine": "03_引擎实现与数据/m2_engine.html",
+    "mold": "sim",
+    "kernel": "geometry.tangent",
+    "preview": "03_引擎实现与数据/samples/m5/m5_tangent_sim.ir.json",
+    "supportsStatic": true,
+    "implementedIn": "studio v0.3 / m2_engine sim"
+  },
+  "tests": [
+    {
+      "id": "d-greater-r",
+      "description": "d>r 时应无交点",
+      "input": { "r": 3, "d": 4 },
+      "expect": { "intersections": 0, "tangent": false }
+    },
+    {
+      "id": "d-equals-r",
+      "description": "d=r 时应有一个交点且相切",
+      "input": { "r": 3, "d": 3 },
+      "expect": { "intersections": 1, "tangent": true }
+    },
+    {
+      "id": "d-less-r",
+      "description": "d<r 时应有两个交点",
+      "input": { "r": 3, "d": 2 },
+      "expect": { "intersections": 2, "tangent": false }
+    }
+  ],
+  "screenshots": [
+    "04_验收与证据/studio截图/tangent_s2_new_engine_mobile.png",
+    "04_验收与证据/studio截图/sim_static.png",
+    "04_验收与证据/studio截图/tangent_flow_pass_v03.png"
+  ],
+  "notes": "v0.3 继续使用 m2_engine.html 的 sim 内核：d/r 滑块、三种位置关系、实时交点数量、static 三态投影。生成器可用 modelId=geometry.tangent 选择本卡并写入 S2；函数内核接入后切线作为回归基准保持通过。"
+}

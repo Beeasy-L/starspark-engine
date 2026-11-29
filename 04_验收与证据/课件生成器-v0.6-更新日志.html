@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>星火次世代交互课件生成器 · 更新日志 v0.6</title>
+<style>
+  @page { size: A4; margin: 11mm 16mm 10mm 16mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body{
+    margin:0; color:#242E47;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:8.8pt; line-height:1.34;
+  }
+  h1{
+    margin:0 0 2pt; color:#B03A12; font-size:18pt; font-weight:700;
+    font-family:"Source Han Serif SC","Noto Serif SC","Microsoft YaHei",serif;
+    letter-spacing:.01em;
+  }
+  .sub{ margin:0 0 7pt; color:#69758F; font-size:9pt; }
+  .ver{
+    margin:7pt 0 2pt; color:#B03A12; font-size:14pt; font-weight:700;
+    line-height:1.4; page-break-after:avoid;
+  }
+  .ver:first-of-type{ margin-top:2pt; }
+  ul{ margin:0 0 1pt; padding-left:1.3em; }
+  li{ margin:0 0 1.5pt; padding-left:.12em; }
+  li::marker{ color:#B03A12; }
+  strong{ color:#B03A12; font-weight:700; }
+  code{ font-family:inherit; font-size:inherit; color:#8A3B1E; font-weight:600; }
+  .note{ color:#69758F; font-size:8.3pt; margin-top:4pt; line-height:1.4; }
+</style>
+</head>
+<body>
+
+<h1>星火次世代交互课件生成器 · 更新日志</h1>
+<p class="sub">by Esty · 心栖明月长明 🌙🐈🔥</p>
+
+<p class="ver">v0.6 — M8 标准 PPT 画布 + 单文件 HTML 导出 + 案例库（2026-11-28）</p>
+<ul>
+  <li>📐 <strong>统一 1280×720 标准 PPT 画布：</strong>引擎新增 <code>?ppt=1</code>，固定 16:9、1280×720 设计尺寸；studio 预览把 iframe 锁在 1280×720 后整体缩放，桌面与窄屏看到同一张 PPT，不再各自重排。</li>
+  <li>📦 <strong>单文件 HTML：</strong>新增 <code>studio/export_html.py</code>，把 <code>m0_style.css</code>、引擎脚本与 <code>lesson.ir.json</code> 全部内联为 <code>export.html</code>，不依赖服务器；手机端用 <code>width=1280</code> 视口等比缩进屏幕。</li>
+  <li>⬇️ <strong>导出入口：</strong><code>studio_server.py</code> 加 <code>/api/export</code>；前端「⇩ 导出 HTML」直接下载；生成包时自动写 <code>export.html</code>，报告新增第 13 项 <code>export-html</code> 检查。</li>
+  <li>🗂 <strong>五个典型案例：</strong>新增 <code>studio/cases.html</code>，收录二次函数（AI）、切线判定、一次函数、勾股定理、牛顿第三定律动画；每张卡可打开真实运行时或下载单文件。</li>
+  <li>🧪 <strong>案例批量导出：</strong><code>studio/export_cases.py</code> 输出 <code>case-exports/*.html</code> 与 <code>index.json</code>，五个文件统一 1280×720，哈希可核对。</li>
+  <li>✅ <strong>最终包：</strong><code>quadratic-demo</code> revision 6；AI 一次通过（10.4s），<code>passed=true</code>，<strong>13/13</strong> 全绿；<code>export.html</code> 209,583 B，SHA256 <code>74454F51…56CA</code>。</li>
+  <li>🧭 <strong>验收：</strong>最终包 <code>?flow=1</code> <strong>10/10</strong>；导出文件 <code>file://</code> 离线打开 S2 正常；studio 1440 / 600、案例页、导出页截图齐全；契约冒烟 <code>ALL CONTRACT SMOKE PASS</code>。</li>
+  <li>🛠 <strong>顺手修掉：</strong>导出文件 CRLF 导致哈希与字节数不一致；<code>/api/export</code> 后报告检查详情不更新；预览框 470px 最小高度破坏 16:9；案例标签窄屏换行。</li>
+  <li>⚠️ <strong>边界：</strong>单文件不嵌 Key，S5 在无本机 8788 代理时走离线问答卡；导出不覆盖 <code>data/</code> 与登录态。</li>
+</ul>
+
+<p class="ver">v0.5 — M7 真实 AI 编译器接入（2026-11-28）</p>
+<ul>
+  <li>🤖 <strong>真实 AI 编译器：</strong>新增 <code>studio/ai_compiler.py</code>；AI 只写 S1–S6 教学标题、意图与展示内容，六幕结构、场景 id、模具、S2 参数仍由本地契约决定。</li>
+  <li>🧩 <strong>三种模式：</strong><code>auto</code> / <code>ai</code> / <code>local</code>；左栏「编译器」下拉与 AI 状态行；顶部区分 AI 就绪 / 已生成 / 回退本地 / 本地规则。</li>
+  <li>🛡 <strong>不假装成功：</strong>首轮 JSON 失败带错误修复一次；仍失败返回 <code>local-fallback</code>，把原因写进报告并显示，不悄悄换本地内容。</li>
+  <li>🧠 <strong>提示词 m7.2：</strong>改单行压缩、每字段短句、总量 1800 字内；代理 v1.2 支持 <code>maxTokens</code> / <code>temperature</code>，402/429 保留 <code>retryAfter</code>。</li>
+  <li>✅ <strong>三模型联调：</strong>二次函数 1 次 / 9.1s；一次函数 1 次 / 8.9s；切线首轮不严格，修复轮成功 2 次 / 19.0s。</li>
+  <li>📦 <strong>验收：</strong><code>quadratic-demo</code> revision 5，12/12；flow 10/10；唯一 warning 是教师复核。</li>
+</ul>
+
+<p class="ver">v0.4 — 第三内核「二次函数图像」接入 sim（2026-11-28）</p>
+<ul>
+  <li>📈 <strong>二次函数可操作：</strong>a/b/c 三滑块、网格开关与三预设；实时显示开口、顶点、对称轴、判别式与实根。</li>
+  <li>📦 <strong>生成器 v0.4：</strong>模型三选一，<code>quadratic-demo</code> revision 1，11 项检查；三模型 flow 10/10。</li>
+</ul>
+
+<p class="ver">v0.3 — 第二内核「一次函数图像」接入 sim（2026-11-28）</p>
+<ul>
+  <li>📈 <strong>一次函数：</strong>a/b 双滑块、网格开关、上升 / 下降 / 水平状态与截距 / 交点读数。</li>
+  <li>⚙️ <strong>生成器 v0.3：</strong>模型下拉与 <code>modelId</code> 贯通；<code>function-demo</code> revision 2，11 项检查。</li>
+</ul>
+
+<p class="ver">v0.2 — S2 接入 sim 可操作实验 + 模型卡驱动（2026-11-28）</p>
+<ul>
+  <li>🧪 <strong>第 15 种布局 sim：</strong><code>BUILDERS.sim</code> 与 <code>motion</code> 分开；S2 拖动 d/r 实时看交点数量。</li>
+  <li>✅ <strong>验收：</strong>d=4/r=3 相离 0 点；d=3/r=3 相切 1 点；d=1.5/r=3 相交 2 点；切线包 revision 7。</li>
+</ul>
+
+<p class="ver">v0.1 — 生成器控制台骨架 + 三张契约（2026-11-28）</p>
+<ul>
+  <li>🧭 <strong>独立 studio：</strong>三栏控制台；左栏需求 / 中栏真实 <code>m2_engine.html</code> 预览 / 右栏结构、模型、风格、校验。</li>
+  <li>📐 <strong>三张契约：</strong><code>lesson-package</code>、<code>design-profile</code>、<code>model-card</code>；<code>validate_contracts.py</code> 输出 <code>ALL CONTRACT SMOKE PASS</code>。</li>
+</ul>
+
+<p class="note">v0.6 交付物：<code>studio/export_html.py</code>、<code>export_cases.py</code>、<code>cases.html</code>、<code>case-exports/*.html</code>、<code>quadratic-demo</code> revision 6（13/13）、<code>04_验收与证据/课件生成器-v0.6-M8标准PPT与HTML导出验收.md</code> 与 M8 截图。</p>
+<p class="note">发布基线：<code>_备份/引擎_V1.7+studio0.6基线_20261128_1945.zip</code>（117 文件 / 2,644,687 B；zip 741,573 B；已排除运行日志与 <code>__pycache__</code>）。</p>
+
+</body>
+</html>

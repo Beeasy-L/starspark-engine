@@ -1,0 +1,241 @@
+星火次世代交互课件生成器 · studio v0.4
+http://127.0.0.1:8790/03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/index.html
+[studio] "GET /api/health HTTP/1.1" 200 -
+[studio] "POST /api/generate HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=samples/m5/m5_quadratic_sim.ir.json&at=s2&cb=quadcheck1 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=samples/m5/m5_quadratic_sim.ir.json&at=s2&cb=quadmobile2 HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?static=1&ir=samples/m5/m5_quadratic_sim.ir.json&cb=quadstatic1 HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?static=1&ir=samples/m5/m5_quadratic_sim.ir.json&cb=quadstatic2 HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=samples/m5/m5_quadratic_sim.ir.json&at=s2&cb=quaddesk1 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m0_style.css HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?flow=1&fast=1&ir=samples/m5/m5_quadratic_sim.ir.json&cb=quadflow1 HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=studio/lessons/quadratic-demo/lesson.ir.json&at=s6&cb=quads6test HTTP/1.1" 200 -[studio] code 404, message File not found
+
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/quadratic-demo/lesson.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=studio/lessons/quadratic-demo/lesson.ir.json&at=s6&cb=quads6test2 HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/quadratic-demo/lesson.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?flow=1&fast=1&ir=samples/m5/m5_quadratic_sim.ir.json&cb=quadflow2 HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?flow=1&fast=1&ir=samples/m5/m5_quadratic_sim.ir.json&cb=quadflow3 HTTP/1.1" 200 -[studio] code 404, message File not found
+
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=samples/m5/m5_quadratic_sim.ir.json&at=s2&cb=quaddesk2 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m0_style.css HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?static=1&ir=samples/m5/m5_quadratic_sim.ir.json&cb=quadstatic3 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m0_style.css HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/?model=math.quadratic-grapher HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=samples/m5/m5_tangent_sim.ir.json&at=s2&cb=studio0 HTTP/1.1" 200 -
+[studio] "GET /api/styles HTTP/1.1" 200 -
+[studio] "GET /api/models HTTP/1.1" 200 -
+[studio] "GET /api/health HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_tangent_sim.ir.json HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=samples%2Fm5%2Fm5_quadratic_sim.ir.json&at=s2&cb=direct1795860454685 HTTP/1.1" 200 -
+[studio] "GET /api/lesson?lessonId=quadratic-demo HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=studio/lessons/quadratic-demo/lesson.ir.json&at=s2&cb=1795860454 HTTP/1.1" 200 -[studio] "POST /api/plan HTTP/1.1" 200 -
+
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/quadratic-demo/lesson.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/?model=math.quadratic-grapher HTTP/1.1" 200 -
+[studio] "GET /api/styles HTTP/1.1" 200 -
+[studio] "GET /api/health HTTP/1.1" 200 -
+[studio] "GET /api/models HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=samples/m5/m5_tangent_sim.ir.json&at=s2&cb=studio0 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m0_style.css HTTP/1.1" 200 -
+[studio] "GET /api/lesson?lessonId=quadratic-demo HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=samples%2Fm5%2Fm5_quadratic_sim.ir.json&at=s2&cb=direct1795860474844 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=studio/lessons/quadratic-demo/lesson.ir.json&at=s2&cb=1795860474 HTTP/1.1" 200 -
+[studio] "POST /api/plan HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/quadratic-demo/lesson.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?static=1&ir=samples/m5/m5_quadratic_sim.ir.json&cb=quadstatic4 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m0_style.css HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?static=1&ir=samples/m5/m5_quadratic_sim.ir.json&cb=quadstatic5 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m0_style.css HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=studio/lessons/quadratic-demo/lesson.ir.json&at=s2&cb=quads2final HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/quadratic-demo/lesson.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?static=1&ir=studio/lessons/quadratic-demo/lesson.ir.json&cb=quadstaticfinal HTTP/1.1" 200 -[studio] code 404, message File not found
+
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/quadratic-demo/lesson.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?flow=1&fast=1&ir=samples/m5/m5_function_sim.ir.json&cb=regm5_function_simirjson HTTP/1.1" 200 -[studio] code 404, message File not found
+
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_function_sim.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?flow=1&fast=1&ir=samples/m5/m5_tangent_sim.ir.json&cb=regm5_tangent_simirjson HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_tangent_sim.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /api/health HTTP/1.1" 200 -
+[studio] "GET /api/models HTTP/1.1" 200 -
+[studio] "GET /api/lesson?lessonId=quadratic-demo HTTP/1.1" 200 -
+[studio] "POST /api/plan HTTP/1.1" 200 -
+[studio] "GET /api/lesson?lessonId=quadratic-demo HTTP/1.1" 200 -
+[studio] "POST /api/plan HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=studio/lessons/quadratic-demo/lesson.ir.json&at=s2&cb=quadstates HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/quadratic-demo/lesson.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /api/health HTTP/1.1" 200 -
+[studio] "GET /api/lesson?lessonId=quadratic-demo HTTP/1.1" 200 -
+[studio] "GET /api/lesson?lessonId=quadratic-demo HTTP/1.1" 200 -
+[studio] "GET /api/lesson?lessonId=quadratic-demo HTTP/1.1" 200 -

@@ -1,0 +1,14 @@
+{
+  "source": "mock-fixture",
+  "fixture": "m4_math_probability.json",
+  "topic": "古典概型",
+  "subject": "math",
+  "audience": "高一",
+  "duration": "12min",
+  "brief": "m4_math_probability.json",
+  "deck": "m4_math_probability.ir.json",
+  "variant": "concept",
+  "brief_errors": [],
+  "deck_errors": [],
+  "result": "PASS"
+}

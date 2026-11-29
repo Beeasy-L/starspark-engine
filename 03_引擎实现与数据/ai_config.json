@@ -1,0 +1,8 @@
+{
+  "provider": "pollinations",
+  "base": "https://text.pollinations.ai/openai",
+  "key": "",
+  "model": "openai-fast",
+  "timeout": 60,
+  "port": 8788
+}

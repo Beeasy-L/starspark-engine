@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0",
+  "id": "math.function-grapher",
+  "name": "一次函数图像观察器",
+  "subject": "math",
+  "grades": ["八年级", "九年级", "高一"],
+  "version": "0.2",
+  "kernel": "math.function-grapher",
+  "summary": "拖动 a、b，观察一次函数 y=ax+b 的斜率、截距、图像走向和与坐标轴交点；用于一次函数概念课和参数实验。",
+  "params": {
+    "a": { "type": "number", "default": 1, "min": -5, "max": 5, "step": 0.1 },
+    "b": { "type": "number", "default": 0, "min": -5, "max": 5, "step": 0.1 },
+    "showGrid": { "type": "boolean", "default": true }
+  },
+  "controls": [
+    { "id": "a", "type": "slider", "label": "参数 a · 斜率", "min": -5, "max": 5, "step": 0.1, "default": 1 },
+    { "id": "b", "type": "slider", "label": "参数 b · 截距", "min": -5, "max": 5, "step": 0.1, "default": 0 },
+    { "id": "showGrid", "type": "toggle", "label": "显示网格", "default": true }
+  ],
+  "outputs": ["函数图像", "斜率与走向", "y 轴截距", "与 x 轴交点"],
+  "tasks": [
+    {
+      "id": "predict-a",
+      "prompt": "先预测 a 从 1 变到 -1 时图像会怎么变，再拖动验证。",
+      "type": "predict",
+      "successCriteria": "说出直线从上升变为下降，或斜率由正变负。"
+    },
+    {
+      "id": "compare-b",
+      "prompt": "固定 a，改变 b，记录图像平移方向。",
+      "type": "compare",
+      "successCriteria": "能归纳 b 对 y 轴截距和图像上下平移的影响。"
+    }
+  ],
+  "status": "experimental",
+  "runtime": {
+    "engine": "03_引擎实现与数据/m2_engine.html",
+    "mold": "sim",
+    "kernel": "math.function-grapher",
+    "preview": "03_引擎实现与数据/samples/m5/m5_function_sim.ir.json",
+    "supportsStatic": true,
+    "implementedIn": "studio v0.3 / m2_engine sim"
+  },
+  "tests": [
+    {
+      "id": "linear-zero",
+      "description": "y=x 应经过原点",
+      "input": { "a": 1, "b": 0, "x": 0 },
+      "expect": { "y": 0 }
+    },
+    {
+      "id": "slope-two",
+      "description": "y=2x+1 在 x=2 时应为 5",
+      "input": { "a": 2, "b": 1, "x": 2 },
+      "expect": { "y": 5 }
+    },
+    {
+      "id": "intercept-three",
+      "description": "y=x+3 与 y 轴交于 (0,3)",
+      "input": { "a": 1, "b": 3, "x": 0 },
+      "expect": { "y": 3 }
+    }
+  ],
+  "screenshots": [
+    "04_验收与证据/studio截图/function_s2_desktop_1440.png",
+    "04_验收与证据/studio截图/function_s2_mobile.png",
+    "04_验收与证据/studio截图/function_static_desktop.png"
+  ],
+  "notes": "v0.3 已接入 m2_engine.html 的 sim 内核：a/b 滑块、网格开关、走向与截距读数、static 三图卡；生成器可用 model_id=math.function-grapher 选择本卡并写入 S2。"
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "sample": "table_v12.ir.json",
+    "expected": "PASS",
+    "actual": "PASS",
+    "errors": []
+  },
+  {
+    "sample": "01_table_too_few_columns",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "s2: table 需要 2–6 列",
+      "s2: table 行列数不一致",
+      "s2: table 行列数不一致",
+      "s2: table 行列数不一致",
+      "s2: table 行列数不一致",
+      "s2: highlightCol 越界"
+    ]
+  },
+  {
+    "sample": "02_table_row_width_mismatch",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "s2: table 行列数不一致"
+    ]
+  },
+  {
+    "sample": "03_table_empty_cell",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "s2: table 单元格不能为空"
+    ]
+  },
+  {
+    "sample": "04_table_highlight_out_of_range",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "s2: highlightCol 越界"
+    ]
+  },
+  {
+    "sample": "05_dead_branch",
+    "expected": "BLOCK",
+    "actual": "BLOCK",
+    "errors": [
+      "分支/场景跳转无法解析：s2:not-found"
+    ]
+  }
+]

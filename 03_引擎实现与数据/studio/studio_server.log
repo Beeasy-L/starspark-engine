@@ -1,0 +1,88 @@
+星火次世代交互课件生成器 · studio v0.5 / M7 AI 编译器
+http://127.0.0.1:8790/03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/index.html
+[studio] "GET /api/health HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/index.html?model=math.quadratic-grapher&cb=m7fallback HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=samples/m5/m5_tangent_sim.ir.json&at=s2&cb=studio0 HTTP/1.1" 304 -
+[studio] "GET /api/models HTTP/1.1" 200 -
+[studio] "GET /api/styles HTTP/1.1" 200 -
+[studio] "GET /api/health HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_tangent_sim.ir.json HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=samples%2Fm5%2Fm5_quadratic_sim.ir.json&at=s2&cb=direct1795862920848 HTTP/1.1" 200 -
+[studio] "GET /api/lesson?lessonId=quadratic-demo HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] "POST /api/plan HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=studio/lessons/quadratic-demo/lesson.ir.json&at=s2&cb=1795862920 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/quadratic-demo/lesson.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "POST /api/plan HTTP/1.1" 200 -
+[studio] "POST /api/generate HTTP/1.1" 200 -
+[studio] "POST /api/generate HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=studio/lessons/quadratic-demo/lesson.ir.json&flow=1&cb=m7flow5 HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/quadratic-demo/lesson.ir.json HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%97/studio/index.html?model=math.quadratic-grapher HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/index.html?model=math.quadratic-grapher HTTP/1.1" 200 -
+[studio] "GET /api/models HTTP/1.1" 200 -
+[studio] "GET /api/styles HTTP/1.1" 200 -
+[studio] "GET /api/health HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=samples/m5/m5_tangent_sim.ir.json&at=s2&cb=studio0 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m0_style.css HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=samples%2Fm5%2Fm5_quadratic_sim.ir.json&at=s2&cb=direct1795863076216 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_quadratic_sim.ir.json HTTP/1.1" 200 -
+[studio] "GET /api/lesson?lessonId=quadratic-demo HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /favicon.ico HTTP/1.1" 404 -
+[studio] "POST /api/plan HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=studio/lessons/quadratic-demo/lesson.ir.json&at=s2&cb=1795863076 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/quadratic-demo/lesson.ir.json HTTP/1.1" 200 -
+[studio] "GET /api/health HTTP/1.1" 200 -
+[studio] "GET /api/health HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /studio/index.html HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%97/studio/index.html HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/index.html HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/index.html HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=samples/m5/m5_tangent_sim.ir.json&at=s2&cb=studio0 HTTP/1.1" 200 -
+[studio] "GET /api/styles HTTP/1.1" 200 -[studio] "GET /api/models HTTP/1.1" 200 -
+
+[studio] "GET /api/health HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/samples/m5/m5_tangent_sim.ir.json HTTP/1.1" 200 -
+[studio] "GET /api/lesson?lessonId=tangent-demo HTTP/1.1" 200 -
+[studio] code 404, message File not found
+[studio] "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__16488c85_3a57_4fca_b49e_d1457230a1c9__0 HTTP/1.1" 404 -
+[studio] code 404, message File not found
+[studio] "GET /hybridaction/zybTrackerStatisticsAction?data=%7B%7D&__callback__=__cb__zybTrackerStatisticsAction__a9d8616b_0fa1_449c_88f6_6b71fdb90641__1 HTTP/1.1" 404 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=studio/lessons/tangent-demo/lesson.ir.json&at=s2&cb=1795864031 HTTP/1.1" 200 -
+[studio] "POST /api/plan HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/tangent-demo/lesson.ir.json HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=studio%2Flessons%2Ftangent-demo%2Flesson.ir.json&at=s1&cb=studio1795864077658 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/tangent-demo/lesson.ir.json HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=studio%2Flessons%2Ftangent-demo%2Flesson.ir.json&at=s4&cb=studio1795864102341 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/tangent-demo/lesson.ir.json HTTP/1.1" 200 -
+[studio] "POST /api/generate HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=studio/lessons/tangent-demo/lesson.ir.json&at=s2&cb=1795864103 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/tangent-demo/lesson.ir.json HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=studio%2Flessons%2Ftangent-demo%2Flesson.ir.json&at=s2&cb=studio1795864110798 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/tangent-demo/lesson.ir.json HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/m2_engine.html?ir=studio%2Flessons%2Ftangent-demo%2Flesson.ir.json&at=s5&cb=studio1795864111382 HTTP/1.1" 200 -
+[studio] "GET /03_%E5%BC%95%E6%93%8E%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%95%B0%E6%8D%AE/studio/lessons/tangent-demo/lesson.ir.json HTTP/1.1" 200 -

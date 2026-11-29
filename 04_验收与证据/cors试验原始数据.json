@@ -1,0 +1,54 @@
+{
+  "console": [
+    "[error] Failed to load resource: the server responded with a status of 401 ()",
+    "[error] Failed to load resource: the server responded with a status of 401 ()",
+    "[requestfailed] https://api.openai.com/v1/chat/completions :: net::ERR_CONNECTION_TIMED_OUT",
+    "[error] Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "[error] Failed to load resource: the server responded with a status of 401 ()"
+  ],
+  "results": [
+    {
+      "name": "DeepSeek chat/completions",
+      "url": "https://api.deepseek.com/chat/completions",
+      "method": "POST",
+      "status": 401,
+      "statusText": "",
+      "corsHeader": null,
+      "bodyHead": "{\"error\":{\"message\":\"Authentication Fails (governor) (request_id: 303c9bfd-389b-4a66-be6f-e1400df9eec1)\",\"type\":\"authentication_error\",\"param\":null,\"code\":\"invalid_request_error\"}}",
+      "outcome": "HTTP_RESPONSE_REACHED",
+      "ms": 313
+    },
+    {
+      "name": "DeepSeek responses",
+      "url": "https://api.deepseek.com/responses",
+      "method": "POST",
+      "status": 401,
+      "statusText": "",
+      "corsHeader": null,
+      "bodyHead": "{\"error\":{\"message\":\"Authentication Fails (governor) (request_id: cadd610f-e2b5-43a7-ab06-a54921f775f9)\",\"type\":\"authentication_error\",\"param\":null,\"code\":\"invalid_request_error\"}}",
+      "outcome": "HTTP_RESPONSE_REACHED",
+      "ms": 222
+    },
+    {
+      "name": "OpenAI chat/completions",
+      "url": "https://api.openai.com/v1/chat/completions",
+      "method": "POST",
+      "outcome": "FETCH_REJECTED",
+      "errorName": "TypeError",
+      "errorMessage": "Failed to fetch",
+      "status": null,
+      "ms": 21075
+    },
+    {
+      "name": "DeepSeek models (GET)",
+      "url": "https://api.deepseek.com/models",
+      "method": "GET",
+      "status": 401,
+      "statusText": "",
+      "corsHeader": null,
+      "bodyHead": "{\"error\":{\"message\":\"Authentication Fails (governor) (request_id: e4221c4c-3bcc-4681-b86e-72174bc11018)\",\"type\":\"authentication_error\",\"param\":null,\"code\":\"invalid_request_error\"}}",
+      "outcome": "HTTP_RESPONSE_REACHED",
+      "ms": 237
+    }
+  ]
+}
