@@ -27,26 +27,119 @@ need_cmd() { command -v "$1" >/dev/null 2>&1; }
 
 install_base_packages() {
   if need_cmd apt-get; then
-    apt-get update
-    apt-get install -y --no-install-recommends ca-certificates curl git openssl
+    apt-get update -o Acquire::Retries=3 -o Acquire::http::Timeout=30 || true
+    if ! apt-get install -y --no-install-recommends ca-certificates curl git openssl; then
+      echo "[错误] 基础依赖安装失败，请检查 ECS 的 apt 源和网络。" >&2
+      exit 1
+    fi
   elif need_cmd dnf; then
-    dnf install -y ca-certificates curl git openssl
+    if ! dnf install -y ca-certificates curl git openssl; then
+      echo "[错误] 基础依赖安装失败，请检查 ECS 的 dnf 源和网络。" >&2
+      exit 1
+    fi
   elif need_cmd yum; then
-    yum install -y ca-certificates curl git openssl
+    if ! yum install -y ca-certificates curl git openssl; then
+      echo "[错误] 基础依赖安装失败，请检查 ECS 的 yum 源和网络。" >&2
+      exit 1
+    fi
   else
     echo "未识别的包管理器；请先手动安装 curl、git、openssl。" >&2
     exit 1
   fi
 }
 
+cleanup_broken_docker_repo() {
+  local f
+  for f in /etc/apt/sources.list.d/docker.list /etc/apt/sources.list.d/docker-ce.list; do
+    if [[ -f "$f" ]] && grep -q 'download.docker.com' "$f"; then
+      echo "==> 移除失效的 Docker 官方源：$f"
+      rm -f "$f"
+    fi
+  done
+}
+
+install_docker_ce_aliyun_ubuntu() {
+  echo "==> 改用阿里云 Docker CE 镜像"
+  install -m 0755 -d /etc/apt/keyrings
+  if ! curl -fsSL --retry 3 --connect-timeout 10 \
+    "https://mirrors.aliyun.com/docker-ce/linux/ubuntu/gpg" \
+    -o /etc/apt/keyrings/docker.asc; then
+    echo "[错误] 无法下载阿里云 Docker GPG 公钥。" >&2
+    return 1
+  fi
+  chmod a+r /etc/apt/keyrings/docker.asc
+
+  # shellcheck disable=SC1091
+  . /etc/os-release
+  local arch codename
+  arch="$(dpkg --print-architecture)"
+  codename="${VERSION_CODENAME:-}"
+  if [[ -z "$codename" ]]; then
+    echo "[错误] 无法识别 Ubuntu 版本代号。" >&2
+    return 1
+  fi
+
+  echo "deb [arch=${arch} signed-by=/etc/apt/keyrings/docker.asc] https://mirrors.aliyun.com/docker-ce/linux/ubuntu ${codename} stable" \
+    > /etc/apt/sources.list.d/docker.list
+  apt-get update -o Acquire::Retries=3 -o Acquire::http::Timeout=30 || true
+  if ! apt-get install -y --no-install-recommends docker-ce docker-ce-cli containerd.io; then
+    echo "[错误] 阿里云 Docker CE 安装失败。" >&2
+    return 1
+  fi
+}
+
 install_docker() {
   if need_cmd docker; then
-    return
+    if docker info >/dev/null 2>&1; then
+      return
+    fi
+    echo "==> Docker 已安装但未运行，尝试启动"
+    systemctl enable --now docker >/dev/null 2>&1 || systemctl start docker >/dev/null 2>&1 || true
+    if docker info >/dev/null 2>&1; then
+      return
+    fi
+    echo "[错误] Docker 命令存在但守护进程无法启动，请运行 systemctl status docker 查看原因。" >&2
+    exit 1
   fi
-  echo "==> 安装 Docker"
-  curl -fsSL https://get.docker.com | sh
-  systemctl enable --now docker
+
+  echo "==> 安装 Docker（优先系统软件源 / 阿里云镜像）"
+  cleanup_broken_docker_repo
+
+  if need_cmd apt-get; then
+    apt-get update -o Acquire::Retries=3 -o Acquire::http::Timeout=30 || true
+    if apt-get install -y --no-install-recommends docker.io; then
+      echo "[✓] 已通过系统软件源安装 docker.io"
+    else
+      echo "[!] 系统软件源没有 docker.io，改用阿里云 Docker CE 镜像"
+      if ! install_docker_ce_aliyun_ubuntu; then
+        echo "[错误] Docker 安装失败：系统源和阿里云镜像都不可用。" >&2
+        echo "请检查 ECS 能否访问 mirrors.aliyun.com，或手动安装 Docker 后重跑。" >&2
+        exit 1
+      fi
+    fi
+  elif need_cmd dnf; then
+    if ! dnf install -y docker; then
+      echo "[错误] dnf 安装 Docker 失败；请手动安装后重跑。" >&2
+      exit 1
+    fi
+  elif need_cmd yum; then
+    if ! yum install -y docker; then
+      echo "[错误] yum 安装 Docker 失败；请手动安装后重跑。" >&2
+      exit 1
+    fi
+  else
+    echo "[错误] 未识别的包管理器，请手动安装 Docker 后重跑。" >&2
+    exit 1
+  fi
+
+  systemctl enable --now docker >/dev/null 2>&1 || systemctl start docker >/dev/null 2>&1 || true
+  if ! docker info >/dev/null 2>&1; then
+    echo "[错误] Docker 已安装但无法启动，请运行 systemctl status docker 查看原因。" >&2
+    exit 1
+  fi
 }
+
+cleanup_broken_docker_repo
 
 if ! need_cmd curl || ! need_cmd git; then
   install_base_packages
