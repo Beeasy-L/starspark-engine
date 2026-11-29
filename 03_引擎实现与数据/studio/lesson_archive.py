@@ -16,6 +16,7 @@ import base64
 import hashlib
 import io
 import json
+import os
 import re
 import shutil
 import tempfile
@@ -28,9 +29,10 @@ import edit_patch
 import export_html
 
 STUDIO = Path(__file__).resolve().parent
-LESSONS = STUDIO / "lessons"
-BUNDLES = STUDIO / "bundles"
-RECYCLE = STUDIO.parents[1] / "_回收站"
+DATA_DIR = Path(os.environ["STUDIO_DATA_DIR"]).expanduser().resolve() if os.environ.get("STUDIO_DATA_DIR") else None
+LESSONS = (DATA_DIR / "lessons") if DATA_DIR else (STUDIO / "lessons")
+BUNDLES = (DATA_DIR / "bundles") if DATA_DIR else (STUDIO / "bundles")
+RECYCLE = (DATA_DIR / "recycle") if DATA_DIR else (STUDIO.parents[1] / "_回收站")
 MAX_IMPORT_BYTES = 80 * 1024 * 1024
 MAX_ENTRIES = 500
 

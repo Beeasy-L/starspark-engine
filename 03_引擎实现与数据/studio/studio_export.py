@@ -32,6 +32,10 @@ STUDIO = Path(__file__).resolve().parent
 EDGE_CANDIDATES = (
     Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
     Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
+    Path("/usr/local/bin/chromium"),
+    Path("/usr/bin/chromium"),
+    Path("/usr/bin/chromium-browser"),
+    Path("/usr/bin/google-chrome"),
 )
 SCENES = ("s1", "s2", "s3", "s4", "s5", "s6")
 SLIDE_W = 1280
@@ -64,8 +68,11 @@ def _edge() -> Path | None:
     for candidate in EDGE_CANDIDATES:
         if candidate.exists():
             return candidate
-    found = shutil.which("msedge")
-    return Path(found) if found else None
+    for name in ("msedge", "chromium", "chromium-browser", "google-chrome"):
+        found = shutil.which(name)
+        if found:
+            return Path(found)
+    return None
 
 
 def _scene_image(lesson_dir: Path, scene: str) -> Path:
@@ -128,6 +135,7 @@ def render_slides(lesson_dir: Path, manifest: dict, ir: dict, force: bool = Fals
             url = export.as_uri() + "?at=%s&ppt=1&fast=1&cb=%d" % (scene, int(time.time() * 1000))
             base = [
                 str(edge), "--headless=new", "--disable-gpu", "--no-first-run",
+                *(["--no-sandbox"] if os.name != "nt" else []),
                 "--no-default-browser-check", "--hide-scrollbars", "--force-device-scale-factor=1",
                 "--user-data-dir=%s" % profile,
                 "--window-size=%d,%d" % (SLIDE_W, SLIDE_H),
@@ -157,6 +165,49 @@ def render_slides(lesson_dir: Path, manifest: dict, ir: dict, force: bool = Fals
         shutil.rmtree(profile, ignore_errors=True)
 
 
+def _pdf_via_chromium(lesson_dir: Path, manifest: dict, target: Path) -> dict:
+    """无 PyMuPDF 时，用已截好的 6 张 1280×720 PNG 让 Chromium 直接打印 PDF。"""
+    edge = _edge()
+    if not edge:
+        return {"ok": False, "error": "未找到可用于打印 PDF 的 Edge/Chromium", "status": 503}
+    temp = Path(tempfile.mkdtemp(prefix="xh-pdf-"))
+    html_path = temp / "slides.html"
+    pages = []
+    for scene in SCENES:
+        image = _scene_image(lesson_dir, scene)
+        if not image.exists():
+            shutil.rmtree(temp, ignore_errors=True)
+            return {"ok": False, "error": "缺少分镜图：%s" % scene, "status": 500}
+        pages.append('<section class="page"><img src="%s" alt="%s"></section>' % (image.as_uri(), scene))
+    html_path.write_text(
+        "<!doctype html><html><head><meta charset='utf-8'><style>"
+        "@page{size:13.333in 7.5in;margin:0}"
+        "html,body{margin:0;padding:0;background:#fff}"
+        ".page{width:1280px;height:720px;page-break-after:always;overflow:hidden}"
+        ".page:last-child{page-break-after:auto}"
+        "img{display:block;width:1280px;height:720px}"
+        "</style></head><body>%s</body></html>" % "".join(pages),
+        encoding="utf-8",
+    )
+    tmp_pdf = target.with_suffix(".pdf.tmp")
+    if tmp_pdf.exists():
+        tmp_pdf.unlink()
+    try:
+        proc = subprocess.run(
+            [str(edge), "--headless=new", "--disable-gpu", "--no-first-run",
+             *(["--no-sandbox"] if os.name != "nt" else []),
+             "--no-pdf-header-footer",
+             "--virtual-time-budget=1500", "--print-to-pdf=%s" % tmp_pdf, html_path.as_uri()],
+            capture_output=True, text=True, timeout=45,
+        )
+        if not tmp_pdf.exists() or tmp_pdf.stat().st_size < 20000:
+            return {"ok": False, "error": "Chromium 打印 PDF 失败：%s" % ((proc.stderr or proc.stdout or "")[-300:]), "status": 500}
+        tmp_pdf.replace(target)
+        return {"ok": True, "cached": False, "file": target.name, "bytes": target.stat().st_size, "sha256": sha256_file(target), "pages": 6, "mode": "chromium-print"}
+    finally:
+        shutil.rmtree(temp, ignore_errors=True)
+
+
 def export_pdf(lesson_dir: Path, manifest: dict, ir: dict, force: bool = False) -> dict:
     lesson_dir = Path(lesson_dir).resolve()
     target = lesson_dir / "teaching.pdf"
@@ -168,7 +219,7 @@ def export_pdf(lesson_dir: Path, manifest: dict, ir: dict, force: bool = False) 
     try:
         import fitz  # PyMuPDF
     except Exception:
-        return {"ok": False, "error": "缺少 PyMuPDF，无法生成 PDF", "status": 503}
+        return _pdf_via_chromium(lesson_dir, manifest, target)
     doc = fitz.open()
     for scene in SCENES:
         page = doc.new_page(width=SLIDE_W, height=SLIDE_H)

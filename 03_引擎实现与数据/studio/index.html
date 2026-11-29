@@ -276,6 +276,32 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 (function(){
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const TOKEN_KEY = "xhStudioToken";
+  let authPrompt = null;
+  function tokenValue(){ try { return localStorage.getItem(TOKEN_KEY) || ""; } catch(e) { return ""; } }
+  function rememberToken(value){ try { if(value) localStorage.setItem(TOKEN_KEY, value); } catch(e) {} }
+  function clearToken(){ try { localStorage.removeItem(TOKEN_KEY); } catch(e) {} }
+  (function takeTokenFromUrl(){
+    try {
+      const u = new URL(location.href);
+      const token = u.searchParams.get("token");
+      if(token){
+        rememberToken(token);
+        u.searchParams.delete("token");
+        history.replaceState({}, "", u.pathname + (u.search ? "?" + u.searchParams.toString() : "") + u.hash);
+      }
+    } catch(e) {}
+  })();
+  async function ensureToken(){
+    if(tokenValue()) return true;
+    if(authPrompt) return authPrompt;
+    authPrompt = new Promise(resolve => {
+      const value = prompt("请输入星火云端访问口令（只保存在本机浏览器）");
+      if(value && value.trim()){ rememberToken(value.trim()); resolve(true); }
+      else resolve(false);
+    }).finally(() => { authPrompt = null; });
+    return authPrompt;
+  }
   const state = {
     health: null,
     models: [],
@@ -319,10 +345,16 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
     }
   }
 
-  async function api(path, options){
-    const res = await fetch(path, Object.assign({headers:{"Content-Type":"application/json"}}, options||{}));
+  async function api(path, options, retried){
+    const headers = Object.assign({"Content-Type":"application/json"}, (options && options.headers) || {});
+    const token = tokenValue();
+    if(token) headers["X-Studio-Token"] = token;
+    const res = await fetch(path, Object.assign({}, options||{}, {headers}));
     let data = {};
     try { data = await res.json(); } catch(e) { data = {ok:false, error:"返回不是 JSON"}; }
+    if(res.status === 401 && data.authRequired && !retried){
+      if(await ensureToken()) return api(path, options, true);
+    }
     if(!res.ok || data.ok === false) throw new Error(data.error || ("HTTP " + res.status));
     return data;
   }
@@ -639,8 +671,9 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 
   async function init(){
     try {
-      const [health, models, styles] = await Promise.all([
-        api("/api/health"), api("/api/models"), api("/api/styles")
+      const health = await api("/api/health");
+      const [models, styles] = await Promise.all([
+        api("/api/models"), api("/api/styles")
       ]);
       state.health = health;
       state.models = (models.items||[]).filter(x=>x.id);

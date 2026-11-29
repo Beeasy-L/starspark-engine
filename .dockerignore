@@ -1,0 +1,12 @@
+_备份/
+_回收站/
+.git/
+.gitignore
+__pycache__/
+*.py[cod]
+*.tmp
+Thumbs.db
+.DS_Store
+**/edge-profile/
+**/chrome-profile/
+**/qa_frames*/

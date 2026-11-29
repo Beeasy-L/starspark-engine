@@ -18,6 +18,7 @@ from __future__ import annotations
 import base64
 import copy
 import hashlib
+import hmac
 import json
 import os
 import re
@@ -29,7 +30,7 @@ from datetime import datetime
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse, quote, parse_qs
+from urllib.parse import urlparse, quote, parse_qs, unquote
 
 import ai_compiler
 import content_guard
@@ -40,18 +41,27 @@ import studio_export
 
 ROOT = Path(__file__).resolve().parents[2]
 STUDIO = Path(__file__).resolve().parent
-LESSONS = STUDIO / "lessons"
+DATA_DIR = Path(os.environ["STUDIO_DATA_DIR"]).expanduser().resolve() if os.environ.get("STUDIO_DATA_DIR") else None
+LESSONS = (DATA_DIR / "lessons") if DATA_DIR else (STUDIO / "lessons")
 MODELS = STUDIO / "models"
 STYLES = STUDIO / "styles"
-BUNDLES = STUDIO / "bundles"
-RECYCLE = ROOT / "_回收站"
+BUNDLES = (DATA_DIR / "bundles") if DATA_DIR else (STUDIO / "bundles")
+RECYCLE = (DATA_DIR / "recycle") if DATA_DIR else (ROOT / "_回收站")
 ENGINE = ROOT / "03_引擎实现与数据" / "m2_engine.html"
 SAMPLE_IR = ROOT / "03_引擎实现与数据" / "samples" / "m5" / "m5_tangent_motion.ir.json"
 SIM_IR = ROOT / "03_引擎实现与数据" / "samples" / "m5" / "m5_tangent_sim.ir.json"
 FUNCTION_IR = ROOT / "03_引擎实现与数据" / "samples" / "m5" / "m5_function_sim.ir.json"
 QUADRATIC_IR = ROOT / "03_引擎实现与数据" / "samples" / "m5" / "m5_quadratic_sim.ir.json"
-PORT = int(os.environ.get("STUDIO_PORT", "8790"))
+PORT = int(os.environ.get("STUDIO_PORT") or os.environ.get("PORT") or "8790")
+HOST = os.environ.get("STUDIO_HOST") or "127.0.0.1"
+CORS_ORIGINS = tuple(
+    item.strip()
+    for item in (os.environ.get("STUDIO_CORS_ORIGINS") or
+                 "https://beeasy-l.github.io,http://127.0.0.1:8790,http://localhost:8790").split(",")
+    if item.strip()
+)
 STUDIO_VERSION = "0.9"
+ACCESS_TOKEN = (os.environ.get("STUDIO_ACCESS_TOKEN") or "").strip()
 MODEL_IDS = ("geometry.tangent", "math.function-grapher", "math.quadratic-grapher")
 
 SCENE_ROLES = ["opening", "concept", "judge", "data", "tutor", "closure", "extra"]
@@ -71,6 +81,49 @@ def read_json(path: Path, default=None):
 def write_json(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def rel_or_abs(path: Path, base: Path = ROOT) -> str:
+    try:
+        return str(path.relative_to(base))
+    except ValueError:
+        return str(path)
+
+
+def export_capabilities() -> dict:
+    """按当前运行环境报告导出能力，避免云端假装能出 PDF / PPTX。"""
+    edge = any(Path(p).exists() for p in (
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    )) or bool(shutil.which("msedge") or shutil.which("chromium") or shutil.which("chromium-browser") or shutil.which("google-chrome"))
+    pdf = bool(edge)
+    pptx = bool(os.name == "nt" and (shutil.which("pwsh") or shutil.which("powershell")))
+    return {
+        "html": True,
+        "xhlesson": True,
+        "pdf": pdf,
+        "pptx": pptx,
+        "slideScreenshots": edge,
+    }
+
+
+def seed_runtime() -> None:
+    """云端首次启动时，把仓库内的示例课件复制到可写数据目录。"""
+    LESSONS.mkdir(parents=True, exist_ok=True)
+    BUNDLES.mkdir(parents=True, exist_ok=True)
+    RECYCLE.mkdir(parents=True, exist_ok=True)
+    if not DATA_DIR:
+        return
+    marker = DATA_DIR / ".seeded"
+    if marker.exists():
+        return
+    seed_lessons = STUDIO / "lessons"
+    seed_bundles = STUDIO / "bundles"
+    if seed_lessons.exists() and not any(LESSONS.iterdir()):
+        shutil.copytree(seed_lessons, LESSONS, dirs_exist_ok=True)
+    if seed_bundles.exists() and not any(BUNDLES.iterdir()):
+        shutil.copytree(seed_bundles, BUNDLES, dirs_exist_ok=True)
+    marker.write_text(now_iso() + "\n", encoding="utf-8")
 
 
 def slug(text: str, fallback: str = "lesson") -> str:
@@ -1110,6 +1163,43 @@ def plan_blueprint(payload: dict) -> dict:
 class StudioHandler(SimpleHTTPRequestHandler):
     server_version = "XinghuoStudio/0.9"
 
+    def translate_path(self, path):
+        decoded = unquote(urlparse(path).path)
+        mappings = (
+            ("/03_引擎实现与数据/studio/lessons/", LESSONS),
+            ("/03_引擎实现与数据/studio/bundles/", BUNDLES),
+        )
+        for prefix, base in mappings:
+            if decoded.startswith(prefix):
+                rel = decoded[len(prefix):].lstrip("/")
+                target = (base / rel).resolve()
+                base_res = base.resolve()
+                if target == base_res or base_res in target.parents:
+                    return str(target)
+        return super().translate_path(path)
+
+    def _authorized(self) -> bool:
+        if not ACCESS_TOKEN:
+            return True
+        token = self.headers.get("X-Studio-Token", "")
+        if not token:
+            token = (parse_qs(urlparse(self.path).query).get("token") or [""])[0]
+        return bool(token) and hmac.compare_digest(token, ACCESS_TOKEN)
+
+    def end_headers(self):
+        origin = self.headers.get("Origin", "")
+        if origin and ("*" in CORS_ORIGINS or origin in CORS_ORIGINS):
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Studio-Token")
+            self.send_header("Access-Control-Max-Age", "86400")
+        super().end_headers()
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.end_headers()
+
     def log_message(self, fmt, *args):
         print("[studio] " + (fmt % args), flush=True)
 
@@ -1134,28 +1224,35 @@ class StudioHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
+        if path.startswith("/api/") and path != "/api/health" and not self._authorized():
+            return self._send_json({"ok": False, "error": "需要访问口令", "authRequired": True}, 401)
         if path == "/api/health":
             ai = ai_compiler.health()
+            caps = export_capabilities()
+            formats = [name for name in ("html", "xhlesson", "pdf", "pptx") if caps.get(name)]
             return self._send_json({
                 "ok": True,
                 "version": STUDIO_VERSION,
                 "mode": "ai-compiler" if ai.get("ready") else "local-rules",
+                "runtime": "cloud" if DATA_DIR else "local",
+                "persistentData": bool(DATA_DIR),
+                "authRequired": bool(ACCESS_TOKEN),
                 "engine": str(ENGINE.relative_to(ROOT)),
-                "runtime": "sim",
+                "renderer": "sim",
                 "kernels": list(MODEL_IDS),
                 "models": len(load_catalog(MODELS)),
                 "styles": len(load_catalog(STYLES)),
                 "canvas": "1280x720",
-                "export": {"singleFile": True, "format": ["html", "xhlesson", "pdf", "pptx"], "canvas": "1280x720", "endpoint": "/api/export"},
+                "export": {"singleFile": True, "format": formats, "canvas": "1280x720", "endpoint": "/api/export", "capabilities": caps},
                 "m9": {
                     "editor": True,
                     "history": True,
                     "qualityGate": True,
                     "library": True,
                     "bundle": ".xhlesson",
-                    "pdf": True,
-                    "pptx": "static-screening",
-                    "recycle": str(RECYCLE.relative_to(ROOT)),
+                    "pdf": caps["pdf"],
+                    "pptx": "static-screening" if caps["pptx"] else False,
+                    "recycle": rel_or_abs(RECYCLE),
                 },
                 "ai": ai,
                 "aiCompiler": {
@@ -1227,6 +1324,8 @@ class StudioHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
+        if path.startswith("/api/") and not self._authorized():
+            return self._send_json({"ok": False, "error": "需要访问口令", "authRequired": True}, 401)
         payload = self._read_json_body()
         try:
             if path == "/api/plan":
@@ -1342,12 +1441,11 @@ class StudioHandler(SimpleHTTPRequestHandler):
 
 
 def main():
-    LESSONS.mkdir(parents=True, exist_ok=True)
-    BUNDLES.mkdir(parents=True, exist_ok=True)
+    seed_runtime()
     print("星火次世代交互课件生成器 · studio v0.9 / M9.2 编辑 + 质量门 + 课件库 + 分发", flush=True)
-    print("http://127.0.0.1:%d/03_%s/studio/index.html" % (PORT, quote("引擎实现与数据", safe="")), flush=True)
+    print("http://%s:%d/03_%s/studio/index.html" % (HOST, PORT, quote("引擎实现与数据", safe="")), flush=True)
     handler = partial(StudioHandler, directory=str(ROOT))
-    httpd = ThreadingHTTPServer(("127.0.0.1", PORT), handler)
+    httpd = ThreadingHTTPServer((HOST, PORT), handler)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: starspark-studio
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: STUDIO_HOST
+        value: 0.0.0.0
+      - key: STUDIO_DATA_DIR
+        value: /tmp/starspark-data
+      - key: STUDIO_CORS_ORIGINS
+        value: https://beeasy-l.github.io
+      - key: STUDIO_ACCESS_TOKEN
+        generateValue: true
+      - key: XH_AI_PROXY
+        value: http://127.0.0.1:8788
+      # 正式使用请在 Render 控制台补 XH_AI_PROVIDER / XH_AI_BASE / XH_AI_KEY / XH_AI_MODEL。
+      # 需要课件库持久化时，把 plan 改为 starter 并挂载 /var/data，同时把 STUDIO_DATA_DIR 改为 /var/data。
