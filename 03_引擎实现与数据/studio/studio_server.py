@@ -62,6 +62,10 @@ CORS_ORIGINS = tuple(
 )
 STUDIO_VERSION = "0.9"
 ACCESS_TOKEN = (os.environ.get("STUDIO_ACCESS_TOKEN") or "").strip()
+PROTECTED_PREFIXES = (
+    "/03_引擎实现与数据/studio/lessons/",
+    "/03_引擎实现与数据/studio/bundles/",
+)
 MODEL_IDS = ("geometry.tangent", "math.function-grapher", "math.quadratic-grapher")
 
 SCENE_ROLES = ["opening", "concept", "judge", "data", "tutor", "closure", "extra"]
@@ -672,8 +676,16 @@ def apply_blueprint_copy(ir: dict, blueprint: dict) -> int:
     return applied
 
 
+def _auth_query(url: str) -> str:
+    """云端模式给静态课件/下载链接带上口令；未设置口令时原样返回。"""
+    if not ACCESS_TOKEN:
+        return url
+    sep = "&" if "?" in url else "?"
+    return url + sep + "token=" + quote(ACCESS_TOKEN, safe="")
+
+
 def lesson_export_url(lesson_id: str) -> str:
-    return "/" + quote("03_引擎实现与数据/studio/lessons/%s/export.html" % lesson_id, safe="/")
+    return _auth_query("/" + quote("03_引擎实现与数据/studio/lessons/%s/export.html" % lesson_id, safe="/"))
 
 
 def lesson_preview_url(lesson_id: str, scene: str = "s2", flow: bool = False) -> str:
@@ -685,15 +697,15 @@ def lesson_preview_url(lesson_id: str, scene: str = "s2", flow: bool = False) ->
     else:
         query += "&at=%s" % scene
     query += "&cb=%d" % int(time.time())
-    return base + query
+    return _auth_query(base + query)
 
 
 def lesson_asset_url(lesson_id: str, filename: str) -> str:
-    return "/" + quote("03_引擎实现与数据/studio/lessons/%s/%s" % (lesson_id, filename), safe="/")
+    return _auth_query("/" + quote("03_引擎实现与数据/studio/lessons/%s/%s" % (lesson_id, filename), safe="/"))
 
 
 def bundle_url(lesson_id: str) -> str:
-    return "/" + quote("03_引擎实现与数据/studio/bundles/%s.xhlesson" % lesson_id, safe="/")
+    return _auth_query("/" + quote("03_引擎实现与数据/studio/bundles/%s.xhlesson" % lesson_id, safe="/"))
 
 
 def canonical_warning(text: str) -> str:
@@ -1223,8 +1235,10 @@ class StudioHandler(SimpleHTTPRequestHandler):
             return {}
 
     def do_GET(self):
-        path = urlparse(self.path).path
+        path = unquote(urlparse(self.path).path)
         if path.startswith("/api/") and path != "/api/health" and not self._authorized():
+            return self._send_json({"ok": False, "error": "需要访问口令", "authRequired": True}, 401)
+        if path.startswith(PROTECTED_PREFIXES) and not self._authorized():
             return self._send_json({"ok": False, "error": "需要访问口令", "authRequired": True}, 401)
         if path == "/api/health":
             ai = ai_compiler.health()

@@ -4430,7 +4430,9 @@ function readEmbeddedIR(){
       S.deck=embedded;
     }else{
       const ir=PARAMS.get('ir')||'slope_s1_s3.ir.json';
-      const res=await fetch(ir,{cache:'no-store'});
+      const studioToken=PARAMS.get('token');
+      const irUrl=studioToken ? (ir + (ir.includes('?')?'&':'?') + 'token=' + encodeURIComponent(studioToken)) : ir;
+      const res=await fetch(irUrl,{cache:'no-store'});
       if(!res.ok)throw new Error('HTTP '+res.status);
       S.deck=await res.json();
     }

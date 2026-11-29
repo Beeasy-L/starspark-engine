@@ -279,6 +279,12 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
   const TOKEN_KEY = "xhStudioToken";
   let authPrompt = null;
   function tokenValue(){ try { return localStorage.getItem(TOKEN_KEY) || ""; } catch(e) { return ""; } }
+  function withToken(url){
+    const token = tokenValue();
+    if(!token || !url || url === "#") return url || "";
+    if(/[?&]token=/.test(url)) return url;
+    return url + (url.includes("?") ? "&" : "?") + "token=" + encodeURIComponent(token);
+  }
   function rememberToken(value){ try { if(value) localStorage.setItem(TOKEN_KEY, value); } catch(e) {} }
   function clearToken(){ try { localStorage.removeItem(TOKEN_KEY); } catch(e) {} }
   (function takeTokenFromUrl(){
@@ -333,9 +339,9 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
   function setExport(url, lessonId){
     const btn = $("exportBtn");
     if(!btn) return;
-    state.exportUrl = url || "";
-    if(url){
-      btn.href = url;
+    state.exportUrl = withToken(url || "");
+    if(state.exportUrl){
+      btn.href = state.exportUrl;
       btn.download = (lessonId || "lesson") + ".html";
       btn.setAttribute("aria-disabled", "false");
     } else {
@@ -600,7 +606,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
   function currentPreviewBase(){
     if(state.manifest){
       const encoded = encodeURIComponent("03_引擎实现与数据").replace(/%2F/g,"/");
-      return "/" + encoded + "/m2_engine.html?ir=" + encodeURI("studio/lessons/" + state.lessonId + "/lesson.ir.json") + "&ppt=1";
+      return "/" + encoded + "/m2_engine.html?ir=" + encodeURI("studio/lessons/" + state.lessonId + "/lesson.ir.json") + "&ppt=1" + (tokenValue() ? "&token=" + encodeURIComponent(tokenValue()) : "");
     }
     const samples = {
       "math.quadratic-grapher": "m5_quadratic_sim.ir.json",
