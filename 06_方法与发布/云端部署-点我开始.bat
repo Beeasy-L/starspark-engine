@@ -17,7 +17,7 @@ echo.
 echo 前提：
 echo   - ECS 系统为 Ubuntu 22.04 / 24.04
 echo   - 安全组已放行 TCP 8790
-echo   - 服务器能用 root 登录；普通用户需要 sudo 权限
+echo   - 服务器需要用 root 登录；普通用户请先在服务器执行 sudo -i
 echo.
 
 where ssh >nul 2>&1
@@ -43,7 +43,7 @@ if not defined SERVER_IP (
 )
 
 set "SSH_USER=root"
-set /p "SSH_USER=请输入 SSH 用户名（直接回车默认 root）："
+set /p "SSH_USER=请输入 SSH 用户名（直接回车默认 root，需 root 权限）："
 
 set "SSH_PORT=22"
 set /p "SSH_PORT=请输入 SSH 端口（直接回车默认 22）："
