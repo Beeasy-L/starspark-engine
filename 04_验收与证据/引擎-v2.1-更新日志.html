@@ -35,7 +35,7 @@
 <body>
 
 <h1>星火次时代交互引擎 · 更新日志</h1>
-<p class="sub">by Esty · 心栖明月长明 · 引擎线；引擎仍为 V2.0 / M12.0，本轮只改云端部署链路</p>
+<p class="sub">by Esty · 心栖明月长明 · 引擎线；引擎仍为 V2.0 / M12.0，本轮改云端部署链路与 studio 三栏布局</p>
 
 <p class="ver">V2.1 — 云端部署可视化与 Docker 国内网络修复（2026-11-29）</p>
 <ul>
@@ -45,13 +45,14 @@
   <li>🐳 <strong>Docker 安装：</strong>Ubuntu 优先系统源 <code>docker.io</code>，失败自动切 <code>mirrors.aliyun.com</code> 的 Docker CE；清理指向 <code>download.docker.com</code> 的失效源，安装后跑 <code>docker info</code> 校验。已在 ECS 成功安装 <code>docker.io 29.1.3</code>。</li>
   <li>🌐 <strong>镜像加速与多源回退：</strong>部署前写 <code>/etc/docker/daemon.json</code> 的 <code>registry-mirrors</code>（<code>docker.1panel.live</code> / <code>docker.m.daocloud.io</code> / <code>docker.1ms.run</code>），已有配置先备份；按 1panel → daocloud → 1ms → 官方源 预拉 <code>python:3.12-slim</code>，成功者作为 <code>PYTHON_IMAGE</code> 传给 <code>docker build</code>，绕开 <code>registry-1.docker.io</code> 超时。</li>
   <li>🧱 <strong>Dockerfile：</strong>新增 <code>ARG PYTHON_IMAGE</code>；构建时把 Debian <code>deb.debian.org</code> / <code>security.debian.org</code> 换成 <code>mirrors.aliyun.com</code>，减少 Chromium 与中文字体安装阶段的出网等待。</li>
-  <li>☁️ <strong>ECS 进度：</strong><code>8.137.60.56</code>（Ubuntu 24.04）已装 Docker，仓库在 <code>/opt/starspark-studio</code>，环境文件 <code>/etc/starspark-studio.env</code> 与数据目录 <code>/srv/starspark-studio/data</code> 已就绪。首次构建卡在 <code>python:3.12-slim</code> 的 <code>i/o timeout</code>；本版修复后需重跑一次面板。</li>
+  <li>☁️ <strong>ECS 进度：</strong><code>8.137.60.56</code>（Ubuntu 24.04）已装 Docker，仓库在 <code>/opt/starspark-studio</code>，环境文件 <code>/etc/starspark-studio.env</code> 与数据目录 <code>/srv/starspark-studio/data</code> 已就绪。首次构建成功（<code>Successfully built eca880a56759</code>），容器已启动；安全组放行后，公网 <code>8790/api/health</code> 已返回 200。</li>
   <li>✅ <strong>验收：</strong>面板用本地 mock SSH（<code>127.0.0.1:2227</code>）跑通密码认证、日志流、完成状态与入口按钮；<code>云端部署-点我开始.bat</code> 实测能隐藏控制台并拉起 WPF；镜像 manifest 与阿里云 Debian trixie 源均返回 200；JSON 合并逻辑保留原有 daemon 配置。</li>
-  <li>✅ <strong>ECS 首次部署：</strong>镜像构建成功，容器 <code>starspark-studio</code> 已启动，内部 <code>8790/api/health</code> 健康检查通过；外部 8790 仍超时，安全组尚未放行。面板旧版「退出码为空」误报已修，入口 IP 改由面板传入并加阿里云 metadata 兜底。Linux 云端仍不支持 PPTX（需 Windows + Office COM）。口令保护、<code>/studio/lessons/</code> 与 <code>/studio/bundles/</code> 静态保护不变，数据目录重建容器不丢。</li>
+  <li>✅ <strong>ECS 首次部署：</strong>镜像构建成功，容器 <code>starspark-studio</code> 已启动，内部 <code>8790/api/health</code> 健康检查通过；安全组放行后公网 <code>8790/api/health</code> 返回 200。面板旧版「退出码为空」误报已修，入口 IP 改由面板传入并加阿里云 metadata 兜底。Linux 云端仍不支持 PPTX（需 Windows + Office COM）。口令保护、<code>/studio/lessons/</code> 与 <code>/studio/bundles/</code> 静态保护不变，数据目录重建容器不丢。</li>
+  <li>🧭 <strong>studio 三栏布局：</strong>预览栏改 <code>position:sticky</code>，滚动左侧表单时中栏不再出现大块空白；<code>≤860px</code> 自动取消吸附，避免手机端遮挡。蓝图和右栏滚动条统一深色，去掉系统白条。已在 <code>1888×909</code> / <code>1440×900</code> / <code>1280×900</code> 截图验收。</li>
 </ul>
 
 <p class="note">V2.1 交付物：<code>06_方法与发布/deploy_ui.ps1</code>、<code>云端部署-点我开始.bat</code>、<code>云端部署-命令行.bat</code>、<code>deploy_aliyun.sh</code>（镜像加速 / 多源预拉）、<code>Dockerfile</code>（<code>PYTHON_IMAGE</code> + Debian 阿里云源）、部署文档与面板截图。</p>
-<p class="note">提交：<code>f5e26e4</code>（可视化面板 + Docker 镜像加速与基础镜像多源回退）；远端 <code>main</code> 已推送。</p>
+<p class="note">提交：<code>f5e26e4</code>（可视化面板 + 镜像回退）、<code>6f67bb8</code>（退出码 / 入口 IP）及本轮三栏布局修复；远端 <code>main</code> 已推送。</p>
 
 <div class="divider"></div>
 <p class="ver small">V2.0 — M12.0 15–20 页长课与案例网页（2026-11-29）</p>
