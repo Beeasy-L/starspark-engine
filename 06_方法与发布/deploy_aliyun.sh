@@ -22,6 +22,8 @@ AI_PROVIDER="${AI_PROVIDER:-pollinations}"
 AI_BASE="${AI_BASE:-}"
 AI_KEY="${AI_KEY:-}"
 AI_MODEL="${AI_MODEL:-}"
+DOCKER_MIRRORS="${DOCKER_MIRRORS:-https://docker.1panel.live,https://docker.m.daocloud.io,https://docker.1ms.run}"
+PYTHON_IMAGE="${PYTHON_IMAGE:-}"
 
 need_cmd() { command -v "$1" >/dev/null 2>&1; }
 
@@ -141,6 +143,84 @@ install_docker() {
 
 cleanup_broken_docker_repo
 
+configure_docker_mirror() {
+  echo "==> 配置 Docker 镜像加速"
+  mkdir -p /etc/docker
+  local daemon="/etc/docker/daemon.json"
+  if [[ -f "${daemon}" ]]; then
+    cp "${daemon}" "${daemon}.bak.$(date +%Y%m%d%H%M%S)"
+  fi
+
+  if need_cmd python3; then
+    python3 - "${daemon}" "${DOCKER_MIRRORS}" <<'PY'
+import json
+import os
+import sys
+
+path, mirrors = sys.argv[1], sys.argv[2]
+items = [item.strip() for item in mirrors.split(',') if item.strip()]
+data = {}
+if os.path.exists(path) and os.path.getsize(path) > 0:
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+    except Exception:
+        data = {}
+data['registry-mirrors'] = items
+with open(path, 'w', encoding='utf-8') as f:
+    json.dump(data, f, indent=2, ensure_ascii=False)
+PY
+  else
+    printf '{"registry-mirrors":["https://docker.1panel.live","https://docker.m.daocloud.io","https://docker.1ms.run"]}\n' > "${daemon}"
+  fi
+
+  if systemctl is-active --quiet docker 2>/dev/null; then
+    systemctl restart docker
+  elif need_cmd service; then
+    service docker restart
+  else
+    echo "[错误] 无法重启 Docker 服务。" >&2
+    exit 1
+  fi
+  sleep 2
+  if ! docker info >/dev/null 2>&1; then
+    echo "[错误] 配置镜像加速后 Docker 无法启动，请检查 /etc/docker/daemon.json。" >&2
+    exit 1
+  fi
+  echo "[✓] Docker 镜像加速已配置"
+}
+
+pull_python_base() {
+  if [[ -n "${PYTHON_IMAGE}" ]]; then
+    echo "==> 使用指定的基础镜像：${PYTHON_IMAGE}"
+    return 0
+  fi
+
+  local candidates=(
+    "docker.1panel.live/library/python:3.12-slim"
+    "docker.m.daocloud.io/library/python:3.12-slim"
+    "docker.1ms.run/library/python:3.12-slim"
+    "python:3.12-slim"
+  )
+  local candidate
+  local -a pull_cmd=(docker pull)
+  if need_cmd timeout; then
+    pull_cmd=(timeout 75 docker pull)
+  fi
+  for candidate in "${candidates[@]}"; do
+    echo "==> 尝试拉取基础镜像：${candidate}"
+    if "${pull_cmd[@]}" "${candidate}" >/dev/null 2>&1; then
+      PYTHON_IMAGE="${candidate}"
+      echo "[✓] 基础镜像就绪：${PYTHON_IMAGE}"
+      return 0
+    fi
+    echo "[!] 拉取失败：${candidate}"
+  done
+
+  echo "[错误] 所有基础镜像源都拉取失败；请检查 ECS 出网或手动 docker pull python:3.12-slim。" >&2
+  return 1
+}
+
 if ! need_cmd curl || ! need_cmd git; then
   install_base_packages
 fi
@@ -148,6 +228,8 @@ fi
 if ! need_cmd docker; then
   install_docker
 fi
+
+configure_docker_mirror
 
 echo "==> 同步仓库：${APP_DIR}"
 if [[ -d "${APP_DIR}/.git" ]]; then
@@ -185,7 +267,10 @@ EOF
 chmod 600 "${ENV_FILE}"
 
 echo "==> 构建镜像（首次较慢，需要下载 Chromium 和中文字体）"
-docker build -t starspark-studio:latest "${APP_DIR}"
+if ! pull_python_base; then
+  exit 1
+fi
+docker build --build-arg PYTHON_IMAGE="${PYTHON_IMAGE}" -t starspark-studio:latest "${APP_DIR}"
 
 echo "==> 重启容器"
 docker rm -f starspark-studio >/dev/null 2>&1 || true
