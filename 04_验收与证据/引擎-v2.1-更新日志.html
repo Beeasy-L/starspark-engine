@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>星火次时代交互引擎 · 更新日志 V2.1</title>
+<style>
+  @page { size: A4; margin: 9mm 14mm 8mm 14mm; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body{
+    margin:0; color:#242E47;
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    font-size:9.4pt; line-height:1.34;
+  }
+  h1{
+    margin:0 0 2pt; color:#B03A12; font-size:18pt; font-weight:700;
+    font-family:"Source Han Serif SC","Noto Serif SC","Microsoft YaHei",serif;
+    letter-spacing:.01em;
+  }
+  .sub{ margin:0 0 6pt; color:#69758F; font-size:9.2pt; }
+  .ver{
+    margin:5pt 0 1.5pt; color:#B03A12; font-size:14pt; font-weight:700;
+    line-height:1.32; page-break-after:avoid;
+  }
+  .ver:first-of-type{ margin-top:1pt; }
+  .ver.small{ font-size:14pt; }
+  ul{ margin:0 0 1.2pt; padding-left:1.2em; }
+  li{ margin:0 0 1.8pt; padding-left:.08em; }
+  li::marker{ color:#B03A12; }
+  strong{ color:#B03A12; font-weight:700; }
+  code{ font-family:inherit; font-size:inherit; color:#8A3B1E; font-weight:600; }
+  .note{ color:#69758F; font-size:8.7pt; margin-top:2.4pt; line-height:1.36; }
+  .divider{ border-top:1px solid #E2D8CF; margin:3pt 0 1pt; }
+</style>
+</head>
+<body>
+
+<h1>星火次时代交互引擎 · 更新日志</h1>
+<p class="sub">by Esty · 心栖明月长明 · 引擎线；引擎仍为 V2.0 / M12.0，本轮只改云端部署链路</p>
+
+<p class="ver">V2.1 — 云端部署可视化与 Docker 国内网络修复（2026-11-29）</p>
+<ul>
+  <li>🖥 <strong>深色部署面板：</strong>新增 <code>deploy_ui.ps1</code>（WPF，零第三方依赖）。填 ECS 公网 IP、SSH 用户、端口、密码，实时滚动日志，显示「待部署 / 部署中 / 部署完成 / 部署失败」，完成后出现「打开后台」；支持停止和「命令行模式」回退。</li>
+  <li>🪟 <strong>双击入口：</strong><code>云端部署-点我开始.bat</code> 改为隐藏控制台拉起面板，不再留黑框；原始终端流程保留为 <code>云端部署-命令行.bat</code>。两条入口都使用同一份 <code>deploy_aliyun.sh</code>。</li>
+  <li>🔐 <strong>密码不落盘：</strong>密码只写入本机进程内存，通过 Windows OpenSSH 的 <code>SSH_ASKPASS</code> 交给 <code>ssh</code>；临时 <code>askpass.exe</code> 只读环境变量，不保存密码。首次连接用 <code>StrictHostKeyChecking=accept-new</code> 记录服务器指纹。</li>
+  <li>🐳 <strong>Docker 安装：</strong>Ubuntu 优先系统源 <code>docker.io</code>，失败自动切 <code>mirrors.aliyun.com</code> 的 Docker CE；清理指向 <code>download.docker.com</code> 的失效源，安装后跑 <code>docker info</code> 校验。已在 ECS 成功安装 <code>docker.io 29.1.3</code>。</li>
+  <li>🌐 <strong>镜像加速与多源回退：</strong>部署前写 <code>/etc/docker/daemon.json</code> 的 <code>registry-mirrors</code>（<code>docker.1panel.live</code> / <code>docker.m.daocloud.io</code> / <code>docker.1ms.run</code>），已有配置先备份；按 1panel → daocloud → 1ms → 官方源 预拉 <code>python:3.12-slim</code>，成功者作为 <code>PYTHON_IMAGE</code> 传给 <code>docker build</code>，绕开 <code>registry-1.docker.io</code> 超时。</li>
+  <li>🧱 <strong>Dockerfile：</strong>新增 <code>ARG PYTHON_IMAGE</code>；构建时把 Debian <code>deb.debian.org</code> / <code>security.debian.org</code> 换成 <code>mirrors.aliyun.com</code>，减少 Chromium 与中文字体安装阶段的出网等待。</li>
+  <li>☁️ <strong>ECS 进度：</strong><code>8.137.60.56</code>（Ubuntu 24.04）已装 Docker，仓库在 <code>/opt/starspark-studio</code>，环境文件 <code>/etc/starspark-studio.env</code> 与数据目录 <code>/srv/starspark-studio/data</code> 已就绪。首次构建卡在 <code>python:3.12-slim</code> 的 <code>i/o timeout</code>；本版修复后需重跑一次面板。</li>
+  <li>✅ <strong>验收：</strong>面板用本地 mock SSH（<code>127.0.0.1:2227</code>）跑通密码认证、日志流、完成状态与入口按钮；<code>云端部署-点我开始.bat</code> 实测能隐藏控制台并拉起 WPF；镜像 manifest 与阿里云 Debian trixie 源均返回 200；JSON 合并逻辑保留原有 daemon 配置。</li>
+  <li>⚠️ <strong>边界：</strong>ECS 镜像尚未构建成功、容器未启动、公网 URL 未产生，安全组 <code>8790</code> 是否放行未确认；Linux 云端仍不支持 PPTX（需 Windows + Office COM）。口令保护、<code>/studio/lessons/</code> 与 <code>/studio/bundles/</code> 静态保护不变，数据目录重建容器不丢。</li>
+</ul>
+
+<p class="note">V2.1 交付物：<code>06_方法与发布/deploy_ui.ps1</code>、<code>云端部署-点我开始.bat</code>、<code>云端部署-命令行.bat</code>、<code>deploy_aliyun.sh</code>（镜像加速 / 多源预拉）、<code>Dockerfile</code>（<code>PYTHON_IMAGE</code> + Debian 阿里云源）、部署文档与面板截图。</p>
+<p class="note">提交：<code>f5e26e4</code>（可视化面板 + Docker 镜像加速与基础镜像多源回退）；远端 <code>main</code> 已推送。</p>
+
+<div class="divider"></div>
+<p class="ver small">V2.0 — M12.0 15–20 页长课与案例网页（2026-11-29）</p>
+<ul>
+  <li>📚 勾股 18 页 / 二次 17 页 / 牛顿 16 页三门标杆长课；<code>#actBar</code> 章节导航、<code>example/focus</code>、KPI 结论条；案例页扩到 10 案例，51 张逐页截图无横向溢出。</li>
+</ul>
+
+<p class="ver small">V1.9 — M11.0 课堂六段与视觉皮肤（2026-11-29）</p>
+<ul>
+  <li>🎬 六段完整课与六套皮肤 <code>cinematic / blueprint / paper / lab / editorial / poster</code>；平方和实验内核，案例页第七卡。</li>
+</ul>
+
+<p class="ver small">V1.8 — M10.0 教学动画语法与勾股面积重排（2026-11-29）</p>
+<ul>
+  <li>🎞 <code>motion</code> 新增 <code>keyframes</code>、<code>targets+stagger</code>、<code>focus</code> 的 <code>dim/blur/hold</code>、<code>path</code> 的 <code>dash</code>；<code>?selftest=motion</code> 11/11。</li>
+</ul>
+
+<p class="ver small">V0.9 — M9 可编辑课件 + 质量门 + 课件库（2026-11-28）</p>
+<ul>
+  <li>✏️ 77 字段白名单、diff、<code>history/rev-NNNN</code> 快照与回滚；课件库 4 个课件全格式（HTML / PDF / PPTX / <code>.xhlesson</code>）。</li>
+</ul>
+
+<p class="note">更早的 V1.0–V2.0 见 <code>星火次时代交互引擎-更新日志.pdf</code>、<code>04_验收与证据/引擎-v2.0-更新日志.pdf</code> 与各版 <code>课件生成器-更新日志.pdf</code>。</p>
+
+</body>
+</html>

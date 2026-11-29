@@ -14,7 +14,9 @@
 | `05_共用资产/` `06_方法与发布/` | 资产与参考 | ⚠️ 只读为主 |
 | `_备份/` | 发布基线 zip（迁移前、V1.0 … V2.0、studio v0.3 / v0.4 / v0.5 / v0.6 / v0.9）+ v0.2 工作副本 + 一个整理归档 zip（2026-11-28 清理冗余） | ❌ 只读，不覆盖 |
 
-## 当前版本（V2.0 / M12.0 + studio v0.9 / M9.2 基线）
+## 当前版本（V2.1 云端部署 + 引擎 V2.0 / M12.0 + studio v0.9 / M9.2 基线）
+
+- **V2.1 云端部署（2026-11-29）：**`06_方法与发布/deploy_ui.ps1` 深色 WPF 面板（零依赖，密码只在本机内存，`SSH_ASKPASS` 认证）；`云端部署-点我开始.bat` 隐藏控制台拉起面板，`云端部署-命令行.bat` 保留终端回退；`deploy_aliyun.sh` 增加 `/etc/docker/daemon.json` 镜像加速（1panel / daocloud / 1ms）、`python:3.12-slim` 多源预拉与 `PYTHON_IMAGE` build arg；`Dockerfile` 的 Debian 源切换阿里云。ECS `8.137.60.56` 已装 Docker，首次构建仍卡在 Docker Hub 超时；修复已推送 `f5e26e4`，待重跑。更新日志：`04_验收与证据/引擎-v2.1-更新日志.pdf`（A4 一页，880,766 B，SHA256 `DCF93593…2F47`）。
 
 - 页面模具 18 种：原 13 种 + `motion`（教学动画）+ `sim`（可操作实验，已接 `geometry.tangent` / `math.function-grapher` / `math.quadratic-grapher` / `geometry.pythagoras-squares` 四个内核）+ `example / recap / challenge` 三套课堂六段版式。
 - **studio v0.9 可编辑 + 质量门 + 分发：**`content_guard.py` 做结构 / 事实校验，`edit_patch.py` 提供 77 字段白名单、补丁、diff、`history/rev-NNNN` 快照与回滚，`editor.html` 三栏编辑（六幕 + 历史 / 1280×720 预览 + 本次修改 + 局部 AI / 字段 + 质量门），`library.html` 课件库支持 4 个课件 HTML / PDF / PPTX / `.xhlesson` 全格式；`lesson_archive.py` 打包 / 导入 / 复制 / 回收，`studio_export.py` 生成 6 页 PDF 与 6 页 16:9 静态放映 PPTX。最终 `quadratic-demo` revision 7，`passed=true`，14/14；`export.html` 209,598 B / `75624aa2…b43bf`；PDF 1,134,595 B；PPTX 1,622,267 B；`.xhlesson` 4,507,331 B / `3c39cef0…eb031`；flow 10/10。`/api/health` 返回 `version=0.9`、`m9` 各项 true。
@@ -30,7 +32,7 @@
 - 本轮真实浏览器：暂无自有 Key，公共匿名通道成功拿到两次真实回复；一次 402 正确降级离线卡；mock 两轮收到 3 → 5 条消息，证明上下文递增；停代理后显示未启动并降级。
 - 响应式：S5 ≤900px 改为单栏，聊天区不再挤在 250px；S2 窄屏四拍、当前拍讲解与继续按钮完整。
 - 边界：公共匿名通道不能支撑连续多轮，正式上课需自有 Key；M9 已能自动拦截结构错误与部分可判定事实（二次函数 / 一次函数 / 切线），但 AI 生成的教学内容仍需教师复核；动画仍不支持拖动参数（参数归 `param`）。
-- 日志：根目录 `星火次时代交互引擎-更新日志.pdf`（V1.7；源文件 `01_项目介绍与方案/更新日志.html`；6 页；1,619,262 B；SHA256 `03E14C13AF903B13C1BDE392A7AAE662776E0D68A223B02CD79A256B1262DABC`；含 V1.7 / V1.6 / V1.5 … V0.9 与 V1.7 复现入口）；M10 增量见 `04_验收与证据/引擎-v1.8-更新日志.pdf`（V1.8 / M10.0，A4 一页，892,900 B）；M11 增量见 `04_验收与证据/引擎-v1.9-更新日志.pdf`（V1.9 / M11.0，A4 一页，695,242 B，SHA256 `5F2623A8B4E71FEB460E1B986D8028A160E2A7EB59A4D4F9A7E1B4A26D3C4B5E`；红棕 14pt 版本标题，V1.9 → V1.8 → V0.9 → V0.6 → V0.5 新到旧）；M12 增量见 `04_验收与证据/引擎-v2.0-更新日志.pdf`（V2.0 / M12.0，A4 一页，576,857 B，SHA256 `EB4AD29BE2052F05BC5D2F901E62E081098FE5528B3A9D3FC71EA645F07E32BD`；源 HTML 6,503 B / SHA256 `D7B8E4F1123FA13E61B28339FFBA30BE75683C09584700B12D4C07C7A4A03834`；红棕 14pt 版本标题，V2.0 → V1.9 → V1.8 → V0.9 → V0.6 新到旧）。
+- 日志：根目录 `星火次时代交互引擎-更新日志.pdf`（V1.7；源文件 `01_项目介绍与方案/更新日志.html`；6 页；1,619,262 B；SHA256 `03E14C13AF903B13C1BDE392A7AAE662776E0D68A223B02CD79A256B1262DABC`；含 V1.7 / V1.6 / V1.5 … V0.9 与 V1.7 复现入口）；M10 增量见 `04_验收与证据/引擎-v1.8-更新日志.pdf`（V1.8 / M10.0，A4 一页，892,900 B）；M11 增量见 `04_验收与证据/引擎-v1.9-更新日志.pdf`（V1.9 / M11.0，A4 一页，695,242 B，SHA256 `5F2623A8B4E71FEB460E1B986D8028A160E2A7EB59A4D4F9A7E1B4A26D3C4B5E`；红棕 14pt 版本标题，V1.9 → V1.8 → V0.9 → V0.6 → V0.5 新到旧）；M12 增量见 `04_验收与证据/引擎-v2.0-更新日志.pdf`（V2.0 / M12.0，A4 一页，576,857 B，SHA256 `EB4AD29BE2052F05BC5D2F901E62E081098FE5528B3A9D3FC71EA645F07E32BD`；源 HTML 6,503 B / SHA256 `D7B8E4F1123FA13E61B28339FFBA30BE75683C09584700B12D4C07C7A4A03834`；红棕 14pt 版本标题，V2.0 → V1.9 → V1.8 → V0.9 → V0.6 新到旧）；V2.1 增量见 `04_验收与证据/引擎-v2.1-更新日志.pdf`（V2.1 云端部署，A4 一页，880,766 B，SHA256 `DCF935937BCC3EA3240F333EBE90F8BB8D3BF8784FF364ABF01E1758E28B2F47`；源 HTML 6,685 B / SHA256 `3A4909C86A594F6B1CB186B6EF14B069527A9FBE9285C0C3997B72F0ECFB2F6A`；红棕 14pt 版本标题，V2.1 → V2.0 → V1.9 → V1.8 → V0.9 新到旧）。
 - V1.5 旧能力保留：13 种版式、八份数学稿 9/9、M4.1 brief 生成、static 判断页反馈修复。
 - V1.6 旧边界保留：M5 的 token 变体/学科骨架顺延；动画普通速度、暂停/恢复、重播已实测；headless 虚拟时间不作为 rAF 动画验收依据。
 
