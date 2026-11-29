@@ -47,7 +47,7 @@
   <li>🧱 <strong>Dockerfile：</strong>新增 <code>ARG PYTHON_IMAGE</code>；构建时把 Debian <code>deb.debian.org</code> / <code>security.debian.org</code> 换成 <code>mirrors.aliyun.com</code>，减少 Chromium 与中文字体安装阶段的出网等待。</li>
   <li>☁️ <strong>ECS 进度：</strong><code>8.137.60.56</code>（Ubuntu 24.04）已装 Docker，仓库在 <code>/opt/starspark-studio</code>，环境文件 <code>/etc/starspark-studio.env</code> 与数据目录 <code>/srv/starspark-studio/data</code> 已就绪。首次构建卡在 <code>python:3.12-slim</code> 的 <code>i/o timeout</code>；本版修复后需重跑一次面板。</li>
   <li>✅ <strong>验收：</strong>面板用本地 mock SSH（<code>127.0.0.1:2227</code>）跑通密码认证、日志流、完成状态与入口按钮；<code>云端部署-点我开始.bat</code> 实测能隐藏控制台并拉起 WPF；镜像 manifest 与阿里云 Debian trixie 源均返回 200；JSON 合并逻辑保留原有 daemon 配置。</li>
-  <li>⚠️ <strong>边界：</strong>ECS 镜像尚未构建成功、容器未启动、公网 URL 未产生，安全组 <code>8790</code> 是否放行未确认；Linux 云端仍不支持 PPTX（需 Windows + Office COM）。口令保护、<code>/studio/lessons/</code> 与 <code>/studio/bundles/</code> 静态保护不变，数据目录重建容器不丢。</li>
+  <li>⚠️ <strong>边界：</strong>ECS 镜像尚未构建成功、容器未启动、公网 URL 未产生；从本机探测 <code>8790/api/health</code> 为超时（不是拒绝），大概率安全组还没放行 TCP <code>8790</code>，部署前先在阿里云控制台加入方向规则。Linux 云端仍不支持 PPTX（需 Windows + Office COM）。口令保护、<code>/studio/lessons/</code> 与 <code>/studio/bundles/</code> 静态保护不变，数据目录重建容器不丢。</li>
 </ul>
 
 <p class="note">V2.1 交付物：<code>06_方法与发布/deploy_ui.ps1</code>、<code>云端部署-点我开始.bat</code>、<code>云端部署-命令行.bat</code>、<code>deploy_aliyun.sh</code>（镜像加速 / 多源预拉）、<code>Dockerfile</code>（<code>PYTHON_IMAGE</code> + Debian 阿里云源）、部署文档与面板截图。</p>
