@@ -74,6 +74,9 @@
   .course .go{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--gold2)}
   .course .go span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
   .links{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
+  .local-note{margin:16px 0 0;padding-left:12px;border-left:2px solid var(--red);color:var(--muted);font-size:11.5px;line-height:1.85}
+  .local-note b{color:var(--gold2);font-weight:500}
+  .local-note code{font-family:var(--mono);font-size:10.5px;color:#C9C4B8}
   .linkrow{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border:1px solid var(--line);background:rgba(21,26,35,.55);font-size:14px;transition:.18s}
   .linkrow:hover{border-color:var(--gold);background:rgba(217,179,108,.06)}
   .linkrow small{font-family:var(--mono);color:var(--muted);font-size:10px;letter-spacing:.1em}
@@ -104,7 +107,7 @@
     <a class="brand" href="./"><span class="mark"></span> STARFIRE ENGINE / 星火次时代</a>
     <nav class="navlinks">
       <a href="03_引擎实现与数据/studio/cases.html">案例网页</a>
-      <a href="03_引擎实现与数据/studio/index.html">课件库</a>
+      <a href="#long-courses">长课</a>
       <a href="https://github.com/Beeasy-L/starspark-engine">GitHub</a>
     </nav>
   </div>
@@ -136,7 +139,7 @@
     <div class="stat"><b>1</b><span>单文件离线课件</span></div>
   </div>
 
-  <section>
+  <section id="long-courses">
     <div class="sec-head">
       <h2>三门标杆长课</h2>
       <p>从数学到物理，同一套长课骨架：问题先出现，证明与参数跟上，例题拆解，实验验证，最后把方法带走。</p>
@@ -172,10 +175,11 @@
     </div>
     <div class="links">
       <a class="linkrow" href="03_引擎实现与数据/studio/cases.html"><span>全部 10 个案例与长课总览</span><small>CASE LIBRARY →</small></a>
-      <a class="linkrow" href="03_引擎实现与数据/studio/index.html"><span>进入课件生成器与课件库</span><small>STUDIO →</small></a>
+      <a class="linkrow" href="http://127.0.0.1:8790/03_引擎实现与数据/studio/index.html" target="_blank" rel="noopener"><span>本地课件生成器（需启动服务）</span><small>LOCAL · 8790 →</small></a>
       <a class="linkrow" href="03_引擎实现与数据/m2_engine.html"><span>查看主引擎源码与运行入口</span><small>ENGINE →</small></a>
       <a class="linkrow" href="https://github.com/Beeasy-L/starspark-engine"><span>项目仓库、文档与验收证据</span><small>GITHUB →</small></a>
     </div>
+    <p class="local-note">课件生成器与课件库由本地 Python 服务 <b>8790</b> 承载，GitHub Pages 只放案例与长课预览。启动：<code>03_引擎实现与数据/studio/启动课件生成器.ps1</code>。当前这台电脑已启动 8790 / 8788，可直接打开本地生成器。</p>
   </section>
 </main>
 
