@@ -448,21 +448,34 @@ function Complete-Deploy {
     if ($script:timer) { $script:timer.Stop() }
     Read-New $OutLog 'out'
     Read-New $ErrLog 'err'
-    $code = if ($script:proc) { $script:proc.ExitCode } else { 1 }
+    $code = $null
+    if ($script:proc) {
+        try {
+            $script:proc.WaitForExit()
+            $code = $script:proc.ExitCode
+        } catch {
+            $code = $null
+        }
+    }
     Set-Busy $false
 
-    if ($code -eq 0) {
+    $looksDone = $LogBox.Text -match '部署完成。'
+    if ($code -eq 0 -or ($null -eq $code -and $looksDone)) {
         Set-Status '部署完成' '#7ED7A1' '服务已启动'
         Add-Log "`r`n[完成] 云服务器部署脚本执行完毕。`r`n"
         $match = [regex]::Match($LogBox.Text, 'https?://[^\s\r\n]+')
         if ($match.Success) {
             $script:entryUrl = $match.Value
+            if ($script:deployIp -and $script:entryUrl -match '<ECS公网IP>') {
+                $script:entryUrl = $script:entryUrl.Replace('<ECS公网IP>', $script:deployIp)
+            }
             $OpenBtn.Visibility = 'Visible'
             $FooterHint.Text = '入口已生成，点右侧「打开后台」即可访问。'
         }
     } else {
-        Set-Status '部署失败' '#FF7A7A' "退出码 $code"
-        Add-Log "`r`n[失败] 部署没有完成，退出码 $code。请把上面的报错发给我。`r`n"
+        $codeLabel = if ($null -eq $code) { '未知' } else { "$code" }
+        Set-Status '部署失败' '#FF7A7A' "退出码 $codeLabel"
+        Add-Log "`r`n[失败] 部署没有完成，退出码 $codeLabel。请把上面的报错发给我。`r`n"
         $FooterHint.Text = '可以点「命令行模式」查看完整交互输出。'
     }
 }
@@ -515,6 +528,7 @@ function Start-Deploy {
     $script:errOffset = 0
     $script:finishing = $false
     $script:entryUrl = $null
+    $script:deployIp = $ip
     $OpenBtn.Visibility = 'Collapsed'
     $FooterHint.Text = '正在准备连接…'
     Set-Status '连接中' '#D8B26A' "${user}@${ip}:${port}"
@@ -556,7 +570,7 @@ function Start-Deploy {
         '-oServerAliveInterval=30',
         '-oLogLevel=ERROR',
         "$user@$ip",
-        'bash -s'
+        'bash', '-s', '--', $ip
     )
     function Quote-Arg([string]$value) {
         if ($value -match '[\s"]') { return '"' + ($value -replace '"', '\"') + '"' }

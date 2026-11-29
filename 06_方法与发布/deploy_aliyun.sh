@@ -24,6 +24,23 @@ AI_KEY="${AI_KEY:-}"
 AI_MODEL="${AI_MODEL:-}"
 DOCKER_MIRRORS="${DOCKER_MIRRORS:-https://docker.1panel.live,https://docker.m.daocloud.io,https://docker.1ms.run}"
 PYTHON_IMAGE="${PYTHON_IMAGE:-}"
+IP="${1:-${IP:-}}"
+
+detect_public_ip() {
+  local candidate
+  for candidate in \
+    "http://100.100.100.200/latest/meta-data/eipv4" \
+    "https://api.ipify.org" \
+    "https://ifconfig.me/ip" \
+    "https://ipinfo.io/ip"; do
+    candidate="$(curl -fsS --max-time 6 "${candidate}" 2>/dev/null | tr -d '[:space:]' || true)"
+    if [[ "${candidate}" =~ ^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$ ]]; then
+      echo "${candidate}"
+      return 0
+    fi
+  done
+  return 1
+}
 
 need_cmd() { command -v "$1" >/dev/null 2>&1; }
 
@@ -322,7 +339,9 @@ EOF
     caddy:2
   URL="https://${DOMAIN}/03_引擎实现与数据/studio/index.html?token=${STUDIO_ACCESS_TOKEN}"
 else
-  IP="$(curl -fsS https://api.ipify.org 2>/dev/null || true)"
+  if [[ -z "${IP}" ]]; then
+    IP="$(detect_public_ip || true)"
+  fi
   URL="http://${IP:-<ECS公网IP>}:${HOST_PORT}/03_引擎实现与数据/studio/index.html?token=${STUDIO_ACCESS_TOKEN}"
 fi
 
@@ -344,3 +363,5 @@ ${URL}
 - 不要把 8788 暴露到公网；AI 代理只在容器内部监听。
 
 EOF
+
+exit 0
