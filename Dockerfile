@@ -16,7 +16,7 @@ COPY 06_方法与发布/云端后端部署.md ./06_方法与发布/云端后端�
 RUN apt-get update \
     && apt-get install -y --no-install-recommends chromium fonts-noto-cjk ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
-    && useradd --create-home --shell /bin/bash studio \
+    && useradd --uid 1000 --create-home --shell /bin/bash studio \
     && mkdir -p /var/data \
     && chown -R studio:studio /app /var/data
 

@@ -66,6 +66,8 @@ else
 fi
 
 mkdir -p "${DATA_DIR}"
+# 容器内 studio 固定 UID 1000，绑定目录必须可写，否则课件库保存会失败
+chown -R 1000:1000 "${DATA_DIR}"
 chmod 755 "${DATA_DIR}"
 
 if [[ -z "${STUDIO_ACCESS_TOKEN}" ]]; then
