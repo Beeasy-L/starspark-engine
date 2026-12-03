@@ -1,0 +1,50 @@
+name: M20.0 site assets
+
+on:
+  push:
+    paths:
+      - 'm20-build-trigger.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+
+      - name: Install CJK fonts
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+
+      - name: Set Chrome path
+        run: echo "CHROME_PATH=${{ steps.chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
+
+      - name: Download source bundle
+        run: curl -L --retry 5 --retry-all-errors --retry-delay 3 --max-time 600 -o /tmp/site-src.zip "https://nightlife-beliefs-acc-rob.trycloudflare.com/site-src.zip"
+
+      - name: Unpack source bundle
+        run: unzip -o /tmp/site-src.zip -d .
+
+      - name: Export 15 single-file cases
+        working-directory: 03_引擎实现与数据
+        run: python studio/export_cases.py
+
+      - name: Build 10 PDFs and 15 covers
+        run: python tools/build_m20_site_assets.py
+
+      - name: Commit generated assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 03_引擎实现与数据/studio/case-exports 03_引擎实现与数据/studio/course-assets 04_验收与证据/截图-当前/M19
+          git commit -m "M20.0: build site assets from source" || echo "no changes"
+          git push
