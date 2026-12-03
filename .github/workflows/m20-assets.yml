@@ -41,10 +41,10 @@ jobs:
       - name: Build 10 PDFs and 15 covers
         run: python tools/build_m20_site_assets.py
 
-      - name: Commit generated assets
+      - name: Commit all site source and generated assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add 03_引擎实现与数据/studio/case-exports 03_引擎实现与数据/studio/course-assets 04_验收与证据/截图-当前/M19
-          git commit -m "M20.0: build site assets from source" || echo "no changes"
+          git add -A
+          git commit -m "M20.0: deploy site source and generated assets" || echo "no changes"
           git push
