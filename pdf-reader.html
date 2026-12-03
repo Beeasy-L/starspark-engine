@@ -179,7 +179,7 @@ button{font:inherit}
   </div>
   <div class="frame-shell" id="frameShell">
     <iframe id="pdfFrame" title="PDF 阅读区域"></iframe>
-    <div class="loading" id="loading"><div class="spin"></div><b id="loadingTitle">正在打开 PDF</b><span>BROWSER PDF VIEWER</span></div>
+    <div class="loading" id="loading"><div class="spin"></div><b id="loadingTitle">正在打开 PDF</b><span>首次加载可能需要几秒 · BROWSER PDF VIEWER</span></div>
   </div>
   <div class="reader-foot">
     <span id="footHint">如果页面没有内嵌显示，请点“下载 PDF”，或在浏览器新窗口打开。</span>
@@ -274,8 +274,8 @@ button{font:inherit}
       setTimeout(function(){ loading.classList.add("hidden"); }, 320);
     }
     // Some browsers open PDFs in an external handler and never fire iframe load.
-    // Keep the reader usable by dropping the cover after a short safety window.
-    var safety = setTimeout(reveal, 1800);
+    // Keep the cover long enough for a 0.6–0.8 MB PDF to arrive on a slow link.
+    var safety = setTimeout(reveal, 15000);
     frame.addEventListener("load", function(){
       clearTimeout(safety);
       reveal();
