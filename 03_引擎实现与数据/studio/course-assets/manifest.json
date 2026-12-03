@@ -1,0 +1,52 @@
+[
+  {
+    "key": "pythagoras",
+    "title": "勾股定理",
+    "handout": "pythagoras-handout.html",
+    "exercises": "pythagoras-exercises.html",
+    "handout_pdf": "pythagoras-handout.pdf",
+    "exercises_pdf": "pythagoras-exercises.pdf",
+    "handout_pages": 6,
+    "exercises_pages": 4
+  },
+  {
+    "key": "quadratic",
+    "title": "二次函数",
+    "handout": "quadratic-handout.html",
+    "exercises": "quadratic-exercises.html",
+    "handout_pdf": "quadratic-handout.pdf",
+    "exercises_pdf": "quadratic-exercises.pdf",
+    "handout_pages": 6,
+    "exercises_pages": 4
+  },
+  {
+    "key": "newton",
+    "title": "牛顿第三定律",
+    "handout": "newton-handout.html",
+    "exercises": "newton-exercises.html",
+    "handout_pdf": "newton-handout.pdf",
+    "exercises_pdf": "newton-exercises.pdf",
+    "handout_pages": 6,
+    "exercises_pages": 4
+  },
+  {
+    "key": "function",
+    "title": "一次函数",
+    "handout": "function-handout.html",
+    "exercises": "function-exercises.html",
+    "handout_pdf": "function-handout.pdf",
+    "exercises_pdf": "function-exercises.pdf",
+    "handout_pages": 6,
+    "exercises_pages": 4
+  },
+  {
+    "key": "tangent",
+    "title": "圆的切线",
+    "handout": "tangent-handout.html",
+    "exercises": "tangent-exercises.html",
+    "handout_pdf": "tangent-handout.pdf",
+    "exercises_pdf": "tangent-exercises.pdf",
+    "handout_pages": 6,
+    "exercises_pages": 4
+  }
+]

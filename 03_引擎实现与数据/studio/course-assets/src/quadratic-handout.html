@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>二次函数 · 讲义</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body {
+  color: #1c1a17;
+  font-family: "Microsoft YaHei", "Noto Sans SC", "PingFang SC", sans-serif;
+  font-size: 10.9pt;
+  line-height: 1.66;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sheet {
+  width: 210mm;
+  height: 296.6mm;
+  padding: 13mm 16mm 12mm;
+  background: #fbfaf6;
+  position: relative;
+  page-break-after: always;
+  overflow: hidden;
+}
+.sheet:last-child { page-break-after: auto; }
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 2.5mm;
+  border-bottom: .5pt solid #cfc7ba;
+  color: #6b655b;
+  font-size: 7.6pt;
+  letter-spacing: .08em;
+}
+.top b { color: #b85a32; font-weight: 600; }
+.foot {
+  position: absolute;
+  left: 16mm; right: 16mm; bottom: 6.5mm;
+  display: flex;
+  justify-content: space-between;
+  color: #8a8377;
+  font-size: 7.2pt;
+  letter-spacing: .04em;
+}
+.foot b { color: #5d574e; font-weight: 500; }
+.kicker {
+  margin: 6mm 0 2mm;
+  color: #b85a32;
+  font-size: 8pt;
+  letter-spacing: .14em;
+  font-weight: 600;
+}
+h1 {
+  margin: 0;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 27pt;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+h2 {
+  margin: 0 0 3.5mm;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 18pt;
+  line-height: 1.28;
+  font-weight: 700;
+  color: #211e1a;
+}
+h3 {
+  margin: 0 0 2mm;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #b85a32;
+}
+p { margin: 0 0 2.5mm; }
+.sub { margin-top: 2mm; color: #5d574e; font-size: 11.5pt; }
+.thesis {
+  margin: 5mm 0 6mm;
+  padding: 4mm 5mm;
+  border-left: 2.2mm solid #b85a32;
+  background: #f3eee3;
+  font-size: 11pt;
+  line-height: 1.55;
+}
+.cover-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 8mm; align-items: start; }
+.objectives { padding-top: 1mm; }
+.objective { display: flex; gap: 3mm; margin-bottom: 3.2mm; }
+.objective .n { color: #b85a32; font-family: Georgia, serif; font-size: 14pt; line-height: 1; min-width: 7mm; }
+.objective b { display: block; font-size: 10.5pt; }
+.objective span { color: #625c52; font-size: 9.6pt; }
+.meta {
+  position: absolute; left: 16mm; right: 16mm; bottom: 15mm;
+  display: flex; justify-content: space-between;
+  padding-top: 3mm; border-top: .5pt solid #d5cec2;
+  color: #6e675c; font-size: 8.4pt;
+}
+.big {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 15pt; line-height: 1.55; margin: 2mm 0 5mm;
+}
+.mis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 4mm 0 6mm; }
+.mis { padding: 3.2mm 3.4mm; background: #fff; border-top: 1.5mm solid #b85a32; min-height: 34mm; }
+.mis b { display: block; color: #9d3c2a; font-size: 9.2pt; margin-bottom: 1.5mm; }
+.mis span { color: #302c26; font-size: 9.3pt; line-height: 1.55; }
+.prompt {
+  padding: 3.5mm 4mm; background: #211e1a; color: #f8f4ea;
+  font-size: 10.2pt; line-height: 1.55;
+}
+.prompt b { color: #f0c875; }
+.two-col { display: grid; grid-template-columns: 1.1fr .9fr; gap: 8mm; align-items: start; }
+.steps { counter-reset: step; }
+.step { display: grid; grid-template-columns: 8mm 1fr; gap: 3mm; margin-bottom: 4.2mm; }
+.step .n {
+  counter-increment: step;
+  width: 7mm; height: 7mm; border-radius: 50%;
+  background: #b85a32; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Georgia, serif; font-size: 9pt;
+  margin-top: .6mm;
+}
+.step b { display: block; font-size: 10.6pt; margin-bottom: .8mm; }
+.step span { color: #4e493f; font-size: 9.5pt; }
+.diagram { padding: 2mm 0; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.notice { margin: 4mm 0 3mm; padding: 3mm 4mm; background: #fff; border: .5pt solid #d8d1c5; }
+.notice b { color: #b85a32; }
+.quote {
+  margin-top: 4mm; padding-left: 4mm; border-left: 1.2mm solid #b78a5d;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 11.2pt; line-height: 1.55; color: #433d34;
+}
+.example { margin-bottom: 4.6mm; padding-bottom: 3.6mm; border-bottom: .5pt dashed #d7d0c4; }
+.example .label { color: #b85a32; font-size: 8pt; letter-spacing: .1em; font-weight: 600; }
+.example b { font-size: 11pt; }
+.example ol { margin: 2mm 0 1mm 4mm; padding: 0; }
+.example li { margin-bottom: 1.1mm; font-size: 9.8pt; }
+.formula {
+  margin-top: 4mm; padding: 3.5mm 4mm; background: #f3eee3;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 12.2pt; line-height: 1.6; text-align: center;
+}
+.error { margin-bottom: 4mm; padding: 3mm 4mm; background: #fff; border-left: 1.4mm solid #a7462f; }
+.error b { color: #9d3c2a; }
+.error span { display: block; color: #302c26; font-size: 9.5pt; margin-top: .8mm; }
+.checklist { margin-top: 3mm; padding: 3.2mm 4mm; background: #211e1a; color: #f8f4ea; font-size: 9.6pt; line-height: 1.7; }
+.checklist b { color: #f0c875; }
+.titles { margin: 2mm 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 6mm; }
+.titles li { display: grid; grid-template-columns: 7mm 1fr; gap: 2mm; padding-bottom: 2mm; border-bottom: .5pt dotted #cfc7ba; }
+.titles .n { color: #b85a32; font-family: Georgia, serif; font-size: 9pt; }
+.titles span { font-size: 9.8pt; line-height: 1.4; }
+.homebox { margin-top: 5mm; padding: 3.5mm 4mm; background: #f3eee3; }
+.homebox b { color: #b85a32; }
+.homebox ol { margin: 1.5mm 0 0 4mm; padding: 0; }
+.homebox li { margin-bottom: 1mm; font-size: 9.6pt; }
+.parent { margin-top: 4mm; padding: 3mm 4mm; background: #fff; border: .5pt solid #d8d1c5; }
+.parent b { color: #b85a32; }
+.mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 4mm 0 3mm; }
+.mini-card { padding: 3mm 3.2mm; background: #fff; border: .5pt solid #d8d1c5; min-height: 27mm; }
+.mini-card b { display: block; color: #b85a32; font-size: 8.7pt; margin-bottom: 1.2mm; }
+.mini-card span { color: #3b362e; font-size: 9.1pt; line-height: 1.5; }
+.note-box { margin: 3.5mm 0; padding: 3mm 4mm; background: #fff; border-left: 1.4mm solid #b85a32; font-size: 9.5pt; line-height: 1.55; }
+.note-box b { color: #b85a32; }
+.variants { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 4mm 0 3mm; }
+.variants .mini-card { min-height: 24mm; }
+.timeline { margin: 3mm 0; }
+.timeline table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+.timeline th, .timeline td { border-bottom: .5pt solid #d8d1c5; padding: 1.6mm 2mm; text-align: left; }
+.timeline th { background: #f3eee3; color: #514a40; font-weight: 600; }
+.timeline td:last-child { text-align: right; color: #b85a32; font-family: Georgia, serif; }
+.board { margin-top: 3.5mm; padding: 3mm 4mm; background: #fff; border: .5pt solid #d8d1c5; font-size: 9.4pt; line-height: 1.6; }
+.board b { color: #b85a32; }
+.dialogue { margin: 3.5mm 0 3mm; padding: 3mm 4mm; background: #fff; border-left: 1.4mm solid #b85a32; }
+.dialogue p { margin: .8mm 0; font-size: 9.4pt; line-height: 1.5; }
+.dialogue b { color: #b85a32; }
+.qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 3.5mm 0 2mm; }
+.qa { padding: 2.8mm 3.2mm; background: #fff; border: .5pt solid #d8d1c5; }
+.qa b { display: block; color: #b85a32; font-size: 9pt; margin-bottom: 1mm; }
+.qa span { color: #3b362e; font-size: 9.2pt; line-height: 1.5; }
+.write { display: grid; gap: 4.3mm; margin: 2mm 0 1mm; }
+.write i { display: block; height: 0; border-bottom: .5pt dotted #bcb3a5; }
+.ex-title {
+  margin: 4mm 0 1mm;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 23pt; line-height: 1.2; font-weight: 700;
+}
+.ex-sub { color: #5d574e; font-size: 10.5pt; margin-bottom: 5mm; }
+.qgroup { margin-bottom: 4.2mm; }
+.qgroup h3 {
+  display: flex; align-items: center; gap: 2mm;
+  padding-bottom: 1.4mm; border-bottom: 1.2mm solid #b85a32;
+  color: #211e1a; font-size: 10pt; letter-spacing: .06em;
+}
+.q { display: grid; grid-template-columns: 8mm 1fr; gap: 2mm; margin: 2.6mm 0; }
+.q .qn { color: #b85a32; font-family: Georgia, serif; font-size: 10pt; text-align: right; }
+.q p { font-size: 9.7pt; line-height: 1.55; margin: 0; }
+.answer { display: grid; grid-template-columns: 8mm 1fr; gap: 2mm; margin: 2.6mm 0; padding-bottom: 2mm; border-bottom: .5pt dotted #d7d0c4; }
+.answer .qn { color: #b85a32; font-family: Georgia, serif; font-size: 9.2pt; text-align: right; }
+.answer p { font-size: 9.7pt; line-height: 1.6; margin: 0; }
+.answer b { color: #211e1a; }
+.ans-wrap { display: grid; grid-template-columns: 1.38fr .92fr; gap: 7mm; align-items: start; }
+.side-card { background: #f2ede4; border-left: 3pt solid #b85a32; padding: 5mm 5mm; font-size: 9.1pt; line-height: 1.62; }
+.side-card b { display: block; font-size: 10.2pt; margin: 0 0 2mm; }
+.side-card .kicker { color: #b85a32; font-size: 8pt; letter-spacing: .12em; margin-bottom: 1.5mm; }
+.side-card p { margin: 0 0 2.6mm; }
+.side-card hr { border: none; border-top: .5pt solid #d3cbbe; margin: 4mm 0; }
+.ticket { margin-top: 3.5mm; padding: 3mm 4mm; background: #211e1a; color: #f8f4ea; font-size: 9.6pt; line-height: 1.6; }
+.ticket b { color: #f0c875; }
+.rubric { margin-top: 3.5mm; padding: 3mm 4mm; background: #fff; border: .5pt solid #d8d1c5; font-size: 9pt; }
+.rubric b { color: #b85a32; }
+</style></head><body>
+<section class="sheet" style="--accent:#b85a32">
+<div class="top"><span><b>星火 · 五门长课</b> / STARFIRE</span><span>二次函数 · 讲义</span></div>
+
+<div class="kicker">LONG 02 / ALGEBRA / 19 PAGES</div>
+<h1>二次函数</h1>
+<p class="sub">三个字母，一条曲线 · a 管开口，h、k 管位置</p>
+<div class="thesis">不要先背一般式。先把篮球停在最高点，再只动一个参数——曲线会自己告诉你，谁在控制什么。</div>
+<div class="cover-grid">
+  <div class="objectives"><div class="objective"><div class="n">01</div><div><b>会读</b><span>从图象读出顶点、开口方向、与 x 轴的交点。</span></div></div><div class="objective"><div class="n">02</div><div><b>会冻</b><span>一次只动 a、h、k 中的一个，预测曲线怎么变。</span></div></div><div class="objective"><div class="n">03</div><div><b>会翻</b><span>在一般式、顶点式、交点式之间翻译。</span></div></div></div>
+  <div class="diagram"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="360" height="300" fill="#fbfaf6"/>
+<path d="M45 245 L315 245" stroke="#cfc7ba" stroke-width="1.2"/>
+<path d="M180 30 L180 268" stroke="#cfc7ba" stroke-width="1.2"/>
+<path d="M60 245 Q180 -25 300 245" fill="none" stroke="#c1502e" stroke-width="3"/>
+<circle cx="180" cy="72" r="4.2" fill="#c1502e"/>
+<path d="M180 72 L180 245" stroke="#7bb7a2" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="190" y="52" font-family="Microsoft YaHei" font-size="12" fill="#1c1a17">顶点 (h, k)</text>
+<text x="194" y="110" font-family="Microsoft YaHei" font-size="11" fill="#6b655b">对称轴 x = h</text>
+<text x="55" y="265" font-family="Georgia" font-size="11" fill="#6b655b">a &gt; 0 开口向上</text>
+<text x="230" y="265" font-family="Georgia" font-size="11" fill="#6b655b">a &lt; 0 开口向下</text>
+</svg></div>
+</div>
+<div class="meta"><span>6 页讲义 · 40 分钟课堂</span><span>对应 19 页长课 · 可打印 A4</span></div>
+
+<div class="foot"><span>二次函数 · 讲义</span><span>01 / 06</span></div>
+</section><section class="sheet" style="--accent:#b85a32">
+<div class="top"><span><b>星火 · 五门长课</b> / STARFIRE</span><span>二次函数 · 大观念</span></div>
+
+<h2>这节课只解决一个大问题</h2>
+<p class="big">二次函数是一条被三个参数牵住的轨迹；顶点式 y=a(x−h)²+k 把“位置”和“形状”分开。</p>
+<div class="mis-grid"><div class="mis"><b>a 越大，开口越大</b><span>|a| 越大，开口越窄；a 的符号决定开口朝上还是朝下。</span></div><div class="mis"><b>b 就是顶点横坐标</b><span>顶点横坐标是 −b/(2a)，不是 b；符号最容易错。</span></div><div class="mis"><b>Δ<0 就没有图像</b><span>图像仍在，只是与 x 轴没有实数交点。</span></div></div>
+<div class="prompt"><b>先猜，不急着命名。</b> 先猜：篮球出手后，最高点是在 1 秒、2 秒，还是 3 秒？先别算，先看轨迹。</div>
+<div class="mini-grid">
+  <div class="mini-card"><b>开场 2 分钟</b><span>先抛问题，不报结论；让学生把第一反应写下来。</span></div>
+  <div class="mini-card"><b>学生先做</b><span>每人画一个预测 / 圈一个物体 / 写一条式子，再举手统计。</span></div>
+  <div class="mini-card"><b>教师收口</b><span>只补学生缺的那一步，不把整道题重讲一遍。</span></div>
+</div>
+<div class="dialogue"><b>一段课堂对话</b><p><b>师：</b>篮球最高点在哪？</p><p><b>生：</b>2 秒？</p><p><b>师：</b>先把顶点标出来，再读。</p><p><b>生：</b>(2,22)。</p></div>
+<div class="note-box"><b>学生证据：</b>学生能冻结一个参数，说明谁变了、谁没变。</div>
+<p style="margin-top:2mm;color:#625c52;font-size:9.4pt">先让学生把一个错误猜出来，再让画面拆掉它；讲义不是结论清单，是一条可以从头读到尾的推理线。</p>
+
+<div class="foot"><span>二次函数 · 大观念</span><span>02 / 06</span></div>
+</section><section class="sheet" style="--accent:#b85a32">
+<div class="top"><span><b>星火 · 五门长课</b> / STARFIRE</span><span>二次函数 · 签名动作</span></div>
+
+<h2>签名动作：参数冻结与轨迹</h2>
+<div class="two-col">
+  <div class="steps"><div class="step"><div class="n">1</div><div><b>冻结</b><span>把 a、h、k 分开，每次只动一个；另外两个锁死。</span></div></div><div class="step"><div class="n">2</div><div><b>读点</b><span>顶点 (h,k)，开口看 a 的符号，交点令 y=0。</span></div></div><div class="step"><div class="n">3</div><div><b>回写</b><span>把轨迹写成 y=a(x−h)²+k，再翻译成一般式。</span></div></div></div>
+  <div class="diagram"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="360" height="300" fill="#fbfaf6"/>
+<path d="M45 245 L315 245" stroke="#cfc7ba" stroke-width="1.2"/>
+<path d="M180 30 L180 268" stroke="#cfc7ba" stroke-width="1.2"/>
+<path d="M60 245 Q180 -25 300 245" fill="none" stroke="#c1502e" stroke-width="3"/>
+<circle cx="180" cy="72" r="4.2" fill="#c1502e"/>
+<path d="M180 72 L180 245" stroke="#7bb7a2" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="190" y="52" font-family="Microsoft YaHei" font-size="12" fill="#1c1a17">顶点 (h, k)</text>
+<text x="194" y="110" font-family="Microsoft YaHei" font-size="11" fill="#6b655b">对称轴 x = h</text>
+<text x="55" y="265" font-family="Georgia" font-size="11" fill="#6b655b">a &gt; 0 开口向上</text>
+<text x="230" y="265" font-family="Georgia" font-size="11" fill="#6b655b">a &lt; 0 开口向下</text>
+</svg></div>
+</div>
+<div class="notice"><b>看见什么：</b>同一条轨迹，可以有无数组 a、h、k；顶点式只锁定其中一组。</div>
+<div class="quote"><b>课堂停顿：</b>拖到顶点，停住，让学生说“哪个参数变了，哪个没变”。</div>
+<div class="variants"><div class="mini-card"><b>变式 A · 翻符号</b><span>只把 a 的符号翻过来，顶点不动；问“什么变了，什么没变？”</span></div><div class="mini-card"><b>变式 B · 移顶点</b><span>把 h 从 2 改到 −2；问“顶点往哪边移？对称轴怎么变？”</span></div></div>
+<div class="qa-grid"><div class="qa"><b>为什么 |a| 越大越窄？</b><span>同样 x 变化，y 变化更大，曲线更快上升。</span></div><div class="qa"><b>b 为什么不是顶点横坐标？</b><span>顶点横坐标是 −b/(2a)，不是 b。</span></div></div>
+
+<div class="foot"><span>二次函数 · 签名动作</span><span>03 / 06</span></div>
+</section><section class="sheet" style="--accent:#b85a32">
+<div class="top"><span><b>星火 · 五门长课</b> / STARFIRE</span><span>二次函数 · 例题</span></div>
+
+<h2>例题：把动作走一遍</h2>
+<div class="example"><div class="label">例 1 · 配方找顶点</div><b>把 y=x²−4x+3 写成顶点式。</b><ol><li>x²−4x 补 4，变成 (x−2)²；多补 4 要减 4。</li><li>y=(x−2)²−1，顶点 (2,−1)，对称轴 x=2。</li><li>令 y=0，得 x=1 或 x=3。</li></ol></div><div class="example"><div class="label">例 2 · 篮球轨迹</div><b>h(t)=−5t²+20t+2，最高点在哪？</b><ol><li>t=−b/(2a)=−20/(2×−5)=2。</li><li>h(2)=−5×4+40+2=22。</li><li>顶点 (2,22)：2 秒到最高 22 米。</li></ol></div>
+<div class="formula">先看 a → 算对称轴 x=−b/(2a) → 求顶点 → 令 y=0 求交点</div>
+<div class="board"><b>板书顺序：</b>先写“看见的量”，再写“它们的关系”，最后才写公式。公式出现之前，图上必须已经有一块可以被指出来的面积、一条可以被读出的顶点，或一对可以被圈出的物体。</div>
+<div class="variants"><div class="mini-card"><b>当堂练</b><span>y=2(x+1)²−3 的顶点？<br><em style="color:#6b655b;font-style:normal">答案：(−1,−3)。</em></span></div><div class="mini-card"><b>当堂练</b><span>y=x²−2x−3 的两个根？<br><em style="color:#6b655b;font-style:normal">答案：x=−1、3。</em></span></div></div>
+<p style="margin-top:2mm;color:#625c52;font-size:9.4pt">例题不是“老师做一遍”，而是“学生先猜一步，老师再补一步”。每一问都留一次停顿。</p>
+
+<div class="foot"><span>二次函数 · 例题</span><span>04 / 06</span></div>
+</section><section class="sheet" style="--accent:#b85a32">
+<div class="top"><span><b>星火 · 五门长课</b> / STARFIRE</span><span>二次函数 · 反例</span></div>
+
+<h2>反例与边界：哪里会错</h2>
+<div class="error"><b>开口大小看反了</b><span>|a| 越大越窄；a 只决定方向和胖瘦，不决定顶点高低。</span></div><div class="error"><b>对称轴符号丢了</b><span>b=−4 时，x=−(−4)/(2a)=2，不是 −2。</span></div><div class="error"><b>Δ<0 说成“没有图像”</b><span>Δ<0 只说明没有实数根，抛物线仍然在。</span></div>
+<div class="checklist"><b>判断清单：</b>看 a 符号 → 算对称轴 → 求顶点 → 判 Δ → 画草图</div>
+<div class="note-box"><b>反例怎么用：</b>先让学生判断“像不像”，再找出错在哪一步，最后只改一个条件，让它成立。不要一上来就讲正确做法；先让错误站不住。</div>
+<div class="mini-grid"><div class="mini-card"><b>口头快问</b><span>a<0 开口向哪？<br><em style="color:#6b655b;font-style:normal">答案：向下。</em></span></div><div class="mini-card"><b>口头快问</b><span>Δ=0 有几个实根？<br><em style="color:#6b655b;font-style:normal">答案：一个重根。</em></span></div><div class="mini-card"><b>口头快问</b><span>y=(x−2)²+1 的顶点？<br><em style="color:#6b655b;font-style:normal">答案：(2,1)。</em></span></div></div>
+<p style="margin-top:2mm;color:#625c52;font-size:9.4pt">反例不是“再讲一遍正确做法”，而是让学生先看见“差一点”在哪里；一个反例，胜过三句提醒。</p>
+
+<div class="foot"><span>二次函数 · 反例</span><span>05 / 06</span></div>
+</section><section class="sheet" style="--accent:#b85a32">
+<div class="top"><span><b>星火 · 五门长课</b> / STARFIRE</span><span>二次函数 · 收束</span></div>
+
+<h2>7 句带走</h2>
+<ol class="titles"><li><span class="n">01</span><span>先猜“进不进”，再谈抛物线</span></li><li><span class="n">02</span><span>把篮球停在最高点，顶点就出现了</span></li><li><span class="n">03</span><span>a 管开口，h/k 管位置</span></li><li><span class="n">04</span><span>同一条轨迹，可以有无数组 a/h/k</span></li><li><span class="n">05</span><span>参数冻结：一次只动一个字母</span></li><li><span class="n">06</span><span>拱桥、隧道、利润：都是同一条抛物线</span></li><li><span class="n">07</span><span>出口：a 控制什么，不控制什么</span></li></ol>
+<div class="timeline"><table>
+<thead><tr><th>课堂段</th><th>覆盖</th><th>建议</th></tr></thead>
+<tbody><tr><td>导入</td><td>3 页</td><td>4 分钟</td></tr><tr><td>讲解</td><td>5 页</td><td>12 分钟</td></tr><tr><td>例题</td><td>3 页</td><td>8 分钟</td></tr><tr><td>实验</td><td>3 页</td><td>7 分钟</td></tr><tr><td>总结</td><td>3 页</td><td>5 分钟</td></tr><tr><td>发散</td><td>2 页</td><td>4 分钟</td></tr><tr><td><b>合计</b></td><td><b>19 页</b></td><td><b>40 分钟</b></td></tr></tbody>
+</table></div>
+<div class="homebox"><b>今晚三次</b><ol><li>读一次：给一条轨迹，标出顶点、对称轴和两个根。</li><li>冻一次：只动 b，先猜顶点往哪边移，再验证。</li><li>写一次：用三个点求一条抛物线，并画图检查。</li></ol></div>
+<div class="parent"><b>给家长的一句话：</b>问孩子：这条曲线最高点在哪？哪个字母让它变胖变瘦？</div>
+<p style="margin-top:3mm;color:#625c52;font-size:9.4pt">讲义使用建议：课前 5 分钟通读一遍；课堂只翻到当前一段，不把 6 页一次投完；课后用“7 句带走”复盘，让学生指出哪一句还不服。</p>
+
+<div class="foot"><span>二次函数 · 收束</span><span>06 / 06</span></div>
+</section>
+</body></html>

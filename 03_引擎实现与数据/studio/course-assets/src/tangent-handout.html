@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>圆的切线 · 讲义</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; }
+body {
+  color: #1c1a17;
+  font-family: "Microsoft YaHei", "Noto Sans SC", "PingFang SC", sans-serif;
+  font-size: 10.9pt;
+  line-height: 1.66;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sheet {
+  width: 210mm;
+  height: 296.6mm;
+  padding: 13mm 16mm 12mm;
+  background: #fbfaf6;
+  position: relative;
+  page-break-after: always;
+  overflow: hidden;
+}
+.sheet:last-child { page-break-after: auto; }
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 2.5mm;
+  border-bottom: .5pt solid #cfc7ba;
+  color: #6b655b;
+  font-size: 7.6pt;
+  letter-spacing: .08em;
+}
+.top b { color: #4f8a72; font-weight: 600; }
+.foot {
+  position: absolute;
+  left: 16mm; right: 16mm; bottom: 6.5mm;
+  display: flex;
+  justify-content: space-between;
+  color: #8a8377;
+  font-size: 7.2pt;
+  letter-spacing: .04em;
+}
+.foot b { color: #5d574e; font-weight: 500; }
+.kicker {
+  margin: 6mm 0 2mm;
+  color: #4f8a72;
+  font-size: 8pt;
+  letter-spacing: .14em;
+  font-weight: 600;
+}
+h1 {
+  margin: 0;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 27pt;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+h2 {
+  margin: 0 0 3.5mm;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 18pt;
+  line-height: 1.28;
+  font-weight: 700;
+  color: #211e1a;
+}
+h3 {
+  margin: 0 0 2mm;
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #4f8a72;
+}
+p { margin: 0 0 2.5mm; }
+.sub { margin-top: 2mm; color: #5d574e; font-size: 11.5pt; }
+.thesis {
+  margin: 5mm 0 6mm;
+  padding: 4mm 5mm;
+  border-left: 2.2mm solid #4f8a72;
+  background: #f3eee3;
+  font-size: 11pt;
+  line-height: 1.55;
+}
+.cover-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 8mm; align-items: start; }
+.objectives { padding-top: 1mm; }
+.objective { display: flex; gap: 3mm; margin-bottom: 3.2mm; }
+.objective .n { color: #4f8a72; font-family: Georgia, serif; font-size: 14pt; line-height: 1; min-width: 7mm; }
+.objective b { display: block; font-size: 10.5pt; }
+.objective span { color: #625c52; font-size: 9.6pt; }
+.meta {
+  position: absolute; left: 16mm; right: 16mm; bottom: 15mm;
+  display: flex; justify-content: space-between;
+  padding-top: 3mm; border-top: .5pt solid #d5cec2;
+  color: #6e675c; font-size: 8.4pt;
+}
+.big {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 15pt; line-height: 1.55; margin: 2mm 0 5mm;
+}
+.mis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 4mm 0 6mm; }
+.mis { padding: 3.2mm 3.4mm; background: #fff; border-top: 1.5mm solid #4f8a72; min-height: 34mm; }
+.mis b { display: block; color: #9d3c2a; font-size: 9.2pt; margin-bottom: 1.5mm; }
+.mis span { color: #302c26; font-size: 9.3pt; line-height: 1.55; }
+.prompt {
+  padding: 3.5mm 4mm; background: #211e1a; color: #f8f4ea;
+  font-size: 10.2pt; line-height: 1.55;
+}
+.prompt b { color: #f0c875; }
+.two-col { display: grid; grid-template-columns: 1.1fr .9fr; gap: 8mm; align-items: start; }
+.steps { counter-reset: step; }
+.step { display: grid; grid-template-columns: 8mm 1fr; gap: 3mm; margin-bottom: 4.2mm; }
+.step .n {
+  counter-increment: step;
+  width: 7mm; height: 7mm; border-radius: 50%;
+  background: #4f8a72; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Georgia, serif; font-size: 9pt;
+  margin-top: .6mm;
+}
+.step b { display: block; font-size: 10.6pt; margin-bottom: .8mm; }
+.step span { color: #4e493f; font-size: 9.5pt; }
+.diagram { padding: 2mm 0; }
+.diagram svg { width: 100%; height: auto; display: block; }
+.notice { margin: 4mm 0 3mm; padding: 3mm 4mm; background: #fff; border: .5pt solid #d8d1c5; }
+.notice b { color: #4f8a72; }
+.quote {
+  margin-top: 4mm; padding-left: 4mm; border-left: 1.2mm solid #b78a5d;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 11.2pt; line-height: 1.55; color: #433d34;
+}
+.example { margin-bottom: 4.6mm; padding-bottom: 3.6mm; border-bottom: .5pt dashed #d7d0c4; }
+.example .label { color: #4f8a72; font-size: 8pt; letter-spacing: .1em; font-weight: 600; }
+.example b { font-size: 11pt; }
+.example ol { margin: 2mm 0 1mm 4mm; padding: 0; }
+.example li { margin-bottom: 1.1mm; font-size: 9.8pt; }
+.formula {
+  margin-top: 4mm; padding: 3.5mm 4mm; background: #f3eee3;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 12.2pt; line-height: 1.6; text-align: center;
+}
+.error { margin-bottom: 4mm; padding: 3mm 4mm; background: #fff; border-left: 1.4mm solid #a7462f; }
+.error b { color: #9d3c2a; }
+.error span { display: block; color: #302c26; font-size: 9.5pt; margin-top: .8mm; }
+.checklist { margin-top: 3mm; padding: 3.2mm 4mm; background: #211e1a; color: #f8f4ea; font-size: 9.6pt; line-height: 1.7; }
+.checklist b { color: #f0c875; }
+.titles { margin: 2mm 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 6mm; }
+.titles li { display: grid; grid-template-columns: 7mm 1fr; gap: 2mm; padding-bottom: 2mm; border-bottom: .5pt dotted #cfc7ba; }
+.titles .n { color: #4f8a72; font-family: Georgia, serif; font-size: 9pt; }
+.titles span { font-size: 9.8pt; line-height: 1.4; }
+.homebox { margin-top: 5mm; padding: 3.5mm 4mm; background: #f3eee3; }
+.homebox b { color: #4f8a72; }
+.homebox ol { margin: 1.5mm 0 0 4mm; padding: 0; }
+.homebox li { margin-bottom: 1mm; font-size: 9.6pt; }
+.parent { margin-top: 4mm; padding: 3mm 4mm; background: #fff; border: .5pt solid #d8d1c5; }
+.parent b { color: #4f8a72; }
+.mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 4mm 0 3mm; }
+.mini-card { padding: 3mm 3.2mm; background: #fff; border: .5pt solid #d8d1c5; min-height: 27mm; }
+.mini-card b { display: block; color: #4f8a72; font-size: 8.7pt; margin-bottom: 1.2mm; }
+.mini-card span { color: #3b362e; font-size: 9.1pt; line-height: 1.5; }
+.note-box { margin: 3.5mm 0; padding: 3mm 4mm; background: #fff; border-left: 1.4mm solid #4f8a72; font-size: 9.5pt; line-height: 1.55; }
+.note-box b { color: #4f8a72; }
+.variants { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 4mm 0 3mm; }
+.variants .mini-card { min-height: 24mm; }
+.timeline { margin: 3mm 0; }
+.timeline table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+.timeline th, .timeline td { border-bottom: .5pt solid #d8d1c5; padding: 1.6mm 2mm; text-align: left; }
+.timeline th { background: #f3eee3; color: #514a40; font-weight: 600; }
+.timeline td:last-child { text-align: right; color: #4f8a72; font-family: Georgia, serif; }
+.board { margin-top: 3.5mm; padding: 3mm 4mm; background: #fff; border: .5pt solid #d8d1c5; font-size: 9.4pt; line-height: 1.6; }
+.board b { color: #4f8a72; }
+.dialogue { margin: 3.5mm 0 3mm; padding: 3mm 4mm; background: #fff; border-left: 1.4mm solid #4f8a72; }
+.dialogue p { margin: .8mm 0; font-size: 9.4pt; line-height: 1.5; }
+.dialogue b { color: #4f8a72; }
+.qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 3.5mm 0 2mm; }
+.qa { padding: 2.8mm 3.2mm; background: #fff; border: .5pt solid #d8d1c5; }
+.qa b { display: block; color: #4f8a72; font-size: 9pt; margin-bottom: 1mm; }
+.qa span { color: #3b362e; font-size: 9.2pt; line-height: 1.5; }
+.write { display: grid; gap: 4.3mm; margin: 2mm 0 1mm; }
+.write i { display: block; height: 0; border-bottom: .5pt dotted #bcb3a5; }
+.ex-title {
+  margin: 4mm 0 1mm;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  font-size: 23pt; line-height: 1.2; font-weight: 700;
+}
+.ex-sub { color: #5d574e; font-size: 10.5pt; margin-bottom: 5mm; }
+.qgroup { margin-bottom: 4.2mm; }
+.qgroup h3 {
+  display: flex; align-items: center; gap: 2mm;
+  padding-bottom: 1.4mm; border-bottom: 1.2mm solid #4f8a72;
+  color: #211e1a; font-size: 10pt; letter-spacing: .06em;
+}
+.q { display: grid; grid-template-columns: 8mm 1fr; gap: 2mm; margin: 2.6mm 0; }
+.q .qn { color: #4f8a72; font-family: Georgia, serif; font-size: 10pt; text-align: right; }
+.q p { font-size: 9.7pt; line-height: 1.55; margin: 0; }
+.answer { display: grid; grid-template-columns: 8mm 1fr; gap: 2mm; margin: 2.6mm 0; padding-bottom: 2mm; border-bottom: .5pt dotted #d7d0c4; }
+.answer .qn { color: #4f8a72; font-family: Georgia, serif; font-size: 9.2pt; text-align: right; }
+.answer p { font-size: 9.7pt; line-height: 1.6; margin: 0; }
+.answer b { color: #211e1a; }
+.ans-wrap { display: grid; grid-template-columns: 1.38fr .92fr; gap: 7mm; align-items: start; }
+.side-card { background: #f2ede4; border-left: 3pt solid #4f8a72; padding: 5mm 5mm; font-size: 9.1pt; line-height: 1.62; }
+.side-card b { display: block; font-size: 10.2pt; margin: 0 0 2mm; }
+.side-card .kicker { color: #4f8a72; font-size: 8pt; letter-spacing: .12em; margin-bottom: 1.5mm; }
+.side-card p { margin: 0 0 2.6mm; }
+.side-card hr { border: none; border-top: .5pt solid #d3cbbe; margin: 4mm 0; }
+.ticket { margin-top: 3.5mm; padding: 3mm 4mm; background: #211e1a; color: #f8f4ea; font-size: 9.6pt; line-height: 1.6; }
+.ticket b { color: #f0c875; }
+.rubric { margin-top: 3.5mm; padding: 3mm 4mm; background: #fff; border: .5pt solid #d8d1c5; font-size: 9pt; }
+.rubric b { color: #4f8a72; }
+</style></head><body>
+<section class="sheet" style="--accent:#4f8a72">
+<div class="top"><span><b>星火 · 五门长课</b> / STARFIRE</span><span>圆的切线 · 讲义</span></div>
+
+<div class="kicker">LONG 05 / GEOMETRY / 18 PAGES</div>
+<h1>圆的切线</h1>
+<p class="sub">一条直线什么时候相切 · 一个 d，三档位置</p>
+<div class="thesis">不要看见“碰到”就下结论。先把圆心到直线的距离 d 和半径 r 摆在一起：d>r 相离，d=r 相切，d<r 相交。</div>
+<div class="cover-grid">
+  <div class="objectives"><div class="objective"><div class="n">01</div><div><b>会量</b><span>用 d 与 r 判断直线与圆的位置关系。</span></div></div><div class="objective"><div class="n">02</div><div><b>会证</b><span>说出切线判定的两个条件：过半径外端、垂直于半径。</span></div></div><div class="objective"><div class="n">03</div><div><b>会用</b><span>用两条切线长相等解题。</span></div></div></div>
+  <div class="diagram"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="360" height="300" fill="#fbfaf6"/>
+<circle cx="180" cy="150" r="82" fill="none" stroke="#5a8f7a" stroke-width="2.4"/>
+<path d="M90 150 L270 150" stroke="#c1502e" stroke-width="2.6"/>
+<path d="M180 150 L180 68" stroke="#1c1a17" stroke-width="1.6"/>
+<circle cx="180" cy="150" r="3.5" fill="#1c1a17"/>
+<circle cx="180" cy="68" r="3.5" fill="#c1502e"/>
+<text x="188" y="78" font-family="Microsoft YaHei" font-size="10.5" fill="#c1502e">切点 A</text>
+<text x="188" y="142" font-family="Microsoft YaHei" font-size="10.5" fill="#1c1a17">O</text>
+<text x="150" y="108" font-family="Georgia" font-size="10.5" fill="#6b655b">r</text>
+<text x="205" y="180" font-family="Microsoft YaHei" font-size="10.5" fill="#6b655b">d = r</text>
+<text x="60" y="280" font-family="Microsoft YaHei" font-size="10.5" fill="#8a8377">d &gt; r 相离 · d = r 相切 · d &lt; r 相交</text>
+</svg></div>
+</div>
+<div class="meta"><span>6 页讲义 · 40 分钟课堂</span><span>对应 18 页长课 · 可打印 A4</span></div>
+
+<div class="foot"><span>圆的切线 · 讲义</span><span>01 / 06</span></div>
+</section><section class="sheet" style="--accent:#4f8a72">
+<div class="top"><span><b>星火 · 五门长课</b> / STARFIRE</span><span>圆的切线 · 大观念</span></div>
+
+<h2>这节课只解决一个大问题</h2>
+<p class="big">直线与圆的位置关系，由圆心到直线的距离 d 与半径 r 决定；相切是 d=r 的那一瞬。</p>
+<div class="mis-grid"><div class="mis"><b>经过圆上一点一定相切</b><span>不一定；还要这条线垂直于过该点的半径。</span></div><div class="mis"><b>d=r 和“半径垂直”是两句无关口诀</b><span>它们是同一件事的两个入口：d=r 时垂足就是切点。</span></div><div class="mis"><b>看见碰到就是切线</b><span>“碰到”可能只是相交的一个交点；要看 d 与 r。</span></div></div>
+<div class="prompt"><b>先猜，不急着命名。</b> 先猜：太阳刚升起时，地平线与太阳是相离、相切，还是相交？</div>
+<div class="mini-grid">
+  <div class="mini-card"><b>开场 2 分钟</b><span>先抛问题，不报结论；让学生把第一反应写下来。</span></div>
+  <div class="mini-card"><b>学生先做</b><span>每人画一个预测 / 圈一个物体 / 写一条式子，再举手统计。</span></div>
+  <div class="mini-card"><b>教师收口</b><span>只补学生缺的那一步，不把整道题重讲一遍。</span></div>
+</div>
+<div class="dialogue"><b>一段课堂对话</b><p><b>师：</b>这条线碰到圆了吗？</p><p><b>生：</b>碰到了。</p><p><b>师：</b>碰到就相切吗？</p><p><b>生：</b>不一定，要看 d 和 r。</p></div>
+<div class="note-box"><b>学生证据：</b>学生能用一个 d 解释相离、相切、相交，并指出还缺哪个条件。</div>
+<p style="margin-top:2mm;color:#625c52;font-size:9.4pt">先让学生把一个错误猜出来，再让画面拆掉它；讲义不是结论清单，是一条可以从头读到尾的推理线。</p>
+
+<div class="foot"><span>圆的切线 · 大观念</span><span>02 / 06</span></div>
+</section><section class="sheet" style="--accent:#4f8a72">
+<div class="top"><span><b>星火 · 五门长课</b> / STARFIRE</span><span>圆的切线 · 签名动作</span></div>
+
+<h2>签名动作：一个 d 的三档</h2>
+<div class="two-col">
+  <div class="steps"><div class="step"><div class="n">1</div><div><b>推 d</b><span>d 从大于 r 推到等于 r，再到小于 r；看交点个数。</span></div></div><div class="step"><div class="n">2</div><div><b>定切点</b><span>d=r 时，垂足就是切点；半径与直线垂直。</span></div></div><div class="step"><div class="n">3</div><div><b>用判定</b><span>过半径外端 + 垂直半径 ⇒ 切线；两条切线长相等。</span></div></div></div>
+  <div class="diagram"><svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="360" height="300" fill="#fbfaf6"/>
+<circle cx="180" cy="150" r="82" fill="none" stroke="#5a8f7a" stroke-width="2.4"/>
+<path d="M90 150 L270 150" stroke="#c1502e" stroke-width="2.6"/>
+<path d="M180 150 L180 68" stroke="#1c1a17" stroke-width="1.6"/>
+<circle cx="180" cy="150" r="3.5" fill="#1c1a17"/>
+<circle cx="180" cy="68" r="3.5" fill="#c1502e"/>
+<text x="188" y="78" font-family="Microsoft YaHei" font-size="10.5" fill="#c1502e">切点 A</text>
+<text x="188" y="142" font-family="Microsoft YaHei" font-size="10.5" fill="#1c1a17">O</text>
+<text x="150" y="108" font-family="Georgia" font-size="10.5" fill="#6b655b">r</text>
+<text x="205" y="180" font-family="Microsoft YaHei" font-size="10.5" fill="#6b655b">d = r</text>
+<text x="60" y="280" font-family="Microsoft YaHei" font-size="10.5" fill="#8a8377">d &gt; r 相离 · d = r 相切 · d &lt; r 相交</text>
+</svg></div>
+</div>
+<div class="notice"><b>看见什么：</b>d=r 只是入口；要证明切线，还要把“过半径外端”和“垂直”连起来。</div>
+<div class="quote"><b>课堂停顿：</b>停在 d=r 那一帧，让学生指出切点和直角。</div>
+<div class="variants"><div class="mini-card"><b>变式 A · 改 r</b><span>把 r 从 3 改到 5，d=5；问“位置关系怎么变？交点几个？”</span></div><div class="mini-card"><b>变式 B · 换切点</b><span>把切点换到圆上另一点，问“证明步骤哪一步不变？哪一步要重画？”</span></div></div>
+<div class="qa-grid"><div class="qa"><b>d=r 为什么就是相切？</b><span>圆心到直线距离等于半径，直线只碰到圆上一点。</span></div><div class="qa"><b>为什么过圆上一点还要垂直？</b><span>否则直线会穿进圆内，变成割线。</span></div></div>
+
+<div class="foot"><span>圆的切线 · 签名动作</span><span>03 / 06</span></div>
+</section><section class="sheet" style="--accent:#4f8a72">
+<div class="top"><span><b>星火 · 五门长课</b> / STARFIRE</span><span>圆的切线 · 例题</span></div>
+
+<h2>例题：把动作走一遍</h2>
+<div class="example"><div class="label">例 1 · 三档判断</div><b>r=3，d=5、3、2 时，直线与圆分别是什么关系？</b><ol><li>d=5>3，相离，0 个交点。</li><li>d=3=r，相切，1 个交点。</li><li>d=2<3，相交，2 个交点。</li></ol></div><div class="example"><div class="label">例 2 · 证明切线</div><b>OA=r，直线 l 经过 A，且 OA⊥l；l 是切线吗？</b><ol><li>O 到 l 的距离就是 OA 的长度。</li><li>OA=r，所以 d=r。</li><li>d=r 且垂足 A 在圆上，所以 l 是切线。</li></ol></div>
+<div class="formula">先算 d → 再比 r → 找切点 → 连半径 → 证垂直</div>
+<div class="board"><b>板书顺序：</b>先写“看见的量”，再写“它们的关系”，最后才写公式。公式出现之前，图上必须已经有一块可以被指出来的面积、一条可以被读出的顶点，或一对可以被圈出的物体。</div>
+<div class="variants"><div class="mini-card"><b>当堂练</b><span>r=3，d=3，几个交点？<br><em style="color:#6b655b;font-style:normal">答案：1 个。</em></span></div><div class="mini-card"><b>当堂练</b><span>PA=5，PB 是另一条切线，PB？<br><em style="color:#6b655b;font-style:normal">答案：5。</em></span></div></div>
+<p style="margin-top:2mm;color:#625c52;font-size:9.4pt">例题不是“老师做一遍”，而是“学生先猜一步，老师再补一步”。每一问都留一次停顿。</p>
+
+<div class="foot"><span>圆的切线 · 例题</span><span>04 / 06</span></div>
+</section><section class="sheet" style="--accent:#4f8a72">
+<div class="top"><span><b>星火 · 五门长课</b> / STARFIRE</span><span>圆的切线 · 反例</span></div>
+
+<h2>反例与边界：哪里会错</h2>
+<div class="error"><b>“经过圆上一点就是切线”</b><span>不一定；过该点但斜着穿过去，仍是割线。</span></div><div class="error"><b>“d=r 就够了”</b><span>还要确认垂足在圆上；通常用“过半径外端”来锁住这一点。</span></div><div class="error"><b>“两条切线不一定相等”</b><span>从同一点引出的两条切线长相等；用全等三角形可证。</span></div>
+<div class="checklist"><b>判断清单：</b>算 d → 比 r → 找切点 → 连半径 → 证垂直</div>
+<div class="note-box"><b>反例怎么用：</b>先让学生判断“像不像”，再找出错在哪一步，最后只改一个条件，让它成立。不要一上来就讲正确做法；先让错误站不住。</div>
+<div class="mini-grid"><div class="mini-card"><b>口头快问</b><span>d>r 什么关系？<br><em style="color:#6b655b;font-style:normal">答案：相离。</em></span></div><div class="mini-card"><b>口头快问</b><span>切线垂直于半径吗？<br><em style="color:#6b655b;font-style:normal">答案：垂直于过切点的半径。</em></span></div><div class="mini-card"><b>口头快问</b><span>两条切线长相等吗？<br><em style="color:#6b655b;font-style:normal">答案：从同一点引出的两条相等。</em></span></div></div>
+<p style="margin-top:2mm;color:#625c52;font-size:9.4pt">反例不是“再讲一遍正确做法”，而是让学生先看见“差一点”在哪里；一个反例，胜过三句提醒。</p>
+
+<div class="foot"><span>圆的切线 · 反例</span><span>05 / 06</span></div>
+</section><section class="sheet" style="--accent:#4f8a72">
+<div class="top"><span><b>星火 · 五门长课</b> / STARFIRE</span><span>圆的切线 · 收束</span></div>
+
+<h2>7 句带走</h2>
+<ol class="titles"><li><span class="n">01</span><span>太阳什么时候刚好“擦边”</span></li><li><span class="n">02</span><span>一个 d，推近看三档</span></li><li><span class="n">03</span><span>d=r 只是其中一条入口</span></li><li><span class="n">04</span><span>经过圆上一点，不一定相切</span></li><li><span class="n">05</span><span>切线判定：过半径外端 + 垂直于半径</span></li><li><span class="n">06</span><span>两条切线长相等</span></li><li><span class="n">07</span><span>出口：这个图形还缺哪个条件</span></li></ol>
+<div class="timeline"><table>
+<thead><tr><th>课堂段</th><th>覆盖</th><th>建议</th></tr></thead>
+<tbody><tr><td>导入</td><td>3 页</td><td>5 分钟</td></tr><tr><td>讲解</td><td>5 页</td><td>13 分钟</td></tr><tr><td>例题</td><td>3 页</td><td>8 分钟</td></tr><tr><td>实验</td><td>3 页</td><td>8 分钟</td></tr><tr><td>总结</td><td>2 页</td><td>3 分钟</td></tr><tr><td>发散</td><td>2 页</td><td>3 分钟</td></tr><tr><td><b>合计</b></td><td><b>18 页</b></td><td><b>40 分钟</b></td></tr></tbody>
+</table></div>
+<div class="homebox"><b>今晚三次</b><ol><li>量一次：给一个圆和一条线，量 d、比 r、判位置。</li><li>证一次：用“连半径、证垂直”证明一条线是切线。</li><li>讲一次：把 d=r 与“半径垂直”翻译成同一件事。</li></ol></div>
+<div class="parent"><b>给家长的一句话：</b>问孩子：圆心到这条线有多远？和半径比，谁大？</div>
+<p style="margin-top:3mm;color:#625c52;font-size:9.4pt">讲义使用建议：课前 5 分钟通读一遍；课堂只翻到当前一段，不把 6 页一次投完；课后用“7 句带走”复盘，让学生指出哪一句还不服。</p>
+
+<div class="foot"><span>圆的切线 · 收束</span><span>06 / 06</span></div>
+</section>
+</body></html>
