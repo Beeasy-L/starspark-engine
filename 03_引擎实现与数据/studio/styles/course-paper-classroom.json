@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "id": "course-paper-classroom",
+  "kind": "course",
+  "name": "纸白 · 课堂",
+  "description": "暖白纸面、墨字、朱砂批注；完全离开深色星夜，适合打印、投影和“像讲义一样上课”的场景。",
+  "tokens": {
+    "bg": "#F4F0E6",
+    "bgAlt": "#EDE6D8",
+    "panel": "#FFFDF8",
+    "panelAlt": "#F7F1E5",
+    "ink": "#2A2119",
+    "inkMuted": "#6A5440",
+    "line": "rgba(65,45,28,.18)",
+    "accent": "#A34B32",
+    "accentStrong": "#C96B4A",
+    "accentTeal": "#4F8F7D",
+    "success": "#3F8F5C",
+    "warning": "#B7792A",
+    "danger": "#A33A2A",
+    "fontHeading": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", serif",
+    "fontBody": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "radius": "4px"
+  },
+  "constraints": {
+    "minContrast": 4.5,
+    "maxFonts": 2,
+    "staticSafe": true,
+    "mobileSingleColumn": true,
+    "maxDecorativeLayers": 2
+  },
+  "skillSource": {
+    "skill": "starfire-interactive / design-spec",
+    "promptVersion": "studio-course-paper-v0.1",
+    "generatedAt": "2026-12-01T13:20:00+08:00"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0",
+  "lessonId": "unit-circle-demo",
+  "title": "单位圆：一个角，同时读出 cos 与 sin",
+  "subject": "math",
+  "grade": "高一",
+  "durationMin": 12,
+  "objectives": [
+    "能在单位圆上指出角θ对应的点。",
+    "能用点的横、纵坐标读出cosθ与sinθ。",
+    "能判断四个象限中cosθ与sinθ的符号。"
+  ],
+  "irFile": "lesson.ir.json",
+  "reportFile": "report.json",
+  "exportFile": "export.html",
+  "export": {
+    "file": "export.html",
+    "bytes": 364660,
+    "sha256": "a05336009fcc146c1637c67f49eff76b05bccc0aeca71f40f31f557e40770594",
+    "canvas": "1280x720",
+    "singleFile": true,
+    "embeddedIR": true,
+    "createdAt": "2026-12-01T14:57:06+08:00"
+  },
+  "designProfile": "course-p4-cinnabar",
+  "models": [
+    "math.unit-circle"
+  ],
+  "modelParams": {
+    "theta": 0.8
+  },
+  "runtime": {
+    "engine": "03_引擎实现与数据/m2_engine.html",
+    "mold": "sim",
+    "kernel": "math.unit-circle"
+  },
+  "sources": [],
+  "version": "1.0",
+  "createdAt": "2026-12-01T14:33:36+08:00",
+  "updatedAt": "2026-12-01T14:57:06+08:00",
+  "revision": 2,
+  "parentRevision": 1,
+  "scenes": [
+    {
+      "id": "s1",
+      "role": "opening",
+      "title": "绕一圈，读两个坐标",
+      "mold": "title-hero",
+      "interactions": []
+    },
+    {
+      "id": "s2",
+      "role": "concept",
+      "title": "拖动角θ，观察坐标",
+      "mold": "sim",
+      "interactions": [
+        "math.unit-circle"
+      ]
+    },
+    {
+      "id": "s3",
+      "role": "judge",
+      "title": "第二象限符号判断",
+      "mold": "bullets",
+      "interactions": []
+    },
+    {
+      "id": "s4",
+      "role": "data",
+      "title": "四象限符号对照",
+      "mold": "table",
+      "interactions": []
+    },
+    {
+      "id": "s5",
+      "role": "tutor",
+      "title": "横坐标为什么是cos？",
+      "mold": "chat",
+      "interactions": []
+    },
+    {
+      "id": "s6",
+      "role": "closure",
+      "title": "用自己的话说定义",
+      "mold": "bullets",
+      "interactions": []
+    }
+  ],
+  "status": "review",
+  "tags": [
+    "0.9",
+    "compiler",
+    "unit-circle",
+    "sim"
+  ],
+  "quality": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 2,
+    "checkedAt": "2026-12-01T14:57:06+08:00"
+  }
+}

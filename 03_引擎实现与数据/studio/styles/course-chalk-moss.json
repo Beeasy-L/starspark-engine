@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "id": "course-chalk-moss",
+  "kind": "course",
+  "name": "黑板 · 苔绿",
+  "description": "黑板绿底、粉笔白字、苔绿与旧铜强调；适合推演、板书和需要长时间注视的证明课，和深蓝金、朱砂暖黑都能明显分开。",
+  "tokens": {
+    "bg": "#0E1712",
+    "bgAlt": "#132018",
+    "panel": "#1A2A1F",
+    "panelAlt": "#203326",
+    "ink": "#F0EBDD",
+    "inkMuted": "#C2CBB8",
+    "line": "rgba(240,235,221,.15)",
+    "accent": "#D9A441",
+    "accentStrong": "#F2C66D",
+    "accentTeal": "#8FBF7A",
+    "success": "#8FBF7A",
+    "warning": "#D9A441",
+    "danger": "#C96A4A",
+    "fontHeading": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", serif",
+    "fontBody": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "radius": "8px"
+  },
+  "constraints": {
+    "minContrast": 4.5,
+    "maxFonts": 2,
+    "staticSafe": true,
+    "mobileSingleColumn": true,
+    "maxDecorativeLayers": 2
+  },
+  "skillSource": {
+    "skill": "starfire-interactive / design-spec",
+    "promptVersion": "studio-course-chalk-v0.1",
+    "generatedAt": "2026-12-01T15:10:00+08:00"
+  }
+}

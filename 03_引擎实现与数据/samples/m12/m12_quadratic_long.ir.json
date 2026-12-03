@@ -1,19 +1,222 @@
 {
   "spec": "sp-1.0",
   "meta": {
-    "title": "二次函数 · 十七页长课",
+    "title": "二次函数：三个字母，一条曲线",
     "subject": "math",
     "audience": "九年级",
-    "duration": "17 页 · 45 min",
-    "theme": "starfire-marker",
+    "duration": "19 页 · 45 min",
     "mode": "interactive",
     "supportedModes": [
       "interactive",
       "static"
     ],
     "lesson": "long-course",
-    "pages": 17,
-    "acts": 6
+    "pages": 19,
+    "acts": 6,
+    "caseId": "quadratic-long",
+    "theme": "starfire-marker",
+    "teaching": {
+      "version": "M20.0",
+      "totalMinutes": 40,
+      "acts": [
+        {
+          "id": "intro",
+          "name": "导入",
+          "minutes": 4,
+          "scenes": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "id": "explain",
+          "name": "讲解",
+          "minutes": 12,
+          "scenes": [
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8"
+          ]
+        },
+        {
+          "id": "example",
+          "name": "例题",
+          "minutes": 8,
+          "scenes": [
+            "s9",
+            "s10",
+            "s11"
+          ]
+        },
+        {
+          "id": "lab",
+          "name": "实验",
+          "minutes": 7,
+          "scenes": [
+            "s12",
+            "s13",
+            "s14"
+          ]
+        },
+        {
+          "id": "recap",
+          "name": "总结",
+          "minutes": 5,
+          "scenes": [
+            "s15",
+            "s16",
+            "s17"
+          ]
+        },
+        {
+          "id": "stretch",
+          "name": "发散",
+          "minutes": 4,
+          "scenes": [
+            "s18",
+            "s19"
+          ]
+        }
+      ],
+      "pages": {
+        "s1": {
+          "minutes": 1,
+          "note": "先不写一般式。只问一句：篮球出手后，为什么轨迹是一条固定的曲线？把“三个字母控制一条曲线”先立住。",
+          "ask": "如果只能改一个字母，你最想先改哪一个？",
+          "misconception": "二次函数不是一堆式子，是一条可以被三个参数牵住的轨迹。",
+          "pause": "停在封面上，让学生用手指比一条抛物线。"
+        },
+        "s2": {
+          "minutes": 1.5,
+          "note": "h(t)=−5t²+20t+2：先读三个数——2 秒到最高 22 米，约 4.1 秒落地。不要先配方，先让轨迹自己说话。",
+          "ask": "最高点和落地点，分别对应图象上的哪个位置？",
+          "misconception": "最高点不是“算出来的中点”，是顶点；落地不是“代一个数”，是让 h=0。",
+          "pause": "停在最高点，让学生读出横纵坐标。"
+        },
+        "s3": {
+          "minutes": 1.5,
+          "note": "把三个入口先亮出来：开口、顶点、交点。后面每一页都回到这三个入口之一。",
+          "ask": "一条抛物线，你会先看开口、顶点，还是交点？",
+          "misconception": "三个入口不是三种题型，是同一张图的三个读法。",
+          "transition": "先看形，再命名。"
+        },
+        "s4": {
+          "minutes": 2.5,
+          "note": "同一个 y=x²+bx+c，每次只改一个参数，另外两个锁死。a 管开口，b 管对称轴，c 管截距。",
+          "ask": "只改 b，为什么顶点会横着走，而开口不变？",
+          "misconception": "b 不是“顶点高度”，它主要改对称轴位置；c 才是与 y 轴的交点。",
+          "pause": "停在“只改一个”的对照图上，让学生指出谁没动。"
+        },
+        "s5": {
+          "minutes": 2.5,
+          "note": "a 的符号一翻，开口掉头；先看顶点有没有动，再看开口方向。符号和绝对值要分开讲。",
+          "ask": "a 从 1 变成 −1，哪些量变了，哪些量没变？",
+          "misconception": "a 为负不是“函数变小”，是开口向下；顶点可以仍在原处。",
+          "pause": "停在同一顶点、两种开口的对照帧。"
+        },
+        "s6": {
+          "minutes": 2.5,
+          "note": "先画图：顶点、两根、截距、一个对称点，五个点定一条抛物线。不要一上来就配方。",
+          "ask": "只给顶点和开口方向，能不能唯一确定一条抛物线？",
+          "misconception": "顶点和开口方向还不够，至少再给一个点；五个点是画图的扶手，不是定理。",
+          "pause": "让学生先在纸上点出五个点，再开动画。"
+        },
+        "s7": {
+          "minutes": 2.5,
+          "note": "只动 |a|：y=x²、y=2x²、y=0.5x²。顶点和对称轴锁死，只看胖瘦。",
+          "ask": "|a| 越大，开口越窄还是越宽？为什么？",
+          "misconception": "|a| 改的是“张口大小”，不是顶点高低；不要和纵向平移混在一起。",
+          "pause": "停在三线同顶点图，让学生用手比开口。"
+        },
+        "s8": {
+          "minutes": 2,
+          "note": "同一条 y=x²−4x+3：一般式看 c=3；顶点式看 (2,−1)；交点式看 x=1,3。三种写法是三副眼镜。",
+          "ask": "同一个式子，为什么三种写法给出的信息不一样？",
+          "misconception": "三种写法不是三个答案；它们必须能互相翻译，且指向同一条曲线。",
+          "transition": "从“读图”走到“配方”。"
+        },
+        "s9": {
+          "minutes": 3,
+          "note": "配方不是背公式：x²−4x 补 4 成 (x−2)²，多补 4 要减 4。每一步都落到图上的顶点。",
+          "ask": "为什么加 4 之后要马上减 4？",
+          "misconception": "配方不是“凑一个完全平方就完”，等式两边的平衡不能丢。",
+          "pause": "停在 (x−2)²−1 上，让学生说出顶点。"
+        },
+        "s10": {
+          "minutes": 3,
+          "note": "让 y=0，交点自己走出来。先看 Δ 的三种情况，再决定是两根、一根还是无实根。",
+          "ask": "Δ<0 时，图象与 x 轴是什么关系？",
+          "misconception": "Δ 决定实数根的个数，不决定开口方向；开口看 a。",
+          "pause": "停在三张 Δ 对照图上，让学生逐个指交点。"
+        },
+        "s11": {
+          "minutes": 2,
+          "note": "一条抛物线四个读数：对称轴、顶点、根、Δ。四个数不是孤立的，互相咬合。",
+          "ask": "已知对称轴和两个根，第三个信息还需要什么？",
+          "misconception": "四个读数不能乱套公式；先看它们在同一条曲线上是否自洽。",
+          "pause": "让学生用四个读数复述整张图。"
+        },
+        "s12": {
+          "minutes": 3,
+          "note": "a 锁死，只动 b：对称轴 x=−b/(2a) 横着走，顶点跟着走。先猜，再拖。",
+          "ask": "b 变大时，对称轴向左还是向右？先猜再验证。",
+          "misconception": "顶点横坐标不是 b，而是 −b/(2a)；符号最容易错。",
+          "pause": "拖到 b=−4，停住，让学生算对称轴。"
+        },
+        "s13": {
+          "minutes": 2,
+          "note": "三个应用：最高点、落点、跨度。投石机、洒水车、篮球都问这三件事。",
+          "ask": "三个问题分别对应顶点、根、还是两根之差？",
+          "misconception": "应用题不是套公式；先判断题目问的是哪一个读数。",
+          "pause": "停在三个 mini 图上，让学生连线。"
+        },
+        "s14": {
+          "minutes": 2,
+          "note": "从投石机到卫星锅：同一个二次函数，在物理里叫轨迹，在工程里叫抛物面。",
+          "ask": "为什么卫星锅的截面也是抛物线？",
+          "misconception": "不是所有“弯的”都是抛物线；要看它是否满足二次关系。",
+          "transition": "把四个读数收成一张图。"
+        },
+        "s15": {
+          "minutes": 2,
+          "note": "一张图带走四个读数：对称轴、顶点、根、Δ。先画图，再读数，最后写式子。",
+          "ask": "如果只允许你记一个读数，你选哪个？为什么？",
+          "misconception": "读数不是标签；它们之间可以互相推出，不能各自孤立地背。",
+          "pause": "让学生闭眼复述四个读数。"
+        },
+        "s16": {
+          "minutes": 1.5,
+          "note": "三道错题：开口方向、对称轴符号、Δ 与交点。先找错在哪一步，再改。",
+          "ask": "这三道题，错法有没有共同点？",
+          "misconception": "错题不是坏消息；它指出公式的哪一块还没长牢。",
+          "pause": "停在第一道错题，让学生先不改，只圈出错因。"
+        },
+        "s17": {
+          "minutes": 1.5,
+          "note": "式子写对了，图却画错：左边丢了负号，右边是修正后的位置。先代 b=−4 算一遍。",
+          "ask": "负号是在配方时丢的，还是在读对称轴时丢的？",
+          "misconception": "负号不是装饰；它决定对称轴在左还是右。",
+          "pause": "让学生用手指出错的那一步。"
+        },
+        "s18": {
+          "minutes": 2,
+          "note": "三个点 (1,0)、(3,0)、(2,−1) 定一条抛物线：先设交点式，再代第三点，比硬解三元方程快。",
+          "ask": "为什么先设交点式，而不是一般式？",
+          "misconception": "三个点能定一条抛物线，但三个点不能任意给；要给得让方程有解。",
+          "pause": "停在三点图上，让学生先猜 a 的正负。"
+        },
+        "s19": {
+          "minutes": 2,
+          "note": "今晚三次小实验：一题写“因为所以”，一题画图验证，一题找生活里的抛物线。不要只写答案。",
+          "ask": "三次里哪一次最能暴露“没懂”？",
+          "misconception": "作业不是重复刷题；三次要分别覆盖读图、配方、应用。",
+          "transition": "下课前收束：把顶点留在黑板上，把三个入口带回家。"
+        }
+      }
+    }
   },
   "deps": {
     "katex": true,
@@ -26,19 +229,23 @@
     {
       "id": "s1",
       "act": "导入",
-      "title": "一条抛物线，三个参数，十七页",
-      "skin": "cinematic",
+      "title": "一条曲线，被三个字母牵着走",
       "mold": "title-hero",
       "layout": "cover",
       "variant": {
-        "align": "center",
+        "align": "left",
         "deco": "edge",
         "visual": "none",
         "coverTags": [
-          "17 页",
+          "19 页",
           "6 段",
-          "1 个实验"
-        ]
+          "1 个实验",
+          "可离线"
+        ],
+        "coverLead": "篮球出手，卫星锅抬头；a、b、c 三个字母，把一条曲线牢牢牵住。",
+        "coverStyle": "court",
+        "coverIndex": "02",
+        "coverMeta": "COURT 02 · 轨迹 / 参数 / 顶点"
       },
       "steps": [
         {
@@ -47,7 +254,7 @@
             {
               "type": "text.typein",
               "target": "s1-title",
-              "text": "一条抛物线，三个参数，能不能讲清它的每一次移动？",
+              "text": "把 a、b、c 各拧一下，\n曲线会怎么动？",
               "speed": 42
             }
           ],
@@ -62,17 +269,17 @@
     {
       "id": "s2",
       "act": "导入",
-      "title": "先别记公式",
-      "skin": "cinematic",
+      "title": "篮球出手后，最高点在哪",
       "mold": "teach-demo",
       "layout": "quote",
       "variant": {
-        "heading": "先别记公式",
-        "quote": "抛物线不是一条“弯线”，它是二次函数把每一个 x 的去向，画给你看。",
+        "heading": "篮球出手后，最高点在哪",
+        "quote": "h(t)=−5t²+20t+2：2 秒到最高 22 米，约 4.1 秒落地。",
         "author": "星火课堂",
-        "source": "二次函数 · 长课开场",
-        "note": "这一课只追三件事：开口、顶点、交点。",
-        "caption": "先看图像在做什么，再问式子怎么写。"
+        "source": "二次函数 · 从一条真实轨迹开始",
+        "note": "先看一条轨迹怎么被三个参数控制，再决定式子怎么写。",
+        "figure": "quadratic",
+        "figureCaption": "h(t)=−5t²+20t+2：开口向下，顶点 (2,22)，约 4.1 秒落地。"
       },
       "steps": [
         {
@@ -88,35 +295,309 @@
     },
     {
       "id": "s3",
-      "act": "讲解",
-      "title": "先抓住三件事",
-      "skin": "blueprint",
+      "act": "导入",
+      "title": "三个入口：开口、顶点、交点",
       "mold": "teach-demo",
-      "layout": "bullets",
+      "layout": "motion",
       "variant": {
-        "heading": "先抓住三件事",
-        "lead": "二次函数的所有图像问题，都可以回到这三件事。",
-        "points": [
+        "kind": "motion",
+        "heading": "三个入口：开口、顶点、交点",
+        "stageTitle": "一条曲线，三个入口",
+        "lead": "先看开口，再找顶点，最后看与 x 轴的交点。",
+        "beats": [
           {
-            "title": "开口方向",
-            "body": "a 的符号决定向上还是向下；|a| 越大，开口越窄。"
+            "at": 0,
+            "kicker": "01 · 先看开口",
+            "text": "曲线先长出来；a>0，开口向上。"
           },
           {
-            "title": "顶点与对称轴",
-            "body": "顶点是最高或最低点；对称轴是 x = −b/(2a)。"
+            "at": 1800,
+            "kicker": "02 · 找顶点",
+            "text": "最低点 (2,−1)，在对称轴 x=2 上。"
           },
           {
-            "title": "与 x 轴的交点",
-            "body": "解的个数由判别式 Δ = b²−4ac 决定。"
+            "at": 2300,
+            "kicker": "03 · 找交点",
+            "text": "令 y=0，得到 (1,0)、(3,0)。"
+          },
+          {
+            "at": 2800,
+            "kicker": "04 · 看截距",
+            "text": "x=0 时 y=3，图像从 (0,3) 穿过。"
           }
         ],
-        "aside": "先看 a，再找顶点，最后看交点；顺序不要反。",
-        "caption": "三件事，撑起一整章。"
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "axisX",
+            "type": "line",
+            "x1": 160,
+            "y1": 410,
+            "x2": 840,
+            "y2": 410,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "axisY",
+            "type": "line",
+            "x1": 500,
+            "y1": 120,
+            "x2": 500,
+            "y2": 470,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "ox",
+            "type": "text",
+            "x": 824,
+            "y": 432,
+            "text": "x",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "oy",
+            "type": "text",
+            "x": 518,
+            "y": 124,
+            "text": "y",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "curve",
+            "type": "path",
+            "d": "M440.0,154.0 L449.0,182.1 L458.0,208.7 L467.0,233.9 L476.0,257.7 L485.0,280.0 L494.0,300.9 L503.0,320.3 L512.0,338.3 L521.0,354.9 L530.0,370.0 L539.0,383.7 L548.0,395.9 L557.0,406.7 L566.0,416.1 L575.0,424.0 L584.0,430.5 L593.0,435.5 L602.0,439.1 L611.0,441.3 L620.0,442.0 L629.0,441.3 L638.0,439.1 L647.0,435.5 L656.0,430.5 L665.0,424.0 L674.0,416.1 L683.0,406.7 L692.0,395.9 L701.0,383.7 L710.0,370.0 L719.0,354.9 L728.0,338.3 L737.0,320.3 L746.0,300.9 L755.0,280.0 L764.0,257.7 L773.0,233.9 L782.0,208.7 L791.0,182.1 L800.0,154.0",
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 4,
+            "opacity": 1
+          },
+          {
+            "id": "vertex",
+            "type": "circle",
+            "cx": 620,
+            "cy": 442,
+            "r": 7,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "r1",
+            "type": "circle",
+            "cx": 560,
+            "cy": 410,
+            "r": 6,
+            "fill": "#F2C66D",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "r2",
+            "type": "circle",
+            "cx": 680,
+            "cy": 410,
+            "r": 6,
+            "fill": "#F2C66D",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "yc",
+            "type": "circle",
+            "cx": 500,
+            "cy": 314,
+            "r": 6,
+            "fill": "#8FA9E8",
+            "stroke": "#8FA9E8",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "vT",
+            "type": "text",
+            "x": 660,
+            "y": 444,
+            "text": "顶点 (2,−1)",
+            "size": 22,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "rT",
+            "type": "text",
+            "x": 500,
+            "y": 478,
+            "text": "与 x 轴：(1,0)、(3,0)",
+            "size": 22,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "yT",
+            "type": "text",
+            "x": 470,
+            "y": 288,
+            "text": "(0,3)",
+            "size": 20,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          },
+          {
+            "id": "entry",
+            "type": "text",
+            "x": 780,
+            "y": 210,
+            "text": "① 开口  ② 顶点  ③ 交点",
+            "size": 21,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "axisX",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "axisY",
+            "prop": "opacity",
+            "at": 150,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "curve",
+            "prop": "dash",
+            "at": 400,
+            "dur": 1400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "vertex",
+            "prop": "opacity",
+            "at": 1800,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "vT",
+            "prop": "opacity",
+            "at": 1900,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "r1",
+            "prop": "opacity",
+            "at": 2300,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "r2",
+            "prop": "opacity",
+            "at": 2400,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "rT",
+            "prop": "opacity",
+            "at": 2500,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yc",
+            "prop": "opacity",
+            "at": 2800,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yT",
+            "prop": "opacity",
+            "at": 2900,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "entry",
+            "prop": "opacity",
+            "at": 3300,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 3900,
+        "freeze": {
+          "at": 3900,
+          "kicker": "FREEZE · 定格",
+          "formula": "开口 / 顶点 / 交点",
+          "takeaway": "同一张图，三种读法；入口不同，信息不同。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "先看形，再命名；三个入口都指向同一条曲线。"
       },
       "steps": [
         {
           "id": "s3-open",
-          "atoms": [],
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
           "interaction": {
             "type": "continue",
             "go": "s4:s4-open"
@@ -128,50 +609,353 @@
     {
       "id": "s4",
       "act": "讲解",
-      "title": "a > 0 与 a < 0",
-      "skin": "blueprint",
+      "title": "三个字母，各管一件事",
       "mold": "teach-demo",
-      "layout": "compare",
+      "layout": "motion",
       "variant": {
-        "heading": "a > 0 与 a < 0：同一条曲线，两个方向",
-        "lead": "只改一个符号，整条抛物线的“性格”就反过来。",
-        "left": {
-          "title": "a > 0",
-          "note": "开口向上"
-        },
-        "right": {
-          "title": "a < 0",
-          "note": "开口向下"
-        },
-        "rows": [
+        "kind": "motion",
+        "heading": "三个字母，各管一件事",
+        "stageTitle": "a 管开口；b 管轴；c 管截距",
+        "lead": "同一个 y=x²+bx+c，每次只改一个参数，其他两个锁死。",
+        "beats": [
           {
-            "label": "开口",
-            "left": "向上",
-            "right": "向下"
+            "at": 0,
+            "kicker": "01 · 原图",
+            "text": "y=x²：顶点 (0,0)，对称轴 x=0。"
           },
           {
-            "label": "顶点",
-            "left": "最低点",
-            "right": "最高点"
+            "at": 1300,
+            "kicker": "02 · 只动 a",
+            "text": "a 从 1 到 −1：开口翻面；顶点不动。"
           },
           {
-            "label": "值域",
-            "left": "y ≥ 顶点纵坐标",
-            "right": "y ≤ 顶点纵坐标"
+            "at": 2300,
+            "kicker": "03 · 只动 b",
+            "text": "b 从 0 到 −4：对称轴 x=−b/(2a) 从 0 移到 2。"
           },
           {
-            "label": "两端",
-            "left": "两端一起升高",
-            "right": "两端一起降低"
+            "at": 3300,
+            "kicker": "04 · 只动 c",
+            "text": "c 从 0 到 3：整条曲线向上 3 格，截距变 3。"
           }
         ],
-        "verdict": "先看 a 的符号，再看顶点；顺序不要反。",
-        "caption": "符号不是细节，它决定整条图像的方向。"
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "axisX",
+            "type": "line",
+            "x1": 160,
+            "y1": 410,
+            "x2": 840,
+            "y2": 410,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "axisY",
+            "type": "line",
+            "x1": 500,
+            "y1": 120,
+            "x2": 500,
+            "y2": 470,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "ox",
+            "type": "text",
+            "x": 824,
+            "y": 432,
+            "text": "x",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "oy",
+            "type": "text",
+            "x": 518,
+            "y": 124,
+            "text": "y",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "base",
+            "type": "path",
+            "d": "M368.0,255.1 L374.6,270.2 L381.2,284.5 L387.8,298.1 L394.4,310.9 L401.0,322.9 L407.6,334.1 L414.2,344.6 L420.8,354.2 L427.4,363.1 L434.0,371.3 L440.6,378.6 L447.2,385.2 L453.8,391.0 L460.4,396.1 L467.0,400.3 L473.6,403.8 L480.2,406.5 L486.8,408.5 L493.4,409.6 L500.0,410.0 L506.6,409.6 L513.2,408.5 L519.8,406.5 L526.4,403.8 L533.0,400.3 L539.6,396.1 L546.2,391.0 L552.8,385.2 L559.4,378.6 L566.0,371.3 L572.6,363.1 L579.2,354.2 L585.8,344.6 L592.4,334.1 L599.0,322.9 L605.6,310.9 L612.2,298.1 L618.8,284.5 L625.4,270.2 L632.0,255.1",
+            "fill": "none",
+            "stroke": "#B7BDDA",
+            "strokeWidth": 2.4,
+            "opacity": 0.55
+          },
+          {
+            "id": "ca",
+            "type": "path",
+            "d": "M368.0,564.9 L374.6,549.8 L381.2,535.5 L387.8,521.9 L394.4,509.1 L401.0,497.1 L407.6,485.9 L414.2,475.4 L420.8,465.8 L427.4,456.9 L434.0,448.7 L440.6,441.4 L447.2,434.8 L453.8,429.0 L460.4,423.9 L467.0,419.7 L473.6,416.2 L480.2,413.5 L486.8,411.5 L493.4,410.4 L500.0,410.0 L506.6,410.4 L513.2,411.5 L519.8,413.5 L526.4,416.2 L533.0,419.7 L539.6,423.9 L546.2,429.0 L552.8,434.8 L559.4,441.4 L566.0,448.7 L572.6,456.9 L579.2,465.8 L585.8,475.4 L592.4,485.9 L599.0,497.1 L605.6,509.1 L612.2,521.9 L618.8,535.5 L625.4,549.8 L632.0,564.9",
+            "fill": "none",
+            "stroke": "#F18A8A",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "cb",
+            "type": "path",
+            "d": "M464.0,392.1 L470.6,403.0 L477.2,413.1 L483.8,422.4 L490.4,430.9 L497.0,438.7 L503.6,445.7 L510.2,452.0 L516.8,457.4 L523.4,462.1 L530.0,466.0 L536.6,469.1 L543.2,471.5 L549.8,473.1 L556.4,473.9 L563.0,473.9 L569.6,473.2 L576.2,471.7 L582.8,469.4 L589.4,466.3 L596.0,462.5 L602.6,457.9 L609.2,452.5 L615.8,446.3 L622.4,439.4 L629.0,431.7 L635.6,423.2 L642.2,413.9 L648.8,403.9 L655.4,393.1 L662.0,381.5 L668.6,369.2 L675.2,356.0 L681.8,342.1 L688.4,327.5 L695.0,312.0 L701.6,295.8 L708.2,278.8 L714.8,261.0 L721.4,242.4 L728.0,223.1",
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "cc",
+            "type": "path",
+            "d": "M380.0,218.0 L386.0,230.5 L392.0,242.3 L398.0,253.5 L404.0,264.1 L410.0,274.0 L416.0,283.3 L422.0,291.9 L428.0,299.9 L434.0,307.3 L440.0,314.0 L446.0,320.1 L452.0,325.5 L458.0,330.3 L464.0,334.5 L470.0,338.0 L476.0,340.9 L482.0,343.1 L488.0,344.7 L494.0,345.7 L500.0,346.0 L506.0,345.7 L512.0,344.7 L518.0,343.1 L524.0,340.9 L530.0,338.0 L536.0,334.5 L542.0,330.3 L548.0,325.5 L554.0,320.1 L560.0,314.0 L566.0,307.3 L572.0,299.9 L578.0,291.9 L584.0,283.3 L590.0,274.0 L596.0,264.1 L602.0,253.5 L608.0,242.3 L614.0,230.5 L620.0,218.0",
+            "fill": "none",
+            "stroke": "#8FA9E8",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "ta",
+            "type": "text",
+            "x": 790,
+            "y": 230,
+            "text": "a 管开口",
+            "size": 24,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          },
+          {
+            "id": "tb",
+            "type": "text",
+            "x": 790,
+            "y": 300,
+            "text": "b 管对称轴",
+            "size": 24,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          },
+          {
+            "id": "tc",
+            "type": "text",
+            "x": 790,
+            "y": 370,
+            "text": "c 管截距",
+            "size": 24,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          },
+          {
+            "id": "aNote",
+            "type": "text",
+            "x": 790,
+            "y": 245,
+            "text": " ",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          },
+          {
+            "id": "bNote",
+            "type": "text",
+            "x": 790,
+            "y": 295,
+            "text": " ",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          },
+          {
+            "id": "cNote",
+            "type": "text",
+            "x": 790,
+            "y": 345,
+            "text": " ",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "axisX",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "axisY",
+            "prop": "opacity",
+            "at": 100,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "base",
+            "prop": "dash",
+            "at": 300,
+            "dur": 900,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "ca",
+            "prop": "dash",
+            "at": 1300,
+            "dur": 1000,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "ta",
+            "prop": "opacity",
+            "at": 1700,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "aNote",
+            "prop": "opacity",
+            "at": 1800,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "ca",
+            "prop": "opacity",
+            "at": 2300,
+            "dur": 400,
+            "from": 1,
+            "to": 0.3,
+            "ease": "out"
+          },
+          {
+            "target": "cb",
+            "prop": "dash",
+            "at": 2300,
+            "dur": 1000,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "tb",
+            "prop": "opacity",
+            "at": 2700,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "bNote",
+            "prop": "opacity",
+            "at": 2800,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "cb",
+            "prop": "opacity",
+            "at": 3300,
+            "dur": 400,
+            "from": 1,
+            "to": 0.3,
+            "ease": "out"
+          },
+          {
+            "target": "cc",
+            "prop": "dash",
+            "at": 3300,
+            "dur": 1000,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "cc",
+            "prop": "opacity",
+            "at": 3300,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "tc",
+            "prop": "opacity",
+            "at": 3700,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "cNote",
+            "prop": "opacity",
+            "at": 3800,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 4600,
+        "freeze": {
+          "at": 3900,
+          "kicker": "FREEZE · 参数分工",
+          "formula": "a 管开口；b 管对称轴 x=−b/(2a)；c 管截距 (0,c)",
+          "takeaway": "一次只动一个，图像变化才归因清楚。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "三个字母不是三个装饰，是三根控制杆。"
       },
       "steps": [
         {
           "id": "s4-open",
-          "atoms": [],
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
           "interaction": {
             "type": "continue",
             "go": "s5:s5-open"
@@ -183,35 +967,305 @@
     {
       "id": "s5",
       "act": "讲解",
-      "title": "一条抛物线，是怎么被三个参数拉动的？",
-      "skin": "blueprint",
+      "title": "a 的符号一翻，曲线就掉头",
       "mold": "teach-demo",
       "layout": "motion",
       "variant": {
         "kind": "motion",
-        "heading": "一条抛物线，是怎么被三个参数拉动的？",
-        "stageTitle": "先看标准抛物线，再让它平移、翻转",
-        "lead": "a 决定开口，b 与 a 一起决定对称轴，c 决定与 y 轴的交点。",
+        "heading": "a 的符号一翻，曲线就掉头",
+        "stageTitle": "一个符号，开口翻面",
+        "lead": "同一条曲线，只把 a 的符号翻过来；盯住顶点。",
         "beats": [
           {
             "at": 0,
-            "kicker": "01 · 先画出来",
-            "text": "从 y = x² 出发，向下平移 1 格，再左右平移 2 格。"
+            "kicker": "01 · a>0",
+            "text": "曲线开口向上，顶点是最低点。"
+          },
+          {
+            "at": 2300,
+            "kicker": "02 · 只改符号",
+            "text": "a 变成负数，曲线翻到 x 轴下方。"
+          },
+          {
+            "at": 3400,
+            "kicker": "03 · 顶点互换",
+            "text": "最低点变最高点，值域也跟着翻。"
+          },
+          {
+            "at": 3800,
+            "kicker": "04 · 定格",
+            "text": "先看 a 的符号，再找顶点；顺序别反。"
+          }
+        ],
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "axisX",
+            "type": "line",
+            "x1": 160,
+            "y1": 410,
+            "x2": 840,
+            "y2": 410,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "axisY",
+            "type": "line",
+            "x1": 500,
+            "y1": 120,
+            "x2": 500,
+            "y2": 470,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "ox",
+            "type": "text",
+            "x": 824,
+            "y": 432,
+            "text": "x",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "oy",
+            "type": "text",
+            "x": 518,
+            "y": 124,
+            "text": "y",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "up",
+            "type": "path",
+            "d": "M488.0,287.1 L494.6,302.2 L501.2,316.5 L507.8,330.1 L514.4,342.9 L521.0,354.9 L527.6,366.1 L534.2,376.6 L540.8,386.2 L547.4,395.1 L554.0,403.3 L560.6,410.6 L567.2,417.2 L573.8,423.0 L580.4,428.1 L587.0,432.3 L593.6,435.8 L600.2,438.5 L606.8,440.5 L613.4,441.6 L620.0,442.0 L626.6,441.6 L633.2,440.5 L639.8,438.5 L646.4,435.8 L653.0,432.3 L659.6,428.1 L666.2,423.0 L672.8,417.2 L679.4,410.6 L686.0,403.3 L692.6,395.1 L699.2,386.2 L705.8,376.6 L712.4,366.1 L719.0,354.9 L725.6,342.9 L732.2,330.1 L738.8,316.5 L745.4,302.2 L752.0,287.1",
+            "fill": "none",
+            "stroke": "#F2C66D",
+            "strokeWidth": 4,
+            "opacity": 1
+          },
+          {
+            "id": "down",
+            "type": "path",
+            "d": "M488.0,532.9 L494.6,517.8 L501.2,503.5 L507.8,489.9 L514.4,477.1 L521.0,465.1 L527.6,453.9 L534.2,443.4 L540.8,433.8 L547.4,424.9 L554.0,416.7 L560.6,409.4 L567.2,402.8 L573.8,397.0 L580.4,391.9 L587.0,387.7 L593.6,384.2 L600.2,381.5 L606.8,379.5 L613.4,378.4 L620.0,378.0 L626.6,378.4 L633.2,379.5 L639.8,381.5 L646.4,384.2 L653.0,387.7 L659.6,391.9 L666.2,397.0 L672.8,402.8 L679.4,409.4 L686.0,416.7 L692.6,424.9 L699.2,433.8 L705.8,443.4 L712.4,453.9 L719.0,465.1 L725.6,477.1 L732.2,489.9 L738.8,503.5 L745.4,517.8 L752.0,532.9",
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 4,
+            "opacity": 1
+          },
+          {
+            "id": "vUp",
+            "type": "circle",
+            "cx": 620,
+            "cy": 442,
+            "r": 7,
+            "fill": "#F2C66D",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "vDown",
+            "type": "circle",
+            "cx": 620,
+            "cy": 378,
+            "r": 7,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "labUp",
+            "type": "text",
+            "x": 690,
+            "y": 444,
+            "text": "a>0：最低点",
+            "size": 22,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "labDown",
+            "type": "text",
+            "x": 690,
+            "y": 378,
+            "text": "a<0：最高点",
+            "size": 22,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "flip",
+            "type": "text",
+            "x": 500,
+            "y": 520,
+            "text": "只改一个符号，开口就翻面。",
+            "size": 24,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "axisX",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "axisY",
+            "prop": "opacity",
+            "at": 100,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "up",
+            "prop": "dash",
+            "at": 300,
+            "dur": 1200,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "vUp",
+            "prop": "opacity",
+            "at": 1400,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "labUp",
+            "prop": "opacity",
+            "at": 1500,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "down",
+            "prop": "dash",
+            "at": 2300,
+            "dur": 1200,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "vDown",
+            "prop": "opacity",
+            "at": 3400,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "labDown",
+            "prop": "opacity",
+            "at": 3500,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "flip",
+            "prop": "opacity",
+            "at": 3800,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 4200,
+        "freeze": {
+          "at": 3900,
+          "kicker": "FREEZE · 定格",
+          "formula": "a>0 向上；a<0 向下",
+          "takeaway": "a 的符号决定开口方向；顶点从最低变最高。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "开口方向不是背的，是符号翻出来的。"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-open"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-open"
+    },
+    {
+      "id": "s6",
+      "act": "讲解",
+      "title": "先画图：五个点定一条抛物线",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "先画图：五个点定一条抛物线",
+        "stageTitle": "顶点、两根、截距、对称点",
+        "lead": "不急着配方；先读五个点，图就不会画歪。",
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 标准式",
+            "text": "y=x²−4x+3；a=1>0，开口向上。"
           },
           {
             "at": 900,
-            "kicker": "02 · 找顶点",
-            "text": "顶点 (2, −1) 是这条抛物线的最低点。"
+            "kicker": "02 · 顶点",
+            "text": "对称轴 x=2；顶点 (2,−1)。"
           },
           {
             "at": 1800,
-            "kicker": "03 · 看交点",
-            "text": "与 x 轴交于 x = 1 和 x = 3；判别式 Δ = 4 > 0。"
+            "kicker": "03 · 两根",
+            "text": "y=0：x=1、x=3；Δ=16−12=4。"
           },
           {
             "at": 2600,
-            "kicker": "04 · 连回式子",
-            "text": "y = (x − 2)² − 1，顶点式把“顶点在哪”直接写出来。"
+            "kicker": "04 · 截距与对称点",
+            "text": "x=0 得 y=3；关于 x=2 的对称点是 (4,3)。"
           }
         ],
         "stage": {
@@ -265,7 +1319,7 @@
             "x": 518.0,
             "y": 431.75,
             "text": "顶点 (2, −1)",
-            "size": 17,
+            "size": 22,
             "fill": "#F2C66D",
             "opacity": 0
           },
@@ -295,7 +1349,7 @@
             "x": 325.66666666666663,
             "y": 355.5,
             "text": "x = 1",
-            "size": 16,
+            "size": 21,
             "fill": "#6FD3C7",
             "opacity": 0
           },
@@ -305,7 +1359,7 @@
             "x": 642.3333333333333,
             "y": 355.5,
             "text": "x = 3",
-            "size": 16,
+            "size": 21,
             "fill": "#6FD3C7",
             "opacity": 0
           },
@@ -326,7 +1380,7 @@
             "x": 640,
             "y": 176,
             "text": "= (x − 2)² − 1",
-            "size": 19,
+            "size": 25,
             "anchor": "start",
             "fill": "#9FB7E8",
             "opacity": 0
@@ -337,7 +1391,7 @@
             "x": 640,
             "y": 226,
             "text": "a = 1 > 0 · 开口向上",
-            "size": 15,
+            "size": 20,
             "anchor": "start",
             "fill": "#F2C66D",
             "opacity": 0
@@ -348,7 +1402,7 @@
             "x": 500,
             "y": 520,
             "text": "对称轴 x = 2",
-            "size": 16,
+            "size": 21,
             "fill": "#9FB7E8",
             "opacity": 0
           }
@@ -490,64 +1544,25 @@
             "ease": "out"
           }
         ],
-        "caption": "先看形，再找点，最后回到式子；三个参数各自只改一件事。"
+        "freeze": {
+          "at": 4500,
+          "kicker": "FREEZE · 五点定图",
+          "formula": "顶点 (2,−1)；根 (1,0)(3,0)；截距 (0,3)；对称点 (4,3)",
+          "takeaway": "五点连成骨架；配方只是另一种读法。",
+          "position": "center",
+          "compact": true
+        },
+        "caption": "先把图画对，再谈式子怎么变。"
       },
       "steps": [
         {
-          "id": "s5-open",
+          "id": "s6-open",
           "atoms": [
             {
               "type": "anim.teach",
               "target": "motion-stage"
             }
           ],
-          "interaction": {
-            "type": "continue",
-            "go": "s6:s6-open"
-          }
-        }
-      ],
-      "onEnd": "s6:s6-open"
-    },
-    {
-      "id": "s6",
-      "act": "讲解",
-      "title": "a、b、c 各管什么",
-      "skin": "blueprint",
-      "mold": "teach-demo",
-      "layout": "grid",
-      "variant": {
-        "heading": "a、b、c 各管什么？",
-        "lead": "三个参数不是三个孤立的旋钮；它们各自负责一件事，又会互相牵连。",
-        "cols": 3,
-        "activeFirst": true,
-        "detailHint": "点一个参数，查看它改变图像的方式。",
-        "cards": [
-          {
-            "tag": "a",
-            "title": "开口",
-            "body": "符号定方向，绝对值定胖瘦。",
-            "detail": "a=1 与 a=3：后者更窄；a=−1 直接翻面。a 不能为 0，否则就不是二次函数。"
-          },
-          {
-            "tag": "b",
-            "title": "对称轴",
-            "body": "和 a 一起决定 x = −b/(2a)。",
-            "detail": "只改 b，顶点会斜着移动，不是简单左右平移；对称轴位置由 a、b 共同决定。"
-          },
-          {
-            "tag": "c",
-            "title": "截距",
-            "body": "图像与 y 轴交于 (0,c)。",
-            "detail": "c 只上下平移，不改开口和胖瘦；它与判别式一起决定交点的个数。"
-          }
-        ],
-        "caption": "先分开看，再合起来看；参数才不是一团乱麻。"
-      },
-      "steps": [
-        {
-          "id": "s6-open",
-          "atoms": [],
           "interaction": {
             "type": "continue",
             "go": "s7:s7-open"
@@ -559,42 +1574,26 @@
     {
       "id": "s7",
       "act": "讲解",
-      "title": "三种解析式，各看见什么",
-      "skin": "blueprint",
-      "mold": "teach-demo",
-      "layout": "table",
+      "title": "只动 |a|：开口变胖变瘦",
+      "mold": "sim",
+      "layout": "sim",
       "variant": {
-        "heading": "三种解析式，各看见什么",
-        "lead": "同一个函数可以有三张“脸”；选哪一张，看你需要看见什么。",
-        "columns": [
-          "形式",
-          "样子",
-          "一眼看出",
-          "适合"
-        ],
-        "rows": [
-          [
-            "一般式",
-            "y=ax²+bx+c",
-            "c 是与 y 轴交点",
-            "联立、代入"
-          ],
-          [
-            "顶点式",
-            "y=a(x−h)²+k",
-            "顶点 (h,k)",
-            "求最值、平移"
-          ],
-          [
-            "交点式",
-            "y=a(x−x₁)(x−x₂)",
-            "两根 x₁、x₂",
-            "求与 x 轴交点"
-          ]
-        ],
-        "highlightCol": 1,
-        "note": "形式不是套路；换形式，是为了让需要的信息自己露出来。",
-        "caption": "先问“我要看什么”，再选“写成哪一张脸”。"
+        "kind": "sim",
+        "kernel": "math.quadratic-grapher",
+        "lab": "one-at-a-time",
+        "heading": "只动 |a|：开口变胖变瘦",
+        "stageTitle": "符号锁住，只改绝对值",
+        "lead": "先固定 a 的符号，只改 |a|；顶点和对称轴都不许动。",
+        "params": {
+          "a": 1,
+          "b": 0,
+          "c": 0,
+          "showGrid": true,
+          "compare": true
+        },
+        "predict": "|a| 越大，开口越窄；顶点仍是 (0,0)。",
+        "staticNote": "静态投影固定展示 a>0、a<0、Δ<0 三种图像；交互版一次只解锁一个字母。",
+        "caption": "比较 y=x²、y=2x²、y=0.5x²：同一个顶点，不同胖瘦。"
       },
       "steps": [
         {
@@ -610,51 +1609,289 @@
     },
     {
       "id": "s8",
-      "act": "例题",
-      "title": "例题一：把一般式配成顶点式",
-      "skin": "paper",
+      "act": "讲解",
+      "title": "三种写法，三副眼镜",
       "mold": "teach-demo",
-      "layout": "example",
+      "layout": "motion",
       "variant": {
-        "heading": "例题一：把一般式配成顶点式",
-        "prompt": "把 y = x² − 4x + 3 化成顶点式，并写出顶点。",
-        "given": [
-          "a = 1，b = −4，c = 3",
-          "目标：y = a(x − h)² + k"
-        ],
-        "visual": "none",
-        "kicker": "例题 · 配方法",
-        "focus": {
-          "kicker": "目标形式",
-          "formula": "y = a(x − h)² + k",
-          "note": "从一般式出发，先把二次项与一次项配成完全平方；常数项最后合并。"
-        },
-        "solutionKicker": "解法 · 配平方，不背公式",
-        "steps": [
+        "kind": "motion",
+        "heading": "三种写法，三副眼镜",
+        "stageTitle": "同一条曲线，三种写法",
+        "lead": "同一条 y=x²−4x+3：一般式看 c=3；顶点式看 (2,−1)；交点式看 x=1,3。",
+        "beats": [
           {
-            "label": "找 a",
-            "eq": "a = 1",
-            "note": "二次项系数已经是 1，不用提取。"
+            "at": 0,
+            "kicker": "01 · 一般式",
+            "text": "y=x²−4x+3；x=0 得 c=3，截距直接读。"
           },
           {
-            "label": "配平方",
-            "eq": "x² − 4x + 3 = (x² − 4x + 4) − 4 + 3",
-            "note": "加上一次项系数一半的平方，再减掉。"
+            "at": 2000,
+            "kicker": "02 · 顶点式",
+            "text": "y=(x−2)²−1；顶点 (2,−1) 直接露出来。"
           },
           {
-            "label": "收拢",
-            "eq": "= (x − 2)² − 1",
-            "note": "前三项写成完全平方，剩下的常数合并。"
+            "at": 2600,
+            "kicker": "03 · 交点式",
+            "text": "y=(x−1)(x−3)；与 x 轴交于 1 和 3。"
+          },
+          {
+            "at": 2800,
+            "kicker": "04 · 同一函数",
+            "text": "三种写法展开都回到 x²−4x+3；不是三个函数。"
           }
         ],
-        "answer": "顶点 (2, −1)",
-        "check": "把 x=2 代回：4 − 8 + 3 = −1。",
-        "caption": "配方的每一步都要“加上再减掉”，否则值就变了。"
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "axisX",
+            "type": "line",
+            "x1": 160,
+            "y1": 410,
+            "x2": 840,
+            "y2": 410,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "axisY",
+            "type": "line",
+            "x1": 500,
+            "y1": 120,
+            "x2": 500,
+            "y2": 470,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "ox",
+            "type": "text",
+            "x": 824,
+            "y": 432,
+            "text": "x",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "oy",
+            "type": "text",
+            "x": 518,
+            "y": 124,
+            "text": "y",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "curve",
+            "type": "path",
+            "d": "M488.0,287.1 L494.6,302.2 L501.2,316.5 L507.8,330.1 L514.4,342.9 L521.0,354.9 L527.6,366.1 L534.2,376.6 L540.8,386.2 L547.4,395.1 L554.0,403.3 L560.6,410.6 L567.2,417.2 L573.8,423.0 L580.4,428.1 L587.0,432.3 L593.6,435.8 L600.2,438.5 L606.8,440.5 L613.4,441.6 L620.0,442.0 L626.6,441.6 L633.2,440.5 L639.8,438.5 L646.4,435.8 L653.0,432.3 L659.6,428.1 L666.2,423.0 L672.8,417.2 L679.4,410.6 L686.0,403.3 L692.6,395.1 L699.2,386.2 L705.8,376.6 L712.4,366.1 L719.0,354.9 L725.6,342.9 L732.2,330.1 L738.8,316.5 L745.4,302.2 L752.0,287.1",
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 3.6,
+            "opacity": 1
+          },
+          {
+            "id": "v",
+            "type": "circle",
+            "cx": 620,
+            "cy": 442,
+            "r": 6,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2,
+            "opacity": 0.8
+          },
+          {
+            "id": "f1",
+            "type": "text",
+            "x": 500,
+            "y": 210,
+            "text": "一般式：y=x²−4x+3",
+            "size": 24,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "f2",
+            "type": "text",
+            "x": 500,
+            "y": 250,
+            "text": "顶点式：y=(x−2)²−1",
+            "size": 24,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "f3",
+            "type": "text",
+            "x": 500,
+            "y": 290,
+            "text": "交点式：y=(x−1)(x−3)",
+            "size": 24,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "c",
+            "type": "text",
+            "x": 455,
+            "y": 308,
+            "text": "c",
+            "size": 20,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          },
+          {
+            "id": "h",
+            "type": "text",
+            "x": 660,
+            "y": 446,
+            "text": "(2,−1)",
+            "size": 20,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "r",
+            "type": "text",
+            "x": 500,
+            "y": 475,
+            "text": "(1,0)  (3,0)",
+            "size": 20,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "font": "mono"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "axisX",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "axisY",
+            "prop": "opacity",
+            "at": 100,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "curve",
+            "prop": "dash",
+            "at": 200,
+            "dur": 1200,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "f1",
+            "prop": "opacity",
+            "at": 1400,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "c",
+            "prop": "opacity",
+            "at": 1700,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "f2",
+            "prop": "opacity",
+            "at": 2000,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "v",
+            "prop": "opacity",
+            "at": 2200,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "h",
+            "prop": "opacity",
+            "at": 2300,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "f3",
+            "prop": "opacity",
+            "at": 2600,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "r",
+            "prop": "opacity",
+            "at": 2800,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 3500,
+        "freeze": {
+          "at": 3900,
+          "kicker": "FREEZE · 三副眼镜",
+          "formula": "一般式看 c；顶点式看 (h,k)；交点式看 x₁,x₂",
+          "takeaway": "形式服务于信息；同一个函数，三种读法。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "三种写法不是三个答案，是三种读图入口。"
       },
       "steps": [
         {
           "id": "s8-open",
-          "atoms": [],
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
           "interaction": {
             "type": "continue",
             "go": "s9:s9-open"
@@ -666,50 +1903,299 @@
     {
       "id": "s9",
       "act": "例题",
-      "title": "例题二：求与 x 轴的交点",
-      "skin": "paper",
+      "title": "配方：从 x²−4x+3 到 (x−2)²−1",
       "mold": "teach-demo",
-      "layout": "example",
+      "layout": "motion",
       "variant": {
-        "heading": "例题二：求与 x 轴的交点",
-        "prompt": "求 y = x² − 4x + 3 与 x 轴的交点。",
-        "given": [
-          "与 x 轴相交，令 y = 0",
-          "x² − 4x + 3 = 0"
-        ],
-        "visual": "none",
-        "kicker": "例题 · 交点",
-        "focus": {
-          "kicker": "交点条件",
-          "formula": "y = 0",
-          "note": "与 x 轴相交，就是让函数值为 0；解出的 x 才是横坐标，交点写成 (x, 0)。"
-        },
-        "solutionKicker": "解法 · 先令 y=0，再解方程",
-        "steps": [
+        "kind": "motion",
+        "heading": "配方：从 x²−4x+3 到 (x−2)²−1",
+        "stageTitle": "配方的每一步，都能在图上找到",
+        "lead": "不是背公式；是把 x²−4x 补成完全平方，多补少减。",
+        "beats": [
           {
-            "label": "因式分解",
-            "eq": "(x − 1)(x − 3) = 0",
-            "note": "找两个数：和为 4，积为 3。"
+            "at": 0,
+            "kicker": "01 · 原式",
+            "text": "y=x²−4x+3。"
           },
           {
-            "label": "令每个因式为 0",
-            "eq": "x − 1 = 0 或 x − 3 = 0",
-            "note": "乘积为 0，至少一个因式为 0。"
+            "at": 1600,
+            "kicker": "02 · 配一半",
+            "text": "−4 的一半是 −2，平方得 4：x²−4x+4=(x−2)²。"
           },
           {
-            "label": "写交点",
-            "eq": "(1, 0)、(3, 0)",
-            "note": "交点要写成坐标，不只写 x 的值。"
+            "at": 2200,
+            "kicker": "03 · 多补少减",
+            "text": "加了 4 就要减 4：y=(x−2)²−4+3=(x−2)²−1。"
+          },
+          {
+            "at": 2800,
+            "kicker": "04 · 读图",
+            "text": "顶点 (2,−1)，对称轴 x=2；和上一页图像对上了。"
           }
         ],
-        "answer": "x₁ = 1，x₂ = 3",
-        "check": "1 + 3 = 4 = −b/a；1×3 = 3 = c/a。",
-        "caption": "方程的解是 x；交点要写成 (x,0)。"
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "axisX",
+            "type": "line",
+            "x1": 160,
+            "y1": 410,
+            "x2": 840,
+            "y2": 410,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "axisY",
+            "type": "line",
+            "x1": 500,
+            "y1": 120,
+            "x2": 500,
+            "y2": 470,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "ox",
+            "type": "text",
+            "x": 824,
+            "y": 432,
+            "text": "x",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "oy",
+            "type": "text",
+            "x": 518,
+            "y": 124,
+            "text": "y",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "ghost",
+            "type": "path",
+            "d": "M368.0,255.1 L374.6,270.2 L381.2,284.5 L387.8,298.1 L394.4,310.9 L401.0,322.9 L407.6,334.1 L414.2,344.6 L420.8,354.2 L427.4,363.1 L434.0,371.3 L440.6,378.6 L447.2,385.2 L453.8,391.0 L460.4,396.1 L467.0,400.3 L473.6,403.8 L480.2,406.5 L486.8,408.5 L493.4,409.6 L500.0,410.0 L506.6,409.6 L513.2,408.5 L519.8,406.5 L526.4,403.8 L533.0,400.3 L539.6,396.1 L546.2,391.0 L552.8,385.2 L559.4,378.6 L566.0,371.3 L572.6,363.1 L579.2,354.2 L585.8,344.6 L592.4,334.1 L599.0,322.9 L605.6,310.9 L612.2,298.1 L618.8,284.5 L625.4,270.2 L632.0,255.1",
+            "fill": "none",
+            "stroke": "#B7BDDA",
+            "strokeWidth": 2.2,
+            "opacity": 0.3
+          },
+          {
+            "id": "curve",
+            "type": "path",
+            "d": "M368.0,255.1 L374.6,270.2 L381.2,284.5 L387.8,298.1 L394.4,310.9 L401.0,322.9 L407.6,334.1 L414.2,344.6 L420.8,354.2 L427.4,363.1 L434.0,371.3 L440.6,378.6 L447.2,385.2 L453.8,391.0 L460.4,396.1 L467.0,400.3 L473.6,403.8 L480.2,406.5 L486.8,408.5 L493.4,409.6 L500.0,410.0 L506.6,409.6 L513.2,408.5 L519.8,406.5 L526.4,403.8 L533.0,400.3 L539.6,396.1 L546.2,391.0 L552.8,385.2 L559.4,378.6 L566.0,371.3 L572.6,363.1 L579.2,354.2 L585.8,344.6 L592.4,334.1 L599.0,322.9 L605.6,310.9 L612.2,298.1 L618.8,284.5 L625.4,270.2 L632.0,255.1",
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 4,
+            "opacity": 1,
+            "origin": [
+              500,
+              410
+            ]
+          },
+          {
+            "id": "v",
+            "type": "circle",
+            "cx": 500,
+            "cy": 410,
+            "r": 7,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "vLabel",
+            "type": "text",
+            "x": 540,
+            "y": 380,
+            "text": "(0,0)",
+            "size": 20,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "step1",
+            "type": "text",
+            "x": 790,
+            "y": 210,
+            "text": "x²−4x+3",
+            "size": 26,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          },
+          {
+            "id": "step2",
+            "type": "text",
+            "x": 790,
+            "y": 250,
+            "text": "=(x−2)²−1",
+            "size": 26,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          },
+          {
+            "id": "vertex",
+            "type": "text",
+            "x": 790,
+            "y": 300,
+            "text": "顶点 (2,−1)",
+            "size": 24,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "axisX",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "axisY",
+            "prop": "opacity",
+            "at": 100,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "ghost",
+            "prop": "dash",
+            "at": 200,
+            "dur": 900,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "curve",
+            "prop": "dash",
+            "at": 200,
+            "dur": 900,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "curve",
+            "prop": "tx",
+            "at": 1600,
+            "dur": 900,
+            "from": 0,
+            "to": 120,
+            "ease": "out"
+          },
+          {
+            "target": "curve",
+            "prop": "ty",
+            "at": 1600,
+            "dur": 900,
+            "from": 0,
+            "to": 32,
+            "ease": "out"
+          },
+          {
+            "target": "v",
+            "prop": "tx",
+            "at": 1600,
+            "dur": 900,
+            "from": 0,
+            "to": 120,
+            "ease": "out"
+          },
+          {
+            "target": "v",
+            "prop": "ty",
+            "at": 1600,
+            "dur": 900,
+            "from": 0,
+            "to": 32,
+            "ease": "out"
+          },
+          {
+            "target": "step1",
+            "prop": "opacity",
+            "at": 1200,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "step2",
+            "prop": "opacity",
+            "at": 2200,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "vertex",
+            "prop": "opacity",
+            "at": 2800,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "vLabel",
+            "prop": "opacity",
+            "at": 2800,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 3600,
+        "freeze": {
+          "at": 3900,
+          "kicker": "FREEZE · 配方",
+          "formula": "y=(x−2)²−1；顶点 (2,−1)",
+          "takeaway": "配方不是变形游戏；它把顶点从式子里逼出来。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "每一步代数，都能落到图上的一个位置。"
       },
       "steps": [
         {
           "id": "s9-open",
-          "atoms": [],
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
           "interaction": {
             "type": "continue",
             "go": "s10:s10-open"
@@ -721,45 +2207,264 @@
     {
       "id": "s10",
       "act": "例题",
-      "title": "同一条抛物线，四个读数",
-      "skin": "paper",
+      "title": "让 y=0，交点自己走出来",
       "mold": "teach-demo",
-      "layout": "kpi",
+      "layout": "motion",
       "variant": {
-        "heading": "同一条抛物线，四个读数",
-        "lead": "y = x² − 4x + 3 的顶点、根、判别式、对称轴，其实互相对得上。",
-        "cols": 4,
-        "metrics": [
+        "kind": "motion",
+        "heading": "让 y=0，交点自己走出来",
+        "stageTitle": "Δ 决定交点个数，不决定图像",
+        "lead": "先画曲线，再让 y=0 扫过去；交点自己出现。",
+        "beats": [
           {
-            "value": 2,
-            "label": "对称轴 x",
-            "note": "x = −b/(2a)"
+            "at": 0,
+            "kicker": "01 · 令 y=0",
+            "text": "与 x 轴相交，就是让函数值为 0。"
           },
           {
-            "value": -1,
-            "label": "顶点纵坐标",
-            "note": "最小值"
+            "at": 1800,
+            "kicker": "02 · 两个交点",
+            "text": "Δ=4>0，两个实根，两个交点。"
           },
           {
-            "value": 2,
-            "unit": "个",
-            "label": "实根个数",
-            "note": "Δ > 0"
+            "at": 2600,
+            "kicker": "03 · 换 Δ",
+            "text": "把曲线抬高，Δ<0；图像还在，只是不碰 x 轴。"
           },
           {
-            "value": 4,
-            "label": "判别式 Δ",
-            "note": "16−12=4"
+            "at": 3300,
+            "kicker": "04 · 定格",
+            "text": "Δ 只决定交点个数，不决定图像有没有。"
           }
         ],
-        "insightLabel": "四个读数互相验证",
-        "insight": "顶点 (2, −1) 与对称轴 x = 2 是同一件事的两种写法；Δ = 4 > 0 说明有两个实根；开口向上，所以 −1 是最小值，不是最大值。",
-        "caption": "四个读数不是四件事；它们从不同角度描述同一条曲线。"
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "axisX",
+            "type": "line",
+            "x1": 160,
+            "y1": 410,
+            "x2": 840,
+            "y2": 410,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "axisY",
+            "type": "line",
+            "x1": 500,
+            "y1": 120,
+            "x2": 500,
+            "y2": 470,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "ox",
+            "type": "text",
+            "x": 824,
+            "y": 432,
+            "text": "x",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "oy",
+            "type": "text",
+            "x": 518,
+            "y": 124,
+            "text": "y",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "good",
+            "type": "path",
+            "d": "M488.0,287.1 L494.6,302.2 L501.2,316.5 L507.8,330.1 L514.4,342.9 L521.0,354.9 L527.6,366.1 L534.2,376.6 L540.8,386.2 L547.4,395.1 L554.0,403.3 L560.6,410.6 L567.2,417.2 L573.8,423.0 L580.4,428.1 L587.0,432.3 L593.6,435.8 L600.2,438.5 L606.8,440.5 L613.4,441.6 L620.0,442.0 L626.6,441.6 L633.2,440.5 L639.8,438.5 L646.4,435.8 L653.0,432.3 L659.6,428.1 L666.2,423.0 L672.8,417.2 L679.4,410.6 L686.0,403.3 L692.6,395.1 L699.2,386.2 L705.8,376.6 L712.4,366.1 L719.0,354.9 L725.6,342.9 L732.2,330.1 L738.8,316.5 L745.4,302.2 L752.0,287.1",
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 3.6,
+            "opacity": 1
+          },
+          {
+            "id": "bad",
+            "type": "path",
+            "d": "M512.0,274.3 L517.4,284.4 L522.8,294.0 L528.2,303.1 L533.6,311.6 L539.0,319.7 L544.4,327.2 L549.8,334.2 L555.2,340.7 L560.6,346.6 L566.0,352.1 L571.4,357.0 L576.8,361.4 L582.2,365.3 L587.6,368.7 L593.0,371.5 L598.4,373.9 L603.8,375.7 L609.2,377.0 L614.6,377.7 L620.0,378.0 L625.4,377.7 L630.8,377.0 L636.2,375.7 L641.6,373.9 L647.0,371.5 L652.4,368.7 L657.8,365.3 L663.2,361.4 L668.6,357.0 L674.0,352.1 L679.4,346.6 L684.8,340.7 L690.2,334.2 L695.6,327.2 L701.0,319.7 L706.4,311.6 L711.8,303.1 L717.2,294.0 L722.6,284.4 L728.0,274.3",
+            "fill": "none",
+            "stroke": "#F18A8A",
+            "strokeWidth": 2.2,
+            "opacity": 1
+          },
+          {
+            "id": "y0",
+            "type": "line",
+            "x1": 170,
+            "y1": 410,
+            "x2": 830,
+            "y2": 410,
+            "stroke": "#F2C66D",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "r1",
+            "type": "circle",
+            "cx": 560,
+            "cy": 410,
+            "r": 6,
+            "fill": "#F2C66D",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "r2",
+            "type": "circle",
+            "cx": 680,
+            "cy": 410,
+            "r": 6,
+            "fill": "#F2C66D",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "d1",
+            "type": "text",
+            "x": 500,
+            "y": 475,
+            "text": "Δ = 16 − 12 = 4 > 0：两个交点",
+            "size": 24,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "d2",
+            "type": "text",
+            "x": 500,
+            "y": 510,
+            "text": "若 Δ<0：曲线还在，只是不碰 x 轴",
+            "size": 20,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "font": "mono"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "axisX",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "axisY",
+            "prop": "opacity",
+            "at": 100,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "good",
+            "prop": "dash",
+            "at": 200,
+            "dur": 1200,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "y0",
+            "prop": "opacity",
+            "at": 1400,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "r1",
+            "prop": "opacity",
+            "at": 1800,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "r2",
+            "prop": "opacity",
+            "at": 1900,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "d1",
+            "prop": "opacity",
+            "at": 2100,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "bad",
+            "prop": "dash",
+            "at": 2600,
+            "dur": 1000,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "d2",
+            "prop": "opacity",
+            "at": 3300,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 3900,
+        "freeze": {
+          "at": 3900,
+          "kicker": "FREEZE · 定格",
+          "formula": "Δ>0 两个；Δ=0 一个；Δ<0 零个",
+          "takeaway": "Δ<0 不是没有图像，只是没有实根。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "交点不是算出来的装饰，是曲线与 x 轴真正碰到的位置。"
       },
       "steps": [
         {
           "id": "s10-open",
-          "atoms": [],
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
           "interaction": {
             "type": "continue",
             "go": "s11:s11-open"
@@ -770,18 +2475,332 @@
     },
     {
       "id": "s11",
+      "act": "例题",
+      "title": "一条抛物线，四个读数",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "一条抛物线，四个读数",
+        "stageTitle": "四个读数，互相咬合",
+        "lead": "对称轴、顶点、根、Δ；不是四个孤立数字。",
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 先画图",
+            "text": "一条抛物线，四个读数都长在它身上。"
+          },
+          {
+            "at": 1500,
+            "kicker": "02 · 对称轴",
+            "text": "x=2；顶点就在这条线上。"
+          },
+          {
+            "at": 2200,
+            "kicker": "03 · 根与 Δ",
+            "text": "Δ=4>0，两个根，两个交点。"
+          },
+          {
+            "at": 2700,
+            "kicker": "04 · 最小值",
+            "text": "a>0，顶点纵坐标就是最小值。"
+          }
+        ],
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "axisX",
+            "type": "line",
+            "x1": 160,
+            "y1": 410,
+            "x2": 840,
+            "y2": 410,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "axisY",
+            "type": "line",
+            "x1": 500,
+            "y1": 120,
+            "x2": 500,
+            "y2": 470,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "ox",
+            "type": "text",
+            "x": 824,
+            "y": 432,
+            "text": "x",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "oy",
+            "type": "text",
+            "x": 518,
+            "y": 124,
+            "text": "y",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "curve",
+            "type": "path",
+            "d": "M476.0,257.7 L483.2,275.7 L490.4,292.7 L497.6,308.8 L504.8,324.0 L512.0,338.3 L519.2,351.7 L526.4,364.1 L533.6,375.6 L540.8,386.2 L548.0,395.9 L555.2,404.7 L562.4,412.5 L569.6,419.4 L576.8,425.4 L584.0,430.5 L591.2,434.6 L598.4,437.9 L605.6,440.2 L612.8,441.5 L620.0,442.0 L627.2,441.5 L634.4,440.2 L641.6,437.9 L648.8,434.6 L656.0,430.5 L663.2,425.4 L670.4,419.4 L677.6,412.5 L684.8,404.7 L692.0,395.9 L699.2,386.2 L706.4,375.6 L713.6,364.1 L720.8,351.7 L728.0,338.3 L735.2,324.0 L742.4,308.8 L749.6,292.7 L756.8,275.7 L764.0,257.7",
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 3.6,
+            "opacity": 1
+          },
+          {
+            "id": "axis",
+            "type": "line",
+            "x1": 620,
+            "y1": 160,
+            "x2": 620,
+            "y2": 470,
+            "stroke": "rgba(242,198,109,.5)",
+            "strokeWidth": 2,
+            "opacity": 0,
+            "strokeDasharray": "6 6"
+          },
+          {
+            "id": "v",
+            "type": "circle",
+            "cx": 620,
+            "cy": 442,
+            "r": 7,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "r1",
+            "type": "circle",
+            "cx": 560,
+            "cy": 410,
+            "r": 6,
+            "fill": "#F2C66D",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "r2",
+            "type": "circle",
+            "cx": 680,
+            "cy": 410,
+            "r": 6,
+            "fill": "#F2C66D",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "m1",
+            "type": "text",
+            "x": 770,
+            "y": 210,
+            "text": "对称轴 x=2",
+            "size": 22,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          },
+          {
+            "id": "m2",
+            "type": "text",
+            "x": 770,
+            "y": 250,
+            "text": "顶点 (2,−1)",
+            "size": 22,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          },
+          {
+            "id": "m3",
+            "type": "text",
+            "x": 770,
+            "y": 290,
+            "text": "Δ=4 · 两个根",
+            "size": 22,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          },
+          {
+            "id": "m4",
+            "type": "text",
+            "x": 770,
+            "y": 330,
+            "text": "最小值 −1",
+            "size": 22,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "axisX",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "axisY",
+            "prop": "opacity",
+            "at": 100,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "curve",
+            "prop": "dash",
+            "at": 200,
+            "dur": 1200,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "axis",
+            "prop": "opacity",
+            "at": 1500,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "v",
+            "prop": "opacity",
+            "at": 1600,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "m1",
+            "prop": "opacity",
+            "at": 1700,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "m2",
+            "prop": "opacity",
+            "at": 1900,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "r1",
+            "prop": "opacity",
+            "at": 2200,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "r2",
+            "prop": "opacity",
+            "at": 2300,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "m3",
+            "prop": "opacity",
+            "at": 2450,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "m4",
+            "prop": "opacity",
+            "at": 2700,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 3300,
+        "freeze": {
+          "at": 3900,
+          "kicker": "FREEZE · 定格",
+          "formula": "对称轴 x=2；顶点 (2,−1)；Δ=4；最小值 −1",
+          "takeaway": "四个读数互相验证，少一个都可能画错。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "读数不是标签，是同一张图的四个坐标。"
+      },
+      "steps": [
+        {
+          "id": "s11-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s12:s12-open"
+          }
+        }
+      ],
+      "onEnd": "s12:s12-open"
+    },
+    {
+      "id": "s12",
       "act": "实验",
-      "title": "实验：只改一个参数，抛物线怎么动？",
-      "skin": "lab",
+      "title": "只动 b，顶点为什么横着走",
       "mold": "sim",
       "layout": "sim",
       "variant": {
         "kind": "sim",
         "kernel": "math.quadratic-grapher",
-        "heading": "实验：只改一个参数，抛物线怎么动？",
+        "heading": "只动 b，顶点为什么横着走",
         "stageTitle": "先把 a 固定为 1，再改 b、c",
-        "lead": "先预测，再拖动；每次只改一个量，比较开口、顶点和实根怎么变。",
-        "caption": "拖动 a、b、c；开口方向、顶点和实根数量会告诉你答案。",
+        "lead": "a 锁死，b 每变一次，对称轴就挪一次；先猜，再拖。",
         "predict": "先预测，再拖动；每次只改一个量。",
         "params": {
           "a": 1,
@@ -799,53 +2818,6 @@
       },
       "steps": [
         {
-          "id": "s11-open",
-          "atoms": [],
-          "interaction": {
-            "type": "continue",
-            "go": "s12:s12-open"
-          }
-        }
-      ],
-      "onEnd": "s12:s12-open"
-    },
-    {
-      "id": "s12",
-      "act": "实验",
-      "title": "实验记录：只改一个，别的先不动",
-      "skin": "lab",
-      "mold": "teach-demo",
-      "layout": "grid",
-      "variant": {
-        "heading": "实验记录：只改一个，别的先不动",
-        "lead": "控制变量，是把“感觉”变成“证据”的唯一办法。",
-        "cols": 3,
-        "activeFirst": true,
-        "detailHint": "点一条记录，查看参数变化与图像结果。",
-        "cards": [
-          {
-            "tag": "只改 a",
-            "title": "开口翻面",
-            "body": "a 从 1 变到 −1，开口向下，顶点从最低变最高。",
-            "detail": "a 只负责开口方向与胖瘦；符号一变，值域也跟着变。"
-          },
-          {
-            "tag": "只改 b",
-            "title": "对称轴移动",
-            "body": "b 从 −4 变到 0，对称轴从 x=2 移到 x=0。",
-            "detail": "b 与 a 一起决定对称轴；不要以为 b 只让图像左右平移。"
-          },
-          {
-            "tag": "只改 c",
-            "title": "整体上下",
-            "body": "c 从 3 变到 0，图像整体下移 3 格，根的位置改变。",
-            "detail": "c 是与 y 轴交点的纵坐标；它不改开口，也不改对称轴。"
-          }
-        ],
-        "caption": "一次只改一个，才知道是谁在动。"
-      },
-      "steps": [
-        {
           "id": "s12-open",
           "atoms": [],
           "interaction": {
@@ -859,43 +2831,316 @@
     {
       "id": "s13",
       "act": "实验",
-      "title": "抛物线为什么重要",
-      "skin": "lab",
+      "title": "三个应用：最高点、落点、跨度",
       "mold": "teach-demo",
-      "layout": "timeline",
+      "layout": "motion",
       "variant": {
-        "heading": "抛物线为什么重要：从圆锥到桥梁",
-        "lead": "同一条曲线，从几何、物理到工程，一直在换语言。",
-        "events": [
+        "kind": "motion",
+        "heading": "三个应用：最高点、落点、跨度",
+        "stageTitle": "同一条抛物线，回答三个问题",
+        "lead": "投石机、洒水车、篮球都问这三件事；答案都藏在顶点和根。",
+        "beats": [
           {
-            "time": "公元前 3 世纪",
-            "title": "圆锥曲线",
-            "body": "阿波罗尼奥斯用平面截圆锥，得到抛物线。"
+            "at": 0,
+            "kicker": "01 · 最高点",
+            "text": "h(t)=−5t²+20t+2：顶点 t=2，最高 22 m。"
           },
           {
-            "time": "17 世纪",
-            "title": "伽利略",
-            "body": "抛体运动轨迹被写成抛物线。"
+            "at": 1400,
+            "kicker": "02 · 落点",
+            "text": "令 h=0：t≈4.1 s；落点由正根决定。"
           },
           {
-            "time": "17 世纪",
-            "title": "笛卡尔",
-            "body": "坐标系把“方程”与“曲线”接在一起。"
+            "at": 2300,
+            "kicker": "03 · 跨度",
+            "text": "射程 = 落点横坐标 − 起点横坐标；对称轴在正中间。"
           },
           {
-            "time": "今天",
-            "title": "屏幕与桥梁",
-            "body": "卫星天线、拱桥、投篮轨迹都在用同一条曲线。",
-            "now": true
+            "at": 2800,
+            "kicker": "04 · 定格",
+            "text": "最高点看顶点，落点看根，跨度看两根之差。"
           }
         ],
-        "note": "同一个对象，换一种语言就多一种用途；这就是解析几何的力量。",
-        "caption": "抛物线不只是考题；它一直在现实里。"
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "head",
+            "type": "text",
+            "x": 500,
+            "y": 150,
+            "text": "三个应用：最高点、落点、跨度",
+            "size": 24,
+            "fill": "#F2C66D",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "ta",
+            "type": "text",
+            "x": 220,
+            "y": 190,
+            "text": "a",
+            "size": 24,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "xa",
+            "type": "line",
+            "x1": 110,
+            "y1": 420,
+            "x2": 330,
+            "y2": 420,
+            "stroke": "rgba(255,255,255,.14)",
+            "strokeWidth": 1.4,
+            "opacity": 0
+          },
+          {
+            "id": "ya",
+            "type": "line",
+            "x1": 220,
+            "y1": 230,
+            "x2": 220,
+            "y2": 430,
+            "stroke": "rgba(255,255,255,.14)",
+            "strokeWidth": 1.4,
+            "opacity": 0
+          },
+          {
+            "id": "pa",
+            "type": "path",
+            "d": "M168.0,308.0 L170.6,317.4 L173.2,326.4 L175.8,335.0 L178.4,343.2 L181.0,351.0 L183.6,358.4 L186.2,365.4 L188.8,372.0 L191.4,378.2 L194.0,384.0 L196.6,389.4 L199.2,394.4 L201.8,399.0 L204.4,403.2 L207.0,407.0 L209.6,410.4 L212.2,413.4 L214.8,416.0 L217.4,418.2 L220.0,420.0 L222.6,421.4 L225.2,422.4 L227.8,423.0 L230.4,423.2 L233.0,423.0 L235.6,422.4 L238.2,421.4 L240.8,420.0 L243.4,418.2 L246.0,416.0 L248.6,413.4 L251.2,410.4 L253.8,407.0 L256.4,403.2 L259.0,399.0 L261.6,394.4 L264.2,389.4 L266.8,384.0 L269.4,378.2 L272.0,372.0",
+            "fill": "none",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2.6,
+            "opacity": 1
+          },
+          {
+            "id": "na",
+            "type": "text",
+            "x": 220,
+            "y": 465,
+            "text": "最高点 22 m",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "tb",
+            "type": "text",
+            "x": 500,
+            "y": 190,
+            "text": "b",
+            "size": 24,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "xb",
+            "type": "line",
+            "x1": 390,
+            "y1": 420,
+            "x2": 610,
+            "y2": 420,
+            "stroke": "rgba(255,255,255,.14)",
+            "strokeWidth": 1.4,
+            "opacity": 0
+          },
+          {
+            "id": "yb",
+            "type": "line",
+            "x1": 500,
+            "y1": 230,
+            "x2": 500,
+            "y2": 430,
+            "stroke": "rgba(255,255,255,.14)",
+            "strokeWidth": 1.4,
+            "opacity": 0
+          },
+          {
+            "id": "pb",
+            "type": "path",
+            "d": "M448.0,308.0 L450.6,317.4 L453.2,326.4 L455.8,335.0 L458.4,343.2 L461.0,351.0 L463.6,358.4 L466.2,365.4 L468.8,372.0 L471.4,378.2 L474.0,384.0 L476.6,389.4 L479.2,394.4 L481.8,399.0 L484.4,403.2 L487.0,407.0 L489.6,410.4 L492.2,413.4 L494.8,416.0 L497.4,418.2 L500.0,420.0 L502.6,421.4 L505.2,422.4 L507.8,423.0 L510.4,423.2 L513.0,423.0 L515.6,422.4 L518.2,421.4 L520.8,420.0 L523.4,418.2 L526.0,416.0 L528.6,413.4 L531.2,410.4 L533.8,407.0 L536.4,403.2 L539.0,399.0 L541.6,394.4 L544.2,389.4 L546.8,384.0 L549.4,378.2 L552.0,372.0",
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2.6,
+            "opacity": 1
+          },
+          {
+            "id": "nb",
+            "type": "text",
+            "x": 500,
+            "y": 465,
+            "text": "落点 4.1 s",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "tc",
+            "type": "text",
+            "x": 780,
+            "y": 190,
+            "text": "c",
+            "size": 24,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "xc",
+            "type": "line",
+            "x1": 670,
+            "y1": 420,
+            "x2": 890,
+            "y2": 420,
+            "stroke": "rgba(255,255,255,.14)",
+            "strokeWidth": 1.4,
+            "opacity": 0
+          },
+          {
+            "id": "yc",
+            "type": "line",
+            "x1": 780,
+            "y1": 230,
+            "x2": 780,
+            "y2": 430,
+            "stroke": "rgba(255,255,255,.14)",
+            "strokeWidth": 1.4,
+            "opacity": 0
+          },
+          {
+            "id": "pc",
+            "type": "path",
+            "d": "M728.0,308.0 L730.6,317.4 L733.2,326.4 L735.8,335.0 L738.4,343.2 L741.0,351.0 L743.6,358.4 L746.2,365.4 L748.8,372.0 L751.4,378.2 L754.0,384.0 L756.6,389.4 L759.2,394.4 L761.8,399.0 L764.4,403.2 L767.0,407.0 L769.6,410.4 L772.2,413.4 L774.8,416.0 L777.4,418.2 L780.0,420.0 L782.6,421.4 L785.2,422.4 L787.8,423.0 L790.4,423.2 L793.0,423.0 L795.6,422.4 L798.2,421.4 L800.8,420.0 L803.4,418.2 L806.0,416.0 L808.6,413.4 L811.2,410.4 L813.8,407.0 L816.4,403.2 L819.0,399.0 L821.6,394.4 L824.2,389.4 L826.8,384.0 L829.4,378.2 L832.0,372.0",
+            "fill": "none",
+            "stroke": "#8FA9E8",
+            "strokeWidth": 2.6,
+            "opacity": 1
+          },
+          {
+            "id": "nc",
+            "type": "text",
+            "x": 780,
+            "y": 465,
+            "text": "跨度 40 m",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "head",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "xa",
+              "ya",
+              "pa",
+              "ta"
+            ],
+            "prop": "opacity",
+            "at": 500,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "target": "na",
+            "prop": "opacity",
+            "at": 1000,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "xb",
+              "yb",
+              "pb",
+              "tb"
+            ],
+            "prop": "opacity",
+            "at": 1400,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "target": "nb",
+            "prop": "opacity",
+            "at": 1900,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "xc",
+              "yc",
+              "pc",
+              "tc"
+            ],
+            "prop": "opacity",
+            "at": 2300,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "target": "nc",
+            "prop": "opacity",
+            "at": 2800,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 3400,
+        "freeze": {
+          "at": 3900,
+          "kicker": "FREEZE · 三个应用",
+          "formula": "顶点→最高；根→落点；两根差→跨度",
+          "takeaway": "实际问题先问“求哪一点”，再决定用哪种形式。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "三张 mini 图不是三种曲线，是三个问题。"
       },
       "steps": [
         {
           "id": "s13-open",
-          "atoms": [],
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
           "interaction": {
             "type": "continue",
             "go": "s14:s14-open"
@@ -906,37 +3151,306 @@
     },
     {
       "id": "s14",
-      "act": "总结",
-      "title": "一张图，三个问题",
-      "skin": "editorial",
+      "act": "实验",
+      "title": "从投石机到卫星锅",
       "mold": "teach-demo",
-      "layout": "recap",
+      "layout": "motion",
       "variant": {
-        "heading": "一张图，三个问题",
-        "formulaKicker": "今天只带走一张图",
-        "formula": "y = a(x − h)² + k",
-        "formulaNote": "顶点 (h,k)；a 的符号决定开口，|a| 决定胖瘦。",
-        "points": [
+        "kind": "motion",
+        "heading": "从投石机到卫星锅",
+        "stageTitle": "同一条曲线，换一个场景",
+        "lead": "让一颗石子沿着抛物线飞一次，再看卫星锅。",
+        "beats": [
           {
-            "title": "先看 a",
-            "body": "开口方向与胖瘦。"
+            "at": 0,
+            "kicker": "01 · 抛出",
+            "text": "一颗石子沿着抛物线飞出去。"
           },
           {
-            "title": "再找顶点",
-            "body": "配方，或用 x = −b/(2a)。"
+            "at": 1200,
+            "kicker": "02 · 同一条线",
+            "text": "换到卫星锅，焦点和轨迹还是同一条曲线。"
           },
           {
-            "title": "最后看交点",
-            "body": "令 y=0，解方程。"
+            "at": 2900,
+            "kicker": "03 · 定格",
+            "text": "场景在变，抛物线的形状不变。"
           }
         ],
-        "closing": "图先看懂，式子才有意义。",
-        "caption": "总结不是重复，是把三个问题压成一张图。"
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "ground",
+            "type": "line",
+            "x1": 120,
+            "y1": 430,
+            "x2": 900,
+            "y2": 430,
+            "stroke": "rgba(255,255,255,.16)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "catapult",
+            "type": "polygon",
+            "points": "120,430 190,430 155,395",
+            "fill": "rgba(242,198,109,.10)",
+            "stroke": "#F2C66D",
+            "strokeWidth": 1.5,
+            "opacity": 0
+          },
+          {
+            "id": "catArm",
+            "type": "line",
+            "x1": 155,
+            "y1": 395,
+            "x2": 198,
+            "y2": 372,
+            "stroke": "#F2C66D",
+            "strokeWidth": 4,
+            "opacity": 0
+          },
+          {
+            "id": "wheel1",
+            "type": "circle",
+            "cx": 138,
+            "cy": 430,
+            "r": 7,
+            "fill": "none",
+            "stroke": "#F2C66D",
+            "strokeWidth": 1.4,
+            "opacity": 0
+          },
+          {
+            "id": "wheel2",
+            "type": "circle",
+            "cx": 172,
+            "cy": 430,
+            "r": 7,
+            "fill": "none",
+            "stroke": "#F2C66D",
+            "strokeWidth": 1.4,
+            "opacity": 0
+          },
+          {
+            "id": "dish",
+            "type": "path",
+            "d": "M780,430 Q830,376 880,430",
+            "fill": "rgba(111,211,199,.08)",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "dishPost",
+            "type": "line",
+            "x1": 830,
+            "y1": 412,
+            "x2": 830,
+            "y2": 430,
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2.2,
+            "opacity": 0
+          },
+          {
+            "id": "dishFeed",
+            "type": "line",
+            "x1": 830,
+            "y1": 412,
+            "x2": 860,
+            "y2": 392,
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.8,
+            "opacity": 0
+          },
+          {
+            "id": "flight",
+            "type": "path",
+            "d": "M150.0,424.0 L167.0,410.0 L184.0,396.6 L201.0,384.0 L218.0,372.2 L235.0,361.0 L252.0,350.6 L269.0,340.8 L286.0,331.8 L303.0,323.6 L320.0,316.0 L337.0,309.2 L354.0,303.0 L371.0,297.6 L388.0,293.0 L405.0,289.0 L422.0,285.8 L439.0,283.2 L456.0,281.4 L473.0,280.4 L490.0,280.0 L507.0,280.4 L524.0,281.4 L541.0,283.2 L558.0,285.8 L575.0,289.0 L592.0,293.0 L609.0,297.6 L626.0,303.0 L643.0,309.2 L660.0,316.0 L677.0,323.6 L694.0,331.8 L711.0,340.8 L728.0,350.6 L745.0,361.0 L762.0,372.2 L779.0,384.0 L796.0,396.6 L813.0,410.0 L830.0,424.0",
+            "fill": "none",
+            "stroke": "#F2C66D",
+            "strokeWidth": 3.4,
+            "opacity": 1
+          },
+          {
+            "id": "ball",
+            "type": "circle",
+            "cx": 150,
+            "cy": 424,
+            "r": 7,
+            "fill": "#F2C66D",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2,
+            "opacity": 1,
+            "path": "flight"
+          },
+          {
+            "id": "s1",
+            "type": "text",
+            "x": 170,
+            "y": 470,
+            "text": "投石机",
+            "size": 22,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "s2",
+            "type": "text",
+            "x": 820,
+            "y": 470,
+            "text": "卫星锅",
+            "size": 22,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "same",
+            "type": "text",
+            "x": 500,
+            "y": 200,
+            "text": "同一条抛物线，换一个场景",
+            "size": 26,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "ground",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "catapult",
+            "prop": "opacity",
+            "at": 200,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "catArm",
+            "prop": "opacity",
+            "at": 350,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "wheel1",
+              "wheel2"
+            ],
+            "prop": "opacity",
+            "at": 300,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "stagger": 40,
+            "ease": "out"
+          },
+          {
+            "target": "dish",
+            "prop": "opacity",
+            "at": 900,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "dishPost",
+              "dishFeed"
+            ],
+            "prop": "opacity",
+            "at": 1000,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "stagger": 40,
+            "ease": "out"
+          },
+          {
+            "target": "flight",
+            "prop": "dash",
+            "at": 300,
+            "dur": 1200,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "ball",
+            "prop": "pathT",
+            "at": 300,
+            "dur": 2400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "s1",
+            "prop": "opacity",
+            "at": 500,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "s2",
+            "prop": "opacity",
+            "at": 1200,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "same",
+            "prop": "opacity",
+            "at": 2900,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 3400,
+        "freeze": {
+          "at": 3900,
+          "kicker": "FREEZE · 同一个模型",
+          "formula": "h(t)=−5t²+20t+2；顶点 (2,22)",
+          "takeaway": "投石机和卫星锅共用同一条抛物线：一个看轨迹，一个看焦点。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "同一个二次函数，在物理里叫轨迹，在工程里叫抛物面。"
       },
       "steps": [
         {
           "id": "s14-open",
-          "atoms": [],
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
           "interaction": {
             "type": "continue",
             "go": "s15:s15-open"
@@ -948,40 +3462,36 @@
     {
       "id": "s15",
       "act": "总结",
-      "title": "三个常见错误",
-      "skin": "editorial",
+      "title": "一条抛物线，四个读数",
       "mold": "teach-demo",
-      "layout": "compare",
+      "layout": "recap",
       "variant": {
-        "heading": "三个常见错误：式子会写，图像却错",
-        "lead": "二次函数的错，常常不是算错，而是“式子和图像对不上”。",
-        "left": {
-          "title": "错误做法",
-          "note": "只看符号"
-        },
-        "right": {
-          "title": "修正",
-          "note": "回到图像"
-        },
-        "rows": [
+        "heading": "一条抛物线，四个读数",
+        "formulaKicker": "一个式子，四个数",
+        "formula": "y = a(x − h)² + k",
+        "formulaNote": "a 管开口；顶点 (h,k)；对称轴 x=h；交点由 Δ 决定。",
+        "points": [
           {
-            "label": "顶点",
-            "left": "只记顶点公式，不看 a",
-            "right": "先判断开口，再写顶点"
+            "title": "开口",
+            "body": "a>0 向上，a<0 向下；|a| 越大越窄。"
           },
           {
-            "label": "对称轴",
-            "left": "把对称轴写成 x=b/(2a)",
-            "right": "x=−b/(2a)"
+            "title": "顶点",
+            "body": "配方或 x=−b/(2a)；纵坐标 k=c−b²/(4a)。"
           },
           {
-            "label": "判别式",
-            "left": "Δ<0 说“没有图像”",
-            "right": "图像仍在，只是与 x 轴无交点"
+            "title": "对称轴",
+            "body": "x=h；也可写成 x=−b/(2a)。"
+          },
+          {
+            "title": "交点",
+            "body": "令 y=0；Δ=b²−4ac 决定 0/1/2 个实根。"
           }
         ],
-        "verdict": "图像、式子、判别式，三件事要能互相翻译。",
-        "caption": "会写式子，不等于会看图像。"
+        "closing": "",
+        "workedLabel": "例题 · 四个读数",
+        "worked": "y=2x²−8x+5=2(x−2)²−3；顶点 (2,−3)，最小值 −3，Δ=64−40=24。",
+        "caption": "四个读数不是四个标签，是同一条曲线的四个坐标。"
       },
       "steps": [
         {
@@ -997,34 +3507,29 @@
     },
     {
       "id": "s16",
-      "act": "发散",
-      "title": "三点能定一条抛物线吗？",
-      "skin": "poster",
-      "mold": "quiz-checkpoint",
-      "layout": "challenge",
+      "act": "总结",
+      "title": "三道错题，改对再走",
+      "mold": "teach-demo",
+      "layout": "bullets",
       "variant": {
-        "heading": "三点能定一条抛物线吗？",
-        "question": "如果一条抛物线经过 (1,0)、(3,0)、(2,−1)，它唯一吗？",
-        "prompts": [
+        "heading": "三道错题，改对再走",
+        "lead": "都是“看起来对”的写法；先找错在哪一步。",
+        "points": [
           {
-            "tag": "先设",
-            "title": "交点式",
-            "body": "设 y=a(x−1)(x−3)，只留一个未知 a。"
+            "title": "错题 1",
+            "body": "y=(x+2)²−1 的顶点写成 (2,−1)。错：括号里是 x+2，顶点横坐标是 −2。"
           },
           {
-            "tag": "再代",
-            "title": "代入第三点",
-            "body": "把 (2,−1) 代入，求 a。"
+            "title": "错题 2",
+            "body": "y=x²−4x+3 的对称轴写成 x=−4/2=−2。错：x=−b/(2a)=−(−4)/2=2。"
           },
           {
-            "tag": "最后",
-            "title": "改变 a",
-            "body": "还能经过另外两点吗？为什么？"
+            "title": "错题 3",
+            "body": "Δ<0 就说“图像不存在”。错：图像仍在，只是不碰 x 轴。"
           }
         ],
-        "task": "写出两条经过 (1,0)、(3,0) 但顶点不同的抛物线。",
-        "stamp": "三点 · 一个参数",
-        "caption": "先找“已知”，再把未知压到最少。"
+        "aside": "把三道错题各改一遍，比再做十道新题有用。",
+        "caption": "错题不是坏消息；它告诉你公式的哪一块还没长牢。"
       },
       "steps": [
         {
@@ -1040,34 +3545,588 @@
     },
     {
       "id": "s17",
-      "act": "发散",
-      "title": "课后三问",
-      "skin": "poster",
+      "act": "总结",
+      "title": "式子写对了，图却画错",
       "mold": "teach-demo",
-      "layout": "bullets",
+      "layout": "motion",
       "variant": {
-        "heading": "课后三问",
-        "lead": "不用刷十道题；把三个问题各回答一次。",
-        "points": [
+        "kind": "motion",
+        "heading": "式子写对了，图却画错",
+        "stageTitle": "错在符号，不在计算",
+        "lead": "左边把负号丢了；右边是修正后的位置。先代 b=−4 算一遍。",
+        "beats": [
           {
-            "title": "化成顶点式",
-            "body": "把 y=2x²−8x+5 化成顶点式，顶点在哪？"
+            "at": 0,
+            "kicker": "01 · 式子写对",
+            "text": "先画一条正确的抛物线。"
           },
           {
-            "title": "判别式",
-            "body": "如果 Δ=0，图像与 x 轴是什么关系？"
+            "at": 1300,
+            "kicker": "02 · 错在符号",
+            "text": "x=b/(2a) 把对称轴画到了另一边。"
           },
           {
-            "title": "举反例",
-            "body": "举一个“a 相同、顶点不同”的例子。"
+            "at": 2100,
+            "kicker": "03 · 修正",
+            "text": "x=−b/(2a)，对称轴回到顶点下面。"
+          },
+          {
+            "at": 2800,
+            "kicker": "04 · 定格",
+            "text": "式子、图像、符号，要能互相翻译。"
           }
         ],
-        "aside": "下一课：用抛物线解实际问题。",
-        "caption": "十七页结束，图像继续。"
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "axisX",
+            "type": "line",
+            "x1": 160,
+            "y1": 410,
+            "x2": 840,
+            "y2": 410,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "axisY",
+            "type": "line",
+            "x1": 500,
+            "y1": 120,
+            "x2": 500,
+            "y2": 470,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "ox",
+            "type": "text",
+            "x": 824,
+            "y": 432,
+            "text": "x",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "oy",
+            "type": "text",
+            "x": 518,
+            "y": 124,
+            "text": "y",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "curve",
+            "type": "path",
+            "d": "M488.0,287.1 L494.6,302.2 L501.2,316.5 L507.8,330.1 L514.4,342.9 L521.0,354.9 L527.6,366.1 L534.2,376.6 L540.8,386.2 L547.4,395.1 L554.0,403.3 L560.6,410.6 L567.2,417.2 L573.8,423.0 L580.4,428.1 L587.0,432.3 L593.6,435.8 L600.2,438.5 L606.8,440.5 L613.4,441.6 L620.0,442.0 L626.6,441.6 L633.2,440.5 L639.8,438.5 L646.4,435.8 L653.0,432.3 L659.6,428.1 L666.2,423.0 L672.8,417.2 L679.4,410.6 L686.0,403.3 L692.6,395.1 L699.2,386.2 L705.8,376.6 L712.4,366.1 L719.0,354.9 L725.6,342.9 L732.2,330.1 L738.8,316.5 L745.4,302.2 L752.0,287.1",
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 3.4,
+            "opacity": 1
+          },
+          {
+            "id": "wrongAxis",
+            "type": "line",
+            "x1": 540,
+            "y1": 160,
+            "x2": 540,
+            "y2": 470,
+            "stroke": "#F18A8A",
+            "strokeWidth": 2,
+            "opacity": 0,
+            "strokeDasharray": "7 7"
+          },
+          {
+            "id": "rightAxis",
+            "type": "line",
+            "x1": 620,
+            "y1": 160,
+            "x2": 620,
+            "y2": 470,
+            "stroke": "#F2C66D",
+            "strokeWidth": 2,
+            "opacity": 0,
+            "strokeDasharray": "7 7"
+          },
+          {
+            "id": "wrong",
+            "type": "text",
+            "x": 380,
+            "y": 210,
+            "text": "x = b/(2a)  ✕",
+            "size": 24,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "right",
+            "type": "text",
+            "x": 760,
+            "y": 210,
+            "text": "x = −b/(2a)  ✓",
+            "size": 24,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "note",
+            "type": "text",
+            "x": 500,
+            "y": 520,
+            "text": "顶点公式不看 a 的符号，坐标就会画反。",
+            "size": 24,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "axisX",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "axisY",
+            "prop": "opacity",
+            "at": 100,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "curve",
+            "prop": "dash",
+            "at": 200,
+            "dur": 1100,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "wrongAxis",
+            "prop": "opacity",
+            "at": 1300,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "wrong",
+            "prop": "opacity",
+            "at": 1500,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "rightAxis",
+            "prop": "opacity",
+            "at": 2100,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "right",
+            "prop": "opacity",
+            "at": 2300,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "note",
+            "prop": "opacity",
+            "at": 2800,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 3300,
+        "freeze": {
+          "at": 3900,
+          "kicker": "FREEZE · 定格",
+          "formula": "对称轴 x = −b/(2a)",
+          "takeaway": "负号不是装饰；它决定对称轴在左还是右。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "负号不是装饰；它决定对称轴在左还是右。"
       },
       "steps": [
         {
           "id": "s17-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s18:s18-open"
+          }
+        }
+      ],
+      "onEnd": "s18:s18-open"
+    },
+    {
+      "id": "s18",
+      "act": "发散",
+      "title": "三个点，真能定一条抛物线吗",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "三个点，真能定一条抛物线吗",
+        "stageTitle": "三个点 → 三个方程 → 唯一曲线",
+        "lead": "给 (1,0)、(3,0)、(2,−1)，求 a、b、c；解完再画图验证。",
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 设交点式",
+            "text": "两个根是 1 和 3，设 y=a(x−1)(x−3)。"
+          },
+          {
+            "at": 1400,
+            "kicker": "02 · 代第三点",
+            "text": "代 (2,−1)：−1=a(1)(−1)，所以 a=1。"
+          },
+          {
+            "at": 2900,
+            "kicker": "03 · 展开",
+            "text": "y=(x−1)(x−3)=x²−4x+3；b=−4，c=3。"
+          },
+          {
+            "at": 3300,
+            "kicker": "04 · 唯一性",
+            "text": "三个不共线点给三个独立条件；a≠0，曲线唯一。"
+          }
+        ],
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "axisX",
+            "type": "line",
+            "x1": 150,
+            "y1": 430,
+            "x2": 900,
+            "y2": 430,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "axisY",
+            "type": "line",
+            "x1": 220,
+            "y1": 170,
+            "x2": 220,
+            "y2": 520,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "ox",
+            "type": "text",
+            "x": 884,
+            "y": 452,
+            "text": "x",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "oy",
+            "type": "text",
+            "x": 238,
+            "y": 174,
+            "text": "y",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "curve",
+            "type": "path",
+            "d": "M262.0,316.6 L273.9,333.5 L285.8,349.5 L297.7,364.7 L309.6,379.0 L321.5,392.5 L333.4,405.0 L345.3,416.7 L357.2,427.6 L369.1,437.5 L381.0,446.6 L392.9,454.9 L404.8,462.3 L416.7,468.8 L428.6,474.4 L440.5,479.2 L452.4,483.1 L464.3,486.1 L476.2,488.3 L488.1,489.6 L500.0,490.0 L511.9,489.6 L523.8,488.3 L535.7,486.1 L547.6,483.1 L559.5,479.2 L571.4,474.4 L583.3,468.8 L595.2,462.3 L607.1,454.9 L619.0,446.6 L630.9,437.5 L642.8,427.6 L654.7,416.7 L666.6,405.0 L678.5,392.5 L690.4,379.0 L702.3,364.7 L714.2,349.5 L726.1,333.5 L738.0,316.6",
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 3.6,
+            "opacity": 1
+          },
+          {
+            "id": "p1",
+            "type": "circle",
+            "cx": 360,
+            "cy": 430,
+            "r": 8,
+            "fill": "#F2C66D",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "p2",
+            "type": "circle",
+            "cx": 640,
+            "cy": 430,
+            "r": 8,
+            "fill": "#F2C66D",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "p3",
+            "type": "circle",
+            "cx": 500,
+            "cy": 482,
+            "r": 8,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "p1t",
+            "type": "text",
+            "x": 330,
+            "y": 400,
+            "text": "(1,0)",
+            "size": 20,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "end"
+          },
+          {
+            "id": "p2t",
+            "type": "text",
+            "x": 670,
+            "y": 400,
+            "text": "(3,0)",
+            "size": 20,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "p3t",
+            "type": "text",
+            "x": 525,
+            "y": 500,
+            "text": "(2,−1)",
+            "size": 20,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "q",
+            "type": "text",
+            "x": 500,
+            "y": 220,
+            "text": "三个点，真的能定一条抛物线吗？",
+            "size": 22,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "axisX",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "axisY",
+            "prop": "opacity",
+            "at": 100,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p1",
+            "prop": "opacity",
+            "at": 300,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p2",
+            "prop": "opacity",
+            "at": 400,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p3",
+            "prop": "opacity",
+            "at": 500,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p1t",
+            "prop": "opacity",
+            "at": 600,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p2t",
+            "prop": "opacity",
+            "at": 700,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p3t",
+            "prop": "opacity",
+            "at": 800,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "q",
+            "prop": "opacity",
+            "at": 900,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "curve",
+            "prop": "dash",
+            "at": 1400,
+            "dur": 1200,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "q",
+            "prop": "opacity",
+            "at": 2900,
+            "dur": 450,
+            "from": 1,
+            "to": 0,
+            "ease": "out"
+          }
+        ],
+        "duration": 3400,
+        "freeze": {
+          "at": 3900,
+          "kicker": "FREEZE · 三点定抛物线",
+          "formula": "a=1；y=x²−4x+3；顶点 (2,−1)",
+          "takeaway": "三点定抛物线，不是“看着像”，是三个方程解出 a、b、c。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "先设交点式，代第三点，比硬解三元一次方程快。"
+      },
+      "steps": [
+        {
+          "id": "s18-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s19:s19-open"
+          }
+        }
+      ],
+      "onEnd": "s19:s19-open"
+    },
+    {
+      "id": "s19",
+      "act": "发散",
+      "title": "三道小实验，今晚做完",
+      "mold": "teach-demo",
+      "layout": "bullets",
+      "variant": {
+        "heading": "三道小实验，今晚做完",
+        "lead": "每题写一行“因为所以”，不要只写答案。",
+        "points": [
+          {
+            "title": "配方",
+            "body": "y=2x²−8x+5 → 2(x−2)²−3；顶点 (2,−3)。"
+          },
+          {
+            "title": "判别式",
+            "body": "y=x²−2x+3：Δ=4−12=−8<0；图像不与 x 轴相交。"
+          },
+          {
+            "title": "反例",
+            "body": "a 相同、顶点不同：y=x² 与 y=x²+2x=(x+1)²−1；顶点 (0,0) 与 (−1,−1)。"
+          }
+        ],
+        "aside": "下一课：用抛物线解最大面积与最大利润。"
+      },
+      "steps": [
+        {
+          "id": "s19-open",
           "atoms": [],
           "interaction": {
             "type": "continue",

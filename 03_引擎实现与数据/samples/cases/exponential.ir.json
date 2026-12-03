@@ -1,0 +1,191 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "指数增长：复利为什么越滚越快",
+    "subject": "math",
+    "audience": "高一",
+    "duration": "8min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ],
+    "lesson": "short-case",
+    "caseId": "exponential",
+    "pages": 4
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "导入",
+      "title": "指数增长：复利为什么越滚越快",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "复利",
+          "增长率",
+          "指数"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "指数增长：复利为什么越滚越快",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "act": "讲解",
+      "title": "先带走三句话",
+      "mold": "split-lab",
+      "layout": "bullets",
+      "variant": {
+        "heading": "每一次都乘同一个数",
+        "lead": "复利不是每期加固定的钱，而是把上一期的利息也放进本金，再乘同一个增长率。",
+        "points": [
+          {
+            "title": "先看一期",
+            "body": "本金 × (1 + 增长率)，得到下一期。"
+          },
+          {
+            "title": "再看多期",
+            "body": "连续乘 n 次，就是本金 × (1 + r)^n。"
+          },
+          {
+            "title": "最后看图像",
+            "body": "底数大于 1，图像越来越陡；时间越久，增长越快。"
+          }
+        ],
+        "aside": "复利的“快”来自乘法，不是加法。",
+        "caption": "先分清单利与复利；复利是乘法，不是加法。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-open"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-open"
+    },
+    {
+      "id": "s3",
+      "act": "例题",
+      "title": "把关系落到数字上",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "1000 元，年利率 10%",
+        "lead": "每一年都乘 1.10；第 5 年不是 1500，而是 1611。",
+        "columns": [
+          "年数",
+          "计算",
+          "金额"
+        ],
+        "rows": [
+          [
+            "0",
+            "1000",
+            "1000"
+          ],
+          [
+            "1",
+            "1000×1.10",
+            "1100"
+          ],
+          [
+            "5",
+            "1000×1.10⁵",
+            "约 1611"
+          ],
+          [
+            "10",
+            "1000×1.10¹⁰",
+            "约 2594"
+          ]
+        ],
+        "highlightCol": 2,
+        "note": "每期乘同一个数；期数越多，后面的增量越大。"
+      },
+      "steps": [
+        {
+          "id": "s3-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s4:s4-open"
+          }
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "act": "总结",
+      "title": "只带走一个判断",
+      "mold": "summary-star",
+      "layout": "recap",
+      "variant": {
+        "heading": "每一次都乘同一个数",
+        "formulaKicker": "复利 · 指数增长",
+        "formula": "A = P(1 + r)^n",
+        "formulaNote": "P 是本金，r 是每期增长率，n 是期数。",
+        "points": [
+          {
+            "title": "先分清加法",
+            "body": "单利每期加固定利息；复利把利息也变成本金。"
+          },
+          {
+            "title": "再写乘法",
+            "body": "每期都乘 (1+r)，n 期就乘 n 次。"
+          },
+          {
+            "title": "最后看底数",
+            "body": "1+r>1 增长；0<1+r<1 衰减。"
+          }
+        ],
+        "closing": "时间越长，复利越像一条向上弯的曲线；别用直线去估它。",
+        "caption": "先分清单利与复利；复利是乘法，不是加法。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "done"
+          }
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

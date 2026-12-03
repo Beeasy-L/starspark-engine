@@ -1,0 +1,191 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "相似三角形：影子为什么能测高",
+    "subject": "math",
+    "audience": "八年级",
+    "duration": "8min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ],
+    "lesson": "short-case",
+    "caseId": "similar",
+    "pages": 4
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "导入",
+      "title": "相似三角形：影子为什么能测高",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "影子",
+          "比例",
+          "测高"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "相似三角形：影子为什么能测高",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "act": "讲解",
+      "title": "先带走三句话",
+      "mold": "split-lab",
+      "layout": "bullets",
+      "variant": {
+        "heading": "影子把高度搬到地上",
+        "lead": "同一时刻，太阳光近似平行；竿和树都垂直地面。两个直角三角形因此相似，对应边成比例。",
+        "points": [
+          {
+            "title": "先找两个直角",
+            "body": "竿与树都垂直地面，各有一个直角。"
+          },
+          {
+            "title": "再找一对等角",
+            "body": "太阳光平行，光线与地面的夹角相等。"
+          },
+          {
+            "title": "最后写比例",
+            "body": "竿高÷竿影 = 树高÷树影；长度从影子“搬”到高度。"
+          }
+        ],
+        "aside": "先证相似，再用比例；不要直接拿影子当高度。",
+        "caption": "先找相似，再写比例；影子只是把高度搬到地上。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-open"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-open"
+    },
+    {
+      "id": "s3",
+      "act": "例题",
+      "title": "把关系落到数字上",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "一根竿，量一棵树",
+        "lead": "同一时刻、同一地点，太阳光平行；两个直角三角形相似。",
+        "columns": [
+          "已知",
+          "数值",
+          "关系"
+        ],
+        "rows": [
+          [
+            "竿高",
+            "1.5 m",
+            "—"
+          ],
+          [
+            "竿影",
+            "1.2 m",
+            "—"
+          ],
+          [
+            "树影",
+            "6.0 m",
+            "—"
+          ],
+          [
+            "树高",
+            "?",
+            "h / 6 = 1.5 / 1.2，h = 7.5 m"
+          ]
+        ],
+        "highlightCol": 1,
+        "note": "先把“同地、同时、垂直”三个条件对齐，再写比例。"
+      },
+      "steps": [
+        {
+          "id": "s3-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s4:s4-open"
+          }
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "act": "总结",
+      "title": "只带走一个判断",
+      "mold": "summary-star",
+      "layout": "recap",
+      "variant": {
+        "heading": "影子把高度搬到地上",
+        "formulaKicker": "相似三角形 · 对应边成比例",
+        "formula": "h / 6 = 1.5 / 1.2 → h = 7.5 m",
+        "formulaNote": "同地、同时、垂直，三个条件缺一不可。",
+        "points": [
+          {
+            "title": "先证相似",
+            "body": "两个直角 + 一对等角，三角形相似。"
+          },
+          {
+            "title": "再列比例",
+            "body": "对应边成比例，单位要统一。"
+          },
+          {
+            "title": "最后验算",
+            "body": "结果应比竿高，且与影长同向变化。"
+          }
+        ],
+        "closing": "不用爬树，也能把树高量出来；关键是先找到相似。",
+        "caption": "先找相似，再写比例；影子只是把高度搬到地上。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "done"
+          }
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

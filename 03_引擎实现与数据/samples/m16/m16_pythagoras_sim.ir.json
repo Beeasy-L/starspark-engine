@@ -1,0 +1,49 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "勾股面积实验 · 三块正方形",
+    "subject": "math",
+    "audience": "八年级",
+    "duration": "1min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": ["interactive", "static"],
+    "lesson": "M16 实验内核 · 勾股面积",
+    "pages": 1,
+    "acts": 1
+  },
+  "deps": {
+    "katex": false,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "实验",
+      "title": "勾股面积：a、b 同时变，平方和还相等吗",
+      "skin": "lab",
+      "mold": "sim",
+      "layout": "sim",
+      "variant": {
+        "kernel": "geometry.pythagoras-squares",
+        "stageTitle": "两条直角边都变了，平方和还相等吗？",
+        "lead": "先预测，再拖动；a 与 b 可以同时变，c 会跟着变。",
+        "predict": "每次只改一个量，先看 a²、b²，再看 c²。",
+        "caption": "三块正方形不是装饰：a² + b² 与 c² 的读数始终相等。",
+        "params": {"a": 4, "b": 3},
+        "staticNote": "static 投影固定展示三组勾股数；交互版可拖动 a、b，观察 a²+b² 与 c² 的读数始终相等。"
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "done"}
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

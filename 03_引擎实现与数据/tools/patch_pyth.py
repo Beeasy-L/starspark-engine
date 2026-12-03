@@ -1,0 +1,17 @@
+from pathlib import Path
+p = Path(__file__).with_name('m17_density_ir.py')
+s = p.read_text(encoding='utf-8')
+s = s.replace('L("ropeAB", 200, 460, 560, 460, GOLD, 7, 0)', 'L("ropeAB", 200, 460, 560, 460, GOLD, 7, 1)')
+s = s.replace('L("ropeAC", 200, 460, 200, 190, GOLD, 7, 0)', 'L("ropeAC", 200, 460, 200, 190, GOLD, 7, 1)')
+s = s.replace('L("ropeBC", 560, 460, 200, 190, TEAL, 7, 0)', 'L("ropeBC", 560, 460, 200, 190, TEAL, 7, 1)')
+s = s.replace('560 - i * 64.8, 460 - i * 86.4', '560 - i * 72, 460 - i * 54')
+s = s.replace('L("wrongA", 700, 460, 900, 460, "#F18A8A", 4, 0)', 'L("wrongA", 700, 460, 900, 460, "#F18A8A", 4, 1)')
+s = s.replace('L("wrongB", 700, 460, 630, 330, "#F18A8A", 4, 0)', 'L("wrongB", 700, 460, 630, 330, "#F18A8A", 4, 1)')
+s = s.replace('L("wrongC", 900, 460, 630, 330, "#F18A8A", 4, 0)', 'L("wrongC", 900, 460, 630, 330, "#F18A8A", 4, 1)')
+s = s.replace('E("t2", "scale", 1500, 900, .45, 1, "out"),',
+              'E("t2", "opacity", 1500, 500, 0, 1),\n        E("t2", "scale", 1500, 900, .45, 1, "out"),')
+s = s.replace('L("legA", 200, 460, 560, 460, GOLD, 6, 0)', 'L("legA", 200, 460, 560, 460, GOLD, 6, 1)')
+s = s.replace('L("legB", 200, 460, 200, 180, GOLD, 6, 0)', 'L("legB", 200, 460, 200, 180, GOLD, 6, 1)')
+s = s.replace('L("hyp", 560, 460, 200, 180, TEAL, 8, 0)', 'L("hyp", 560, 460, 200, 180, TEAL, 8, 1)')
+p.write_text(s, encoding='utf-8')
+print('fixed pyth lines')

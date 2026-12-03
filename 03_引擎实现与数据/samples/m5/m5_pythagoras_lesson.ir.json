@@ -1,17 +1,18 @@
 {
   "spec": "sp-1.0",
   "meta": {
-    "title": "勾股定理 · 六段课堂",
+    "title": "勾股定理：一根绳子，折出一个直角",
     "subject": "math",
     "audience": "八年级",
     "duration": "45min",
-    "theme": "starfire-marker",
     "mode": "interactive",
     "supportedModes": [
       "interactive",
       "static"
     ],
-    "lesson": "six-act"
+    "lesson": "six-act",
+    "caseId": "pythagoras-lesson",
+    "theme": "starfire-marker"
   },
   "deps": {
     "katex": true,
@@ -24,8 +25,7 @@
     {
       "id": "s1",
       "act": "导入",
-      "title": "一根绳子的秘密",
-      "skin": "cinematic",
+      "title": "一根绳子，折出一个直角",
       "mold": "title-hero",
       "layout": "cover",
       "variant": {
@@ -45,7 +45,7 @@
             {
               "type": "text.typein",
               "target": "s1-title",
-              "text": "一根绳子，十二个结，能不能围出一个直角？",
+              "text": "没有直角尺，绳子怎么量？",
               "speed": 42
             }
           ],
@@ -59,14 +59,14 @@
     },
     {
       "id": "s2",
-      "title": "面积重排",
+      "title": "四个三角形搬走，剩下 c²",
       "mold": "teach-demo",
       "layout": "motion",
       "variant": {
         "kind": "motion",
-        "heading": "为什么 a²+b² 一定等于 c²？",
-        "stageTitle": "把四个三角形放进同一个大正方形",
-        "lead": "大正方形的面积固定；移走四个三角形，剩下的那块就是 c²。",
+        "heading": "四个三角形搬走，剩下 c²",
+        "stageTitle": "四个三角形放进边长 a+b 的大正方形",
+        "lead": "外框面积不动。四块三角形一撤，中间那块露出 c²。",
         "stage": {
           "w": 1000,
           "h": 560
@@ -589,30 +589,29 @@
           {
             "at": 0,
             "kicker": "01 · 外框",
-            "text": "先画一个边长为 a+b 的大正方形。"
+            "text": "先框出一个边长 a+b 的大正方形。"
           },
           {
             "at": 1050,
-            "kicker": "02 · 四个三角形",
-            "text": "四角各放一个直角三角形，直角边分别是 a、b。"
+            "kicker": "02 · 四个角",
+            "text": "四个角各塞一个直角三角形，直角边是 a 和 b。"
           },
           {
             "at": 1900,
-            "kicker": "03 · 中间的空",
-            "text": "中间空出的四边形，每一条边都是 c。"
+            "kicker": "03 · 中间",
+            "text": "中间那块四边形，四条边都是 c。"
           },
           {
             "at": 2800,
-            "kicker": "04 · 面积相减",
-            "text": "大正方形面积减去四个三角形，剩下的就是 c²。"
+            "kicker": "04 · 相减",
+            "text": "大正方形减去四个三角形，剩下的面积就是 c²。"
           },
           {
             "at": 3900,
             "kicker": "05 · 结论",
             "text": "所以 a²+b²=c²。"
           }
-        ],
-        "caption": "先看整体，再看空白；面积不会凭空多出来，也不会凭空少掉。"
+        ]
       },
       "steps": [
         {
@@ -630,53 +629,45 @@
         }
       ],
       "onEnd": "s3:s3-example",
-      "act": "讲解",
-      "skin": "blueprint"
+      "act": "讲解"
     },
     {
       "id": "s3",
       "act": "例题",
-      "title": "已知两边，求第三边",
-      "skin": "paper",
+      "title": "已知两边，第三边怎么落笔",
       "mold": "quiz-checkpoint",
       "layout": "example",
       "variant": {
         "kind": "example",
-        "heading": "例题：已知两条直角边，求斜边",
-        "prompt": "在 Rt△ABC 中，∠C=90°，AC=6，BC=8。求斜边 AB。",
+        "heading": "已知两边，第三边怎么落笔",
+        "prompt": "Rt△ABC 中，∠C=90°，AC=6，BC=8。求 AB。",
         "given": [
-          "∠C=90° → AB 是斜边",
+          "∠C=90°，AB 是斜边",
           "AC=6，BC=8"
         ],
         "a": 6,
         "b": 8,
-        "solutionKicker": "解法 · 四步，不跳步",
+        "solutionKicker": "解法 · 认、代、取",
         "steps": [
           {
             "label": "认",
             "eq": "AB² = AC² + BC²",
-            "note": "先确认斜边：直角所对的边"
+            "note": "直角在 C，AB 就是斜边。"
           },
           {
             "label": "代",
-            "eq": "AB² = 6² + 8²",
-            "note": "两条直角边分别代入"
-          },
-          {
-            "label": "算",
-            "eq": "AB² = 36 + 64 = 100",
-            "note": "平方和"
+            "eq": "AB² = 6² + 8² = 100",
+            "note": "36+64=100。"
           },
           {
             "label": "取",
             "eq": "AB = √100 = 10",
-            "note": "边长取正根"
+            "note": "长度取正根，AB=10。"
           }
         ],
         "answerLabel": "所以 AB =",
         "answer": "10",
-        "check": "检验：6-8-10 是 3-4-5 的 2 倍，三边比例一致。",
-        "caption": "先认斜边，再列等式；算出平方后，别停在平方。"
+        "check": "6-8-10 是 3-4-5 的 2 倍，比例对得上。"
       },
       "steps": [
         {
@@ -693,21 +684,20 @@
     {
       "id": "s4",
       "act": "实验",
-      "title": "实验：平方和会变吗？",
-      "skin": "lab",
+      "title": "a、b 同时拉大，平方和还相等吗",
       "mold": "split-lab",
       "layout": "sim",
       "variant": {
         "kind": "sim",
         "kernel": "geometry.pythagoras-squares",
         "stageTitle": "两条直角边都变了，平方和还相等吗？",
-        "lead": "先预测：把 a 和 b 同时拉大，a²+b² 与 c² 还会相等吗？",
+        "lead": "先猜：a 和 b 都翻倍，c 会变几倍？拖完再看读数。",
         "params": {
           "a": 4,
           "b": 3
         },
-        "caption": "拖动 a / b；先看读数，再问：为什么两边总是相等？",
-        "staticNote": "static 投影固定展示三组勾股数；交互版可拖动 a、b，观察 a²+b² 与 c² 的读数始终相等。"
+        "staticNote": "static 投影固定展示三组勾股数；交互版可拖动 a、b，观察 a²+b² 与 c² 的读数始终相等。",
+        "heading": "a、b 同时拉大，平方和还相等吗"
       },
       "steps": [
         {
@@ -724,32 +714,30 @@
     {
       "id": "s5",
       "act": "总结",
-      "title": "一张图，把今天收束",
-      "skin": "editorial",
+      "title": "合上讲义，剩下三句话",
       "mold": "summary-star",
       "layout": "recap",
       "variant": {
         "kind": "recap",
-        "heading": "今天只带走一张图",
-        "formulaKicker": "勾股定理 · 一个等式",
+        "heading": "合上讲义，剩下三句话",
+        "formulaKicker": "勾股定理",
         "formula": "a² + b² = c²",
-        "formulaNote": "c 是斜边，且只在直角三角形中成立。",
+        "formulaNote": "c 是直角对面的斜边。",
         "points": [
           {
             "title": "认斜边",
-            "body": "直角所对的边是 c；不要凭长短猜。"
+            "body": "直角对面的那条边，才是 c。"
           },
           {
             "title": "列等式",
-            "body": "两条直角边的平方和 = 斜边的平方。"
+            "body": "两条直角边各自平方，加起来等于 c²。"
           },
           {
             "title": "取正根",
-            "body": "边长非负；算出平方后还要开方。"
+            "body": "长度不能为负；平方算完还要开方。"
           }
         ],
-        "closing": "定理不是背下来的，是拼出来、量出来、用出来的。",
-        "caption": "一页纸收束：定义、等式、易错点。"
+        "closing": "会拼、会量、会用，公式会跟你走。"
       },
       "steps": [
         {
@@ -766,34 +754,32 @@
     {
       "id": "s6",
       "act": "发散",
-      "title": "把定理带出课堂",
-      "skin": "poster",
+      "title": "把定理带到操场",
       "mold": "summary-star",
       "layout": "challenge",
       "variant": {
         "kind": "challenge",
-        "kicker": "发散思考 · 没有唯一答案",
-        "question": "如果三角形不是直角三角形，a²+b² 还等于 c² 吗？",
+        "kicker": "去操场量一次",
+        "question": "如果不是直角三角形，a²+b² 还等于 c² 吗？",
         "prompts": [
           {
-            "tag": "方向 01",
-            "title": "反过来想",
-            "body": "若 a²+b²=c²，三角形一定是直角三角形吗？"
+            "tag": "反过来",
+            "title": "先看条件",
+            "body": "三边满足 a²+b²=c²，一定能判成直角三角形吗？"
           },
           {
-            "tag": "方向 02",
-            "title": "换一种拼法",
-            "body": "用四个全等三角形，还能拼出哪些证明？"
+            "tag": "换拼法",
+            "title": "再拼一次",
+            "body": "四个全等三角形，还能拼出别的证明吗？"
           },
           {
-            "tag": "方向 03",
-            "title": "走到生活里",
-            "body": "找一处工地或房间，设计一个不用量角器的直角检验法。"
+            "tag": "去现场",
+            "title": "量一块地",
+            "body": "在教室找一块矩形，量长、宽、对角线，验算一次。"
           }
         ],
-        "task": "下节课带来你的方案：一张图、一段话，或一个可操作的步骤。",
-        "stamp": "TAKE IT OUT OF CLASS",
-        "caption": "问题不急着收口；把“不会”变成一个可以动手的入口。"
+        "task": "下节课带一张草图，或者一段能照着做的步骤。",
+        "stamp": "TAKE IT OUTSIDE"
       },
       "steps": [
         {

@@ -1,0 +1,191 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "对数：地震震级为什么是加法",
+    "subject": "math",
+    "audience": "高一",
+    "duration": "8min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ],
+    "lesson": "short-case",
+    "caseId": "logarithm",
+    "pages": 4
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "导入",
+      "title": "对数：地震震级为什么是加法",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "震级",
+          "对数",
+          "数量级"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "对数：地震震级为什么是加法",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "act": "讲解",
+      "title": "先带走三句话",
+      "mold": "split-lab",
+      "layout": "bullets",
+      "variant": {
+        "heading": "把乘法翻成加法",
+        "lead": "震级每加 1，能量约乘 31.6；用对数看，乘法就变成了加法。",
+        "points": [
+          {
+            "title": "先看能量",
+            "body": "震级差 1，能量约差 31.6 倍；差 2，约差 1000 倍。"
+          },
+          {
+            "title": "再看对数",
+            "body": "log₂₅₆ 这类写法，把“乘了几次”变成“指数是多少”。"
+          },
+          {
+            "title": "最后读震级",
+            "body": "震级是能量的对数刻度；加法对应乘法。"
+          }
+        ],
+        "aside": "看到“数量级”，先想到对数。",
+        "caption": "看到“数量级”，先想到对数；加法背后是乘法。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-open"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-open"
+    },
+    {
+      "id": "s3",
+      "act": "例题",
+      "title": "把关系落到数字上",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "6 级、7 级、8 级",
+        "lead": "震级加 1，能量乘约 31.6；加 2，乘约 1000。",
+        "columns": [
+          "震级",
+          "相对能量",
+          "直观说法"
+        ],
+        "rows": [
+          [
+            "6",
+            "1",
+            "基准"
+          ],
+          [
+            "7",
+            "约 31.6",
+            "一次强震"
+          ],
+          [
+            "8",
+            "约 1000",
+            "两次强震"
+          ],
+          [
+            "9",
+            "约 31623",
+            "数量级再上一档"
+          ]
+        ],
+        "highlightCol": 1,
+        "note": "震级不是能量本身，而是能量的对数刻度。"
+      },
+      "steps": [
+        {
+          "id": "s3-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s4:s4-open"
+          }
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "act": "总结",
+      "title": "只带走一个判断",
+      "mold": "summary-star",
+      "layout": "recap",
+      "variant": {
+        "heading": "把乘法翻成加法",
+        "formulaKicker": "对数 · 数量级",
+        "formula": "M = log(E) + C",
+        "formulaNote": "震级每加 1，能量约乘 31.6；这是对数刻度。",
+        "points": [
+          {
+            "title": "先认底数",
+            "body": "对数回答“底数乘几次等于它”。"
+          },
+          {
+            "title": "再认刻度",
+            "body": "震级、分贝、pH 都是对数刻度。"
+          },
+          {
+            "title": "最后读加法",
+            "body": "刻度加 1，实际量乘一个固定倍数。"
+          }
+        ],
+        "closing": "地震震级加 1，能量不是加一点，而是乘几十倍；对数把这件事说短了。",
+        "caption": "看到“数量级”，先想到对数；加法背后是乘法。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "done"
+          }
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

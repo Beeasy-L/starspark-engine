@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -6,45 +6,51 @@
 <title>星火 · 次世代交互课件生成器</title>
 <style>
 :root{
-  --xh-bg:#0D1226; --xh-bg2:#0A0E20; --xh-panel:#131A33; --xh-panel2:#17203D;
-  --xh-line:rgba(255,255,255,.18); --xh-line2:rgba(255,255,255,.09);
-  --xh-ink:#ECEAF4; --xh-ink2:#B7BDDA; --xh-ink3:#828AAF;
-  --xh-gold:#F2C66D; --xh-gold-hi:#FFD98A; --xh-gold-deep:#C9943F;
-  --xh-teal:#6FD3C7; --xh-blue:#82A6FF; --xh-ember:#E8915B; --xh-green:#5CD68A;
-  --xh-serif:"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,serif;
-  --xh-sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  --xh-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --xh-bg:#080A10; --xh-bg2:#0D1119; --xh-panel:#131925; --xh-panel2:#181F2C;
+  --xh-line:rgba(217,179,108,.22); --xh-line2:rgba(255,255,255,.075);
+  --xh-ink:#ECE7DB; --xh-ink2:#C9C4B8; --xh-ink3:#8E8A80;
+  --xh-gold:#D9B36C; --xh-gold-hi:#F2D49B; --xh-gold-deep:#A57C3F;
+  --xh-teal:#6FD3C7; --xh-blue:#F2D49B; --xh-ember:#E8915B; --xh-green:#63D79A;
+  --xh-serif:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  --xh-sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --xh-mono:"SFMono-Regular",Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
+html{color-scheme:dark}
 body{
-  font-family:var(--xh-sans);color:var(--xh-ink);line-height:1.65;
+  font-family:var(--xh-sans);color:var(--xh-ink);line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   background:
-    radial-gradient(1100px 600px at 84% -10%, rgba(130,166,255,.11), transparent 60%),
-    radial-gradient(900px 650px at 0% 8%, rgba(242,198,109,.07), transparent 55%),
-    linear-gradient(180deg,#0D1226 0%,#0A0E20 48%,#0B1024 100%);
+    radial-gradient(1100px 600px at 84% -10%, rgba(232,145,91,.08), transparent 60%),
+    radial-gradient(900px 650px at 0% 8%, rgba(217,179,108,.07), transparent 55%),
+    linear-gradient(180deg,#080A10 0%,#0D1119 48%,#080A10 100%);
   background-attachment:fixed;padding-bottom:28px;
 }
 .xh-stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.55;
   background-image:radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.6) 0 1px,transparent 1px),
-  radial-gradient(1px 1px at 74% 12%,rgba(255,217,138,.55) 0 1px,transparent 1px),
-  radial-gradient(1.5px 1.5px at 38% 72%,rgba(130,166,255,.45) 0 1px,transparent 1px),
+  radial-gradient(1px 1px at 74% 12%,rgba(242,212,155,.55) 0 1px,transparent 1px),
+  radial-gradient(1.5px 1.5px at 38% 72%,rgba(111,211,199,.3) 0 1px,transparent 1px),
   radial-gradient(1px 1px at 90% 64%,rgba(255,255,255,.35) 0 1px,transparent 1px);}
 .xh-shell{position:relative;z-index:1;max-width:1600px;margin:0 auto;padding:0 18px}
 a{color:var(--xh-blue);text-decoration:none}
 h1,h2,h3,h4{font-family:var(--xh-serif);line-height:1.35}
 button{font-family:var(--xh-sans)}
-button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid rgba(242,198,109,.55);outline-offset:1px}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid rgba(217,179,108,.55);outline-offset:1px}
 
 /* 顶栏 */
-.xh-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:24px 0 18px;border-bottom:1px solid var(--xh-line2)}
-.xh-brand .kicker{font-size:11px;letter-spacing:4px;color:var(--xh-ink3);text-transform:uppercase}
+.xh-crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--xh-mono);font-size:9.5px;letter-spacing:.1em;color:var(--xh-ink3)}
+.xh-crumb a{color:var(--xh-gold-hi);border-bottom:1px solid transparent;padding-bottom:1px}
+.xh-crumb a:hover{color:var(--xh-ink);border-bottom-color:rgba(217,179,108,.5)}
+.xh-crumb b{font-weight:400;color:var(--xh-ink2)}
+.xh-crumb .next{margin-left:auto}
+.xh-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:11px 0 18px;border-bottom:1px solid var(--xh-line2)}
+.xh-brand .kicker{font-family:var(--xh-mono);font-size:11px;letter-spacing:4px;color:var(--xh-ink3);text-transform:uppercase}
 .xh-brand h1{font-size:32px;font-weight:900;letter-spacing:1px;margin:5px 0 2px;
   background:linear-gradient(180deg,var(--xh-gold-hi),var(--xh-gold-deep));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .xh-brand p{font-size:12px;letter-spacing:2px;color:var(--xh-ink3);text-transform:uppercase}
-.xh-topmeta{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-bottom:2px}
-.xh-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--xh-line);background:rgba(255,255,255,.055);
-  border-radius:999px;padding:6px 11px;font-size:11.5px;color:var(--xh-ink2);white-space:nowrap}
+.xh-topmeta{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;padding-bottom:2px;max-width:min(740px,calc(100% - 500px))}
+.xh-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--xh-line);background:rgba(255,255,255,.055);
+  border-radius:2px;padding:6px 9px;font-size:11px;color:var(--xh-ink2);white-space:nowrap}
 .xh-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--xh-ink3)}
 .xh-pill .dot.ok{background:var(--xh-green);box-shadow:0 0 10px rgba(92,214,138,.35)}
 .xh-pill .dot.bad{background:var(--xh-ember)}
@@ -54,9 +60,9 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 
 /* 三栏 */
 .xh-work{display:grid;grid-template-columns:330px minmax(0,1fr) 306px;gap:14px;align-items:start;margin-top:14px}
-@media(max-width:1280px){.xh-work{grid-template-columns:310px minmax(0,1fr)}.xh-right{grid-column:1/-1;order:3}.xh-center{order:2}.xh-left{order:1}}
-@media(max-width:860px){.xh-work{grid-template-columns:1fr}.xh-left{order:1}.xh-center{order:2;position:static}.xh-right{order:3}.xh-brand h1{font-size:26px}.xh-top{align-items:flex-start;flex-direction:column;gap:10px}.xh-topmeta{justify-content:flex-start}}
-.xh-panel{background:rgba(255,255,255,.065);border:1.5px solid var(--xh-line);border-radius:16px;padding:16px;margin-bottom:12px}
+@media(max-width:1280px){.xh-work{grid-template-columns:310px minmax(0,1fr)}.xh-work .xh-right{grid-column:1/-1;order:3;position:static}.xh-work .xh-center{order:2;position:static}.xh-left{order:1}}
+@media(max-width:860px){.xh-work{grid-template-columns:1fr}.xh-left{order:1}.xh-center{order:2;position:static}.xh-right{order:3}.xh-brand h1{font-size:26px}.xh-top{align-items:flex-start;flex-direction:column;gap:10px}.xh-topmeta{justify-content:flex-start;max-width:none}}
+.xh-panel{background:rgba(255,255,255,.065);border:1.5px solid var(--xh-line);border-radius:2px;padding:16px;margin-bottom:12px}
 .xh-panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
 .xh-panel-h b{font-size:13px;letter-spacing:1px;color:var(--xh-gold-hi)}
 .xh-panel-h span{font-size:10.5px;color:var(--xh-ink3);letter-spacing:.5px}
@@ -64,12 +70,34 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .xh-label{display:block;font-size:11.5px;color:var(--xh-ink2);letter-spacing:.8px;margin:12px 0 6px}
 .xh-label:first-of-type{margin-top:0}
 .xh-ipt,.xh-area,.xh-select{width:100%;background:var(--xh-panel2);border:1.5px solid var(--xh-line);color:var(--xh-ink);
-  border-radius:10px;padding:9px 10px;font-size:13px;font-family:var(--xh-sans);transition:.15s}
+  border-radius:2px;padding:9px 10px;font-size:13px;font-family:var(--xh-sans);transition:.15s}
+.xh-select{color-scheme:dark;appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--xh-gold) 50%),linear-gradient(135deg,var(--xh-gold) 50%,transparent 50%);
+  background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px,5px 5px;
+  background-repeat:no-repeat;padding-right:28px}
+.xh-select option{background:#131925;color:#F2EFE7}
+.xh-select option:checked,.xh-select option:hover{background:#2A3448;color:#FFF6E0}
+.xh-select-wrap{position:relative}
+.xh-select-wrap>select.xh-select{position:absolute;left:0;bottom:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none}
+.xh-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+  background:var(--xh-panel2);border:1.5px solid var(--xh-line);color:var(--xh-ink);border-radius:2px;
+  padding:9px 10px;font-size:13px;font-family:var(--xh-sans);text-align:left;cursor:pointer;transition:.15s}
+.xh-select-trigger:hover,.xh-select-trigger[aria-expanded="true"]{border-color:rgba(242,198,109,.55);background:rgba(242,198,109,.045)}
+.xh-select-trigger::after{content:"";width:0;height:0;flex:none;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--xh-gold)}
+.xh-select-trigger:focus-visible{outline:none;border-color:rgba(242,198,109,.72);box-shadow:0 0 0 2px rgba(242,198,109,.12)}
+.xh-select-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:80;
+  background:#101725;border:1.5px solid rgba(242,198,109,.34);border-radius:6px;padding:5px;
+  box-shadow:0 18px 42px rgba(0,0,0,.55);max-height:300px;overflow:auto}
+.xh-select-menu[hidden]{display:none}
+.xh-select-menu.is-up{top:auto;bottom:calc(100% + 6px)}
+.xh-select-option{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:3px;
+  color:#F2EFE7;font-size:13px;font-family:var(--xh-sans);padding:8px 9px;cursor:pointer}
+.xh-select-option:hover,.xh-select-option.is-active{background:#2A3448;color:#FFF6E0}
 .xh-area{min-height:86px;resize:vertical;line-height:1.65}
 .xh-ipt:focus,.xh-area:focus,.xh-select:focus{outline:none;border-color:rgba(242,198,109,.55);background:rgba(242,198,109,.045)}
 .xh-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .xh-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;
-  padding:10px 12px;border:1.5px solid var(--xh-line);border-radius:11px;background:var(--xh-panel2);
+  padding:10px 12px;border:1.5px solid var(--xh-line);border-radius:2px;background:var(--xh-panel2);
   color:var(--xh-ink2);font-size:12.5px;cursor:pointer;transition:.16s;letter-spacing:.4px}
 .xh-btn:hover{color:var(--xh-gold-hi);border-color:rgba(242,198,109,.55)}
 .xh-btn:disabled{opacity:.45;cursor:not-allowed}
@@ -77,26 +105,43 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .xh-btn.primary:hover{filter:brightness(1.04);color:#3A2A0E}
 .xh-btn.ghost{background:transparent}
 .xh-btn[aria-disabled="true"]{opacity:.45;pointer-events:none;cursor:not-allowed}
-.xh-mini{width:auto;margin:0;padding:6px 11px;border-radius:999px;font-size:11.5px;white-space:nowrap}
-.xh-file{border:1.5px dashed var(--xh-line);border-radius:10px;padding:11px;text-align:center;font-size:11.5px;color:var(--xh-ink3);cursor:pointer;transition:.15s}
+.xh-mini{width:auto;margin:0;padding:6px 11px;border-radius:2px;font-size:11.5px;white-space:nowrap}
+.xh-file{border:1.5px dashed var(--xh-line);border-radius:2px;padding:11px;text-align:center;font-size:11.5px;color:var(--xh-ink3);cursor:pointer;transition:.15s}
 .xh-file:hover{border-color:var(--xh-gold);color:var(--xh-gold-hi)}
 .xh-file input{display:none}
 .xh-files{margin-top:6px;display:flex;flex-direction:column;gap:5px}
-.xh-file-item{display:flex;align-items:center;gap:6px;border:1px solid var(--xh-line2);border-radius:8px;padding:5px 8px;font-size:11px;color:var(--xh-ink2);background:rgba(255,255,255,.035)}
+.xh-file-item{display:flex;align-items:center;gap:6px;border:1px solid var(--xh-line2);border-radius:2px;padding:5px 8px;font-size:11px;color:var(--xh-ink2);background:rgba(255,255,255,.035)}
 .xh-file-item .chars{margin-left:auto;color:var(--xh-ink3);font-family:var(--xh-mono);font-size:10px}
 .xh-file-item .rm{cursor:pointer;color:var(--xh-ember);font-size:13px;line-height:1}
 
 /* 蓝图 */
 .xh-blueprint{display:flex;flex-direction:column;gap:7px;max-height:360px;overflow:auto;padding-right:2px}
+.xh-bp-band{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-bottom:2px}
+.xh-act-seg{border:1px solid var(--xh-line2);border-radius:4px;padding:5px 4px 4px;background:rgba(255,255,255,.025);min-width:0}
+.xh-act-seg .n{display:block;font-family:var(--xh-mono);font-size:13px;line-height:1.1;color:var(--xh-gold-hi)}
+.xh-act-seg .l{display:block;font-size:9px;letter-spacing:.04em;color:var(--xh-ink3);margin-top:2px;white-space:nowrap}
+.xh-act-seg.is-empty{opacity:.38}
+.xh-act-seg[data-act="导入"]{border-color:rgba(242,198,109,.38)}
+.xh-act-seg[data-act="讲解"]{border-color:rgba(130,166,255,.34)}
+.xh-act-seg[data-act="例题"]{border-color:rgba(111,211,199,.34)}
+.xh-act-seg[data-act="实验"]{border-color:rgba(232,145,91,.34)}
+.xh-act-seg[data-act="答疑"]{border-color:rgba(183,189,218,.28)}
+.xh-act-seg[data-act="总结"]{border-color:rgba(242,212,155,.34)}
+.xh-bp-group{margin-top:5px}
+.xh-bp-group:first-of-type{margin-top:0}
+.xh-bp-group-h{display:flex;align-items:center;gap:6px;padding:3px 1px 4px;font-family:var(--xh-mono);font-size:9px;letter-spacing:.08em;color:var(--xh-ink3);text-transform:uppercase}
+.xh-bp-group-h b{color:var(--xh-gold-hi);font-weight:500}
+.xh-bp-group-h i{flex:1;height:1px;background:var(--xh-line2);font-style:normal}
 .xh-bp-card{border:1px solid var(--xh-line2);border-left:3px solid var(--xh-gold-deep);border-radius:9px;background:rgba(255,255,255,.035);padding:8px 9px;cursor:pointer;transition:.15s}
 .xh-bp-card:hover{border-color:rgba(242,198,109,.45);background:rgba(242,198,109,.055)}
 .xh-bp-card .top{display:flex;align-items:center;gap:7px}
 .xh-bp-card .sid{font-family:var(--xh-mono);font-size:10px;color:var(--xh-gold);letter-spacing:.5px}
 .xh-bp-card .role{font-size:9.5px;color:var(--xh-ink3);text-transform:uppercase;letter-spacing:.5px}
-.xh-bp-card .mold{margin-left:auto;font-size:9.5px;color:var(--xh-blue);font-family:var(--xh-mono)}
+.xh-bp-card .act{margin-left:auto;font-size:9px;color:var(--xh-ink2);border:1px solid var(--xh-line2);border-radius:3px;padding:2px 5px}
+.xh-bp-card .mold{font-size:9.5px;color:var(--xh-blue);font-family:var(--xh-mono)}
 .xh-bp-card .tt{font-size:12px;color:var(--xh-ink);margin-top:3px;line-height:1.45}
 .xh-bp-card .intent{font-size:10.5px;color:var(--xh-ink3);margin-top:3px;line-height:1.5}
-.xh-empty{border:1px dashed var(--xh-line2);border-radius:10px;padding:18px 12px;text-align:center;color:var(--xh-ink3);font-size:11.5px}
+.xh-empty{border:1px dashed var(--xh-line2);border-radius:2px;padding:18px 12px;text-align:center;color:var(--xh-ink3);font-size:11.5px}
 
 /* 预览 */
 .xh-center{min-width:0;position:sticky;top:14px;align-self:start}
@@ -105,20 +150,20 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .xh-stage-title b{font-family:var(--xh-serif);font-size:18px;color:var(--xh-gold-hi);white-space:nowrap}
 .xh-stage-title span{font-size:11px;color:var(--xh-ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .xh-stage-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.xh-stage-actions .xh-select{width:auto;min-width:148px;padding:6px 9px;font-size:11.5px;border-radius:999px}
-.xh-frame-wrap{position:relative;border:1.5px solid var(--xh-line);border-radius:16px;background:#0A0E20;overflow:hidden;aspect-ratio:16/9;min-height:0;box-shadow:0 18px 55px rgba(0,0,0,.28)}
+.xh-stage-actions .xh-select{width:auto;min-width:148px;padding:6px 9px;font-size:11.5px;border-radius:2px}
+.xh-frame-wrap{position:relative;border:1.5px solid var(--xh-line);border-radius:2px;background:#0A0E20;overflow:hidden;aspect-ratio:16/9;min-height:0;box-shadow:0 18px 55px rgba(0,0,0,.28)}
 .xh-frame-wrap iframe{position:absolute;left:0;top:0;display:block;width:1280px;height:720px;min-height:0;border:0;background:#0A0E20;transform-origin:top left}
 .xh-frame-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--xh-ink3);font-size:12px;background:linear-gradient(180deg,rgba(13,18,38,.92),rgba(10,14,32,.98));z-index:2}
 .xh-frame-note b{font-family:var(--xh-serif);color:var(--xh-gold-hi);font-size:16px;letter-spacing:1px}
 .xh-stage-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px;font-size:10.5px;color:var(--xh-ink3)}
 .xh-stage-foot code{font-family:var(--xh-mono);font-size:9.5px;color:var(--xh-ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:75%}
-.xh-progress{display:none;border:1px solid var(--xh-line);border-radius:10px;background:rgba(255,255,255,.045);padding:8px 10px;margin-bottom:9px}
+.xh-progress{display:none;border:1px solid var(--xh-line);border-radius:2px;background:rgba(255,255,255,.045);padding:8px 10px;margin-bottom:9px}
 .xh-progress.show{display:block}
 .xh-progress .line{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--xh-ink2)}
 .xh-progress .line span{color:var(--xh-gold-hi)}
 .xh-progress .bar{height:3px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:7px}
 .xh-progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--xh-gold),var(--xh-ember));border-radius:99px;transition:width .25s}
-.xh-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);z-index:50;padding:9px 14px;border-radius:999px;background:rgba(19,26,51,.96);border:1px solid var(--xh-line);color:var(--xh-ink);font-size:12px;opacity:0;pointer-events:none;transition:.2s}
+.xh-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);z-index:50;padding:9px 14px;border-radius:2px;background:rgba(19,26,51,.96);border:1px solid var(--xh-line);color:var(--xh-ink);font-size:12px;opacity:0;pointer-events:none;transition:.2s}
 .xh-toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* 深色滚动条：避免蓝图和右栏出现系统白条 */
@@ -130,10 +175,10 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 
 /* 右栏 */
 .xh-right{position:sticky;top:14px}
-.xh-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border:1px solid var(--xh-line);border-radius:11px;padding:4px;background:rgba(255,255,255,.045)}
-.xh-tab{border:0;border-radius:8px;background:transparent;color:var(--xh-ink3);font-size:10.5px;padding:6px 4px;cursor:pointer;letter-spacing:.4px}
+.xh-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border:1px solid var(--xh-line);border-radius:2px;padding:4px;background:rgba(255,255,255,.045)}
+.xh-tab{border:0;border-radius:2px;background:transparent;color:var(--xh-ink3);font-size:10.5px;padding:6px 4px;cursor:pointer;letter-spacing:.4px}
 .xh-tab.on{background:rgba(242,198,109,.14);color:var(--xh-gold-hi)}
-.xh-rail{margin-top:8px;background:rgba(255,255,255,.06);border:1.5px solid var(--xh-line);border-radius:16px;padding:12px;min-height:310px;max-height:calc(100vh - 170px);overflow:auto}
+.xh-rail{margin-top:8px;background:rgba(255,255,255,.06);border:1.5px solid var(--xh-line);border-radius:2px;padding:12px;min-height:310px;max-height:calc(100vh - 170px);overflow:auto}
 .xh-rail .rail-title{font-size:11px;color:var(--xh-ink3);letter-spacing:1px;margin-bottom:8px;display:flex;justify-content:space-between;gap:6px}
 .xh-rail .rail-title b{color:var(--xh-gold-hi)}
 .xh-rail-list{display:flex;flex-direction:column;gap:6px}
@@ -143,15 +188,17 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .xh-rail-card .h b{font-size:11.5px;color:var(--xh-ink);font-weight:600}
 .xh-rail-card .h span{font-size:9.5px;color:var(--xh-ink3);font-family:var(--xh-mono)}
 .xh-rail-card .m{font-size:10px;color:var(--xh-ink3);margin-top:3px;line-height:1.5}
-.xh-model-card{border:1px solid var(--xh-line2);border-radius:10px;background:rgba(255,255,255,.035);padding:9px;margin-bottom:7px}
+.xh-model-card{border:1px solid var(--xh-line2);border-radius:2px;background:rgba(255,255,255,.035);padding:9px;margin-bottom:7px}
 .xh-model-card .h{display:flex;align-items:flex-start;justify-content:space-between;gap:7px}
 .xh-model-card .h b{font-size:12px;color:var(--xh-ink)}
 .xh-model-card .id{font-family:var(--xh-mono);font-size:9.5px;color:var(--xh-gold);margin-top:2px}
 .xh-model-card .sum{font-size:10.5px;color:var(--xh-ink3);margin-top:5px;line-height:1.55}
 .xh-model-card .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
-.xh-tag{font-size:9px;border:1px solid var(--xh-line2);border-radius:999px;padding:2px 6px;color:var(--xh-ink3)}
+.xh-tag{font-size:9px;border:1px solid var(--xh-line2);border-radius:2px;padding:2px 6px;color:var(--xh-ink3)}
 .xh-tag.ok{color:var(--xh-green);border-color:rgba(92,214,138,.35)}
 .xh-tag.warn{color:var(--xh-gold);border-color:rgba(242,198,109,.35)}
+.xh-preview-link{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-size:10px;color:var(--xh-gold-hi);text-decoration:none;border-bottom:1px solid rgba(242,198,109,.35);padding-bottom:2px}
+.xh-preview-link:hover{border-bottom-color:var(--xh-gold)}
 .xh-swatches{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
 .xh-swatch{width:18px;height:18px;border-radius:5px;border:1px solid rgba(255,255,255,.2)}
 .xh-check{display:flex;align-items:flex-start;gap:7px;border-bottom:1px solid var(--xh-line2);padding:7px 0;font-size:10.5px;color:var(--xh-ink2)}
@@ -160,8 +207,8 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .xh-check .ic.warn{color:var(--xh-gold)}
 .xh-check .ic.bad{color:var(--xh-ember)}
 .xh-check .l{flex:1;line-height:1.5}
-.xh-warn{border:1px solid rgba(242,198,109,.3);background:rgba(242,198,109,.07);border-radius:8px;padding:7px 8px;font-size:10.5px;color:var(--xh-gold-hi);margin-top:7px;line-height:1.55}
-.xh-ai-line{border:1px solid var(--xh-line2);background:rgba(255,255,255,.028);border-radius:8px;padding:7px 8px;margin-top:7px;font-size:10px;line-height:1.55;color:var(--xh-ink3)}
+.xh-warn{border:1px solid rgba(242,198,109,.3);background:rgba(242,198,109,.07);border-radius:2px;padding:7px 8px;font-size:10.5px;color:var(--xh-gold-hi);margin-top:7px;line-height:1.55}
+.xh-ai-line{border:1px solid var(--xh-line2);background:rgba(255,255,255,.028);border-radius:2px;padding:7px 8px;margin-top:7px;font-size:10px;line-height:1.55;color:var(--xh-ink3)}
 .xh-ai-line b{color:var(--xh-ink2);font-weight:600}
 .xh-ai-line .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--xh-ink3);margin-right:5px;vertical-align:1px}
 .xh-ai-line .dot.ok{background:var(--xh-green);box-shadow:0 0 8px rgba(92,214,138,.35)}
@@ -174,21 +221,29 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 .xh-footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--xh-ink3);font-size:10px;margin-top:14px;padding:10px 2px;border-top:1px solid var(--xh-line2)}
 .xh-footer code{font-family:var(--xh-mono);color:var(--xh-ink3)}
 </style>
+  <meta name="theme-color" content="#080A10">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 <div class="xh-stars" aria-hidden="true"></div>
 <div class="xh-shell">
+  <nav class="xh-crumb" aria-label="当前位置">
+    <a href="../../index.html">← 首页</a><span>/</span><a href="local.html">课件生成器</a><span>/</span><b>生成器工作区</b>
+    <a class="next" href="../../player.html?deck=03_引擎实现与数据/m2_engine.html&amp;ir=samples/m14/m14_animation_library.ir.json&amp;at=s2:s2-open&amp;title=动画库">动画库 ↗</a>
+  </nav>
   <header class="xh-top">
     <div class="xh-brand">
-      <div class="kicker">星火三部曲 · 第三部 · 进化</div>
+      <div class="kicker">STARFIRE / COURSE STUDIO</div>
       <h1>星火 · 次世代交互课件</h1>
       <p>SPARK COURSEWARE STUDIO · 从课题到可上课的交互课件</p>
     </div>
     <div class="xh-topmeta">
-      <a class="xh-pill xh-link-pill" href="library.html">▦ 课件库</a>
-      <a class="xh-pill xh-link-pill" href="cases.html">✦ 典型案例 · 5 个</a>
-      <span class="xh-pill"><span class="dot ok"></span><span id="compilerState">编译器 v0.9 · 检测中</span></span>
-      <span class="xh-pill"><span class="dot" id="healthDot"></span><span id="healthText">检查服务中…</span></span>
+      <a class="xh-pill xh-link-pill" href="../../index.html">← 首页</a>
+      <a class="xh-pill xh-link-pill" id="workbenchLink" href="local.html" style="display:none">← 本地工作台</a>
+      <a class="xh-pill xh-link-pill" href="cases.html">✦ 课件库 · 25 份</a>
+      <div class="xh-pill"><span class="dot ok"></span><span id="compilerState">编译器 v0.9 · 检测中</span></div>
+      <div class="xh-pill"><span class="dot" id="healthDot"></span><span id="healthText">检查服务中…</span></div>
     </div>
   </header>
 
@@ -203,12 +258,20 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
           <option value="geometry.tangent">圆的切线判定 · geometry.tangent</option>
           <option value="math.function-grapher">一次函数图像 · math.function-grapher</option>
           <option value="math.quadratic-grapher">二次函数图像 · math.quadratic-grapher</option>
+          <option value="geometry.pythagoras-squares">勾股面积 · geometry.pythagoras-squares</option>
+          <option value="math.unit-circle">单位圆 · math.unit-circle</option>
+          <option value="math.vector-sum">向量合成 · math.vector-sum</option>
         </select>
         <label class="xh-label">编译器</label>
         <select class="xh-select" id="compilerMode" title="选择教学内容由谁生成">
           <option value="auto">自动 · AI 优先，失败显式回退</option>
           <option value="ai">强制 AI · 失败显式回退</option>
           <option value="local">本地规则 · 不调用 AI</option>
+        </select>
+        <label class="xh-label">课程形态</label>
+        <select class="xh-select" id="lessonMode" title="短课六幕，或 18 页长课蓝图">
+          <option value="short">短课 · 六幕</option>
+          <option value="long">长课 · 18 页蓝图（M18.1）</option>
         </select>
         <div class="xh-ai-line" id="aiLine"><span class="dot"></span>正在探测本机 AI 代理…</div>
         <div class="xh-row">
@@ -227,7 +290,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
       </section>
 
       <section class="xh-panel">
-        <div class="xh-panel-h"><b>02 · 教学设计</b><span>确认六幕蓝图</span></div>
+        <div class="xh-panel-h"><b>02 · 教学设计</b><span id="planHint">确认六幕蓝图</span></div>
         <div class="xh-blueprint" id="blueprint"><div class="xh-empty">点下方按钮，生成第一版教学设计。</div></div>
         <button class="xh-btn" id="planBtn">✦ 生成教学设计</button>
         <div class="xh-warn" id="planWarn" style="display:none"></div>
@@ -421,6 +484,33 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
   }
 
   function modelPreset(id){
+    if(id === "geometry.pythagoras-squares"){
+      return {
+        s2: "勾股面积实验", runtime: "pythagoras", lessonId: "pythagoras-demo",
+        title: "勾股面积：两条直角边一起变，平方和还相等吗",
+        grade: "八年级",
+        objectives: "能用三块正方形的面积说出 a²+b²=c² 的几何含义\n能拖动 a、b 并读出 a²+b² 与 c² 的相等关系\n能用自己的话解释勾股定理不是边长相加",
+        stalePattern: /切线|相切|圆|一次函数|二次函数|抛物线|斜率|单位圆|向量/
+      };
+    }
+    if(id === "math.unit-circle"){
+      return {
+        s2: "单位圆实验", runtime: "unit-circle", lessonId: "unit-circle-demo",
+        title: "单位圆：一个角，同时读出 cos 与 sin",
+        grade: "高一",
+        objectives: "能说出单位圆上 P 的横坐标是 cos θ、纵坐标是 sin θ\n能判断四个象限中 cos、sin 的符号\n能用 cos²+sin²=1 解释单位圆上的点",
+        stalePattern: /切线|相切|圆|一次函数|二次函数|抛物线|斜率|勾股|向量/
+      };
+    }
+    if(id === "math.vector-sum"){
+      return {
+        s2: "向量合成实验", runtime: "vector-sum", lessonId: "vector-sum-demo",
+        title: "向量合成：a 不动，b 变了，和怎么走",
+        grade: "高一",
+        objectives: "能说出 a+b 的坐标等于两个向量分量分别相加\n能拖动 b 并观察和向量的终点变化\n能用平行四边形解释 a+b 的几何意义",
+        stalePattern: /切线|相切|圆|一次函数|二次函数|抛物线|斜率|勾股|单位圆/
+      };
+    }
     if(id === "math.quadratic-grapher"){
       return {
         s2: "二次函数实验", runtime: "quadratic", lessonId: "quadratic-demo",
@@ -448,6 +538,20 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
     };
   }
 
+  function renderModelSelect(){
+    const sel = $("modelSelect");
+    if(!sel) return;
+    const sims = (state.models || []).filter(m => m && m.id && m.runtime && m.runtime.mold === "sim");
+    if(!sims.length){
+      sel.innerHTML = '<option value="geometry.tangent">圆的切线判定 · geometry.tangent</option>';
+      sel.value = "geometry.tangent";
+      return;
+    }
+    sel.innerHTML = sims.map(m => '<option value="' + esc(m.id) + '">' + esc(m.name || m.id) + ' · ' + esc(m.id) + '</option>').join("");
+    if(sims.some(m => m.id === state.modelId)) sel.value = state.modelId;
+    else { state.modelId = sims[0].id; sel.value = state.modelId; }
+  }
+
   function updateModelButton(){
     const preset = modelPreset(state.modelId);
     $("previewS2").textContent = preset.s2;
@@ -461,6 +565,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
     if(mode === "ai-proxy"){ label = "编译器 v" + v + " · AI 已生成"; dot = "ok"; }
     else if(mode === "ai-ready"){ label = "编译器 v" + v + " · AI 就绪"; dot = "ok"; }
     else if(mode === "local-fallback"){ label = "编译器 v" + v + " · AI 回退本地"; dot = "warn"; }
+    else if(mode === "long-blueprint"){ label = "编译器 v" + v + " · 长课蓝图"; dot = "ok"; }
     else if(mode === "local-rules" || mode === "local"){ label = "编译器 v" + v + " · 本地规则"; dot = "ok"; }
     $("compilerState").textContent = label;
     const pillDot = $("compilerState").parentElement && $("compilerState").parentElement.querySelector(".dot");
@@ -494,6 +599,8 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
       line.innerHTML = `<span class="dot warn"></span><b>已显式回退本地规则</b> · ${why}`;
     } else if(compiler && compiler.mode === "local-rules"){
       line.innerHTML = `<span class="dot ok"></span><b>本地规则编译</b> · 未调用 AI`;
+    } else if(compiler && compiler.mode === "long-blueprint"){
+      line.innerHTML = `<span class="dot ok"></span><b>长课蓝图</b> · 18 页六段 · 只产可编辑蓝图，不自动生成成品`;
     } else {
       renderAiStatus(state.health);
     }
@@ -524,28 +631,65 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
     void plan(true, "local");
   }
 
+  const ACT_ORDER = ["导入", "讲解", "例题", "实验", "答疑", "总结"];
+  const LONG_ACT_ORDER = ["导入", "讲解", "例题", "实验", "总结", "发散"];
+  const ROLE_ACT = {opening:"导入", concept:"讲解", judge:"例题", data:"实验", tutor:"答疑", closure:"总结", extra:"总结", conflict:"导入", map:"导入", example:"例题", error:"例题", lab:"实验", recap:"总结", summary:"总结", stretch:"发散", task:"发散"};
+  function activeActs(){
+    return state.blueprint && state.blueprint.lesson === "long-course" ? LONG_ACT_ORDER : ACT_ORDER;
+  }
+  function actForScene(s){
+    const order = activeActs();
+    const raw = String((s && s.act) || ROLE_ACT[String((s && s.role) || "")] || "讲解");
+    return order.includes(raw) ? raw : "讲解";
+  }
+  function actBand(scenes){
+    const counts = {}, order = activeActs();
+    (scenes||[]).forEach(s=>{ const a=actForScene(s); counts[a]=(counts[a]||0)+1; });
+    return `<div class="xh-bp-band">${order.map(a=>`
+      <div class="xh-act-seg${counts[a]?"":" is-empty"}" data-act="${a}">
+        <span class="n">${counts[a]||0}</span><span class="l">${a}</span>
+      </div>`).join("")}</div>`;
+  }
+  function sceneBlueprintCard(s){
+    return `<div class="xh-bp-card" data-scene="${esc(s.id)}" data-act="${actForScene(s)}">
+      <div class="top"><span class="sid">${esc(s.id)}</span><span class="role">${esc(s.role||"")}</span><span class="act">${actForScene(s)}</span><span class="mold">${esc(s.mold||"")}</span></div>
+      <div class="tt">${esc(s.title||"")}</div>
+      <div class="intent">${esc(s.intent||"")}</div>
+    </div>`;
+  }
+
   function renderBlueprint(){
     const bp = state.blueprint;
     const warn = $("planWarn");
     if(!bp){
       $("blueprint").innerHTML = '<div class="xh-empty">点下方按钮，生成第一版教学设计。</div>';
       warn.style.display = "none";
+      $("planHint").textContent = "确认六幕蓝图";
       return;
     }
-    $("blueprint").innerHTML = (bp.scenes||[]).map((s,i)=>`
-      <div class="xh-bp-card" data-scene="${esc(s.id)}">
-        <div class="top"><span class="sid">${esc(s.id)}</span><span class="role">${esc(s.role||"")}</span><span class="mold">${esc(s.mold||"")}</span></div>
-        <div class="tt">${esc(s.title||"")}</div>
-        <div class="intent">${esc(s.intent||"")}</div>
-      </div>`).join("");
+    const isLong = bp.lesson === "long-course";
+    const scenes = bp.scenes || [];
+    const acts = isLong ? LONG_ACT_ORDER : ACT_ORDER;
+    const unit = isLong ? "页" : "幕";
+    const groups = acts.map(a=>{
+      const list = scenes.filter(s=>actForScene(s)===a);
+      if(!list.length) return "";
+      return `<div class="xh-bp-group"><div class="xh-bp-group-h"><b>${a}</b><span>${list.length} ${unit}</span><i></i></div>${list.map(sceneBlueprintCard).join("")}</div>`;
+    }).join("");
+    $("blueprint").innerHTML = actBand(scenes) + groups;
     document.querySelectorAll("#blueprint .xh-bp-card").forEach(el => {
-      el.onclick = () => previewScene(el.getAttribute("data-scene"));
+      el.onclick = () => {
+        if(isLong){ toast("长课蓝图页 " + el.getAttribute("data-scene") + " · 成品 HTML 走 M18.1 生产线。"); return; }
+        previewScene(el.getAttribute("data-scene"));
+      };
     });
     const w = (bp.warnings||[]).filter(Boolean);
     warn.style.display = w.length ? "block" : "none";
     warn.textContent = w.join(" ");
-    $("genBtn").disabled = false;
-    $("lessonTitle").textContent = bp.title + " · 蓝图就绪";
+    $("planHint").textContent = isLong ? "确认 18 页长课蓝图" : "确认六幕蓝图";
+    $("genBtn").disabled = isLong;
+    $("genBtn").title = isLong ? "长课模式只产可编辑蓝图；成品长课走 M18.1 生产线。" : "生成当前短课课件包";
+    $("lessonTitle").textContent = bp.title + (isLong ? " · 18 页长课蓝图就绪" : " · 蓝图就绪");
   }
 
   function railTitle(text){
@@ -555,11 +699,19 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
   function renderStructure(){
     const scenes = (state.manifest && state.manifest.scenes) || (state.blueprint && state.blueprint.scenes) || [];
     if(!scenes.length){ $("rail").innerHTML = '<div class="xh-empty">还没有结构。先生成教学设计。</div>'; return; }
-    $("rail").innerHTML = railTitle("六幕结构") + '<div class="xh-rail-list">' + scenes.map(s=>`
-      <div class="xh-rail-card" data-scene="${esc(s.id)}">
-        <div class="h"><b>${esc(s.id)} · ${esc(s.title||"")}</b><span>${esc(s.mold||"")}</span></div>
-        <div class="m">${esc(s.role||"")}${s.interactions && s.interactions.length ? " · " + esc(s.interactions.join(", ")) : ""}</div>
-      </div>`).join("") + "</div>";
+    const isLong = state.blueprint && state.blueprint.lesson === "long-course";
+    const acts = isLong ? LONG_ACT_ORDER : ACT_ORDER;
+    const unit = isLong ? "页" : "幕";
+    const groups = acts.map(a=>{
+      const list = scenes.filter(s=>actForScene(s)===a);
+      if(!list.length) return "";
+      return `<div class="xh-bp-group"><div class="xh-bp-group-h"><b>${a}</b><span>${list.length} ${unit}</span><i></i></div>` +
+        list.map(s=>`<div class="xh-rail-card" data-scene="${esc(s.id)}">
+          <div class="h"><b>${esc(s.id)} · ${esc(s.title||"")}</b><span>${esc(s.mold||"")}</span></div>
+          <div class="m">${esc(s.role||"")}${s.interactions && s.interactions.length ? " · " + esc(s.interactions.join(", ")) : ""}</div>
+        </div>`).join("") + `</div>`;
+    }).join("");
+    $("rail").innerHTML = railTitle("课堂结构 · " + scenes.length + " " + unit) + actBand(scenes) + '<div class="xh-rail-list">' + groups + "</div>";
     bindSceneCards();
   }
 
@@ -569,14 +721,25 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
     });
   }
 
+  function modelPreviewUrl(m){
+    const preview = String((m.runtime && m.runtime.preview) || "").trim();
+    if(!preview) return "";
+    const rel = preview.startsWith("03_引擎实现与数据/") ? preview.slice("03_引擎实现与数据/".length) : preview;
+    return "../m2_engine.html?ir=" + encodeURI(rel) + "&ppt=1";
+  }
+
   function renderModels(){
     if(!state.models.length){ $("rail").innerHTML = '<div class="xh-empty">模型目录为空。</div>'; return; }
-    $("rail").innerHTML = railTitle("教学模型库") + state.models.map(m=>`
+    $("rail").innerHTML = railTitle("教学模型库") + state.models.map(m=>{
+      const preview = modelPreviewUrl(m);
+      return `
       <div class="xh-model-card">
         <div class="h"><div><b>${esc(m.name||m.id)}</b><div class="id">${esc(m.id||"")} · ${esc(m.version||"")}</div></div><span class="xh-tag ${m.status==="stable"?"ok":"warn"}">${esc(m.status||"planned")}</span></div>
         <div class="sum">${esc(m.summary||"")}</div>
         <div class="tags">${(m.tests||[]).length ? `<span class="xh-tag">${(m.tests||[]).length} tests</span>` : ""}<span class="xh-tag">${esc(m.kernel||"")}</span>${m.runtime && m.runtime.mold ? `<span class="xh-tag">${esc(m.runtime.mold)} runtime</span>` : ""}</div>
-      </div>`).join("");
+        ${preview ? `<a class="xh-preview-link" href="${esc(preview)}" target="_blank" rel="noopener">打开样张 ↗</a>` : ""}
+      </div>`;
+    }).join("");
   }
 
   function renderStyles(){
@@ -616,11 +779,14 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
       return "/" + encoded + "/m2_engine.html?ir=" + encodeURI("studio/lessons/" + state.lessonId + "/lesson.ir.json") + "&ppt=1" + (tokenValue() ? "&token=" + encodeURIComponent(tokenValue()) : "");
     }
     const samples = {
-      "math.quadratic-grapher": "m5_quadratic_sim.ir.json",
-      "math.function-grapher": "m5_function_sim.ir.json"
+      "math.quadratic-grapher": "samples/m5/m5_quadratic_sim.ir.json",
+      "math.function-grapher": "samples/m5/m5_function_sim.ir.json",
+      "geometry.pythagoras-squares": "samples/m16/m16_pythagoras_sim.ir.json",
+      "math.unit-circle": "samples/m16/m16_unit_circle_sim.ir.json",
+      "math.vector-sum": "samples/m16/m16_vector_sum_sim.ir.json"
     };
-    const sample = samples[state.modelId] || "m5_tangent_sim.ir.json";
-    return "../m2_engine.html?ir=samples/m5/" + sample + "&ppt=1";
+    const sample = samples[state.modelId] || "samples/m5/m5_tangent_sim.ir.json";
+    return "../m2_engine.html?ir=" + sample + "&ppt=1";
   }
 
   function friendlyPreviewPath(u){
@@ -691,6 +857,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
       state.health = health;
       state.models = (models.items||[]).filter(x=>x.id);
       state.styles = (styles.items||[]).filter(x=>x.id);
+      renderModelSelect();
       const requestedModel = new URLSearchParams(location.search).get("model");
       if(requestedModel && state.models.some(x => x.id === requestedModel)){
         state.modelId = requestedModel;
@@ -709,6 +876,11 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
       }
       $("healthDot").className = "dot ok";
       $("healthText").textContent = "studio 在线 · " + health.mode;
+      const wb = $("workbenchLink");
+      if (wb) {
+        wb.style.display = (health.runtime === "local") ? "inline-flex" : "none";
+        wb.href = withToken("local.html");
+      }
       setCompilerBadge(health.mode === "ai-compiler" ? "ai-ready" : "local-rules", health.version || "0.9");
       renderAiStatus(health);
       renderStyles();
@@ -727,7 +899,8 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 
   async function plan(silent, forcedMode){
     const mode = forcedMode || $("compilerMode").value || "auto";
-    if(!silent) setProgress(mode === "local" ? "正在生成教学设计…" : "AI 正在生成六幕教学内容…", 28);
+    const longMode = $("lessonMode").value === "long";
+    if(!silent) setProgress(longMode ? "正在生成 18 页长课蓝图…" : (mode === "local" ? "正在生成教学设计…" : "AI 正在生成六幕教学内容…"), 28);
     const payload = {
       title: $("title").value.trim(),
       grade: $("grade").value.trim(),
@@ -735,7 +908,8 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
       objectives: currentObjectives(),
       notes: $("notes").value.trim(),
       modelId: $("modelSelect").value,
-      compilerMode: mode
+      compilerMode: mode,
+      lessonMode: longMode ? "long-course" : "short"
     };
     try {
       const data = await api("/api/plan", {method:"POST", body:JSON.stringify(payload)});
@@ -747,10 +921,11 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
         setCompilerBadge(compiler.mode || (mode === "local" ? "local-rules" : "local-fallback"));
       }
       if(!silent) renderCompilerResult(compiler);
-      if(!silent) setProgress("教学设计就绪 · 可确认后生成课件", 100);
+      if(!silent) setProgress(state.blueprint && state.blueprint.lesson === "long-course" ? "长课蓝图就绪 · 18 页六段可编辑" : "教学设计就绪 · 可确认后生成课件", 100);
       if(!silent) setTimeout(hideProgress, 700);
       if(!silent){
-        if(compiler.mode === "ai-proxy") toast("AI 已生成六幕内容；结构与 S2 参数仍由本地契约锁定。");
+        if(state.blueprint && state.blueprint.lesson === "long-course") toast("已生成 18 页长课蓝图；成品 HTML 走 M18.1 生产线。");
+        else if(compiler.mode === "ai-proxy") toast("AI 已生成六幕内容；结构与 S2 参数仍由本地契约锁定。");
         else if(compiler.mode === "local-fallback") toast("AI 未通过校验，已显式回退本地规则。");
         else toast("已生成六幕蓝图，可点场景预览。");
       }
@@ -761,6 +936,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 
   async function generate(){
     if(!state.blueprint){ toast("先生成教学设计。"); return; }
+    if(state.blueprint.lesson === "long-course"){ toast("长课模式只产可编辑蓝图；成品长课走 M18.1 生产线。"); return; }
     $("genBtn").disabled = true;
     setProgress("正在编译课件包…", 35);
     const payload = {
@@ -826,6 +1002,12 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
     $("previewS2").onclick = () => previewScene("s2");
     $("previewS5").onclick = () => previewScene("s5");
     $("modelSelect").onchange = onModelChange;
+    $("lessonMode").onchange = () => {
+      const longMode = $("lessonMode").value === "long";
+      $("duration").value = longMode ? "40" : "12";
+      $("planHint").textContent = longMode ? "确认 18 页长课蓝图" : "确认六幕蓝图";
+      toast(longMode ? "长课模式：只产可编辑蓝图；成品 HTML 走 M18.1 生产线。" : "已切回短课六幕模式。");
+    };
     window.addEventListener("resize", fitPreview);
     if(window.ResizeObserver && $("previewWrap")) new ResizeObserver(fitPreview).observe($("previewWrap"));
     $("fileDrop").onclick = () => $("fileInput").click();
@@ -845,6 +1027,112 @@ button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-vis
 
   bind();
   init();
+})();
+</script>
+<script>
+/* M16.1 深色自定义下拉：原生 option 弹层在 Edge 下仍会用系统白底，改为自绘 listbox */
+(function(){
+  const selects = Array.from(document.querySelectorAll('select.xh-select'));
+  let openWrap = null;
+  function closeAll(except){
+    selects.forEach(sel=>{
+      const wrap = sel.closest('.xh-select-wrap');
+      if(!wrap || wrap === except) return;
+      const menu = wrap.querySelector('.xh-select-menu');
+      const btn = wrap.querySelector('.xh-select-trigger');
+      if(menu) menu.hidden = true;
+      if(btn) btn.setAttribute('aria-expanded','false');
+    });
+    if(!except) openWrap = null;
+  }
+  selects.forEach(sel=>{
+    const wrap = document.createElement('div');
+    wrap.className = 'xh-select-wrap';
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'xh-select-trigger';
+    btn.setAttribute('aria-haspopup','listbox');
+    btn.setAttribute('aria-expanded','false');
+
+    const menu = document.createElement('div');
+    menu.className = 'xh-select-menu';
+    menu.id = (sel.id || 'xhSelect') + '-menu';
+    menu.setAttribute('role','listbox');
+    menu.hidden = true;
+    btn.setAttribute('aria-controls', menu.id);
+
+    function makeItem(value, text){
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'xh-select-option';
+      item.setAttribute('role','option');
+      item.textContent = text;
+      item.dataset.value = value;
+      item.addEventListener('click', ()=>{
+        sel.value = item.dataset.value;
+        sel.dispatchEvent(new Event('change', {bubbles:true}));
+        sync();
+        closeAll();
+        btn.focus();
+      });
+      return item;
+    }
+
+    function ensureOptions(){
+      const values = Array.from(sel.options).map(opt=>opt.value);
+      const shown = Array.from(menu.children).map(item=>item.dataset.value);
+      const same = values.length === shown.length && values.every((v,i)=>v === shown[i]);
+      if(same) return;
+      menu.innerHTML = '';
+      Array.from(sel.options).forEach(opt=>{
+        menu.appendChild(makeItem(opt.value, opt.textContent));
+      });
+    }
+
+    function sync(){
+      ensureOptions();
+      const current = sel.options[sel.selectedIndex];
+      btn.textContent = current ? current.textContent : '';
+      Array.from(menu.children).forEach(item=>{
+        const on = item.dataset.value === sel.value;
+        item.classList.toggle('is-active', on);
+        item.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+
+    btn.addEventListener('click', ()=>{
+      const opening = menu.hidden;
+      closeAll(wrap);
+      menu.hidden = !opening;
+      btn.setAttribute('aria-expanded', String(opening));
+      openWrap = opening ? wrap : null;
+      if(opening){
+        requestAnimationFrame(()=>{
+          const rect = btn.getBoundingClientRect();
+          const height = Math.min(menu.scrollHeight, 300);
+          menu.classList.toggle('is-up', rect.bottom + height + 14 > window.innerHeight);
+        });
+      }
+    });
+
+    wrap.addEventListener('keydown', e=>{
+      if(e.key === 'Escape'){
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded','false');
+        btn.focus();
+      }
+    });
+
+    wrap.append(btn, menu);
+    sync();
+    setInterval(sync, 800);
+  });
+  document.addEventListener('click', e=>{
+    if(!e.target.closest('.xh-select-wrap')) closeAll();
+  });
 })();
 </script>
 </body>

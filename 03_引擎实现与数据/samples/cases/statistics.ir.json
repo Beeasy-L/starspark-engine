@@ -1,0 +1,186 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "平均数与方差：平均分一样，水平一样吗",
+    "subject": "math",
+    "audience": "八年级",
+    "duration": "8min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ],
+    "lesson": "short-case",
+    "caseId": "statistics",
+    "pages": 4
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "导入",
+      "title": "平均数与方差：平均分一样，水平一样吗",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "平均数",
+          "方差",
+          "波动"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "平均数与方差：平均分一样，水平一样吗",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "act": "讲解",
+      "title": "先带走三句话",
+      "mold": "split-lab",
+      "layout": "bullets",
+      "variant": {
+        "heading": "平均分只告诉你中心",
+        "lead": "两个班平均分都是 80，不代表水平一样；还要看分数离平均数有多远。",
+        "points": [
+          {
+            "title": "先看平均数",
+            "body": "平均数把所有分数“拉平”，只描述中心位置。"
+          },
+          {
+            "title": "再看波动",
+            "body": "方差衡量每个分数与平均数的距离；距离越大，波动越大。"
+          },
+          {
+            "title": "最后下判断",
+            "body": "平均分相同，方差小的班更稳定；方差大的班两极分化。"
+          }
+        ],
+        "aside": "先问“平均多少”，再问“离平均多远”。",
+        "caption": "先看中心，再看波动；平均分不是全部。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-open"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-open"
+    },
+    {
+      "id": "s3",
+      "act": "例题",
+      "title": "把关系落到数字上",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "两个班，平均分都是 80",
+        "lead": "平均分相同，分数分布可能完全不同。",
+        "columns": [
+          "班级",
+          "分数范围",
+          "方差"
+        ],
+        "rows": [
+          [
+            "A 班",
+            "76–84",
+            "小，集中在平均分附近"
+          ],
+          [
+            "B 班",
+            "40–120",
+            "大，拉得很开"
+          ],
+          [
+            "判断",
+            "—",
+            "A 更稳定，B 波动更大"
+          ]
+        ],
+        "highlightCol": 2,
+        "note": "平均数相同只是第一步；方差才说明“稳不稳”。"
+      },
+      "steps": [
+        {
+          "id": "s3-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s4:s4-open"
+          }
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "act": "总结",
+      "title": "只带走一个判断",
+      "mold": "summary-star",
+      "layout": "recap",
+      "variant": {
+        "heading": "平均分只告诉你中心",
+        "formulaKicker": "统计 · 平均数与方差",
+        "formula": "s² = Σ(xᵢ − x̄)² / n",
+        "formulaNote": "平均数看中心，方差看离中心有多远。",
+        "points": [
+          {
+            "title": "先算平均",
+            "body": "所有分数相加，再除以人数。"
+          },
+          {
+            "title": "再算距离",
+            "body": "每个分数减平均，平方后相加。"
+          },
+          {
+            "title": "最后比较",
+            "body": "方差小更稳定；方差大波动更大。"
+          }
+        ],
+        "closing": "平均分一样，不代表水平一样；方差把“稳不稳”说出来。",
+        "caption": "先看中心，再看波动；平均分不是全部。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "done"
+          }
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

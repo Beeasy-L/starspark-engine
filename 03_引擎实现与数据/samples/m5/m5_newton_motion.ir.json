@@ -1,16 +1,17 @@
 {
   "spec": "sp-1.0",
   "meta": {
-    "title": "牛顿第三定律：作用力与反作用力 · 教学动画",
+    "title": "牛顿第三定律：你推墙，墙也在推你",
     "subject": "physics",
     "audience": "初二",
     "duration": "12min",
-    "theme": "starfire-marker",
     "mode": "interactive",
     "supportedModes": [
       "interactive",
       "static"
-    ]
+    ],
+    "caseId": "newton",
+    "theme": "starfire-marker"
   },
   "deps": {
     "katex": true,
@@ -22,7 +23,7 @@
   "scenes": [
     {
       "id": "s1",
-      "title": "开场",
+      "title": "你推墙，墙也在推你",
       "mold": "title-hero",
       "layout": "cover",
       "variant": {
@@ -42,7 +43,7 @@
             {
               "type": "text.typein",
               "target": "s1-title",
-              "text": "鸡蛋撞石头，为什么碎的是鸡蛋？",
+              "text": "你推墙，墙在做什么？",
               "speed": 42
             }
           ],
@@ -56,34 +57,34 @@
     },
     {
       "id": "s2",
-      "title": "教学动画",
+      "title": "两个力，为什么不能抵消",
       "mold": "teach-demo",
       "layout": "motion",
       "variant": {
         "kind": "motion",
-        "heading": "牛顿第三定律：这对力为什么不能抵消",
-        "stageTitle": "两个力都画出来，再看它们作用在谁身上",
-        "lead": "“等大反向”只对一半；关键在作用在不同物体。",
+        "heading": "两个力，为什么不能抵消",
+        "stageTitle": "手推墙，墙推手；把两个力画在各自物体上",
+        "lead": "你推墙，墙同时推你。两个力一样大，方向相反，却落在两个物体上。",
         "beats": [
           {
             "at": 0,
-            "kicker": "01 · A 推 B",
-            "text": "A 对 B 施加一个作用力，方向向右。"
+            "kicker": "01 · 手贴墙",
+            "text": "手掌贴上墙，向右推。"
           },
           {
             "at": 900,
-            "kicker": "02 · B 推 A",
-            "text": "同时，B 对 A 施加反作用力，方向向左。"
+            "kicker": "02 · 墙回推",
+            "text": "同一瞬间，墙把同样的力推回你的手掌。"
           },
           {
             "at": 1800,
-            "kicker": "03 · 等大反向",
-            "text": "两个力大小相等、方向相反，但分别作用在 B 和 A 上。"
+            "kicker": "03 · 一样大",
+            "text": "两个力大小相等，方向相反，但一个落在墙，一个落在你。"
           },
           {
             "at": 2600,
-            "kicker": "04 · 不同物体",
-            "text": "作用在不同物体上的力不能抵消；它们同时产生、同时消失。"
+            "kicker": "04 · 各归各",
+            "text": "它们没法相加抵消；你一松手，两个一起消失。"
           }
         ],
         "stage": {
@@ -328,7 +329,7 @@
     },
     {
       "id": "s3",
-      "title": "判断",
+      "title": "猜一猜：哪一对才是反作用力",
       "mold": "quiz-checkpoint",
       "layout": "steps",
       "variant": {
@@ -341,28 +342,28 @@
             {
               "type": "text.fadein",
               "target": "s3-question",
-              "text": "下面哪种说法，最接近牛顿第三定律？"
+              "text": "鸡蛋撞石头，鸡蛋碎了。下面哪句话对？"
             }
           ],
           "interaction": {
             "type": "choice",
-            "prompt": "下面哪种说法，最接近牛顿第三定律？",
+            "prompt": "鸡蛋撞石头，鸡蛋碎了。下面哪句话对？",
             "options": [
               {
-                "text": "鸡蛋对石头的力和石头对鸡蛋的力，大小相等、方向相反，作用在两个物体上",
+                "text": "鸡蛋对石头的力，和石头对鸡蛋的力，大小相等、方向相反，落在两个物体上",
                 "go": "s3:s3-correct"
               },
               {
                 "text": "石头更重，所以石头对鸡蛋的力更大",
                 "go": "s2:s2-open",
                 "preserveVars": true,
-                "retryNote": "回到上一页，先看“先看对象”和“同时出现”两条。"
+                "retryNote": "先问：这个力作用在谁身上？"
               },
               {
-                "text": "鸡蛋先受到力，石头后受到反作用力",
+                "text": "鸡蛋先受力，石头后受力",
                 "go": "s2:s2-open",
                 "preserveVars": true,
-                "retryNote": "回到上一页，先看“先看对象”和“同时出现”两条。"
+                "retryNote": "先问：这个力作用在谁身上？"
               }
             ]
           }
@@ -373,7 +374,7 @@
             {
               "type": "text.fadein",
               "target": "s3-feedback",
-              "text": "对，关键不是谁更硬，而是两个力作用在不同物体上，不能求合力抵消。"
+              "text": "两个力同时出现、同时消失，大小相等；鸡蛋碎，是因为它能承受的力更小。"
             }
           ],
           "interaction": {
@@ -390,12 +391,12 @@
     },
     {
       "id": "s4",
-      "title": "边界",
+      "title": "对象、方向、大小、同时，一行看一项",
       "mold": "split-lab",
       "layout": "table",
       "variant": {
-        "heading": "把“对象、方向、大小、同时”拆开看",
-        "lead": "同一行只比较一个维度；先看作用对象，再谈大小和方向。",
+        "heading": "对象、方向、大小、同时，一行看一项",
+        "lead": "先看力落在谁身上，再谈大小和方向。对象不同，就别提抵消。",
         "columns": [
           "看什么",
           "鸡蛋对石头的力",
@@ -424,7 +425,7 @@
           ]
         ],
         "highlightCol": 1,
-        "note": "先看“作用对象”这一行：对象不同，就不能把两个力当成一对平衡力。"
+        "note": "先把研究对象圈出来；不然“平衡”和“反作用”一定混。"
       },
       "steps": [
         {
@@ -440,22 +441,22 @@
     },
     {
       "id": "s5",
-      "title": "答疑",
+      "title": "为什么苹果没有被桌子推飞",
       "mold": "split-lab",
       "layout": "two_col",
       "variant": {
         "kind": "chat",
         "visual": "none",
-        "opener": "鸡蛋撞石头，鸡蛋碎了。你会先怪“石头更硬”，还是先看两个力分别作用在谁身上？",
-        "boardKicker": "S5 · 鸡蛋与石头",
-        "boardTitle": "谁对谁的力？",
-        "boardNote": "先说两个力分别作用在哪个物体上，再判断大小和方向。",
+        "opener": "苹果静止在桌上。支持力和重力是一对，压力和反作用力又是另一对，别混。",
+        "boardKicker": "S5 · 苹果与桌面",
+        "boardTitle": "苹果和桌子，谁推谁",
+        "boardNote": "苹果受重力 G 和桌面支持力 N，这是一对平衡力；苹果压桌子的力和桌面对苹果的支持力，才是作用与反作用。",
         "boardTags": [
-          "对象",
-          "方向",
-          "同时"
+          "平衡",
+          "反作用",
+          "两个物体"
         ],
-        "inputHint": "例如：鸡蛋对石头的力和石头对鸡蛋的力，作用在同一个物体上吗？"
+        "inputHint": "先说清每个力作用在谁身上"
       },
       "steps": [
         {
@@ -465,22 +466,22 @@
             "type": "ai-chat",
             "slot": "tutor",
             "system": "你是初中物理老师，用提问引导学生区分作用力与反作用力和平衡力，不直接替学生下结论。",
-            "seed": "我知道它们大小相等，但为什么鸡蛋还是碎了？",
+            "seed": "苹果压着桌子，桌子也在压苹果吗？",
             "maxTurns": 8,
             "timeoutMs": 5000,
             "offlineLabel": "离线预设 · 非实时 AI",
             "fallbackCards": [
               {
-                "question": "鸡蛋对石头的力和石头对鸡蛋的力，能抵消吗？",
+                "question": "苹果对桌面的压力，和桌面对苹果的支持力，能抵消吗？",
                 "answer": "不能。它们作用在不同物体上，谈不上在同一个物体上求合力。"
               },
               {
-                "question": "石头更重，为什么不能说明石头施加的力更大？",
-                "answer": "作用力与反作用力大小相等，与两个物体的质量、运动状态无关。"
+                "question": "苹果的重力，和桌面对苹果的支持力，是一对吗？",
+                "answer": "是一对平衡力，但都作用在苹果上；它们不是作用力与反作用力。"
               },
               {
-                "question": "这两个力有先后吗？",
-                "answer": "没有。它们同时产生、同时变化、同时消失。"
+                "question": "苹果一拿走，支持力和压力会怎样？",
+                "answer": "同时消失。两个力没有先后。"
               }
             ],
             "go": "s6:s6-summary"
@@ -491,13 +492,14 @@
     },
     {
       "id": "s6",
-      "title": "收束",
+      "title": "记住一句话：谁推谁",
       "mold": "summary-star",
       "layout": "closing",
       "variant": {
         "kind": "action",
         "staticSummary": "两个力作用在{1}，大小相等、方向相反、{2}。",
-        "staticVerdict": "先问“力作用在谁身上”，再谈大小和方向。"
+        "staticVerdict": "先问“谁对谁”，再谈大小和方向。",
+        "heading": "记住一句话：谁推谁"
       },
       "steps": [
         {
@@ -516,7 +518,7 @@
           ],
           "interaction": {
             "type": "quiz",
-            "prompt": "填空：用两句话把这堂课收住。",
+            "prompt": "合上讲义，把这两句话补完整。",
             "blanks": [
               {
                 "id": "summary-object",

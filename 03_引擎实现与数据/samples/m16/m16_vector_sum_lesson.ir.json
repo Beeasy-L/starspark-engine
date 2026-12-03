@@ -1,0 +1,345 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "向量合成：a 不动，b 变了，和怎么走 · 可操作实验",
+    "subject": "math",
+    "audience": "高一",
+    "duration": "12min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ]
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": true
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "两个箭头首尾相接，为什么和向量会落在平行四边形的对角线上？",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "向量",
+          "合成",
+          "对角线"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "两个箭头首尾相接，为什么和向量会落在平行四边形的对角线上？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "title": "实验：拖动 b 的两个分量，观察 a+b",
+      "mold": "sim",
+      "layout": "sim",
+      "variant": {
+        "heading": "实验：拖动 b 的两个分量，观察 a+b",
+        "stageTitle": "a 不动，b 变了，和向量怎么走？",
+        "lead": "a=(4,1)、b=(2,3) 时，a+b 的终点在哪？先猜，再动。",
+        "caption": "a+b 的终点，就是平行四边形从 O 出发的那条对角线。",
+        "predict": "先固定 a，再每次只改 b 的一个分量；看和向量是“平移”还是“转向”。",
+        "params": {
+          "ax": 4,
+          "ay": 1,
+          "bx": 2,
+          "by": 3
+        },
+        "controls": [
+          "bx",
+          "by"
+        ],
+        "staticNote": "static 投影固定展示三组合成；交互版可拖动 b 的两个分量，观察 a+b 的终点。",
+        "kind": "sim",
+        "kernel": "math.vector-sum"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-check"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-check"
+    },
+    {
+      "id": "s3",
+      "title": "只把 b 的 x 分量从 2 改到 -2，和向量的终点会怎样？",
+      "mold": "quiz-checkpoint",
+      "layout": "steps",
+      "variant": {
+        "badge": "circle"
+      },
+      "steps": [
+        {
+          "id": "s3-check",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-question",
+              "text": "只把 b 的 x 分量从 2 改到 -2，和向量的终点会怎样？"
+            }
+          ],
+          "interaction": {
+            "type": "choice",
+            "prompt": "只把 b 的 x 分量从 2 改到 -2，和向量的终点会怎样？",
+            "options": [
+              {
+                "text": "向左移动，和向量跟着改变",
+                "go": "s3:s3-correct"
+              },
+              {
+                "text": "完全不动，因为 a 没变",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，把 b 的 x 分量慢慢拖到负值，看和向量终点。"
+              },
+              {
+                "text": "向上移动，因为 y 分量没变",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，把 b 的 x 分量慢慢拖到负值，看和向量终点。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3-correct",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-feedback",
+              "text": "对，a+b 的横坐标随 b 的 x 分量改变；和向量不是固定图形。"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-end"
+          }
+        },
+        {
+          "id": "s3-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "title": "a+b 的坐标怎么读",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "a+b 的坐标怎么读",
+        "lead": "同一行只比较一个分量。",
+        "columns": [
+          "看什么",
+          "横坐标",
+          "纵坐标"
+        ],
+        "rows": [
+          [
+            "向量 a",
+            "a_x",
+            "a_y"
+          ],
+          [
+            "向量 b",
+            "b_x",
+            "b_y"
+          ],
+          [
+            "和向量 a+b",
+            "a_x+b_x",
+            "a_y+b_y"
+          ],
+          [
+            "判定顺序",
+            "先加横",
+            "再加纵"
+          ]
+        ],
+        "highlightCol": 1,
+        "note": "先把两个横坐标相加，再把两个纵坐标相加。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "title": "为什么 a+b 的终点一定在平行四边形的另一角？",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "kind": "chat",
+        "visual": "none",
+        "opener": "为什么 a+b 的终点一定在平行四边形的另一角？",
+        "boardKicker": "S5 · 直线与圆",
+        "boardTitle": "首尾相接与对角线",
+        "boardNote": "从 O 出发，先走 a 再走 b，终点就是 a+b。",
+        "boardTags": [
+          "向量",
+          "平移",
+          "对角线"
+        ],
+        "inputHint": "例如：b=0 时和向量是什么？",
+        "seed": "向量加法为什么可以用平行四边形解释？",
+        "system": "你是高中数学老师，用平行四边形引导学生理解向量加法，不直接给答案。",
+        "fallbackCards": [
+          {
+            "question": "b=0 时 a+b 是什么？",
+            "answer": "a+0=a，和向量与 a 完全重合。"
+          },
+          {
+            "question": "a+b 和 b+a 一样吗？",
+            "answer": "一样，向量加法满足交换律，对角线相同。"
+          },
+          {
+            "question": "为什么终点在对角线？",
+            "answer": "两组对边分别平行且相等，a+b 就是从 O 出发的那条对角线。"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [],
+          "interaction": {
+            "type": "ai-chat",
+            "slot": "tutor",
+            "system": "你是初中数学老师，用 d 与 r 的关系引导学生判断直线与圆的位置关系，不直接给答案。",
+            "seed": "直线经过圆上一点，就一定是切线吗？",
+            "maxTurns": 8,
+            "timeoutMs": 5000,
+            "offlineLabel": "离线预设 · 非实时 AI",
+            "fallbackCards": [
+              {
+                "question": "切线和半径为什么垂直？",
+                "answer": "切线垂直于过切点的半径，这是切线性质；证明时常用它。"
+              },
+              {
+                "question": "直线经过圆上一点就相切吗？",
+                "answer": "不一定，还要看它是否与过该点的半径垂直，或圆心到直线的距离是否等于半径。"
+              },
+              {
+                "question": "d<r 是什么关系？",
+                "answer": "相交，直线与圆有两个公共点，不是切线。"
+              }
+            ],
+            "go": "s6:s6-summary"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-summary"
+    },
+    {
+      "id": "s6",
+      "title": "收束：先分横纵，再画对角线。",
+      "mold": "summary-star",
+      "layout": "closing",
+      "variant": {
+        "kind": "action",
+        "staticSummary": "向量加法：把两个分量分别相加；a+b 的终点在平行四边形的{1}上，从{2}出发。",
+        "staticVerdict": "先分横纵，再画对角线。"
+      },
+      "steps": [
+        {
+          "id": "s6-summary",
+          "atoms": [
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-k",
+              "text": "a+b 的终点在平行四边形的____上"
+            },
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-b",
+              "text": "和向量从____出发"
+            }
+          ],
+          "interaction": {
+            "type": "quiz",
+            "prompt": "填空：用两句话把这堂课收住。",
+            "blanks": [
+              {
+                "id": "summary-distance",
+                "acceptedAnswers": [
+                  "对角线",
+                  "平行四边形的对角线"
+                ],
+                "feedback": "第一空：和向量沿对角线。"
+              },
+              {
+                "id": "summary-radius",
+                "acceptedAnswers": [
+                  "O",
+                  "原点",
+                  "同一起点"
+                ],
+                "feedback": "第二空：从同一个起点 O 出发。"
+              }
+            ],
+            "failHint": "回到表格里的“判定顺序”那一行看看。",
+            "go": "s6:s6-finale"
+          }
+        },
+        {
+          "id": "s6-finale",
+          "atoms": [
+            {
+              "type": "fx.starfield",
+              "target": "s6-starfield"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-end"
+          }
+        },
+        {
+          "id": "s6-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

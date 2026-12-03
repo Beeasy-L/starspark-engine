@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "id": "course-ink-jade",
+  "kind": "course",
+  "name": "青墨 · 冷砚",
+  "description": "冷青墨底、青玉高亮、霜白文字；不再用旧金做主强调色，和黑板苔绿的“粉笔黄 + 苔绿”明确分开。适合作图、几何构造和需要留白的讲解页。",
+  "tokens": {
+    "bg": "#071418",
+    "bgAlt": "#0A1E22",
+    "panel": "#0E2A2E",
+    "panelAlt": "#12353A",
+    "ink": "#E6FAF7",
+    "inkMuted": "#A9D3CE",
+    "line": "rgba(111,211,199,.18)",
+    "accent": "#6FD3C7",
+    "accentStrong": "#B8FFF3",
+    "accentTeal": "#46B8B0",
+    "success": "#74D9A2",
+    "warning": "#D9B15C",
+    "danger": "#E07A5F",
+    "fontHeading": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", serif",
+    "fontBody": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "radius": "12px"
+  },
+  "constraints": {
+    "minContrast": 4.5,
+    "maxFonts": 2,
+    "staticSafe": true,
+    "mobileSingleColumn": true,
+    "maxDecorativeLayers": 2
+  },
+  "skillSource": {
+    "skill": "starfire-interactive / design-spec",
+    "promptVersion": "studio-course-jade-v0.1",
+    "generatedAt": "2026-12-01T13:20:00+08:00"
+  }
+}

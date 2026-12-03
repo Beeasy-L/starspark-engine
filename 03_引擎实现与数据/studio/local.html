@@ -1,0 +1,502 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星火 · 本地工作台</title>
+<style>
+:root{
+  --bg:#080A10; --bg2:#0D1119; --panel:#131925; --panel2:#181F2C;
+  --line:rgba(217,179,108,.22); --line2:rgba(255,255,255,.075);
+  --ink:#ECE7DB; --ink2:#C9C4B8; --ink3:#8E8A80;
+  --gold:#D9B36C; --gold-hi:#F2D49B; --gold-deep:#A57C3F;
+  --teal:#6FD3C7; --green:#63D79A; --ember:#E8915B;
+  --paper:#F4ECDC;
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC",serif;
+  --sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-height:100%;overflow-x:hidden}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-family:var(--sans);color:var(--ink);line-height:1.65;
+  background:
+    radial-gradient(1100px 680px at 86% -12%,rgba(232,145,91,.09),transparent 64%),
+    radial-gradient(900px 620px at -7% 5%,rgba(217,179,108,.08),transparent 60%),
+    linear-gradient(180deg,#080A10 0%,#0D1119 55%,#080A10 100%);
+  background-attachment:fixed;padding-bottom:34px;
+}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:92px 92px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 68%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 68%)}
+.xh-stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;overflow:hidden;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.6) 0 1px,transparent 1px),
+    radial-gradient(1px 1px at 74% 12%,rgba(255,217,138,.55) 0 1px,transparent 1px),
+    radial-gradient(1.6px 1.6px at 38% 72%,rgba(130,166,255,.45) 0 1px,transparent 1px),
+    radial-gradient(1px 1px at 90% 64%,rgba(255,255,255,.35) 0 1px,transparent 1px),
+    radial-gradient(1px 1px at 54% 40%,rgba(255,255,255,.28) 0 1px,transparent 1px)}
+.shell{position:relative;z-index:1;max-width:1480px;margin:0 auto;padding:0 22px}
+a{color:var(--ink);text-decoration:none}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.3}
+button{font-family:var(--sans)}
+a:focus-visible,button:focus-visible{outline:2px solid rgba(235,197,117,.65);outline-offset:3px}
+
+.crumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 0 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink3)}
+.crumb a{color:var(--gold-hi);border-bottom:1px solid transparent;padding-bottom:1px}
+.crumb a:hover{color:var(--paper);border-bottom-color:rgba(217,179,108,.5)}
+.crumb b{font-weight:400;color:var(--ink2)}
+.crumb .next{margin-left:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:11px 0 18px;border-bottom:1px solid var(--line2)}
+.brand-line{display:flex;align-items:center;gap:13px}
+.brand-mark{width:38px;height:38px;flex:none;object-fit:contain;display:block;border:0;transform:none;position:static;border-radius:0;
+  color:transparent;font-size:0;background:none;box-shadow:none}
+.brand .kick{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--ink3);text-transform:uppercase}
+.brand h1{font-size:36px;font-weight:800;letter-spacing:.045em;margin:2px 0 1px;color:var(--paper);text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.brand p{font-size:11.5px;letter-spacing:.08em;color:var(--ink3)}
+.top-meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:2px;
+  padding:7px 12px;font-size:11px;color:var(--ink2);white-space:nowrap;background:rgba(16,23,43,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+.pill.version{border-color:rgba(235,197,117,.38);background:rgba(235,197,117,.055);color:var(--gold-hi)}
+.ver-badge{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gold-hi)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ink3);flex:none}
+.dot.ok{background:var(--green);box-shadow:0 0 11px rgba(99,215,154,.4)}
+.dot.warn{background:var(--gold);box-shadow:0 0 11px rgba(235,197,117,.25)}
+.dot.bad{background:var(--ember);box-shadow:0 0 11px rgba(231,138,89,.2)}
+.pill .sub{color:var(--ink3);font-size:10px}
+.pill b{font-weight:400}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:24px;margin:24px 0 8px}
+.hero-copy{padding:34px 292px 29px 32px;border:1px solid var(--line);border-radius:2px;min-width:0;
+  background:
+    radial-gradient(600px 380px at 18% 0%,rgba(235,197,117,.09),transparent 64%),
+    linear-gradient(135deg,rgba(255,255,255,.06),rgba(16,23,43,.54) 48%,rgba(8,13,27,.72));
+  box-shadow:0 28px 80px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05);position:relative;overflow:hidden}
+.hero-copy::before{content:"";position:absolute;left:32px;right:32px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,223,158,.42),transparent)}
+.hero-copy::after{content:"";position:absolute;right:-90px;top:-110px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(235,197,117,.14),transparent 66%);pointer-events:none}
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.19em;color:var(--gold);text-transform:uppercase}
+.hero-copy h2{font-size:44px;line-height:1.18;margin:13px 0 15px;letter-spacing:.035em;color:var(--paper)}
+.hero-copy h2 em{font-style:normal;color:var(--gold-hi)}
+.hero-copy .lead{max-width:650px;font-size:14.2px;line-height:1.9;color:var(--ink2);overflow-wrap:anywhere}
+.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:23px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;border-radius:2px;
+  border:1px solid var(--line);background:rgba(21,30,54,.7);color:var(--ink2);font-size:12.5px;letter-spacing:.35px;transition:.18s}
+.btn:hover{color:var(--gold-hi);border-color:rgba(235,197,117,.58);background:rgba(235,197,117,.065);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#3A2A0E;border-color:var(--gold-deep);font-weight:700;
+  box-shadow:0 12px 32px rgba(235,197,117,.17)}
+.btn.primary:hover{filter:brightness(1.04);color:#3A2A0E;transform:translateY(-1px)}
+.btn.mini{padding:7px 10px;font-size:11px;border-radius:7px}
+.hero-foot{display:flex;gap:15px;flex-wrap:wrap;max-width:650px;margin-top:23px;padding-top:13px;border-top:1px solid var(--line2)}
+.hero-foot span{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink3)}
+.hero-foot b{color:var(--gold);font-weight:600}
+
+.hero-mark{position:absolute;right:25px;top:50%;width:224px;height:224px;transform:translateY(-50%);border-radius:50%;pointer-events:none}
+.hero-mark .halo{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(235,197,117,.13),transparent 64%)}
+.hero-mark .ring{position:absolute;border:1px solid rgba(235,197,117,.25);border-radius:50%}
+.hero-mark .ring-a{inset:0}
+.hero-mark .ring-b{inset:26px;border-style:dashed;opacity:.65;transform:rotate(18deg)}
+.hero-mark .ring-c{inset:60px;border-color:rgba(142,174,255,.2)}
+.hero-mark .core{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:50px;color:var(--gold-hi);
+  text-shadow:0 0 28px rgba(255,223,158,.38)}
+.hero-mark .sat{position:absolute;left:50%;top:7%;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 12px rgba(235,197,117,.5)}
+.hero-mark .mark-cap{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--ink3);background:rgba(8,13,27,.8);
+  border:1px solid var(--line2);border-radius:2px;padding:2px 7px}
+.hero-mark .mark-cap b{color:var(--gold);font-weight:500}
+
+.hero-side{border:1px solid var(--line);border-radius:2px;padding:20px 19px 17px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025) 58%,rgba(8,13,27,.42));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 22px 60px rgba(0,0,0,.18);
+  display:flex;flex-direction:column;gap:8px}
+.side-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:3px}
+.side-head b{font-size:12.5px;letter-spacing:.08em;color:var(--gold-hi)}
+.side-head span{font-family:var(--mono);font-size:9.5px;color:var(--ink3)}
+.status{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:2px;
+  background:rgba(8,13,27,.34);padding:10px 10px}
+.status .dot{margin-top:1px}
+.status .body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;min-width:0;flex:1}
+.status b{display:block;font-size:11.5px;color:var(--ink);font-weight:600;letter-spacing:.02em}
+.status span{display:block;font-size:10px;color:var(--ink3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status .tag{font-family:var(--mono);font-size:9px;border:1px solid var(--line2);padding:2px 6px;border-radius:2px;color:var(--ink3);flex:none}
+.local-note{margin-top:3px;border-top:1px solid var(--line2);padding-top:11px;font-size:10.5px;line-height:1.7;color:var(--ink3)}
+.local-note b{color:var(--gold)}
+
+.section{margin-top:30px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px;
+  padding-bottom:9px;border-bottom:1px solid var(--line2)}
+.section-head .kick{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.section-head h3{font-size:26px;line-height:1.25;color:var(--paper);margin-top:2px;letter-spacing:.025em}
+.section-head .more{font-size:11.5px;color:var(--gold-hi);padding-bottom:1px;transition:.16s}
+.section-head .more:hover{color:var(--paper)}
+.featured{border:1px solid var(--line);border-radius:2px;overflow:hidden;
+  background:linear-gradient(115deg,rgba(255,255,255,.055),rgba(9,14,29,.7));box-shadow:0 22px 60px rgba(0,0,0,.18);
+  display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);min-height:278px}
+.cover{position:relative;display:block;overflow:hidden;min-height:260px;isolation:isolate;
+  background:
+    radial-gradient(120% 120% at 20% 15%,rgba(235,197,117,.18),transparent 55%),
+    linear-gradient(140deg,#1B2A50,#0A1024)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;opacity:.95;filter:saturate(.92) contrast(1.04)}
+.cover .shade{position:absolute;inset:0;z-index:1;background:
+  linear-gradient(90deg,rgba(8,13,27,.08) 36%,rgba(8,13,27,.76) 100%),
+  linear-gradient(0deg,rgba(8,13,27,.52),transparent 46%)}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:58px;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,#080D1B 0 28px,rgba(8,13,27,0) 58px)}
+.cover::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.08);pointer-events:none;z-index:3}
+.cover .badge{position:absolute;left:16px;top:16px;z-index:4;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+  color:var(--gold-hi);background:rgba(8,13,27,.74);border:1px solid rgba(235,197,117,.32);padding:4px 9px;border-radius:2px}
+.cover .play{position:absolute;right:18px;bottom:18px;z-index:4;width:48px;height:48px;border-radius:50%;
+  border:1px solid rgba(235,197,117,.48);background:rgba(8,13,27,.62);backdrop-filter:blur(6px);
+  display:grid;place-items:center;color:var(--gold-hi);font-size:16px;transition:.18s}
+.cover .play span{display:block;width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px}
+.cover:hover .play{background:var(--gold);color:#3A2A0E;border-color:var(--gold)}
+.feature-body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding:28px 30px 25px;display:flex;flex-direction:column;justify-content:center;position:relative;min-width:0}
+.feature-body::after{content:"01";position:absolute;right:22px;top:11px;font-family:var(--serif);font-size:58px;line-height:1;
+  color:rgba(235,197,117,.085);pointer-events:none}
+.feature-body .kick{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.feature-body h4{font-size:28px;line-height:1.42;margin:8px 0 9px;color:var(--paper);letter-spacing:.01em}
+.feature-body .meta{font-size:11px;color:var(--ink3);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.feature-body .meta .pass{color:var(--green)}
+.feature-body .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}
+.tagline{font-size:9.5px;color:var(--ink3);border:1px solid var(--line2);border-radius:2px;padding:2px 7px;background:rgba(255,255,255,.025)}
+.feature-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
+
+.lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lesson-card{border:1px solid var(--line2);border-radius:2px;overflow:hidden;transition:.18s;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022));box-shadow:0 14px 38px rgba(0,0,0,.12)}
+.lesson-card:hover{border-color:rgba(235,197,117,.38);transform:translateY(-2px);box-shadow:0 20px 48px rgba(0,0,0,.2)}
+.lesson-cover{height:148px;position:relative;overflow:hidden;border-bottom:1px solid var(--line2);
+  background:
+    radial-gradient(120% 120% at 85% 8%,rgba(235,197,117,.18),transparent 52%),
+    linear-gradient(145deg,rgba(42,62,110,.55),rgba(10,16,36,.95))}
+.lesson-cover .grid-lines{position:absolute;inset:0;opacity:.3;background-image:
+  linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);
+  background-size:34px 34px;mask-image:linear-gradient(135deg,transparent 20%,#000 58%,transparent 95%);
+  -webkit-mask-image:linear-gradient(135deg,transparent 20%,#000 58%,transparent 95%)}
+.lesson-cover .art{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 15px}
+.lesson-cover .idx{font-family:var(--mono);font-size:28px;line-height:1;color:var(--gold-hi);letter-spacing:.02em}
+.lesson-cover .word{font-family:var(--serif);font-size:19px;line-height:1.2;color:var(--ink);margin-top:4px}
+.lesson-kicker{position:absolute;left:13px;top:12px;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--ink3);z-index:2}
+.lesson-cover .rev{position:absolute;right:9px;top:9px;font-family:var(--mono);font-size:9px;color:var(--ink2);
+  background:rgba(9,13,30,.7);border:1px solid var(--line);padding:2px 6px;border-radius:2px;z-index:2}
+.lesson-body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding:13px 14px 14px}
+.lesson-body h4{font-size:15px;line-height:1.45;min-height:44px;color:var(--paper)}
+.lesson-body .meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;font-size:9.5px;color:var(--ink3);margin-top:5px}
+.lesson-body .meta .pass{color:var(--green)}
+.lesson-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.lesson-actions .btn{width:auto;margin:0}
+
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:2px}
+.quick-card{border:1px solid var(--line2);border-radius:2px;padding:16px 16px 15px;transition:.18s;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.018))}
+.quick-card::after{content:"↗";position:absolute;right:14px;top:12px;color:rgba(235,197,117,.38);font-size:14px;transition:.18s}
+.quick-card:hover{border-color:rgba(235,197,117,.4);background:rgba(235,197,117,.045);transform:translateY(-1px)}
+.quick-card:hover::after{color:var(--gold-hi)}
+.quick-card .n{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.12em}
+.quick-card b{display:block;font-family:var(--serif);font-size:17px;color:var(--paper);margin-top:5px;letter-spacing:.02em}
+.quick-card p{font-size:10.5px;color:var(--ink3);line-height:1.65;margin-top:4px}
+.quick-card .go{font-size:10.5px;color:var(--gold-hi);margin-top:9px;display:inline-block}
+
+.empty{border:1px dashed var(--line);border-radius:2px;padding:24px 16px;text-align:center;color:var(--ink3);font-size:11.5px;grid-column:1/-1}
+.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--ink3);font-size:10px;
+  border-top:1px solid var(--line2);margin-top:30px;padding:14px 2px}
+.foot code{font-family:var(--mono);color:var(--ink3)}
+.foot a{color:var(--gold-hi);border-bottom:1px solid rgba(217,179,108,.24)}
+.foot a:hover{color:var(--paper);border-bottom-color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  z-index:9;background:rgba(16,23,43,.97);border:1px solid var(--line);border-radius:2px;padding:8px 14px;font-size:11.5px;color:var(--ink);transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+*{scrollbar-width:thin;scrollbar-color:#3A4665 #0B1424}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:#0B1424}
+*::-webkit-scrollbar-thumb{background:#3A4665;border-radius:99px;border:2px solid #0B1424}
+@media(max-width:1250px){
+  .hero-copy{padding-right:228px}
+  .hero-mark{width:186px;height:186px;right:18px}
+  .hero-copy h2{font-size:40px}
+}
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr}.hero-side{order:2}
+  .hero-copy{padding:28px 28px 25px}.hero-mark{display:none}
+  .lesson-grid{grid-template-columns:repeat(2,1fr)}.quick{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+  .shell{padding:0 14px}.top{align-items:flex-start;flex-direction:column;gap:12px}.top-meta{justify-content:flex-start}
+  .brand-mark{width:32px;height:32px;font-size:18px}.brand h1{font-size:29px}.brand p{font-size:10.5px}
+  .hero-copy{padding:22px 18px 21px}.hero-copy h2{font-size:34px}.hero-copy .lead{font-size:12.5px}
+  .featured{grid-template-columns:1fr}.cover{min-height:198px;height:220px}.cover img{object-position:center 140%}.feature-body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;padding:18px}
+  .feature-body::after{display:none}.feature-body h4{font-size:24px}
+  .lesson-grid{grid-template-columns:1fr}.quick{grid-template-columns:1fr}.section-head h3{font-size:21px}
+  .section-head{align-items:flex-start;flex-direction:column;gap:5px}
+  .hero-foot{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .btn,.lesson-card,.quick-card,.cover .play{transition:none}
+}
+</style>
+  <meta name="theme-color" content="#080A10">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<div class="xh-stars" aria-hidden="true"></div>
+<div class="shell">
+  <nav class="crumb" aria-label="当前位置">
+    <a href="../../index.html">← 首页</a><span>/</span><b>课件生成器 · 本地工作台</b>
+    <a class="next" href="../../player.html?deck=03_引擎实现与数据/m2_engine.html&amp;ir=samples/m14/m14_animation_library.ir.json&amp;at=s2:s2-open&amp;title=动画库">动画库 ↗</a>
+  </nav>
+  <header class="top">
+    <div class="brand">
+      <div class="brand-line">
+        <img class="brand-mark" src="../../05_共用资产/品牌/starfire-icon-64.png" alt="" draggable="false">
+        <div>
+          <div class="kick">STARFIRE / LOCAL WORKBENCH</div>
+          <h1>本地工作台</h1>
+        </div>
+      </div>
+      <p>课件、AI、导出都在这台电脑上</p>
+    </div>
+    <div class="top-meta">
+      <div class="pill version"><span class="ver-badge">V3.4</span><small class="sub">M20.0 / LOCAL</small></div>
+      <span class="pill" id="pillAi"><i class="dot"></i>AI 8788 <small class="sub" id="aiSub">检查中</small></span>
+      <span class="pill" id="pillStudio"><i class="dot"></i>Studio 8790 <small class="sub" id="studioSub">检查中</small></span>
+      <span class="pill" id="pillPptx"><i class="dot"></i>PPTX <small class="sub" id="pptxSub">检查中</small></span>
+      <span class="pill" id="pillRuntime"><i class="dot ok"></i><b id="runtimePillText">LOCAL</b> <small class="sub" id="runtimePillSub">无云端依赖</small></span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">LOCAL WORKBENCH · WINDOWS</div>
+      <h2>把课件留在本机，<br><em>AI 也只在本机跑。</em></h2>
+      <p class="lead" id="heroLead">这里不是云端镜像，而是同一套星火引擎的 Windows 全功能版：AI 接口、课件生成器、编辑器、本机课件、PPTX 导出都在本机；课件库现有 15 套可播放课件 + 10 份讲义/习题 PDF。双击启动后服务在后台运行，关掉浏览器也不会停。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="index.html">新建课件 →</a>
+        <a class="btn" href="cases.html">课件库 · 25 份</a>
+        <a class="btn" href="../m2_engine.html?ir=samples/m13/atoms-emphasis.ir.json&amp;at=s2:s2-focus-1&amp;ppt=1" target="_blank" rel="noopener">看动作样张</a>
+      </div>
+      <div class="hero-foot"><span><b>本机封版</b></span><span>零云端依赖</span><span>PPTX 原生导出</span></div>
+      <div class="hero-mark" aria-hidden="true">
+        <span class="halo"></span>
+        <span class="ring ring-a"></span><span class="ring ring-b"></span>
+        <span class="core">✦</span>
+        <span class="mark-cap">LOCAL / <b>V3.4</b></span>
+      </div>
+    </div>
+    <aside class="hero-side">
+      <div class="side-head"><b>本机状态</b><span id="lastCheck">等待检查</span></div>
+      <div class="status"><i class="dot" id="dotAi"></i><div class="body"><b>AI 接口 · 8788</b><span id="aiDetail">正在检查本机代理</span></div><span class="tag" id="aiTag">—</span></div>
+      <div class="status"><i class="dot" id="dotStudio"></i><div class="body"><b>Studio · 8790</b><span id="studioDetail">正在检查课件后端</span></div><span class="tag" id="studioTag">—</span></div>
+      <div class="status"><i class="dot" id="dotPptx"></i><div class="body"><b>PPTX 导出</b><span id="pptxDetail">Windows 本地版能力</span></div><span class="tag" id="pptxTag">—</span></div>
+      <div class="local-note" id="localNote"><b>本地版独有：</b>PPTX 导出 · 无访问口令 · 课件包只写入本机 <code style="font-family:var(--mono);font-size:9.5px;color:var(--ink3)">studio/lessons/</code>。</div>
+    </aside>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="kick">CONTINUE</div><h3>继续最近一课</h3></div></div>
+    <div id="featured" class="featured">
+      <div class="cover"><div class="badge">LOADING</div></div>
+      <div class="feature-body"><div class="kick">连接本机课件</div><h4>正在读本机课件…</h4><div class="meta">如果长时间不动，检查 Studio 是否在 8790 运行。</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="kick">LIBRARY</div><h3>本机课件</h3></div></div>
+    <div id="lessonGrid" class="lesson-grid"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="kick">QUICK ACCESS</div><h3>常用入口</h3></div></div>
+    <div class="quick">
+      <a class="quick-card" href="index.html"><span class="n">01 / CREATE</span><b>新建课件</b><p>输入课题、年级、教学想法，生成六幕交互课件。</p><span class="go">进入生成器 →</span></a>
+      <a class="quick-card" href="cases.html"><span class="n">02 / CASES</span><b>课件库</b><p>5 门长课 + 10 个案例 + 10 份讲义/习题 PDF，共 25 份。</p><span class="go">打开课件库 →</span></a>
+      <a class="quick-card" id="quickEdit" href="editor.html?lessonId=quadratic-demo"><span class="n">03 / EDIT</span><b>编辑课件</b><p>字段级修改、历史回滚、局部 AI 改写。</p><span class="go">打开编辑器 →</span></a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>星火 · 本地工作台｜AI 与课件都在本机，关掉浏览器不影响后台服务。</span>
+    <span><a href="../../index.html">首页</a> · <a href="../../player.html?deck=03_引擎实现与数据/m2_engine.html&amp;ir=samples/m14/m14_animation_library.ir.json&amp;at=s2:s2-open&amp;title=动画库">动画库</a> · <a href="cases.html">课件库</a> · <code>studio/</code> · V3.4</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const token = new URLSearchParams(location.search).get("token") || "";
+const withToken = (url) => {
+  if (!token) return url;
+  return url + (url.includes("?") ? "&" : "?") + "token=" + encodeURIComponent(token);
+};
+const api = async (url) => {
+  const res = await fetch(withToken(url), { cache: "no-store" });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+};
+let lessons = [];
+let health = null;
+
+function updateHealth(h) {
+  health = h || {};
+  const ai = health.ai || {};
+  const aiReady = Boolean(ai.ready);
+  const studioReady = Boolean(health.ok);
+  const pptx = Boolean(health.pptx || (health.export && health.export.capabilities && health.export.capabilities.pptx) || (health.m9 && health.m9.pptx));
+  const runtime = health.runtime || "local";
+  const isCloud = runtime === "cloud";
+  const runtimeText = $("runtimeText");
+  if (runtimeText) runtimeText.textContent = runtime.toUpperCase();
+  const rp = $("pillRuntime");
+  if (rp) {
+    rp.querySelector(".dot").className = "dot " + (isCloud ? "warn" : "ok");
+    $("runtimePillText").textContent = isCloud ? "CLOUD" : "LOCAL";
+    $("runtimePillSub").textContent = isCloud ? "容器化" : "无云端依赖";
+  }
+  const heroLead = $("heroLead");
+  if (heroLead) {
+    heroLead.textContent = isCloud
+      ? "这是星火引擎的云端容器版：课件、AI 与口令保护由服务端管理。Windows 本地版独有 PPTX 导出，云端当前不提供。"
+      : "这里不是云端镜像，而是同一套星火引擎的 Windows 全功能版：AI 接口、课件生成器、编辑器、本机课件、PPTX 导出都在本机；课件库现有 15 套可播放课件 + 10 份讲义/习题 PDF。双击启动后服务在后台运行，关掉浏览器也不会停。";
+  }
+  const localNote = $("localNote");
+  if (localNote) localNote.style.display = isCloud ? "none" : "block";
+
+  const aiPill = $("pillAi"), studioPill = $("pillStudio"), pptxPill = $("pillPptx");
+  if (aiPill) { aiPill.querySelector(".dot").className = "dot " + (aiReady ? "ok" : "bad"); $("aiSub").textContent = aiReady ? "已就绪" : "未连接"; }
+  if (studioPill) { studioPill.querySelector(".dot").className = "dot " + (studioReady ? "ok" : "bad"); $("studioSub").textContent = studioReady ? "已就绪" : "未连接"; }
+  if (pptxPill) { pptxPill.querySelector(".dot").className = "dot " + (pptx ? "ok" : "warn"); $("pptxSub").textContent = pptx ? "可用" : "不可用"; }
+
+  $("dotAi").className = "dot " + (aiReady ? "ok" : "bad");
+  $("aiDetail").textContent = aiReady ? ((ai.provider || "本机代理") + " · " + (ai.model || "ready")) : "AI 代理未启动，生成可用本地规则";
+  $("aiTag").textContent = aiReady ? (ai.anonymous ? "匿名" : "已连接") : "离线";
+
+  $("dotStudio").className = "dot " + (studioReady ? "ok" : "bad");
+  $("studioDetail").textContent = studioReady ? (runtime + " · " + (health.mode || "studio")) : "Studio 未连接";
+  $("studioTag").textContent = studioReady ? "在线" : "离线";
+
+  $("dotPptx").className = "dot " + (pptx ? "ok" : "warn");
+  $("pptxDetail").textContent = pptx ? "Windows 本机可导出 6 页 16:9" : "当前运行位置不支持 PPTX";
+  $("pptxTag").textContent = pptx ? "可用" : "不可用";
+
+  $("lastCheck").textContent = "检查于 " + new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
+}
+
+function coverUrl(item) {
+  return withToken("./lessons/" + encodeURIComponent(item.lessonId) + "/" + (item.cover || "cover.png"));
+}
+function presentUrl(item) {
+  return withToken("../m2_engine.html?ir=" + encodeURIComponent("studio/lessons/" + item.lessonId + "/lesson.ir.json") + "&at=s1&ppt=1");
+}
+function lessonMeta(item) {
+  const check = item.checks || {};
+  const pass = item.passed ? "通过 " + (check.passed || 0) + "/" + (check.total || 0) : "未通过";
+  const grade = item.grade ? esc(item.grade) : "未标年级";
+  return grade + " · rev " + (item.revision || 1) + ' · <span class="' + (item.passed ? "pass" : "") + '">' + pass + "</span>";
+}
+function formatBadges(item) {
+  const f = item.formats || {};
+  return ["html","pdf","pptx","xhlesson"].filter(k => f[k] && f[k].exists).map(k => '<span class="tagline">' + k.toUpperCase() + "</span>").join("");
+}
+function lessonLinks(item, large) {
+  const edit = withToken("editor.html?lessonId=" + encodeURIComponent(item.lessonId));
+  const present = presentUrl(item);
+  const exp = withToken("./lessons/" + encodeURIComponent(item.lessonId) + "/export.html");
+  return '<a class="btn primary' + (large ? "" : " mini") + '" href="' + present + '" target="_blank" rel="noopener">上课放映 →</a>' +
+         '<a class="btn' + (large ? "" : " mini") + '" href="' + edit + '">继续编辑</a>' +
+         '<a class="btn' + (large ? "" : " mini") + '" href="' + exp + '" target="_blank" rel="noopener">导出 HTML</a>';
+}
+
+function renderFeatured(item) {
+  const box = $("featured");
+  if (!box) return;
+  if (!item) {
+    box.innerHTML = '<div class="cover"><div class="badge">NO LESSON</div></div><div class="feature-body"><div class="kick">还没有课件</div><h4>先生成一节，再回来继续。</h4><div class="meta">本地版会把课件写入 studio/lessons/，不会上传云端。</div><div class="feature-actions"><a class="btn primary" href="index.html">新建课件 →</a><a class="btn" href="cases.html">先看案例</a></div></div>';
+    return;
+  }
+  const title = esc(item.title || item.lessonId);
+  const tags = (item.tags || []).slice(0, 5).map(t => '<span class="tagline">' + esc(t) + "</span>").join("");
+  box.innerHTML =
+    '<a class="cover" href="' + presentUrl(item) + '" target="_blank" rel="noopener" aria-label="放映 ' + title + '">' +
+      '<div class="badge">RECENT · REV ' + (item.revision || 1) + '</div><img src="' + coverUrl(item) + '" alt="" onerror="this.style.display=\'none\'"><span class="shade"></span><span class="play" aria-hidden="true"><span></span></span></a>' +
+    '<div class="feature-body"><div class="kick">CONTINUE FROM HERE</div><h4>' + title + '</h4>' +
+    '<div class="meta"><span>' + lessonMeta(item) + '</span>' + (item.durationMin ? '<span>' + item.durationMin + ' min</span>' : '') + (item.lessonId ? '<code style="font-family:var(--mono);font-size:9.5px;color:var(--ink3)">' + esc(item.lessonId) + '</code>' : '') + '</div>' +
+    '<div class="tags">' + tags + formatBadges(item) + '</div>' +
+    '<div class="feature-actions">' + lessonLinks(item, true) + '</div></div>';
+  const quick = $("quickEdit");
+  if (quick) quick.href = withToken("editor.html?lessonId=" + encodeURIComponent(item.lessonId));
+}
+
+function renderGrid(items) {
+  const box = $("lessonGrid");
+  if (!box) return;
+  const rest = items.slice(1);
+  if (!rest.length) {
+    box.innerHTML = '<div class="empty">本机只有这一节课；再生成一节，本机课件会自动出现新卡片。</div>';
+    return;
+  }
+  box.innerHTML = rest.map((item, idx) => {
+    const title = esc(item.title || item.lessonId);
+    const rawShort = String(item.title || item.lessonId).split("：")[0].split(" y=")[0].split("（")[0].trim();
+    const short = esc(rawShort.slice(0, 8));
+    return '<article class="lesson-card">' +
+      '<div class="lesson-cover"><div class="grid-lines"></div><span class="lesson-kicker">LESSON 0' + (idx + 2) + '</span><div class="art"><span class="idx">0' + (idx + 2) + '</span><span class="word">' + short + '</span></div><span class="rev">REV ' + (item.revision || 1) + '</span></div>' +
+      '<div class="lesson-body"><h4>' + title + '</h4><div class="meta">' + lessonMeta(item) + '</div><div class="tags" style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px">' + formatBadges(item) + '</div><div class="lesson-actions">' + lessonLinks(item, false) + '</div></div></article>';
+  }).join("");
+}
+
+async function refreshHealth() {
+  try {
+    const h = await api("/api/health");
+    updateHealth(h);
+  } catch (e) {
+    updateHealth({ ok: false, ai: { ready: false }, runtime: "offline", pptx: false });
+    $("lastCheck").textContent = "Studio 未连接";
+    $("studioDetail").textContent = "请双击桌面「星火本地工作台」";
+    $("studioTag").textContent = "离线";
+  }
+}
+
+async function refreshLessons() {
+  try {
+    const r = await api("/api/lessons");
+    lessons = Array.isArray(r.items) ? r.items : [];
+    renderFeatured(lessons[0]);
+    renderGrid(lessons);
+    const quick = $("quickEdit");
+    if (quick && lessons[0]) quick.href = withToken("editor.html?lessonId=" + encodeURIComponent(lessons[0].lessonId));
+  } catch (e) {
+    lessons = [];
+    renderFeatured(null);
+    renderGrid([]);
+  }
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const t = $("toast"); if (!t) return;
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+async function boot() {
+  await Promise.all([refreshHealth(), refreshLessons()]);
+  setInterval(refreshHealth, 8000);
+  setInterval(refreshLessons, 20000);
+}
+boot();
+</script>
+</body>
+</html>
+
+
+
+

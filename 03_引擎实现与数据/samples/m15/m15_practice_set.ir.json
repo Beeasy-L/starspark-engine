@@ -1,0 +1,309 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "函数与导数：把方法用一遍 · M15 练习卷",
+    "subject": "math",
+    "audience": "高一",
+    "duration": "15min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ]
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "开场",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "代入",
+          "求导",
+          "切线",
+          "单调"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "五道题，检查你的函数与导数方法卡。",
+              "speed": 40
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "title": "方法卡",
+      "mold": "split-lab",
+      "layout": "bullets",
+      "variant": {
+        "heading": "先带走四句话",
+        "lead": "练习不是比速度，是看每一步有没有依据。",
+        "points": [
+          {
+            "title": "代入求值",
+            "body": "先写清 f(x) 的表达式，再把 x 的值整体替换，最后算。"
+          },
+          {
+            "title": "求导",
+            "body": "多项式逐项求导；常数项直接归零。"
+          },
+          {
+            "title": "切线斜率",
+            "body": "曲线在 x=a 处的切线斜率，就是 f'(a)。"
+          },
+          {
+            "title": "单调与极值",
+            "body": "先解 f'(x)=0，再看导数在两侧是否变号；单调区间看导数的正负。"
+          }
+        ],
+        "aside": "下面五题分别对应这四句话，答错时先回到对应那一句。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-start"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-start"
+    },
+    {
+      "id": "s3",
+      "title": "随堂练习",
+      "mold": "practice-set",
+      "layout": "practice",
+      "variant": {
+        "kind": "practice",
+        "heading": "五道题，一次方法体检",
+        "lead": "先独立作答，再看提示；每题第一次答对记 1 分，第二次答对记 0.5 分。",
+        "caption": "点击选项，再提交。答错可以重试；两次未对会揭示答案。",
+        "staticNote": "static 投影只展示题干、选项与正确答案；交互版支持两次作答、半分规则与自动成绩单。",
+        "questions": [
+          {
+            "id": "q1",
+            "tag": "基础 · 代入",
+            "skill": "代入求值",
+            "prompt": "已知 f(x)=x²+2x，则 f(3) 等于（ ）",
+            "hint": "把 x=3 分别代入 x² 与 2x，再相加。",
+            "explain": "f(3)=3²+2×3=9+6=15。",
+            "answer": 2,
+            "options": [
+              {
+                "text": "9"
+              },
+              {
+                "text": "12"
+              },
+              {
+                "text": "15",
+                "correct": true
+              },
+              {
+                "text": "18"
+              }
+            ]
+          },
+          {
+            "id": "q2",
+            "tag": "基础 · 求导",
+            "skill": "求导",
+            "prompt": "已知 f(x)=x²+2x，则 f'(1) 等于（ ）",
+            "hint": "先求 f'(x)=2x+2，再把 x=1 代入。",
+            "explain": "f'(x)=2x+2，所以 f'(1)=2×1+2=4。",
+            "answer": 2,
+            "options": [
+              {
+                "text": "2"
+              },
+              {
+                "text": "3"
+              },
+              {
+                "text": "4",
+                "correct": true
+              },
+              {
+                "text": "5"
+              }
+            ]
+          },
+          {
+            "id": "q3",
+            "tag": "基础 · 切线",
+            "skill": "切线斜率",
+            "prompt": "曲线 y=x² 在点 (1,1) 处的切线斜率是（ ）",
+            "hint": "切线斜率等于该点的导数值。",
+            "explain": "y'=2x，在 x=1 处 y'=2，所以切线斜率为 2。",
+            "answer": 1,
+            "options": [
+              {
+                "text": "1"
+              },
+              {
+                "text": "2",
+                "correct": true
+              },
+              {
+                "text": "1/2"
+              },
+              {
+                "text": "4"
+              }
+            ]
+          },
+          {
+            "id": "q4",
+            "tag": "易错 · 单调",
+            "skill": "单调区间",
+            "prompt": "函数 f(x)=x²-4x+3 的单调递减区间是（ ）",
+            "hint": "先求 f'(x)=2x-4，再解 f'(x)≤0。",
+            "explain": "f'(x)=2x-4；令 2x-4≤0，得 x≤2，所以单调递减区间为 (-∞, 2]。",
+            "answer": 0,
+            "options": [
+              {
+                "text": "(-∞, 2]",
+                "correct": true
+              },
+              {
+                "text": "[2, +∞)"
+              },
+              {
+                "text": "(-∞, 4]"
+              },
+              {
+                "text": "[4, +∞)"
+              }
+            ]
+          },
+          {
+            "id": "q5",
+            "tag": "迁移 · 极值",
+            "skill": "极值点",
+            "prompt": "函数 f(x)=x³-3x 的极值点个数是（ ）",
+            "hint": "f'(x)=3x²-3，令导数为 0，检查两侧是否变号。",
+            "explain": "f'(x)=3x²-3=3(x-1)(x+1)，在 x=-1 与 x=1 两侧都变号，所以有 2 个极值点。",
+            "answer": 2,
+            "options": [
+              {
+                "text": "0"
+              },
+              {
+                "text": "1"
+              },
+              {
+                "text": "2",
+                "correct": true
+              },
+              {
+                "text": "3"
+              }
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "id": "s3-start",
+          "atoms": [],
+          "interaction": {
+            "type": "practice",
+            "go": "s4:s4-open"
+          }
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "title": "收束",
+      "mold": "summary-star",
+      "layout": "recap",
+      "variant": {
+        "heading": "把错题带回方法，而不是带回答案",
+        "formulaKicker": "方法卡 · 只留一句",
+        "formula": "先条件，后公式；先导数，后结论。",
+        "formulaNote": "每一步都写出依据，才能在换题时迁移。",
+        "points": [
+          {
+            "title": "看条件",
+            "body": "定义域、点坐标、区间端点，先圈出来再动笔。"
+          },
+          {
+            "title": "看导数",
+            "body": "切线看 f'(a)，单调看 f'(x) 的正负，极值看变号。"
+          },
+          {
+            "title": "看表达",
+            "body": "把最后一步写成一句人话，确认答案落在题目问的对象上。"
+          }
+        ],
+        "closing": "下一轮复习，先重做错题，再做新题。",
+        "caption": "练习卷的分数只是体温计，错题才是处方。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "title": "收束",
+      "mold": "summary-star",
+      "layout": "quote",
+      "variant": {
+        "heading": "把这一页留给下一次练习",
+        "quote": "题可以忘，方法不能丢；方法在，换一道题也认得出来。",
+        "author": "星火次时代 · M15",
+        "source": "随堂练习卷",
+        "note": "完成练习后，回到方法卡，把错题对应的那一句重新讲一遍。",
+        "caption": "STARFIRE ENGINE · PRACTICE SET"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "done"
+          }
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

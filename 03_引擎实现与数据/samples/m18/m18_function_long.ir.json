@@ -1,0 +1,3440 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "一次函数：一条直线，两个参数",
+    "subject": "math",
+    "audience": "八年级",
+    "duration": "18 页 · 40 min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ],
+    "lesson": "long-course",
+    "pages": 18,
+    "acts": 6,
+    "caseId": "function-long",
+    "teaching": {
+      "version": "M18.1",
+      "totalMinutes": 40,
+      "acts": [
+        {
+          "id": "intro",
+          "name": "导入",
+          "minutes": 5,
+          "scenes": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "id": "explain",
+          "name": "讲解",
+          "minutes": 13,
+          "scenes": [
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8"
+          ]
+        },
+        {
+          "id": "example",
+          "name": "例题",
+          "minutes": 8,
+          "scenes": [
+            "s9",
+            "s10",
+            "s11"
+          ]
+        },
+        {
+          "id": "lab",
+          "name": "实验",
+          "minutes": 8,
+          "scenes": [
+            "s12",
+            "s13",
+            "s14"
+          ]
+        },
+        {
+          "id": "recap",
+          "name": "总结",
+          "minutes": 3,
+          "scenes": [
+            "s15",
+            "s16"
+          ]
+        },
+        {
+          "id": "stretch",
+          "name": "发散",
+          "minutes": 3,
+          "scenes": [
+            "s17",
+            "s18"
+          ]
+        }
+      ],
+      "pages": {
+        "s1": {
+          "minutes": 1.5,
+          "note": "先不要报出 y=ax+b。让学生看 y=2x+1：这条线为什么向右上走？",
+          "ask": "如果只看图，你能说出 a 和 b 分别是多少吗？",
+          "misconception": "把 b 当斜率，是本节最常见的读图错误。",
+          "pause": "停在起点 (0,1)，让学生用手指向右走一步。"
+        },
+        "s2": {
+          "minutes": 2,
+          "note": "先让学生猜 a、b 各管什么；猜错不急着纠正，留在图里验证。",
+          "ask": "a 和 b，谁决定方向？谁决定起点？",
+          "misconception": "参数名称不等于作用；先看变化，再命名。",
+          "pause": "停 10 秒，让同桌互相说一次猜测。"
+        },
+        "s3": {
+          "minutes": 1.5,
+          "note": "把三个观察量亮出来：方向、起点、交点。后面每一页只回答其中一个。",
+          "ask": "如果只能先看一个量，你选哪一个？",
+          "misconception": "不要一上来就代两点求式；先建立图像直觉。",
+          "pause": "让学生把三个词写在纸上。"
+        },
+        "s4": {
+          "minutes": 2.6,
+          "note": "从两个点画线：x=0 与 x=1；先看点，再看整条线。",
+          "ask": "每向右 1，y 变了多少？",
+          "misconception": "把“线往上走”直接说成 a=1，跳过“变化量”的观察。",
+          "pause": "停在两个点上，让学生读坐标。"
+        },
+        "s5": {
+          "minutes": 2.6,
+          "note": "两条线只改 a 的符号；先看方向，不看高低。",
+          "ask": "a 从 1 变成 -1，直线发生了什么？",
+          "misconception": "把下降说成“线变矮了”，而不是“方向反了”。",
+          "pause": "让学生用手比划两条线的方向。"
+        },
+        "s6": {
+          "minutes": 2.6,
+          "note": "固定 a，只改 b；先找 x=0 时的起点。",
+          "ask": "b 改变时，直线的方向变了吗？",
+          "misconception": "把 b 当成斜率，或把“上下平移”说成“旋转”。",
+          "pause": "停在两条线的起点，让学生读出 b。"
+        },
+        "s7": {
+          "minutes": 2.6,
+          "note": "把斜率拆成 rise/run：水平 1，竖直 2。",
+          "ask": "a=2 在图上对应哪两条边？",
+          "misconception": "把斜线长度当成斜率；斜率是比值，不是长度。",
+          "pause": "让学生用手指沿三角形走一遍。"
+        },
+        "s8": {
+          "minutes": 2.6,
+          "note": "令 y=0，把图像问题写成方程；交点是方程的解。",
+          "ask": "为什么求 x 轴交点要令 y=0？",
+          "misconception": "把交点坐标写成 (0,-1)，横纵坐标颠倒。",
+          "pause": "停在交点，让学生先读坐标再解方程。"
+        },
+        "s9": {
+          "minutes": 2.7,
+          "note": "两点定 a，一点定 b；先算变化率，再代 x=0。",
+          "ask": "先算 a 还是先算 b？为什么？",
+          "misconception": "用错点求 b，或把 (2,5) 直接当 b。",
+          "pause": "让学生先写 a 的算式，再写 b。"
+        },
+        "s10": {
+          "minutes": 2.7,
+          "note": "先读 b，再读 a 的符号和陡峭；从图像倒推式子。",
+          "ask": "不看表格，你能从图直接读出 b 吗？",
+          "misconception": "只读一个点就写式，忽略方向。",
+          "pause": "停在 y 轴截距，让学生读 b。"
+        },
+        "s11": {
+          "minutes": 2.6,
+          "note": "把 b 当斜率的错线画出来，与正确线对照；错在角色，不在计算。",
+          "ask": "两条线为什么方向不同？",
+          "misconception": "把参数角色读反，却以为是自己算错了。",
+          "pause": "停在两条线的起点，让学生指出哪条是错线。"
+        },
+        "s12": {
+          "minutes": 2.7,
+          "note": "固定 b=0，只拖 a；先预测方向，再动手。",
+          "ask": "a 变大时，线变陡还是变平？",
+          "misconception": "把 |a| 变大说成“线变长”。",
+          "pause": "拖到 a=2，停住，让学生读方向。"
+        },
+        "s13": {
+          "minutes": 2.7,
+          "note": "只改 a 的符号，b 保持 2；观察方向翻转。",
+          "ask": "a 变号后，线会经过哪些象限？",
+          "misconception": "把 a 变号当成 b 变号。",
+          "pause": "停在 a=-1，让学生说方向。"
+        },
+        "s14": {
+          "minutes": 2.6,
+          "note": "固定 a=0.5，只拖 b；观察整条线上下平移。",
+          "ask": "b 变小，线往哪边移？",
+          "misconception": "把平移说成旋转。",
+          "pause": "拖到 b=-1，停住，比较两条线。"
+        },
+        "s15": {
+          "minutes": 1.5,
+          "note": "用一张图收三件事：方向、起点、交点；不要背长句。",
+          "ask": "如果只记一个动作，你选看方向还是看起点？",
+          "misconception": "把公式背下来，却不会从图读参数。",
+          "pause": "让学生用 30 秒复述三个读法。"
+        },
+        "s16": {
+          "minutes": 1.5,
+          "note": "三条线三种参数组合；把方向、起点、交点钉在同一张图上。",
+          "ask": "三条线里，哪一条能直接读出 b<0？",
+          "misconception": "把三条线当成三道互不相关的题。",
+          "pause": "停在墙上，让学生指图说结论。"
+        },
+        "s17": {
+          "minutes": 1.5,
+          "note": "收束成读图顺序：先 a，后 b，再交点。",
+          "ask": "为什么不是先看交点？",
+          "misconception": "顺序反了，容易把截距当斜率。",
+          "pause": "让学生闭眼复述顺序。"
+        },
+        "s18": {
+          "minutes": 1.5,
+          "note": "三次作业分别覆盖读、画、判；每次只留一个数。",
+          "ask": "三次里哪一次最难？为什么？",
+          "misconception": "把三次都做成重复计算，没有读图与判断。",
+          "pause": "下课前收束：先读图，再写式。"
+        }
+      }
+    }
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "导入",
+      "title": "一条直线，两个参数",
+      "skin": "cinematic",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "left",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "18 页",
+          "6 段",
+          "3 个实验",
+          "可离线"
+        ],
+        "coverLead": "一条直线只带两个数字：a 管方向，b 管起点；先读图，再写式。",
+        "coverStyle": "swiss",
+        "coverIndex": "04",
+        "coverMeta": "GRID 04 · 斜率 / 截距 / 交点"
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "a 和 b，\n到底管什么？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "act": "导入",
+      "title": "先别急着画图",
+      "skin": "cinematic",
+      "mold": "teach-demo",
+      "layout": "quote",
+      "variant": {
+        "heading": "先别急着画图",
+        "quote": "a 和 b，谁决定直线往哪边倾斜？谁决定它从哪里出发？",
+        "author": "星火课堂",
+        "source": "一次函数 · 长课开场",
+        "note": "先让学生猜，再看图；猜错的地方，就是这节课的入口。",
+        "caption": "问题先立住，参数才有意义。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-open"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-open"
+    },
+    {
+      "id": "s3",
+      "act": "导入",
+      "title": "先看三件事",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "bullets",
+      "variant": {
+        "heading": "先看三件事",
+        "lead": "这一课不背 y=kx+b，而是把图像拆成三个可观察量。",
+        "points": [
+          {
+            "title": "方向",
+            "body": "a 的符号决定直线上升还是下降；|a| 越大，直线越陡。"
+          },
+          {
+            "title": "起点",
+            "body": "b 是 x=0 时的 y 值；b 变，直线上下平移，方向不变。"
+          },
+          {
+            "title": "交点",
+            "body": "令 y=0，解 ax+b=0，就得到直线与 x 轴的交点。"
+          }
+        ],
+        "aside": "先看方向，再看起点，最后看交点；顺序不要反。",
+        "caption": "三个问题，对应三次看图。"
+      },
+      "steps": [
+        {
+          "id": "s3-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s4:s4-open"
+          }
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "act": "讲解",
+      "title": "先画一条最简单的直线",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "先画一条最简单的直线",
+        "stageTitle": "y=x+1：每向右 1，向上 1",
+        "lead": "先看两个点，再看整条线。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "xAxis",
+            "type": "line",
+            "x1": 120,
+            "y1": 300.0,
+            "x2": 880,
+            "y2": 300.0,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "yAxis",
+            "type": "line",
+            "x1": 500.0,
+            "y1": 80,
+            "x2": 500.0,
+            "y2": 520,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "xLabel",
+            "type": "text",
+            "x": 884,
+            "y": 306.0,
+            "text": "x",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "yLabel",
+            "type": "text",
+            "x": 508.0,
+            "y": 74,
+            "text": "y",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "line",
+            "type": "line",
+            "x1": 150.0,
+            "y1": 450.0,
+            "x2": 762.5,
+            "y2": 100.0,
+            "stroke": "#F2C66D",
+            "strokeWidth": 3.0,
+            "opacity": 0
+          },
+          {
+            "id": "p1",
+            "type": "circle",
+            "cx": 500.0,
+            "cy": 250.0,
+            "r": 6,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "p2",
+            "type": "circle",
+            "cx": 587.5,
+            "cy": 200.0,
+            "r": 6,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "p1t",
+            "type": "text",
+            "x": 517.5,
+            "y": 230.0,
+            "text": "(0, 1)",
+            "size": 16,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "p2t",
+            "type": "text",
+            "x": 605.0,
+            "y": 180.0,
+            "text": "(1, 2)",
+            "size": 16,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "formula",
+            "type": "text",
+            "x": 690,
+            "y": 120,
+            "text": "y = 1·x + 1",
+            "size": 24,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "note",
+            "type": "text",
+            "x": 690,
+            "y": 160,
+            "text": "a = 1 · b = 1",
+            "size": 17,
+            "fill": "#9FB7E8",
+            "opacity": 0,
+            "anchor": "start"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "xAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "xLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "line",
+            "prop": "opacity",
+            "at": 300,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "line",
+            "prop": "dash",
+            "at": 300,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "p1",
+            "prop": "opacity",
+            "at": 1300,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p1",
+            "prop": "dash",
+            "at": 1300,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "p2",
+            "prop": "opacity",
+            "at": 1600,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p2",
+            "prop": "dash",
+            "at": 1600,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "p1t",
+            "prop": "opacity",
+            "at": 1450,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p1t",
+            "prop": "dash",
+            "at": 1450,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "p2t",
+            "prop": "opacity",
+            "at": 1750,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p2t",
+            "prop": "dash",
+            "at": 1750,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "formula",
+            "prop": "opacity",
+            "at": 2200,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "formula",
+            "prop": "dash",
+            "at": 2200,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "note",
+            "prop": "opacity",
+            "at": 2500,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "note",
+            "prop": "dash",
+            "at": 2500,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          }
+        ],
+        "duration": 5100,
+        "freeze": {
+          "at": 4300,
+          "kicker": "FREEZE · 看图",
+          "formula": "y = 1·x + 1",
+          "takeaway": "a 是每向右一步的上升量；b 是 x=0 时的起点。",
+          "position": "right"
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 两个点",
+            "text": "先取 x=0 与 x=1 两个点。"
+          },
+          {
+            "at": 1300,
+            "kicker": "02 · 连线",
+            "text": "两点确定一条直线。"
+          },
+          {
+            "at": 2600,
+            "kicker": "03 · 读参数",
+            "text": "a=1，b=1；方向和起点都能读出来。"
+          }
+        ],
+        "caption": "先看两个点，再看整条线；图像不是算出来的，是读出来的。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "act": "讲解",
+      "title": "a 变号，直线往哪边走",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "a 变号，直线往哪边走",
+        "stageTitle": "两条线，两种方向",
+        "lead": "先只看 a 的符号，先不管 b。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "xAxis",
+            "type": "line",
+            "x1": 120,
+            "y1": 300.0,
+            "x2": 880,
+            "y2": 300.0,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "yAxis",
+            "type": "line",
+            "x1": 500.0,
+            "y1": 80,
+            "x2": 500.0,
+            "y2": 520,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "xLabel",
+            "type": "text",
+            "x": 884,
+            "y": 306.0,
+            "text": "x",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "yLabel",
+            "type": "text",
+            "x": 508.0,
+            "y": 74,
+            "text": "y",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "up",
+            "type": "line",
+            "x1": 150.0,
+            "y1": 450.0,
+            "x2": 762.5,
+            "y2": 100.0,
+            "stroke": "#F2C66D",
+            "strokeWidth": 3.0,
+            "opacity": 0
+          },
+          {
+            "id": "down",
+            "type": "line",
+            "x1": 325.0,
+            "y1": 100.0,
+            "x2": 850.0,
+            "y2": 400.0,
+            "stroke": "#8FA9E8",
+            "strokeWidth": 3.0,
+            "opacity": 0
+          },
+          {
+            "id": "upT",
+            "type": "text",
+            "x": 690,
+            "y": 120,
+            "text": "a > 0 · 上升",
+            "size": 20,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "downT",
+            "type": "text",
+            "x": 690,
+            "y": 160,
+            "text": "a < 0 · 下降",
+            "size": 20,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "note",
+            "type": "text",
+            "x": 690,
+            "y": 210,
+            "text": "|a| 越大，线越陡",
+            "size": 16,
+            "fill": "#9FB7E8",
+            "opacity": 0,
+            "anchor": "start"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "xAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "xLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "up",
+            "prop": "opacity",
+            "at": 300,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "up",
+            "prop": "dash",
+            "at": 300,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "down",
+            "prop": "opacity",
+            "at": 1100,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "down",
+            "prop": "dash",
+            "at": 1100,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "upT",
+            "prop": "opacity",
+            "at": 1800,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "upT",
+            "prop": "dash",
+            "at": 1800,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "downT",
+            "prop": "opacity",
+            "at": 2100,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "downT",
+            "prop": "dash",
+            "at": 2100,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "note",
+            "prop": "opacity",
+            "at": 2500,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "note",
+            "prop": "dash",
+            "at": 2500,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          }
+        ],
+        "duration": 5000,
+        "freeze": {
+          "at": 4200,
+          "kicker": "FREEZE · 方向",
+          "formula": "a > 0 ↗   a < 0 ↘",
+          "takeaway": "先看 a 的符号，方向就不会读反。",
+          "position": "right"
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 上升线",
+            "text": "a=1：向右走，线向上。"
+          },
+          {
+            "at": 1100,
+            "kicker": "02 · 下降线",
+            "text": "a=-1：向右走，线向下。"
+          },
+          {
+            "at": 2300,
+            "kicker": "03 · 读符号",
+            "text": "方向只由 a 的符号决定。"
+          }
+        ],
+        "caption": "两条线不是谁高谁低，是方向相反。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-open"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-open"
+    },
+    {
+      "id": "s6",
+      "act": "讲解",
+      "title": "b 是起点，不是斜率",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "b 是起点，不是斜率",
+        "stageTitle": "同一个 a，不同的 b",
+        "lead": "先看 x=0 时，两条线分别从哪里出发。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "xAxis",
+            "type": "line",
+            "x1": 120,
+            "y1": 300.0,
+            "x2": 880,
+            "y2": 300.0,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "yAxis",
+            "type": "line",
+            "x1": 500.0,
+            "y1": 80,
+            "x2": 500.0,
+            "y2": 520,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "xLabel",
+            "type": "text",
+            "x": 884,
+            "y": 306.0,
+            "text": "x",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "yLabel",
+            "type": "text",
+            "x": 508.0,
+            "y": 74,
+            "text": "y",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "x1": 281.25,
+            "y1": 500.0,
+            "x2": 631.25,
+            "y2": 100.0,
+            "stroke": "#F2C66D",
+            "strokeWidth": 3.0,
+            "opacity": 0
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "x1": 412.5,
+            "y1": 500.0,
+            "x2": 762.5,
+            "y2": 100.0,
+            "stroke": "#6FD3C7",
+            "strokeWidth": 3.0,
+            "opacity": 0
+          },
+          {
+            "id": "b1",
+            "type": "text",
+            "x": 690,
+            "y": 120,
+            "text": "b = 1 · 起点 (0,1)",
+            "size": 18,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "b2",
+            "type": "text",
+            "x": 690,
+            "y": 160,
+            "text": "b = -2 · 起点 (0,-2)",
+            "size": 18,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "note",
+            "type": "text",
+            "x": 690,
+            "y": 215,
+            "text": "b 变，直线只上下平移",
+            "size": 16,
+            "fill": "#9FB7E8",
+            "opacity": 0,
+            "anchor": "start"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "xAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "xLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "l1",
+            "prop": "opacity",
+            "at": 300,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "l1",
+            "prop": "dash",
+            "at": 300,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "l2",
+            "prop": "opacity",
+            "at": 1000,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "l2",
+            "prop": "dash",
+            "at": 1000,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "b1",
+            "prop": "opacity",
+            "at": 1700,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "b1",
+            "prop": "dash",
+            "at": 1700,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "b2",
+            "prop": "opacity",
+            "at": 2000,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "b2",
+            "prop": "dash",
+            "at": 2000,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "note",
+            "prop": "opacity",
+            "at": 2400,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "note",
+            "prop": "dash",
+            "at": 2400,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          }
+        ],
+        "duration": 5000,
+        "freeze": {
+          "at": 4200,
+          "kicker": "FREEZE · 截距",
+          "formula": "b = y(0)",
+          "takeaway": "b 是起点，不是斜率；它只负责上下平移。",
+          "position": "right"
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 第一条",
+            "text": "y=2x+1，起点在 (0,1)。"
+          },
+          {
+            "at": 1000,
+            "kicker": "02 · 第二条",
+            "text": "y=2x-2，起点在 (0,-2)。"
+          },
+          {
+            "at": 2200,
+            "kicker": "03 · 平行",
+            "text": "a 相同，所以两条线平行。"
+          }
+        ],
+        "caption": "b 让整条线搬家，但不改变它的方向。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s6-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s7:s7-open"
+          }
+        }
+      ],
+      "onEnd": "s7:s7-open"
+    },
+    {
+      "id": "s7",
+      "act": "讲解",
+      "title": "斜率三角形：rise / run",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "斜率三角形：rise / run",
+        "stageTitle": "把 a 拆成一个直角三角形",
+        "lead": "先看水平走了多少，再看竖直升了多少。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "xAxis",
+            "type": "line",
+            "x1": 120,
+            "y1": 300.0,
+            "x2": 880,
+            "y2": 300.0,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "yAxis",
+            "type": "line",
+            "x1": 500.0,
+            "y1": 80,
+            "x2": 500.0,
+            "y2": 520,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "xLabel",
+            "type": "text",
+            "x": 884,
+            "y": 306.0,
+            "text": "x",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "yLabel",
+            "type": "text",
+            "x": 508.0,
+            "y": 74,
+            "text": "y",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "line",
+            "type": "line",
+            "x1": 368.75,
+            "y1": 500.0,
+            "x2": 718.75,
+            "y2": 100.0,
+            "stroke": "#F2C66D",
+            "strokeWidth": 3.0,
+            "opacity": 0
+          },
+          {
+            "id": "p1",
+            "type": "circle",
+            "cx": 500.0,
+            "cy": 350.0,
+            "r": 6,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "p2",
+            "type": "circle",
+            "cx": 587.5,
+            "cy": 250.0,
+            "r": 6,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "run",
+            "type": "line",
+            "x1": 500.0,
+            "y1": 350.0,
+            "x2": 587.5,
+            "y2": 350.0,
+            "stroke": "#8FA9E8",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "rise",
+            "type": "line",
+            "x1": 587.5,
+            "y1": 350.0,
+            "x2": 587.5,
+            "y2": 250.0,
+            "stroke": "#8FA9E8",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "runT",
+            "type": "text",
+            "x": 543.75,
+            "y": 337.5,
+            "text": "run = 1",
+            "size": 16,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "anchor": "middle"
+          },
+          {
+            "id": "riseT",
+            "type": "text",
+            "x": 605.0,
+            "y": 300.0,
+            "text": "rise = 2",
+            "size": 16,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "formula",
+            "type": "text",
+            "x": 690,
+            "y": 120,
+            "text": "a = rise / run = 2 / 1",
+            "size": 20,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "anchor": "start"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "xAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "xLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "line",
+            "prop": "opacity",
+            "at": 300,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "line",
+            "prop": "dash",
+            "at": 300,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "p1",
+            "prop": "opacity",
+            "at": 900,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p1",
+            "prop": "dash",
+            "at": 900,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "p2",
+            "prop": "opacity",
+            "at": 1100,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p2",
+            "prop": "dash",
+            "at": 1100,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "run",
+            "prop": "opacity",
+            "at": 1600,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "run",
+            "prop": "dash",
+            "at": 1600,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "rise",
+            "prop": "opacity",
+            "at": 1900,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "rise",
+            "prop": "dash",
+            "at": 1900,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "runT",
+            "prop": "opacity",
+            "at": 2100,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "runT",
+            "prop": "dash",
+            "at": 2100,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "riseT",
+            "prop": "opacity",
+            "at": 2250,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "riseT",
+            "prop": "dash",
+            "at": 2250,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "formula",
+            "prop": "opacity",
+            "at": 2600,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "formula",
+            "prop": "dash",
+            "at": 2600,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          }
+        ],
+        "duration": 5200,
+        "freeze": {
+          "at": 4400,
+          "kicker": "FREEZE · 斜率",
+          "formula": "a = rise / run",
+          "takeaway": "斜率不是斜线长度，是竖直变化与水平变化的比。",
+          "position": "right"
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 两点",
+            "text": "从 (0,-1) 走到 (1,1)。"
+          },
+          {
+            "at": 1600,
+            "kicker": "02 · 三角形",
+            "text": "水平 1，竖直 2。"
+          },
+          {
+            "at": 2600,
+            "kicker": "03 · 读 a",
+            "text": "a=2/1=2。"
+          }
+        ],
+        "caption": "斜率是“每向右 1，向上多少”，不是线有多长。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s7-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s8:s8-open"
+          }
+        }
+      ],
+      "onEnd": "s8:s8-open"
+    },
+    {
+      "id": "s8",
+      "act": "讲解",
+      "title": "与 x 轴的交点：令 y=0",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "与 x 轴的交点：令 y=0",
+        "stageTitle": "直线穿过 x 轴的那一点",
+        "lead": "先找交点，再解方程。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "xAxis",
+            "type": "line",
+            "x1": 120,
+            "y1": 300.0,
+            "x2": 880,
+            "y2": 300.0,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "yAxis",
+            "type": "line",
+            "x1": 500.0,
+            "y1": 80,
+            "x2": 500.0,
+            "y2": 520,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "xLabel",
+            "type": "text",
+            "x": 884,
+            "y": 306.0,
+            "text": "x",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "yLabel",
+            "type": "text",
+            "x": 508.0,
+            "y": 74,
+            "text": "y",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "line",
+            "type": "line",
+            "x1": 150.0,
+            "y1": 450.0,
+            "x2": 762.5,
+            "y2": 100.0,
+            "stroke": "#F2C66D",
+            "strokeWidth": 3.0,
+            "opacity": 0
+          },
+          {
+            "id": "root",
+            "type": "circle",
+            "cx": 412.5,
+            "cy": 300.0,
+            "r": 6,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "rootT",
+            "type": "text",
+            "x": 412.5,
+            "y": 327.5,
+            "text": "(-1, 0)",
+            "size": 16,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "middle"
+          },
+          {
+            "id": "eq",
+            "type": "text",
+            "x": 690,
+            "y": 120,
+            "text": "0 = x + 1",
+            "size": 22,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "ans",
+            "type": "text",
+            "x": 690,
+            "y": 160,
+            "text": "x = -1",
+            "size": 22,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "xAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "xLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "line",
+            "prop": "opacity",
+            "at": 300,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "line",
+            "prop": "dash",
+            "at": 300,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "root",
+            "prop": "opacity",
+            "at": 1300,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "root",
+            "prop": "dash",
+            "at": 1300,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "rootT",
+            "prop": "opacity",
+            "at": 1500,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "rootT",
+            "prop": "dash",
+            "at": 1500,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "eq",
+            "prop": "opacity",
+            "at": 2100,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "eq",
+            "prop": "dash",
+            "at": 2100,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "ans",
+            "prop": "opacity",
+            "at": 2400,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "ans",
+            "prop": "dash",
+            "at": 2400,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          }
+        ],
+        "duration": 5000,
+        "freeze": {
+          "at": 4200,
+          "kicker": "FREEZE · 交点",
+          "formula": "令 y=0 → ax+b=0",
+          "takeaway": "图像与 x 轴的交点，就是方程 ax+b=0 的解。",
+          "position": "right"
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 看交点",
+            "text": "直线与 x 轴交于 (-1,0)。"
+          },
+          {
+            "at": 1300,
+            "kicker": "02 · 令 y=0",
+            "text": "把图像问题写成方程。"
+          },
+          {
+            "at": 2300,
+            "kicker": "03 · 解出 x",
+            "text": "x=-1。"
+          }
+        ],
+        "caption": "交点不是读图读出来的，是方程解出来的。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s8-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s9:s9-open"
+          }
+        }
+      ],
+      "onEnd": "s9:s9-open"
+    },
+    {
+      "id": "s9",
+      "act": "例题",
+      "title": "例题：已知两点，求 a 和 b",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "例题：已知两点，求 a 和 b",
+        "stageTitle": "从 (0,-1) 到 (1,1)",
+        "lead": "先算 rise/run，再代 x=0。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "xAxis",
+            "type": "line",
+            "x1": 120,
+            "y1": 300.0,
+            "x2": 880,
+            "y2": 300.0,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "yAxis",
+            "type": "line",
+            "x1": 500.0,
+            "y1": 80,
+            "x2": 500.0,
+            "y2": 520,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "xLabel",
+            "type": "text",
+            "x": 884,
+            "y": 306.0,
+            "text": "x",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "yLabel",
+            "type": "text",
+            "x": 508.0,
+            "y": 74,
+            "text": "y",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "line",
+            "type": "line",
+            "x1": 368.75,
+            "y1": 500.0,
+            "x2": 718.75,
+            "y2": 100.0,
+            "stroke": "#F2C66D",
+            "strokeWidth": 3.0,
+            "opacity": 0
+          },
+          {
+            "id": "p1",
+            "type": "circle",
+            "cx": 500.0,
+            "cy": 350.0,
+            "r": 6,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "p2",
+            "type": "circle",
+            "cx": 587.5,
+            "cy": 250.0,
+            "r": 6,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "p1t",
+            "type": "text",
+            "x": 508.74999999999994,
+            "y": 372.5,
+            "text": "(0,-1)",
+            "size": 15,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "p2t",
+            "type": "text",
+            "x": 605.0,
+            "y": 230.0,
+            "text": "(1,1)",
+            "size": 15,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "s1",
+            "type": "text",
+            "x": 690,
+            "y": 120,
+            "text": "a = (1-(-1))/(1-0) = 2",
+            "size": 19,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "s2",
+            "type": "text",
+            "x": 690,
+            "y": 160,
+            "text": "b = -1",
+            "size": 19,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "xAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "xLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "line",
+            "prop": "opacity",
+            "at": 300,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "line",
+            "prop": "dash",
+            "at": 300,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "p1",
+            "prop": "opacity",
+            "at": 1000,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p1",
+            "prop": "dash",
+            "at": 1000,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "p2",
+            "prop": "opacity",
+            "at": 1250,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p2",
+            "prop": "dash",
+            "at": 1250,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "p1t",
+            "prop": "opacity",
+            "at": 1400,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p1t",
+            "prop": "dash",
+            "at": 1400,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "p2t",
+            "prop": "opacity",
+            "at": 1600,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p2t",
+            "prop": "dash",
+            "at": 1600,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "s1",
+            "prop": "opacity",
+            "at": 2200,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "s1",
+            "prop": "dash",
+            "at": 2200,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "s2",
+            "prop": "opacity",
+            "at": 2500,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "s2",
+            "prop": "dash",
+            "at": 2500,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          }
+        ],
+        "duration": 5000,
+        "freeze": {
+          "at": 4200,
+          "kicker": "FREEZE · 待定系数",
+          "formula": "y = 2x - 1",
+          "takeaway": "两点定斜率，一点定截距；先 a 后 b。",
+          "position": "right"
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 两点",
+            "text": "先看 x 变了多少，y 变了多少。"
+          },
+          {
+            "at": 2200,
+            "kicker": "02 · 斜率",
+            "text": "a=(1-(-1))/(1-0)=2。"
+          },
+          {
+            "at": 2500,
+            "kicker": "03 · 截距",
+            "text": "x=0 时 y=-1，所以 b=-1。"
+          }
+        ],
+        "caption": "先算变化率，再读起点；不要把顺序倒过来。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s9-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s10:s10-open"
+          }
+        }
+      ],
+      "onEnd": "s10:s10-open"
+    },
+    {
+      "id": "s10",
+      "act": "例题",
+      "title": "例题：看图写式",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "例题：看图写式",
+        "stageTitle": "从图像倒推 y=ax+b",
+        "lead": "先找 x=0 的起点，再找另一个点。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "xAxis",
+            "type": "line",
+            "x1": 120,
+            "y1": 300.0,
+            "x2": 880,
+            "y2": 300.0,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "yAxis",
+            "type": "line",
+            "x1": 500.0,
+            "y1": 80,
+            "x2": 500.0,
+            "y2": 520,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "xLabel",
+            "type": "text",
+            "x": 884,
+            "y": 306.0,
+            "text": "x",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "yLabel",
+            "type": "text",
+            "x": 508.0,
+            "y": 74,
+            "text": "y",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "line",
+            "type": "line",
+            "x1": 368.75,
+            "y1": 100.0,
+            "x2": 718.75,
+            "y2": 500.0,
+            "stroke": "#8FA9E8",
+            "strokeWidth": 3.0,
+            "opacity": 0
+          },
+          {
+            "id": "p1",
+            "type": "circle",
+            "cx": 500.0,
+            "cy": 250.0,
+            "r": 6,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "p2",
+            "type": "circle",
+            "cx": 587.5,
+            "cy": 350.0,
+            "r": 6,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "p1t",
+            "type": "text",
+            "x": 508.74999999999994,
+            "y": 232.5,
+            "text": "(0,1)",
+            "size": 15,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "p2t",
+            "type": "text",
+            "x": 605.0,
+            "y": 335.0,
+            "text": "(1,-1)",
+            "size": 15,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "eq",
+            "type": "text",
+            "x": 690,
+            "y": 120,
+            "text": "b = 1",
+            "size": 18,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "eq2",
+            "type": "text",
+            "x": 690,
+            "y": 155,
+            "text": "a = (-1-1)/(1-0) = -2",
+            "size": 18,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "eq3",
+            "type": "text",
+            "x": 690,
+            "y": 195,
+            "text": "y = -2x + 1",
+            "size": 22,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "anchor": "start"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "xAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "xLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "line",
+            "prop": "opacity",
+            "at": 300,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "line",
+            "prop": "dash",
+            "at": 300,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "p1",
+            "prop": "opacity",
+            "at": 1000,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p1",
+            "prop": "dash",
+            "at": 1000,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "p2",
+            "prop": "opacity",
+            "at": 1250,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p2",
+            "prop": "dash",
+            "at": 1250,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "p1t",
+            "prop": "opacity",
+            "at": 1400,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p1t",
+            "prop": "dash",
+            "at": 1400,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "p2t",
+            "prop": "opacity",
+            "at": 1600,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "p2t",
+            "prop": "dash",
+            "at": 1600,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "eq",
+            "prop": "opacity",
+            "at": 2100,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "eq",
+            "prop": "dash",
+            "at": 2100,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "eq2",
+            "prop": "opacity",
+            "at": 2400,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "eq2",
+            "prop": "dash",
+            "at": 2400,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "eq3",
+            "prop": "opacity",
+            "at": 2700,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "eq3",
+            "prop": "dash",
+            "at": 2700,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          }
+        ],
+        "duration": 5200,
+        "freeze": {
+          "at": 4400,
+          "kicker": "FREEZE · 读图",
+          "formula": "y = -2x + 1",
+          "takeaway": "b 看起点，a 看方向与陡峭；先读后算。",
+          "position": "right"
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 起点",
+            "text": "x=0 时 y=1，所以 b=1。"
+          },
+          {
+            "at": 2400,
+            "kicker": "02 · 斜率",
+            "text": "从 (0,1) 到 (1,-1)，下降 2。"
+          },
+          {
+            "at": 2700,
+            "kicker": "03 · 写式",
+            "text": "y=-2x+1。"
+          }
+        ],
+        "caption": "先读图，再写式；图像本身就是答案。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s10-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s11:s11-open"
+          }
+        }
+      ],
+      "onEnd": "s11:s11-open"
+    },
+    {
+      "id": "s11",
+      "act": "例题",
+      "title": "错例：把 b 当斜率",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "错例：把 b 当斜率",
+        "stageTitle": "同一条线，两种读法",
+        "lead": "左边错在把 b 当成斜率；右边先看 a。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "xAxis",
+            "type": "line",
+            "x1": 120,
+            "y1": 300.0,
+            "x2": 880,
+            "y2": 300.0,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "yAxis",
+            "type": "line",
+            "x1": 500.0,
+            "y1": 80,
+            "x2": 500.0,
+            "y2": 520,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "xLabel",
+            "type": "text",
+            "x": 884,
+            "y": 306.0,
+            "text": "x",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "yLabel",
+            "type": "text",
+            "x": 508.0,
+            "y": 74,
+            "text": "y",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "right",
+            "type": "line",
+            "x1": 281.25,
+            "y1": 500.0,
+            "x2": 631.25,
+            "y2": 100.0,
+            "stroke": "#6FD3C7",
+            "strokeWidth": 3.0,
+            "opacity": 0
+          },
+          {
+            "id": "wrong",
+            "type": "line",
+            "x1": 150.0,
+            "y1": 400.0,
+            "x2": 762.5,
+            "y2": 50.0,
+            "stroke": "#F18A8A",
+            "strokeWidth": 3.0,
+            "opacity": 0
+          },
+          {
+            "id": "ok",
+            "type": "text",
+            "x": 690,
+            "y": 120,
+            "text": "✓ a=2 · b=1",
+            "size": 18,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "bad",
+            "type": "text",
+            "x": 690,
+            "y": 160,
+            "text": "✕ a=1 · b=2",
+            "size": 18,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "note",
+            "type": "text",
+            "x": 690,
+            "y": 210,
+            "text": "b 是起点，不是方向",
+            "size": 16,
+            "fill": "#9FB7E8",
+            "opacity": 0,
+            "anchor": "start"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "xAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "xLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "right",
+            "prop": "opacity",
+            "at": 300,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "right",
+            "prop": "dash",
+            "at": 300,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "wrong",
+            "prop": "opacity",
+            "at": 900,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "wrong",
+            "prop": "dash",
+            "at": 900,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "ok",
+            "prop": "opacity",
+            "at": 1600,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "ok",
+            "prop": "dash",
+            "at": 1600,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "bad",
+            "prop": "opacity",
+            "at": 1900,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "bad",
+            "prop": "dash",
+            "at": 1900,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "note",
+            "prop": "opacity",
+            "at": 2300,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "note",
+            "prop": "dash",
+            "at": 2300,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          }
+        ],
+        "duration": 5000,
+        "freeze": {
+          "at": 4200,
+          "kicker": "FREEZE · 纠错",
+          "formula": "b ≠ a",
+          "takeaway": "先读 a 的方向，再读 b 的起点；两个参数不能互换。",
+          "position": "right"
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 正确线",
+            "text": "y=2x+1。"
+          },
+          {
+            "at": 900,
+            "kicker": "02 · 错线",
+            "text": "把 b 当 a，画出 y=x+2。"
+          },
+          {
+            "at": 2300,
+            "kicker": "03 · 对照",
+            "text": "方向与起点都变了，说明参数读反了。"
+          }
+        ],
+        "caption": "错例不是算错，是把参数的角色读反了。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s11-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s12:s12-open"
+          }
+        }
+      ],
+      "onEnd": "s12:s12-open"
+    },
+    {
+      "id": "s12",
+      "act": "实验",
+      "title": "实验一：只动 a，线怎么变",
+      "skin": "lab",
+      "mold": "sim",
+      "layout": "sim",
+      "variant": {
+        "kind": "sim",
+        "kernel": "math.function-grapher",
+        "heading": "实验一：只动 a，线怎么变",
+        "stageTitle": "a=1、b=0",
+        "lead": "先固定 b，只拖 a；看方向与陡峭程度。",
+        "params": {
+          "a": 1,
+          "b": 0,
+          "showGrid": true
+        },
+        "controls": [
+          "a",
+          "b",
+          "showGrid"
+        ],
+        "predict": "先预测，再拖动；每次只改一个量。",
+        "staticNote": "静态投影固定展示三组 a、b 的图像；交互版可拖动 a、b。",
+        "caption": "拖动 a：方向、陡峭程度会同时变；b 仍是 0。"
+      },
+      "steps": [
+        {
+          "id": "s12-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s13:s13-open"
+          }
+        }
+      ],
+      "onEnd": "s13:s13-open"
+    },
+    {
+      "id": "s13",
+      "act": "实验",
+      "title": "实验二：a 变号",
+      "skin": "lab",
+      "mold": "sim",
+      "layout": "sim",
+      "variant": {
+        "kind": "sim",
+        "kernel": "math.function-grapher",
+        "heading": "实验二：a 变号",
+        "stageTitle": "a=-1、b=2",
+        "lead": "只改 a 的符号，比较两条线。",
+        "params": {
+          "a": -1,
+          "b": 2,
+          "showGrid": true
+        },
+        "controls": [
+          "a",
+          "b",
+          "showGrid"
+        ],
+        "predict": "先预测，再拖动；每次只改一个量。",
+        "staticNote": "静态投影固定展示三组 a、b 的图像；交互版可拖动 a、b。",
+        "caption": "a 从正变负，直线从上升变下降；b 没动。"
+      },
+      "steps": [
+        {
+          "id": "s13-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s14:s14-open"
+          }
+        }
+      ],
+      "onEnd": "s14:s14-open"
+    },
+    {
+      "id": "s14",
+      "act": "实验",
+      "title": "实验三：只动 b",
+      "skin": "lab",
+      "mold": "sim",
+      "layout": "sim",
+      "variant": {
+        "kind": "sim",
+        "kernel": "math.function-grapher",
+        "heading": "实验三：只动 b",
+        "stageTitle": "a=0.5、b=-1",
+        "lead": "固定 a，只拖 b；看整条线上下平移。",
+        "params": {
+          "a": 0.5,
+          "b": -1,
+          "showGrid": true
+        },
+        "controls": [
+          "a",
+          "b",
+          "showGrid"
+        ],
+        "predict": "先预测，再拖动；每次只改一个量。",
+        "staticNote": "静态投影固定展示三组 a、b 的图像；交互版可拖动 a、b。",
+        "caption": "b 只改变起点，不改变方向；两条线保持平行。"
+      },
+      "steps": [
+        {
+          "id": "s14-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s15:s15-open"
+          }
+        }
+      ],
+      "onEnd": "s15:s15-open"
+    },
+    {
+      "id": "s15",
+      "act": "总结",
+      "title": "一张图带走一次函数",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "recap",
+      "variant": {
+        "heading": "一张图带走一次函数",
+        "formulaKicker": "一条直线 + 两个参数",
+        "formula": "y = ax + b",
+        "formulaNote": "a 定方向与陡峭，b 定起点；交点令 y=0。",
+        "points": [
+          {
+            "title": "看方向",
+            "body": "a>0 上升，a<0 下降；|a| 越大越陡。"
+          },
+          {
+            "title": "看起点",
+            "body": "b 是 x=0 时的 y 值；b 变，线只上下平移。"
+          },
+          {
+            "title": "看交点",
+            "body": "令 y=0，解 ax+b=0；交点坐标就是方程的根。"
+          }
+        ],
+        "closing": "先读图，再写式；先 a 后 b。",
+        "workedLabel": "例题 · 两点定式",
+        "worked": "(0,1)、(2,5) → a=2，b=1 → y=2x+1。",
+        "caption": "公式只有一行，方向、起点、交点各一条。"
+      },
+      "steps": [
+        {
+          "id": "s15-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s16:s16-open"
+          }
+        }
+      ],
+      "onEnd": "s16:s16-open"
+    },
+    {
+      "id": "s16",
+      "act": "总结",
+      "title": "总结：三句话，一张墙",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "总结：三句话，一张墙",
+        "stageTitle": "最后一页，只看三条线",
+        "lead": "三条线分别代表三种读法；不要背句子，读图。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "xAxis",
+            "type": "line",
+            "x1": 120,
+            "y1": 300.0,
+            "x2": 880,
+            "y2": 300.0,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "yAxis",
+            "type": "line",
+            "x1": 500.0,
+            "y1": 80,
+            "x2": 500.0,
+            "y2": 520,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 1.5
+          },
+          {
+            "id": "xLabel",
+            "type": "text",
+            "x": 884,
+            "y": 306.0,
+            "text": "x",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "yLabel",
+            "type": "text",
+            "x": 508.0,
+            "y": 74,
+            "text": "y",
+            "size": 18,
+            "fill": "#9FB7E8",
+            "opacity": 0
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "x1": 150.0,
+            "y1": 450.0,
+            "x2": 762.5,
+            "y2": 100.0,
+            "stroke": "#F2C66D",
+            "strokeWidth": 3.0,
+            "opacity": 0
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "x1": 325.0,
+            "y1": 100.0,
+            "x2": 850.0,
+            "y2": 400.0,
+            "stroke": "#8FA9E8",
+            "strokeWidth": 3.0,
+            "opacity": 0
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "x1": 412.5,
+            "y1": 500.0,
+            "x2": 762.5,
+            "y2": 100.0,
+            "stroke": "#6FD3C7",
+            "strokeWidth": 3.0,
+            "opacity": 0
+          },
+          {
+            "id": "k1",
+            "type": "text",
+            "x": 176.25,
+            "y": 462.5,
+            "text": "a>0 · 上升",
+            "size": 15,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "k2",
+            "type": "text",
+            "x": 447.5,
+            "y": 462.5,
+            "text": "a<0 · 下降",
+            "size": 15,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "k3",
+            "type": "text",
+            "x": 692.5,
+            "y": 462.5,
+            "text": "b<0 · 起点下移",
+            "size": 15,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "xAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yAxis",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "xLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "yLabel",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "l1",
+            "prop": "opacity",
+            "at": 300,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "l1",
+            "prop": "dash",
+            "at": 300,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "l2",
+            "prop": "opacity",
+            "at": 800,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "l2",
+            "prop": "dash",
+            "at": 800,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "l3",
+            "prop": "opacity",
+            "at": 1300,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "l3",
+            "prop": "dash",
+            "at": 1300,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "k1",
+            "prop": "opacity",
+            "at": 1700,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "k1",
+            "prop": "dash",
+            "at": 1700,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "k2",
+            "prop": "opacity",
+            "at": 1900,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "k2",
+            "prop": "dash",
+            "at": 1900,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          },
+          {
+            "target": "k3",
+            "prop": "opacity",
+            "at": 2100,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "k3",
+            "prop": "dash",
+            "at": 2100,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "inOut"
+          }
+        ],
+        "duration": 5000,
+        "freeze": {
+          "at": 4200,
+          "kicker": "FREEZE · 收束",
+          "formula": "y = ax + b",
+          "takeaway": "方向看 a，起点看 b，交点令 y=0。",
+          "position": "center",
+          "compact": true
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 三条线",
+            "text": "同一条公式，三种参数组合。"
+          },
+          {
+            "at": 1700,
+            "kicker": "02 · 三个读法",
+            "text": "方向、起点、交点。"
+          },
+          {
+            "at": 2500,
+            "kicker": "03 · 带走",
+            "text": "读图顺序：先 a，后 b，再交点。"
+          }
+        ],
+        "caption": "三句话不是口号，是三次看图动作。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s16-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s17:s17-open"
+          }
+        }
+      ],
+      "onEnd": "s17:s17-open"
+    },
+    {
+      "id": "s17",
+      "act": "发散",
+      "title": "先看 a，再看 b",
+      "skin": "cinematic",
+      "mold": "teach-demo",
+      "layout": "quote",
+      "variant": {
+        "heading": "先看 a，再看 b",
+        "quote": "看到一条直线，先问方向，再问起点；最后才问它与 x 轴交在哪里。",
+        "author": "星火课堂",
+        "source": "一次函数 · 收束",
+        "note": "公式忘了一半，这套读图顺序还能把你拉回来。",
+        "caption": "顺序比口诀可靠。"
+      },
+      "steps": [
+        {
+          "id": "s17-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s18:s18-open"
+          }
+        }
+      ],
+      "onEnd": "s18:s18-open"
+    },
+    {
+      "id": "s18",
+      "act": "发散",
+      "title": "今晚三次：读、画、判",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "bullets",
+      "variant": {
+        "heading": "今晚三次：读、画、判",
+        "lead": "每次 5 分钟，做完在纸上留一个数。",
+        "points": [
+          {
+            "title": "读一次",
+            "body": "给一条 y=ax+b 的图像，读出 a 的符号、b 的值和与 x 轴的交点。"
+          },
+          {
+            "title": "画一次",
+            "body": "给定 a=-2、b=3，先画草图，再用两点验证。"
+          },
+          {
+            "title": "判一次",
+            "body": "判断 y=3x-1 与 y=3x+2 是否平行；说出理由。"
+          }
+        ],
+        "aside": "下一课：一次函数与方程、不等式。",
+        "caption": "三次动作，分别覆盖读图、画图、判断。"
+      },
+      "steps": [
+        {
+          "id": "s18-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "done"
+          }
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "逐条读图：四张抛物线卡怎么教",
+    "subject": "math",
+    "audience": "九年级",
+    "duration": "8min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": ["interactive", "static"]
+  },
+  "deps": {
+    "katex": false,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "M13 · 动作原子",
+      "title": "逐条读图",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": ["聚焦", "对照", "擦除"]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "四张抛物线卡，为什么要一张一张看？",
+              "speed": 42
+            }
+          ],
+          "interaction": {"type": "continue", "go": "s2:s2-focus-1"}
+        }
+      ],
+      "onEnd": "s2:s2-focus-1"
+    },
+    {
+      "id": "s2",
+      "title": "四次聚焦，一次擦除",
+      "mold": "teach-demo",
+      "layout": "grid",
+      "variant": {
+        "id": "m13Grid",
+        "heading": "四张图，四次聚焦",
+        "lead": "每次只让一张卡站到前景；其余卡退后但不消失。最后把不成立的卡擦掉，留下可对照的三张。",
+        "detail": false,
+        "detailHint": "点击卡片可以看详解；逐条演示时由 focus.emphasis 自动接管焦点。",
+        "cols": 2,
+        "cards": [
+          {
+            "id": "m13-up",
+            "tag": "a > 0",
+            "title": "开口向上",
+            "body": "a 为正，抛物线两端向上。",
+            "detail": "先看 a 的符号。a > 0 时，抛物线开口向上；这是判断图像走向的第一眼。"
+          },
+          {
+            "id": "m13-down",
+            "tag": "a < 0",
+            "title": "开口向下",
+            "body": "a 为负，抛物线两端向下。",
+            "detail": "a < 0 时，抛物线开口向下。符号决定方向，不要和 |a| 决定的宽窄混在一起。"
+          },
+          {
+            "id": "m13-wide",
+            "tag": "|a| < 1",
+            "title": "开口变宽",
+            "body": "a 的绝对值越小，开口越宽。",
+            "detail": "在 a 的符号相同的前提下，|a| 越小，抛物线越宽；它改变的是形状，不是方向。"
+          },
+          {
+            "id": "m13-narrow",
+            "tag": "|a| > 1",
+            "title": "开口变窄",
+            "body": "a 的绝对值越大，开口越窄。",
+            "detail": "这只是一条对照卡；本页最后用 fx.erase 擦掉它，演示“不成立的对照项如何退场”。"
+          }
+        ],
+        "caption": "static 投影展示四张全量对照卡；交互版用 focus.emphasis 逐条聚焦，再用 fx.erase 擦掉一条对照项。"
+      },
+      "steps": [
+        {
+          "id": "s2-focus-1",
+          "atoms": [
+            {"type": "focus.emphasis", "target": "m13-up", "group": "m13Grid"}
+          ],
+          "interaction": {"type": "continue", "go": "s2:s2-focus-2"}
+        },
+        {
+          "id": "s2-focus-2",
+          "atoms": [
+            {"type": "focus.emphasis", "target": "m13-down", "group": "m13Grid"}
+          ],
+          "interaction": {"type": "continue", "go": "s2:s2-focus-3"}
+        },
+        {
+          "id": "s2-focus-3",
+          "atoms": [
+            {"type": "focus.emphasis", "target": "m13-wide", "group": "m13Grid", "dim": true}
+          ],
+          "interaction": {"type": "continue", "go": "s2:s2-erase"}
+        },
+        {
+          "id": "s2-erase",
+          "atoms": [
+            {"type": "fx.erase", "target": "m13-narrow", "keepSpace": true}
+          ],
+          "interaction": {"type": "continue", "go": "s3:s3-open"}
+        }
+      ],
+      "onEnd": "s3:s3-open"
+    },
+    {
+      "id": "s3",
+      "title": "把图换成题面",
+      "mold": "teach-demo",
+      "layout": "example",
+      "variant": {
+        "kicker": "例题 · 从图到式",
+        "heading": "把“开口方向”翻译成符号",
+        "prompt": "已知抛物线 y = ax² + bx + c 的开口向下，且比 y = -x² 更窄。a 可能取什么值？",
+        "given": ["开口向下", "比 y = -x² 更窄"],
+        "visual": "none",
+        "focus": {
+          "kicker": "先读两个条件",
+          "formula": "a < 0 · |a| > 1",
+          "note": "符号决定方向，绝对值决定宽窄；两个条件要同时满足。"
+        },
+        "solutionKicker": "解法 · 先符号，后绝对值",
+        "steps": [
+          {"label": "读开口", "eq": "a < 0", "note": "开口向下，说明 a 为负。"},
+          {"label": "读宽窄", "eq": "|a| > 1", "note": "比 y = -x² 更窄，说明 |a| 大于 1。"},
+          {"label": "合条件", "eq": "a < -1", "note": "同时满足 a < 0 与 |a| > 1，得到 a < -1。"}
+        ],
+        "answerLabel": "所以",
+        "answer": "a < -1",
+        "check": "例如 a = -2：开口向下，且比 y = -x² 更窄。"
+      },
+      "steps": [
+        {
+          "id": "s3-open",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "s4:s4-open"}
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "title": "带走一条判断链",
+      "mold": "teach-demo",
+      "layout": "recap",
+      "variant": {
+        "heading": "一条判断链，收住本页",
+        "formulaKicker": "今天只带走一条链",
+        "formula": "a 的符号 → 开口方向；|a| → 开口宽窄",
+        "formulaNote": "先符号，后绝对值；两个问题不要混。",
+        "points": [
+          {"title": "先看符号", "body": "a > 0 向上，a < 0 向下；这一步只回答方向。"},
+          {"title": "再看绝对值", "body": "|a| 越大越窄，|a| 越小越宽；这一步只回答形状。"},
+          {"title": "最后合起来", "body": "方向和宽窄可以同时约束，得到 a 的取值范围。"}
+        ],
+        "closing": "逐条强调不是装饰：它把“同时出现的条件”拆成可检查的先后顺序。",
+        "caption": "动作原子只负责“怎么演”，教学结构仍然由场景和步骤承担。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "s5:s5-summary"}
+        }
+      ],
+      "onEnd": "s5:s5-summary"
+    },
+    {
+      "id": "s5",
+      "title": "收束",
+      "mold": "summary-star",
+      "layout": "closing",
+      "variant": {
+        "kind": "action",
+        "staticSummary": "a 的符号决定开口{1}，|a| 决定开口{2}。",
+        "staticVerdict": "先看符号，再看绝对值；逐条读图，别一眼扫完。"
+      },
+      "steps": [
+        {
+          "id": "s5-summary",
+          "atoms": [
+            {"type": "text.stagger", "target": "s6-fill-k", "text": "a 的符号决定开口____"},
+            {"type": "text.stagger", "target": "s6-fill-b", "text": "|a| 决定开口____"}
+          ],
+          "interaction": {"type": "continue", "go": "done"}
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

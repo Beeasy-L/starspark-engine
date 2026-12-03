@@ -1,0 +1,477 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "数学动画库：五种动作",
+    "subject": "math",
+    "audience": "初高中 / 教师",
+    "duration": "10min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ],
+    "lesson": "six-act"
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "导入",
+      "title": "让数学先动起来",
+      "skin": "cinematic",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "割线",
+          "尺规",
+          "单位圆",
+          "抛物线",
+          "向量"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "同一个引擎里，五种数学动作正在发生。",
+              "speed": 38
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "act": "极限",
+      "title": "割线正在变成切线",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "01 / 极限：把 secant 变成 tangent",
+        "stageTitle": "P 不动，Q 靠近",
+        "lead": "P 固定在抛物线上，Q 在右侧。让横向距离 h 从 1.40 收窄到 0.04，割线会停在切线该在的位置。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "duration": 7200,
+        "math": {
+          "kind": "derivative",
+          "function": {
+            "a": 1,
+            "b": 0,
+            "c": 0
+          },
+          "x0": 1,
+          "h0": 1.4,
+          "hMin": 0.04,
+          "domain": [
+            -2,
+            3.2
+          ],
+          "range": [
+            -1,
+            10.4
+          ]
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "00 · 曲线",
+            "text": "f(x)=x² 与定点 P=(1, 1)"
+          },
+          {
+            "at": 1200,
+            "kicker": "01 · 割线",
+            "text": "Q 在右侧，h=1.40，两点确定割线"
+          },
+          {
+            "at": 2600,
+            "kicker": "02 · 收窄",
+            "text": "h 向 0.04 收缩，Q 靠近 P"
+          },
+          {
+            "at": 4000,
+            "kicker": "03 · 切线",
+            "text": "割线越来越像一条只碰一次的线"
+          },
+          {
+            "at": 5400,
+            "kicker": "04 · 读数",
+            "text": "k_sec=2+h 收敛到 2；f′(1)=2"
+          },
+          {
+            "at": 6600,
+            "kicker": "05 · 收束",
+            "text": "h→0，割线只剩 P 一个交点"
+          }
+        ],
+        "caption": "拖动进度条，停在 h=0.55 与 h=0.04：前者还是割线，后者已经是切线。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-open"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-open"
+    },
+    {
+      "id": "s3",
+      "act": "构造",
+      "title": "圆外一点的两条切线",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "02 / 尺规：辅助圆交出切点",
+        "stageTitle": "先找中点，再让辅助圆工作",
+        "lead": "给定圆 O 和圆外 A。连 AO、取中点 M，以 M 为圆心作辅助圆；它与原圆的两个交点就是 T₁、T₂。每一步都留在画面上。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "duration": 6800,
+        "math": {
+          "kind": "construction",
+          "center": [
+            470,
+            300
+          ],
+          "radius": 170,
+          "point": [
+            190,
+            300
+          ]
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "00 · 给定",
+            "text": "圆 O、半径 r、圆外一点 A"
+          },
+          {
+            "at": 1500,
+            "kicker": "01 · 中点",
+            "text": "连 AO，取中点 M"
+          },
+          {
+            "at": 3000,
+            "kicker": "02 · 辅助圆",
+            "text": "以 M 为圆心，MO 为半径作圆"
+          },
+          {
+            "at": 4200,
+            "kicker": "03 · 交点",
+            "text": "辅助圆与原圆交于 T₁、T₂"
+          },
+          {
+            "at": 5200,
+            "kicker": "04 · 切线",
+            "text": "连 AT₁、AT₂，得到两条切线"
+          },
+          {
+            "at": 6000,
+            "kicker": "05 · 结论",
+            "text": "AT₁=AT₂；切点处半径与切线垂直"
+          }
+        ],
+        "caption": "辅助线不是草稿，是证明的一部分；保留它，学生才能回答“为什么”。"
+      },
+      "steps": [
+        {
+          "id": "s3-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s4:s4-open"
+          }
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "act": "同步",
+      "title": "一个角，两个投影",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "03 / 联动：单位圆与正弦曲线",
+        "stageTitle": "P 在圆上走，曲线在右边长",
+        "lead": "θ 从 0.12 走到 2π。P 的横坐标是 cos θ，纵坐标是 sin θ；右侧正弦曲线把纵坐标按角度展开。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "duration": 8000,
+        "math": {
+          "kind": "unitcircle",
+          "center": [
+            330,
+            300
+          ],
+          "radius": 160,
+          "thetaStart": 0.12,
+          "thetaEnd": 6.283
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "00 · 圆",
+            "text": "先看单位圆与 P=(cos θ, sin θ)"
+          },
+          {
+            "at": 1600,
+            "kicker": "01 · 角",
+            "text": "θ 从 0.12 开始逆时针增长"
+          },
+          {
+            "at": 2800,
+            "kicker": "02 · cos",
+            "text": "横向投影是 cos θ"
+          },
+          {
+            "at": 4000,
+            "kicker": "03 · sin",
+            "text": "纵向投影是 sin θ，右侧曲线同步长"
+          },
+          {
+            "at": 5600,
+            "kicker": "04 · 读数",
+            "text": "三个读数一起变化"
+          },
+          {
+            "at": 7200,
+            "kicker": "05 · 收束",
+            "text": "θ=2π，P 回到 (1, 0)，sin²+cos²=1"
+          }
+        ],
+        "caption": "圆上的点和右侧的曲线不是两张图：它们是同一个 sin θ 的两种写法。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "act": "参数",
+      "title": "a 改开口，不改顶点",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "04 / 参数：抛物线开口随 a 变化",
+        "stageTitle": "顶点固定，只让 a 动",
+        "lead": "顶点式 f(x)=a(x−1)²+1 把平移和开口拆开。固定顶点 V=(1,1)，只改变 a，观察抛物线怎么变窄、变宽。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "duration": 7000,
+        "math": {
+          "kind": "quadratic",
+          "a0": 0.35,
+          "a1": 2.2,
+          "vertex": [
+            1,
+            1
+          ],
+          "domain": [
+            -0.2,
+            2.8
+          ],
+          "range": [
+            -0.6,
+            8.6
+          ]
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "00 · 顶点式",
+            "text": "先看 f(x)=a(x−1)²+1 与顶点 V"
+          },
+          {
+            "at": 1200,
+            "kicker": "01 · 宽口",
+            "text": "a=0.35，抛物线开口很宽"
+          },
+          {
+            "at": 2600,
+            "kicker": "02 · 加 a",
+            "text": "a 逐渐增大，曲线开始收窄"
+          },
+          {
+            "at": 4000,
+            "kicker": "03 · 变窄",
+            "text": "顶点不动，两侧同时向上收紧"
+          },
+          {
+            "at": 5400,
+            "kicker": "04 · 读数",
+            "text": "a=2.20，f(2)=3.20，对称轴仍是 x=1"
+          },
+          {
+            "at": 6200,
+            "kicker": "05 · 收束",
+            "text": "a 控制开口；顶点控制位置"
+          }
+        ],
+        "caption": "参考虚线是 a=1。把 a 停在 0.35 和 2.20 各看一次，比较“宽”和“窄”。"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-open"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-open"
+    },
+    {
+      "id": "s6",
+      "act": "向量",
+      "title": "首尾相接，长出和向量",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "05 / 向量：从 tip 到 tail 的加法",
+        "stageTitle": "a 不动，b 从零长到 (2,3)",
+        "lead": "a=(4,1) 固定在原点。b 从零开始长到 (2,3)，把 b 的起点接到 a 的终点；从 O 直连最终终点的箭头，就是 a+b。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "duration": 6800,
+        "math": {
+          "kind": "vector",
+          "origin": [
+            170,
+            400
+          ],
+          "scale": 64,
+          "a": [
+            4,
+            1
+          ],
+          "b": [
+            2,
+            3
+          ]
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "00 · a",
+            "text": "先画 a=(4,1)，起点在 O"
+          },
+          {
+            "at": 1200,
+            "kicker": "01 · b 生长",
+            "text": "b 从零长到 (2,3)"
+          },
+          {
+            "at": 2600,
+            "kicker": "02 · 首尾接",
+            "text": "b 的起点接到 a 的终点"
+          },
+          {
+            "at": 3600,
+            "kicker": "03 · 和向量",
+            "text": "O 直连 b 的终点，得到 a+b"
+          },
+          {
+            "at": 5000,
+            "kicker": "04 · 读数",
+            "text": "|a|=4.12，|b|=3.61，|a+b|=7.21"
+          },
+          {
+            "at": 6000,
+            "kicker": "05 · 收束",
+            "text": "a+b=(6,4)；三角形两边之和大于第三边"
+          }
+        ],
+        "caption": "虚线补出平行四边形；两条路径都指向同一个终点，所以向量加法可以“首尾相接”。"
+      },
+      "steps": [
+        {
+          "id": "s6-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "done"
+          }
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

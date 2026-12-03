@@ -1,16 +1,17 @@
 {
   "spec": "sp-1.0",
   "meta": {
-    "title": "勾股定理：直角三角形的三边关系 · M4 生成稿",
+    "title": "勾股定理：三个正方形，拼出一个直角",
     "subject": "math",
     "audience": "八年级",
     "duration": "12min",
-    "theme": "starfire-marker",
     "mode": "interactive",
     "supportedModes": [
       "interactive",
       "static"
-    ]
+    ],
+    "caseId": "pythagoras",
+    "theme": "starfire-marker"
   },
   "deps": {
     "katex": true,
@@ -22,7 +23,7 @@
   "scenes": [
     {
       "id": "s1",
-      "title": "开场",
+      "title": "三个正方形，拼出一个直角",
       "mold": "title-hero",
       "layout": "cover",
       "variant": {
@@ -42,7 +43,7 @@
             {
               "type": "text.typein",
               "target": "s1-title",
-              "text": "直角三角形的三边，为什么满足 a²+b²=c²？",
+              "text": "三条边，为什么偏偏是平方和？",
               "speed": 42
             }
           ],
@@ -56,32 +57,31 @@
     },
     {
       "id": "s2",
-      "title": "拆解",
+      "title": "先认直角，再认斜边",
       "mold": "split-lab",
       "layout": "bullets",
       "variant": {
-        "heading": "先认边，再用平方和",
-        "lead": "先别急着套公式，先认直角所对的斜边，再看平方和加的是哪两条边。",
+        "heading": "先认直角，再认斜边",
+        "lead": "先别套公式。找出直角，再指一下它对面那条边。",
         "points": [
           {
-            "title": "先认斜边",
-            "body": "直角所对的边才是斜边 c；另外两条直角边是 a、b，不能把最长边随随便便当成斜边。"
+            "title": "斜边在直角对面",
+            "body": "直角张开的地方对面，才是斜边 c；另外两条是直角边。别拿最长边硬套。"
           },
           {
-            "title": "平方不是边长",
-            "body": "a² 表示以 a 为边长的正方形面积；勾股定理说的是两个小正方形面积之和等于大正方形面积。"
+            "title": "平方是面积",
+            "body": "a² 是以 a 为边长的正方形面积；b²、c² 同理。公式说的是两块小面积加起来，等于最大那块。"
           },
           {
-            "title": "只对直角",
-            "body": "只有直角三角形才满足 a²+b²=c²；锐角三角形中 c² 小于 a²+b²，钝角三角形则大于。"
+            "title": "只给直角三角形用",
+            "body": "锐角三角形里，c² 比 a²+b² 小；钝角三角形里，c² 更大。角不对，公式就不成立。"
           },
           {
-            "title": "逆定理也成立",
-            "body": "若三边满足 a²+b²=c²，这个三角形就是直角三角形，可以用来判断一个角是不是直角。"
+            "title": "反过来也能判",
+            "body": "如果三边刚好满足 a²+b²=c²，那这个三角形就是直角三角形。这是逆定理。"
           }
         ],
-        "aside": "先问：哪条边对着直角？",
-        "caption": "S2 · 先拆问题，再进入判断。"
+        "aside": "先问：哪条边在直角对面？"
       },
       "steps": [
         {
@@ -97,7 +97,7 @@
     },
     {
       "id": "s3",
-      "title": "判断",
+      "title": "3、4、5 只是其中一组",
       "mold": "quiz-checkpoint",
       "layout": "steps",
       "variant": {
@@ -110,28 +110,28 @@
             {
               "type": "text.fadein",
               "target": "s3-question",
-              "text": "下面哪种说法，正确使用了勾股定理？"
+              "text": "下面哪句话，正确用了勾股定理？"
             }
           ],
           "interaction": {
             "type": "choice",
-            "prompt": "下面哪种说法，正确使用了勾股定理？",
+            "prompt": "下面哪句话，正确用了勾股定理？",
             "options": [
               {
-                "text": "直角三角形中，两条直角边的平方和等于斜边的平方",
+                "text": "直角三角形里，两条直角边的平方和等于斜边的平方",
                 "go": "s3:s3-correct"
               },
               {
-                "text": "任意三角形中，最长边的平方等于另外两边平方和",
+                "text": "任意三角形里，最长边的平方等于另外两边平方和",
                 "go": "s2:s2-open",
                 "preserveVars": true,
-                "retryNote": "回到上一页，先看“先认斜边”和“只对直角”两条。"
+                "retryNote": "先看有没有直角，再看是不是平方。"
               },
               {
-                "text": "直角三角形中，两条直角边的和等于斜边",
+                "text": "直角三角形里，两条直角边的和等于斜边",
                 "go": "s2:s2-open",
                 "preserveVars": true,
-                "retryNote": "回到上一页，先看“先认斜边”和“只对直角”两条。"
+                "retryNote": "先看有没有直角，再看是不是平方。"
               }
             ]
           }
@@ -142,7 +142,7 @@
             {
               "type": "text.fadein",
               "target": "s3-feedback",
-              "text": "对，勾股定理管的是平方和，而且只对直角三角形成立。"
+              "text": "9+16=25；勾股定理说的是平方和，不是边长直接相加。"
             }
           ],
           "interaction": {
@@ -159,12 +159,12 @@
     },
     {
       "id": "s4",
-      "title": "边界",
+      "title": "直角、斜边、平方和，拆开看",
       "mold": "split-lab",
       "layout": "table",
       "variant": {
-        "heading": "把直角、斜边、平方和拆开看",
-        "lead": "同一行只比较一个维度；先确认直角，再谈公式。",
+        "heading": "直角、斜边、平方和，拆开看",
+        "lead": "一条边一条边核对：谁在直角对面，谁平方，谁相加。",
         "columns": [
           "看什么",
           "直角三角形",
@@ -193,7 +193,7 @@
           ]
         ],
         "highlightCol": 1,
-        "note": "先看“斜边位置”这一行：先找直角，斜边自然对着它；只凭最长边容易在非直角三角形里误用。"
+        "note": "先找直角，斜边就定了。只凭最长边判断，容易在钝角三角形里翻车。"
       },
       "steps": [
         {
@@ -209,22 +209,22 @@
     },
     {
       "id": "s5",
-      "title": "答疑",
+      "title": "为什么加的是这两条边",
       "mold": "split-lab",
       "layout": "two_col",
       "variant": {
         "kind": "chat",
         "visual": "none",
-        "opener": "给你一个三角形，三边是 3、4、5。你会先套公式，还是先确认它是不是直角三角形？",
+        "opener": "a+b 量的是两条边，a²+b² 量的是两块面积；面积拼起来，才等于斜边那块。",
         "boardKicker": "S5 · 勾股定理",
-        "boardTitle": "先找直角，再找斜边",
-        "boardNote": "把三条边和直角的位置说清楚，再决定能不能用公式。",
+        "boardTitle": "把三条边画成三块正方形",
+        "boardNote": "a²、b²、c² 是三块面积；拼在一起，两块小的正好填满大的。",
         "boardTags": [
-          "直角",
-          "斜边",
-          "平方和"
+          "面积",
+          "正方形",
+          "斜边"
         ],
-        "inputHint": "例如：直角在哪条边对面？哪条边是斜边？"
+        "inputHint": "先画三块正方形，再看哪两块能拼满"
       },
       "steps": [
         {
@@ -234,7 +234,7 @@
             "type": "ai-chat",
             "slot": "tutor",
             "system": "你是初中数学老师，用提问帮助学生先找直角和斜边，再使用勾股定理，不直接给答案。",
-            "seed": "3、4、5 一定是直角三角形吗？",
+            "seed": "为什么是 a²+b²，而不是 a+b？",
             "maxTurns": 8,
             "timeoutMs": 5000,
             "offlineLabel": "离线预设 · 非实时 AI",
@@ -260,13 +260,13 @@
     },
     {
       "id": "s6",
-      "title": "收束",
+      "title": "把定理带回桌面",
       "mold": "summary-star",
       "layout": "closing",
       "variant": {
         "kind": "action",
         "staticSummary": "勾股定理只适用于{1}，{2}等于斜边平方。",
-        "staticVerdict": "先认直角，再认斜边，最后写平方和。"
+        "staticVerdict": "先认直角，再认斜边，平方和才有意义。"
       },
       "steps": [
         {
@@ -285,7 +285,7 @@
           ],
           "interaction": {
             "type": "quiz",
-            "prompt": "填空：用两句话把这堂课收住。",
+            "prompt": "合上讲义，把这两句话补完整。",
             "blanks": [
               {
                 "id": "summary-triangle",

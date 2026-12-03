@@ -1,0 +1,49 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "单位圆实验 · 角与 cos / sin",
+    "subject": "math",
+    "audience": "高一",
+    "duration": "1min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": ["interactive", "static"],
+    "lesson": "M16 实验内核 · 单位圆",
+    "pages": 1,
+    "acts": 1
+  },
+  "deps": {
+    "katex": false,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "实验",
+      "title": "单位圆：一个角，同时读出 cos 与 sin",
+      "skin": "lab",
+      "mold": "sim",
+      "layout": "sim",
+      "variant": {
+        "kernel": "math.unit-circle",
+        "stageTitle": "一个角，怎样同时长出 cos、sin 和曲线？",
+        "lead": "先预测：θ 走到第二象限时，cos 和 sin 的符号会怎么变？",
+        "predict": "先固定一个象限，再看横坐标与纵坐标；最后对比右侧曲线的高度。",
+        "caption": "P=(cos θ, sin θ) 始终在单位圆上；横坐标是 cos，纵坐标是 sin。",
+        "params": {"theta": 0.8},
+        "staticNote": "static 投影固定展示三个角度：cos 是横坐标，sin 是纵坐标，二者始终满足 cos²+sin²=1。"
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "done"}
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

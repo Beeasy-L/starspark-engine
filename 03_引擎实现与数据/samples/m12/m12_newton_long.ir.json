@@ -1,19 +1,214 @@
 {
   "spec": "sp-1.0",
   "meta": {
-    "title": "牛顿第三定律 · 十六页长课",
+    "title": "牛顿第三定律：力落在谁身上",
     "subject": "physics",
     "audience": "八年级",
-    "duration": "16 页 · 40 min",
-    "theme": "starfire-marker",
+    "duration": "18 页 · 45 min",
     "mode": "interactive",
     "supportedModes": [
       "interactive",
       "static"
     ],
     "lesson": "long-course",
-    "pages": 16,
-    "acts": 6
+    "pages": 18,
+    "acts": 6,
+    "caseId": "newton-long",
+    "theme": "starfire-marker",
+    "teaching": {
+      "version": "M20.0",
+      "totalMinutes": 40,
+      "acts": [
+        {
+          "id": "intro",
+          "name": "导入",
+          "minutes": 4,
+          "scenes": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "id": "explain",
+          "name": "讲解",
+          "minutes": 12,
+          "scenes": [
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8"
+          ]
+        },
+        {
+          "id": "example",
+          "name": "例题",
+          "minutes": 7,
+          "scenes": [
+            "s9",
+            "s10"
+          ]
+        },
+        {
+          "id": "lab",
+          "name": "实验",
+          "minutes": 7,
+          "scenes": [
+            "s11",
+            "s12",
+            "s13"
+          ]
+        },
+        {
+          "id": "recap",
+          "name": "总结",
+          "minutes": 6,
+          "scenes": [
+            "s14",
+            "s15",
+            "s16"
+          ]
+        },
+        {
+          "id": "stretch",
+          "name": "发散",
+          "minutes": 4,
+          "scenes": [
+            "s17",
+            "s18"
+          ]
+        }
+      ],
+      "pages": {
+        "s1": {
+          "minutes": 1,
+          "note": "先不给结论。让学生把手按在墙上，感受“你推墙，墙也推你”，再问：这两个力为什么没有把你推飞？",
+          "ask": "你推墙的力，和墙推你的力，落在同一个物体上吗？",
+          "misconception": "“等大反向”不等于“抵消”；先看力落在谁身上。",
+          "pause": "停在手掌与墙的接触面，让学生指出两个受力物体。"
+        },
+        "s2": {
+          "minutes": 1.5,
+          "note": "左边两个力落在书上，是平衡；右边两个力分别落在苹果和桌面上，是作用与反作用。先分物体，再谈关系。",
+          "ask": "同样是等大反向，为什么左边能抵消，右边不能？",
+          "misconception": "同一物体上的力才谈合力；不同物体之间的力不能相减。",
+          "pause": "停在左右分屏，让学生用手圈出“书”和“苹果”。"
+        },
+        "s3": {
+          "minutes": 1.5,
+          "note": "先给“力”建一张名片：施力物体、受力物体、方向、大小、性质。五个字段缺一个，后面就会混。",
+          "ask": "只写“推力 20 N”，丢了哪两个字段？",
+          "misconception": "力不是形容词，是一张必须写清“谁对谁”的名片。",
+          "transition": "先拆三个最容易信的误会。"
+        },
+        "s4": {
+          "minutes": 2.5,
+          "note": "三个误会：同力不同效果、同时不分先后、异体不能抵消。每个都用可检验的数字拆开。",
+          "ask": "大车推小车，为什么两车受到的力一样大，运动却不一样？",
+          "misconception": "力的大小相同，效果由质量和受力物体决定；不是“大力气推小物体”。",
+          "pause": "停在两车质量对照上，让学生先猜加速度。"
+        },
+        "s5": {
+          "minutes": 3,
+          "note": "A 1.2 kg、B 3.0 kg，两个传感器读数都是 12 N。等大、反向、同时、异体；效果由质量决定。",
+          "ask": "两个传感器读数一样，能不能说明两个力“抵消”了？",
+          "misconception": "传感器读数相同只证明大小相同；抵消需要作用在同一物体上。",
+          "pause": "停在两辆车的受力图上，让学生分别写出 F=ma。"
+        },
+        "s6": {
+          "minutes": 2.5,
+          "note": "一张表只查四件事：方向、大小、性质、效果；每一格都写清“谁对谁”。",
+          "ask": "判断一对力，先看物体还是先看大小？",
+          "misconception": "先看物体，再看大小和方向；顺序反了，表就会填错。",
+          "pause": "让学生把表格的第一列留空，只写“谁对谁”。"
+        },
+        "s7": {
+          "minutes": 2,
+          "note": "墙 50 N、桨 200 N、火箭 2.5×10⁵ N：介质不同，成对关系相同。墙、水、燃气都不是“力源”，只是传力的介质。",
+          "ask": "墙没有主动推人，为什么还能对人施力？",
+          "misconception": "介质不是力源；它只负责传递，力的施力物体仍是墙、水或燃气。",
+          "pause": "停在三个场景的对照表，让学生指出施力物体。"
+        },
+        "s8": {
+          "minutes": 2,
+          "note": "受力分析的第一步不是画箭头，是圈物体。圈书，再圈桌面；两套账分开算。",
+          "ask": "如果不先圈物体，最容易把哪两个力混在一起？",
+          "misconception": "把“书受的重力”和“桌面对书的支持力”当成一对作用与反作用。",
+          "pause": "让学生先画圈，再动笔。"
+        },
+        "s9": {
+          "minutes": 4,
+          "note": "苹果躺在桌上，同一张图里有两对力：苹果与地球、苹果与桌面。先分研究对象，再判断。",
+          "ask": "苹果受的重力和桌面对苹果的支持力，是不是一对作用与反作用？",
+          "misconception": "它们都落在苹果上，是平衡力，不是作用与反作用。",
+          "pause": "停在两对力的分色图上，让学生逐对贴标签。"
+        },
+        "s10": {
+          "minutes": 3,
+          "note": "一对力的四个硬条件：等大、同时、两个物体、方向相反。缺一条都不算。",
+          "ask": "“等大反向”缺了“同时”和“异体”，会出什么问题？",
+          "misconception": "四个条件不是四条口号；判断时要逐条打勾，少一条就退回重找。",
+          "pause": "让学生用四个条件检查刚才的苹果图。"
+        },
+        "s11": {
+          "minutes": 2.5,
+          "note": "碰撞的五个瞬间：两个力什么时候一起出现、一起变化、一起消失。时间轴证明的是“同时”，不是“先后”。",
+          "ask": "如果作用力先出现、反作用力后出现，会违反哪一条？",
+          "misconception": "作用与反作用同时产生、同时消失，没有先后。",
+          "pause": "停在时间轴第 3 帧，让学生指出两个力都在。"
+        },
+        "s12": {
+          "minutes": 2,
+          "note": "记录时写“A 对 B”，不要只写“A 受力”。施力物体、受力物体，一个都不能省。",
+          "ask": "“车撞墙”这句话，缺了哪个关键信息？",
+          "misconception": "只写“推力”不够；力的方向和作用对象必须成对出现。",
+          "pause": "让学生把一句话改写成“谁对谁”。"
+        },
+        "s13": {
+          "minutes": 2.5,
+          "note": "人蹬地、人划水、火箭喷气：看 F/m，才知道谁动得明显。走路时地球也在被推，只是加速度小到测不出。",
+          "ask": "为什么人走路时，地球的运动看不见？",
+          "misconception": "看不见不等于没有力；质量越大，同样力产生的加速度越小。",
+          "pause": "停在 F/m 对照表，让学生比较人、船、地球。"
+        },
+        "s14": {
+          "minutes": 2,
+          "note": "一对力，四行写清：谁对谁、方向、大小、性质。四行写全，才不会把平衡和反作用混成一张账。",
+          "ask": "四行里哪一行最容易被省略？",
+          "misconception": "模板不是填空游戏；每一行都要能指回一个物体。",
+          "pause": "让学生用四行复述“书压桌”。"
+        },
+        "s15": {
+          "minutes": 2,
+          "note": "A 2 kg、B 10 kg，F=20 N。把两个力塞进同一物体，会算出 0，但两车都在加速。",
+          "ask": "为什么把两个力相减会得到 0？错在哪一步？",
+          "misconception": "错不在公式，错在把两个受力物体偷换成一个。",
+          "pause": "停在两车加速度的对照上，让学生分别算。"
+        },
+        "s16": {
+          "minutes": 2,
+          "note": "拿“书压桌”当模板，四行都写全：书对桌、桌对书；方向、大小、性质。",
+          "ask": "“书对桌的压力”和“桌对书的支持力”，性质相同吗？",
+          "misconception": "压力和支持力都是弹力，但作用在两个不同物体上。",
+          "pause": "让学生交换一次施力物体和受力物体，再读一遍。"
+        },
+        "s17": {
+          "minutes": 2,
+          "note": "真空里没有空气，火箭推什么？没有空气可推，不等于没有东西可推；喷出的燃气就是那个“东西”。",
+          "ask": "如果没有空气，火箭为什么还能加速？",
+          "misconception": "真空不是“没有力”，只是“没有空气”；反作用力来自燃气。",
+          "pause": "停在火箭喷口，让学生指出“谁对谁”。"
+        },
+        "s18": {
+          "minutes": 2,
+          "note": "今晚三次：画一对力、找一个生活场景、改一道错题。每次 5 分钟，写完拍一张照。",
+          "ask": "三次里哪一次最能暴露“没有分物体”？",
+          "misconception": "作业不是背条文；三次都要落到“谁对谁”。",
+          "transition": "下课前收束：把“异体”两个字留在黑板上。"
+        }
+      }
+    }
   },
   "deps": {
     "katex": true,
@@ -26,19 +221,23 @@
     {
       "id": "s1",
       "act": "导入",
-      "title": "推一下，谁在推你？",
-      "skin": "cinematic",
+      "title": "你推墙，墙也在推你",
       "mold": "title-hero",
       "layout": "cover",
       "variant": {
-        "align": "center",
+        "align": "left",
         "deco": "edge",
         "visual": "none",
         "coverTags": [
-          "16 页",
+          "18 页",
           "6 段",
-          "1 个实验"
-        ]
+          "1 个实验",
+          "可离线"
+        ],
+        "coverLead": "你推墙，墙也推你；不是抵消，是分别落在两个物体上。",
+        "coverStyle": "lab",
+        "coverIndex": "03",
+        "coverMeta": "LAB 03 · 作用力 / 反作用力"
       },
       "steps": [
         {
@@ -47,7 +246,7 @@
             {
               "type": "text.typein",
               "target": "s1-title",
-              "text": "你推墙的时候，墙是不是也在推你？",
+              "text": "你推墙，\n墙也在推你吗？",
               "speed": 42
             }
           ],
@@ -62,22 +261,429 @@
     {
       "id": "s2",
       "act": "导入",
-      "title": "先拆一句话",
-      "skin": "cinematic",
+      "title": "等大反向，就完了吗",
       "mold": "teach-demo",
-      "layout": "quote",
+      "layout": "motion",
       "variant": {
-        "heading": "先拆一句话",
-        "quote": "每一个作用，总有一个大小相等、方向相反的反作用。",
-        "author": "牛顿",
-        "source": "《自然哲学的数学原理》",
-        "note": "这句话最容易被背错，也最容易被用错。",
-        "caption": "先别背；先问“谁对谁”。"
+        "kind": "motion-split",
+        "split": true,
+        "heading": "等大反向，就完了吗",
+        "stageTitle": "同体，谈平衡；异体，谈作用与反作用",
+        "lead": "左边两个力落在书上；右边两个力分别落在苹果和桌面上。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "duration": 5800,
+        "actors": [
+          {
+            "id": "divider",
+            "type": "line",
+            "x1": 500,
+            "y1": 72,
+            "x2": 500,
+            "y2": 520,
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 2,
+            "opacity": 0,
+            "strokeDasharray": "7 9"
+          },
+          {
+            "id": "labelLeft",
+            "type": "text",
+            "x": 250,
+            "y": 92,
+            "text": "同一物体",
+            "size": 32,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "labelRight",
+            "type": "text",
+            "x": 750,
+            "y": 92,
+            "text": "不同物体",
+            "size": 32,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "tableL",
+            "type": "line",
+            "x1": 90,
+            "y1": 430,
+            "x2": 440,
+            "y2": 430,
+            "stroke": "rgba(255,255,255,.24)",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "book",
+            "type": "rect",
+            "x": 185,
+            "y": 320,
+            "w": 130,
+            "h": 90,
+            "rx": 8,
+            "fill": "rgba(242,198,109,.08)",
+            "stroke": "rgba(242,198,109,.65)",
+            "strokeWidth": 1.8,
+            "opacity": 0
+          },
+          {
+            "id": "bookLabel",
+            "type": "text",
+            "x": 250,
+            "y": 366,
+            "text": "书",
+            "size": 28,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "gravity",
+            "type": "arrow",
+            "x1": 250,
+            "y1": 366,
+            "x2": 250,
+            "y2": 476,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 5,
+            "opacity": 1
+          },
+          {
+            "id": "normal",
+            "type": "arrow",
+            "x1": 250,
+            "y1": 366,
+            "x2": 250,
+            "y2": 256,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 5,
+            "opacity": 1
+          },
+          {
+            "id": "gLabel",
+            "type": "text",
+            "x": 272,
+            "y": 478,
+            "text": "重力",
+            "size": 22,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "nLabel",
+            "type": "text",
+            "x": 272,
+            "y": 256,
+            "text": "支持力",
+            "size": 22,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "net",
+            "type": "text",
+            "x": 250,
+            "y": 505,
+            "text": "合力 = 0 · 书不动",
+            "size": 24,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "tableR",
+            "type": "line",
+            "x1": 560,
+            "y1": 430,
+            "x2": 910,
+            "y2": 430,
+            "stroke": "rgba(255,255,255,.24)",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "apple",
+            "type": "circle",
+            "cx": 735,
+            "cy": 366,
+            "r": 38,
+            "fill": "rgba(111,211,199,.10)",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "appleLabel",
+            "type": "text",
+            "x": 735,
+            "y": 366,
+            "text": "苹果",
+            "size": 24,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "action",
+            "type": "arrow",
+            "x1": 735,
+            "y1": 404,
+            "x2": 735,
+            "y2": 484,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 4,
+            "opacity": 1
+          },
+          {
+            "id": "reaction",
+            "type": "arrow",
+            "x1": 735,
+            "y1": 404,
+            "x2": 735,
+            "y2": 324,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 4,
+            "opacity": 1
+          },
+          {
+            "id": "aLabel",
+            "type": "text",
+            "x": 758,
+            "y": 482,
+            "text": "苹果压桌",
+            "size": 21,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "rLabel",
+            "type": "text",
+            "x": 758,
+            "y": 326,
+            "text": "桌撑苹果",
+            "size": 21,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "different",
+            "type": "text",
+            "x": 735,
+            "y": 512,
+            "text": "作用在不同物体 · 不能抵消",
+            "size": 22,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "divider",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 600,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "labelLeft",
+              "labelRight"
+            ],
+            "prop": "opacity",
+            "at": 350,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "stagger": 100,
+            "ease": "out"
+          },
+          {
+            "target": "tableL",
+            "prop": "opacity",
+            "at": 700,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "book",
+            "prop": "opacity",
+            "at": 900,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "gravity",
+            "prop": "dash",
+            "at": 1100,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "normal",
+            "prop": "dash",
+            "at": 1100,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "gLabel",
+              "nLabel"
+            ],
+            "prop": "opacity",
+            "at": 1400,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 100,
+            "ease": "out"
+          },
+          {
+            "target": "net",
+            "prop": "opacity",
+            "at": 1950,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "tableR",
+            "prop": "opacity",
+            "at": 2350,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "apple",
+            "prop": "opacity",
+            "at": 2550,
+            "dur": 550,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "action",
+            "prop": "dash",
+            "at": 2900,
+            "dur": 650,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "reaction",
+            "prop": "dash",
+            "at": 2900,
+            "dur": 650,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "aLabel",
+              "rLabel"
+            ],
+            "prop": "opacity",
+            "at": 3150,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 100,
+            "ease": "out"
+          },
+          {
+            "target": "different",
+            "prop": "opacity",
+            "at": 3900,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 先问",
+            "text": "两个力等大反向，就一定能抵消吗？"
+          },
+          {
+            "at": 1100,
+            "kicker": "02 · 同一物体",
+            "text": "书受重力和支持力；它们都落在书上，合力为零。"
+          },
+          {
+            "at": 2400,
+            "kicker": "03 · 不同物体",
+            "text": "苹果压桌，桌撑苹果；两个力分别落在两个物体上。"
+          },
+          {
+            "at": 3600,
+            "kicker": "04 · 不能抵消",
+            "text": "异体的一对力，不能谈“抵消”。"
+          },
+          {
+            "at": 4550,
+            "kicker": "05 · 定格",
+            "text": "先看力落在谁身上，再谈大小方向。"
+          }
+        ],
+        "freeze": {
+          "at": 4700,
+          "kicker": "FREEZE · 同体 / 异体",
+          "formula": "同体：合力为零；异体：不能抵消",
+          "position": "center",
+          "compact": true,
+          "takeaway": "先问这两个力落在哪个物体上，再谈等大反向。"
+        },
+        "staticNote": "静态投影固定展示同体平衡与异体作用反作用两帧。",
+        "caption": "同一物体上的力，才谈平衡；不同物体之间，才叫作用与反作用。"
       },
       "steps": [
         {
           "id": "s2-open",
-          "atoms": [],
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
           "interaction": {
             "type": "continue",
             "go": "s3:s3-open"
@@ -88,30 +694,33 @@
     },
     {
       "id": "s3",
-      "act": "讲解",
-      "title": "先拆三个误解",
-      "skin": "blueprint",
+      "act": "导入",
+      "title": "先给“力”建一张名片",
       "mold": "teach-demo",
       "layout": "bullets",
       "variant": {
-        "heading": "先拆三个误解",
-        "lead": "“等大反向”只是开头；真正难的是“作用在不同物体”。",
+        "heading": "先给“力”建一张名片",
+        "lead": "第三定律不是口号；先把每个力的五个字段写全。",
         "points": [
           {
-            "title": "“大小相等”不等于“效果相同”",
-            "body": "两个力大小相等，但作用在不同物体上，产生的加速度可以完全不同。"
+            "title": "大小",
+            "body": "50 N；箭头长度按比例，不能只写“很大”。"
           },
           {
-            "title": "“同时产生”不等于“先后出现”",
-            "body": "作用力与反作用力同时产生、同时变化、同时消失。"
+            "title": "方向",
+            "body": "水平向右；与墙对手的反作用力方向相反。"
           },
           {
-            "title": "“方向相反”不等于“可以抵消”",
-            "body": "它们不在同一个物体上，不能在同一个受力分析里相加为零。"
+            "title": "作用点",
+            "body": "力落在哪个物体、哪个位置；人推墙，作用点在墙面。"
+          },
+          {
+            "title": "施力者与受力者",
+            "body": "写成“人对墙”“墙对人”；缺一个，力就没有来源。"
           }
         ],
-        "aside": "判断一对力，先问：它们作用在几个物体上？",
-        "caption": "三句话，拆掉三个最常见的错。"
+        "aside": "先会写“谁对谁”，再谈作用与反作用。",
+        "columns": 2
       },
       "steps": [
         {
@@ -128,35 +737,34 @@
     {
       "id": "s4",
       "act": "讲解",
-      "title": "两个力，为什么不能抵消",
-      "skin": "blueprint",
+      "title": "三个容易信的误会",
       "mold": "teach-demo",
       "layout": "motion",
       "variant": {
         "kind": "motion",
-        "heading": "牛顿第三定律：这对力为什么不能抵消",
-        "stageTitle": "两个力都画出来，再看它们作用在谁身上",
-        "lead": "“等大反向”只对一半；关键在作用在不同物体。",
+        "heading": "三个容易信的误会",
+        "stageTitle": "同力不同效果；同时不分先后；异体不能抵消",
+        "lead": "三个坑都用可检验的数字拆开，不靠语感。",
         "beats": [
           {
             "at": 0,
-            "kicker": "01 · A 推 B",
-            "text": "A 对 B 施加一个作用力，方向向右。"
+            "kicker": "01 · 同力，不同效果",
+            "text": "1 N 推 2 kg：a=0.5 m/s²；推 20 kg：a=0.05 m/s²。"
           },
           {
-            "at": 900,
-            "kicker": "02 · B 推 A",
-            "text": "同时，B 对 A 施加反作用力，方向向左。"
+            "at": 1750,
+            "kicker": "02 · 同时，不分先后",
+            "text": "A 对 B、B 对 A 在 t=0 同时出现；没有“先有作用力”。"
           },
           {
-            "at": 1800,
-            "kicker": "03 · 等大反向",
-            "text": "两个力大小相等、方向相反，但分别作用在 B 和 A 上。"
+            "at": 2850,
+            "kicker": "03 · 异体，不能抵消",
+            "text": "两力分别作用在 A、B；各自求合力，不能相加为 0。"
           },
           {
-            "at": 2600,
-            "kicker": "04 · 不同物体",
-            "text": "作用在不同物体上的力不能抵消；它们同时产生、同时消失。"
+            "at": 4300,
+            "kicker": "04 · 定格",
+            "text": "先问几个物体，再看大小、方向、时间。"
           }
         ],
         "stage": {
@@ -165,223 +773,620 @@
         },
         "actors": [
           {
-            "id": "track",
-            "type": "line",
-            "x1": 170,
-            "y1": 432,
-            "x2": 830,
-            "y2": 432,
-            "stroke": "rgba(255,255,255,.14)",
-            "strokeWidth": 2
-          },
-          {
-            "id": "blockA",
-            "type": "rect",
-            "x": 240,
-            "y": 240,
-            "w": 180,
-            "h": 150,
-            "rx": 12,
-            "fill": "rgba(242,198,109,.10)",
-            "stroke": "rgba(242,198,109,.65)",
-            "strokeWidth": 2
-          },
-          {
-            "id": "blockB",
-            "type": "rect",
-            "x": 580,
-            "y": 240,
-            "w": 180,
-            "h": 150,
-            "rx": 12,
-            "fill": "rgba(111,211,199,.09)",
-            "stroke": "rgba(111,211,199,.65)",
-            "strokeWidth": 2
-          },
-          {
-            "id": "labelA",
+            "id": "h1",
             "type": "text",
-            "x": 330,
-            "y": 315,
-            "text": "A",
-            "size": 46,
-            "fill": "var(--gold)",
+            "x": 220,
+            "y": 128,
+            "text": "① 同力，不同效果",
+            "size": 25,
+            "fill": "#F2C66D",
+            "opacity": 0,
             "font": "serif",
             "weight": 600
           },
           {
-            "id": "labelB",
+            "id": "light",
+            "type": "rect",
+            "x": 120,
+            "y": 235,
+            "w": 72,
+            "h": 48,
+            "rx": 8,
+            "fill": "rgba(242,198,109,.08)",
+            "stroke": "#F2C66D",
+            "strokeWidth": 1.6,
+            "opacity": 1
+          },
+          {
+            "id": "ml",
             "type": "text",
-            "x": 670,
-            "y": 315,
-            "text": "B",
-            "size": 46,
+            "x": 156,
+            "y": 264,
+            "text": "2 kg",
+            "size": 21,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "heavy",
+            "type": "rect",
+            "x": 232,
+            "y": 225,
+            "w": 116,
+            "h": 68,
+            "rx": 8,
+            "fill": "rgba(255,255,255,.05)",
+            "stroke": "#B7BDDA",
+            "strokeWidth": 1.4,
+            "opacity": 1
+          },
+          {
+            "id": "mh",
+            "type": "text",
+            "x": 290,
+            "y": 264,
+            "text": "20 kg",
+            "size": 21,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "f1",
+            "type": "arrow",
+            "x1": 120,
+            "y1": 200,
+            "x2": 190,
+            "y2": 200,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3.4,
+            "opacity": 0
+          },
+          {
+            "id": "f2",
+            "type": "arrow",
+            "x1": 232,
+            "y1": 200,
+            "x2": 302,
+            "y2": 200,
+            "stroke": "#B7BDDA",
+            "fill": "#B7BDDA",
+            "strokeWidth": 3.4,
+            "opacity": 0
+          },
+          {
+            "id": "f1l",
+            "type": "text",
+            "x": 155,
+            "y": 182,
+            "text": "1 N",
+            "size": 18,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "f2l",
+            "type": "text",
+            "x": 267,
+            "y": 182,
+            "text": "1 N",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "a1",
+            "type": "text",
+            "x": 210,
+            "y": 306,
+            "text": "a 大",
+            "size": 20,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "a2",
+            "type": "text",
+            "x": 312,
+            "y": 306,
+            "text": "a 小",
+            "size": 20,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "h2",
+            "type": "text",
+            "x": 500,
+            "y": 128,
+            "text": "② 同时，不分先后",
+            "size": 25,
             "fill": "#6FD3C7",
+            "opacity": 0,
             "font": "serif",
             "weight": 600
           },
           {
-            "id": "forceAB",
-            "type": "arrow",
-            "x1": 430,
-            "y1": 292,
-            "x2": 555,
-            "y2": 292,
-            "stroke": "var(--gold)",
-            "fill": "var(--gold)",
-            "strokeWidth": 5
+            "id": "ca",
+            "type": "circle",
+            "cx": 438,
+            "cy": 258,
+            "r": 24,
+            "fill": "rgba(111,211,199,.10)",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.8,
+            "opacity": 0
           },
           {
-            "id": "forceBA",
+            "id": "cb",
+            "type": "circle",
+            "cx": 562,
+            "cy": 258,
+            "r": 24,
+            "fill": "rgba(242,198,109,.08)",
+            "stroke": "#F2C66D",
+            "strokeWidth": 1.8,
+            "opacity": 0
+          },
+          {
+            "id": "la",
+            "type": "text",
+            "x": 438,
+            "y": 264,
+            "text": "A",
+            "size": 24,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "lb",
+            "type": "text",
+            "x": 562,
+            "y": 264,
+            "text": "B",
+            "size": 24,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "ab",
             "type": "arrow",
-            "x1": 570,
-            "y1": 360,
-            "x2": 445,
-            "y2": 360,
+            "x1": 466,
+            "y1": 258,
+            "x2": 534,
+            "y2": 258,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "ba",
+            "type": "arrow",
+            "x1": 534,
+            "y1": 290,
+            "x2": 466,
+            "y2": 290,
             "stroke": "#6FD3C7",
             "fill": "#6FD3C7",
-            "strokeWidth": 5
-          },
-          {
-            "id": "labelAB",
-            "type": "text",
-            "x": 492,
-            "y": 258,
-            "text": "A 对 B",
-            "size": 18,
-            "fill": "var(--gold)",
-            "font": "mono",
+            "strokeWidth": 3.2,
             "opacity": 0
           },
           {
-            "id": "labelBA",
-            "type": "text",
-            "x": 508,
-            "y": 398,
-            "text": "B 对 A",
-            "size": 18,
-            "fill": "#6FD3C7",
-            "font": "mono",
-            "opacity": 0
-          },
-          {
-            "id": "equal",
+            "id": "t0",
             "type": "text",
             "x": 500,
-            "y": 326,
-            "text": "等大 · 反向",
-            "size": 20,
-            "fill": "var(--ink2)",
-            "font": "mono",
-            "opacity": 0
-          },
-          {
-            "id": "badge",
-            "type": "text",
-            "x": 500,
-            "y": 500,
-            "text": "作用力与反作用力：等大、反向、作用在不同物体",
+            "y": 205,
+            "text": "t = 0.00 s",
             "size": 24,
-            "fill": "var(--gold)",
+            "fill": "#E8ECFF",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "same",
+            "type": "text",
+            "x": 500,
+            "y": 330,
+            "text": "同时出现",
+            "size": 21,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "h3",
+            "type": "text",
+            "x": 790,
+            "y": 128,
+            "text": "③ 异体，不能抵消",
+            "size": 25,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "font": "serif",
+            "weight": 600
+          },
+          {
+            "id": "xa",
+            "type": "circle",
+            "cx": 720,
+            "cy": 258,
+            "r": 24,
+            "fill": "rgba(242,198,109,.08)",
+            "stroke": "#F2C66D",
+            "strokeWidth": 1.8,
             "opacity": 0
           },
           {
-            "id": "subBadge",
-            "type": "text",
-            "x": 500,
-            "y": 532,
-            "text": "所以不能说它们“相互抵消”",
-            "size": 18,
-            "fill": "var(--ink2)",
+            "id": "xb",
+            "type": "circle",
+            "cx": 860,
+            "cy": 258,
+            "r": 24,
+            "fill": "rgba(111,211,199,.08)",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.8,
             "opacity": 0
+          },
+          {
+            "id": "xa_l",
+            "type": "text",
+            "x": 720,
+            "y": 264,
+            "text": "A",
+            "size": 24,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "xb_l",
+            "type": "text",
+            "x": 860,
+            "y": 264,
+            "text": "B",
+            "size": 24,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "xab",
+            "type": "arrow",
+            "x1": 748,
+            "y1": 258,
+            "x2": 828,
+            "y2": 258,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "xba",
+            "type": "arrow",
+            "x1": 828,
+            "y1": 290,
+            "x2": 748,
+            "y2": 290,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "sum",
+            "type": "text",
+            "x": 790,
+            "y": 340,
+            "text": "ΣF = 0 ？",
+            "size": 22,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "sumline",
+            "type": "line",
+            "x1": 730,
+            "y1": 356,
+            "x2": 850,
+            "y2": 356,
+            "stroke": "#F18A8A",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "no",
+            "type": "text",
+            "x": 790,
+            "y": 388,
+            "text": "✕ 不在同一物体，不能相加",
+            "size": 21,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "font": "serif"
           }
         ],
         "timeline": [
           {
+            "targets": [
+              "h1",
+              "light",
+              "heavy"
+            ],
+            "prop": "opacity",
             "at": 0,
             "dur": 500,
-            "target": "labelA",
-            "prop": "opacity",
             "from": 0,
             "to": 1,
+            "stagger": 80,
             "ease": "out"
           },
           {
-            "at": 120,
+            "targets": [
+              "ml",
+              "mh"
+            ],
+            "prop": "opacity",
+            "at": 300,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "f1",
+              "f2"
+            ],
+            "prop": "dash",
+            "at": 500,
             "dur": 500,
-            "target": "labelB",
+            "from": 0,
+            "to": 1,
+            "stagger": 40,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "f1l",
+              "f2l"
+            ],
             "prop": "opacity",
+            "at": 700,
+            "dur": 350,
             "from": 0,
             "to": 1,
+            "stagger": 60,
             "ease": "out"
           },
           {
-            "at": 0,
-            "dur": 800,
-            "target": "forceAB",
-            "prop": "dash",
+            "target": "light",
+            "prop": "tx",
+            "at": 1100,
+            "dur": 500,
             "from": 0,
-            "to": 1,
+            "to": 48,
             "ease": "out"
           },
           {
-            "at": 350,
-            "dur": 400,
-            "target": "labelAB",
+            "target": "heavy",
+            "prop": "tx",
+            "at": 1100,
+            "dur": 500,
+            "from": 0,
+            "to": 8,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "a1",
+              "a2"
+            ],
             "prop": "opacity",
+            "at": 1350,
+            "dur": 350,
             "from": 0,
             "to": 1,
+            "stagger": 80,
             "ease": "out"
           },
           {
-            "at": 850,
-            "dur": 800,
-            "target": "forceBA",
-            "prop": "dash",
-            "from": 0,
-            "to": 1,
-            "ease": "out"
-          },
-          {
-            "at": 1150,
-            "dur": 400,
-            "target": "labelBA",
+            "targets": [
+              "h2",
+              "ca",
+              "cb"
+            ],
             "prop": "opacity",
+            "at": 1750,
+            "dur": 450,
             "from": 0,
             "to": 1,
+            "stagger": 80,
             "ease": "out"
           },
           {
-            "at": 1650,
-            "dur": 400,
-            "target": "equal",
+            "targets": [
+              "la",
+              "lb"
+            ],
             "prop": "opacity",
-            "from": 0,
-            "to": 1,
-            "ease": "out"
-          },
-          {
             "at": 1900,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "ab",
+              "ba"
+            ],
+            "prop": "dash",
+            "at": 2050,
             "dur": 450,
-            "target": "badge",
+            "from": 0,
+            "to": 1,
+            "stagger": 30,
+            "ease": "out"
+          },
+          {
+            "target": "t0",
             "prop": "opacity",
+            "at": 2200,
+            "dur": 350,
             "from": 0,
             "to": 1,
             "ease": "out"
           },
           {
-            "at": 2200,
-            "dur": 450,
-            "target": "subBadge",
+            "target": "same",
             "prop": "opacity",
+            "at": 2500,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "h3",
+              "xa",
+              "xb"
+            ],
+            "prop": "opacity",
+            "at": 2850,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "xa_l",
+              "xb_l"
+            ],
+            "prop": "opacity",
+            "at": 3000,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "xab",
+              "xba"
+            ],
+            "prop": "dash",
+            "at": 3150,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 30,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "sum",
+              "sumline"
+            ],
+            "prop": "opacity",
+            "at": 3520,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "target": "no",
+            "prop": "opacity",
+            "at": 3900,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "f1",
+            "prop": "opacity",
+            "at": 500,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "f2",
+            "prop": "opacity",
+            "at": 500,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "ab",
+            "prop": "opacity",
+            "at": 2050,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "ba",
+            "prop": "opacity",
+            "at": 2050,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "xab",
+            "prop": "opacity",
+            "at": 3150,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "xba",
+            "prop": "opacity",
+            "at": 3150,
+            "dur": 320,
             "from": 0,
             "to": 1,
             "ease": "out"
           }
         ],
-        "duration": 3200,
-        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进，不依赖外部动画库。",
-        "caption": "两个力同时出现、同时消失；不是先有作用、后有反作用。"
+        "duration": 5200,
+        "freeze": {
+          "at": 4600,
+          "kicker": "FREEZE · 三个检查",
+          "formula": "同力≠同效果；同时≠先后；异体≠可抵消",
+          "takeaway": "判断一对力：先分物体，再看大小方向，最后看时间。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "三个误会，其实都栽在同一句话：没有先分物体。"
       },
       "steps": [
         {
@@ -403,13 +1408,487 @@
     {
       "id": "s5",
       "act": "讲解",
-      "title": "作用力 / 反作用力",
-      "skin": "blueprint",
+      "title": "两辆车一撞，力到底落在谁身上",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "两辆车一撞，力到底落在谁身上",
+        "stageTitle": "两车相撞：把两个力画在各自的车身上",
+        "lead": "A 1.2 kg、B 3.0 kg；两个传感器读数都是 12 N。",
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · A 撞 B",
+            "text": "A 车撞上 B 车，A 对 B 的力 12 N 向右。"
+          },
+          {
+            "at": 900,
+            "kicker": "02 · B 回撞",
+            "text": "同一瞬间，B 对 A 的力 12 N 向左。"
+          },
+          {
+            "at": 1650,
+            "kicker": "03 · 一样大",
+            "text": "两个力等大、反向，但分别落在两辆车上。"
+          },
+          {
+            "at": 2500,
+            "kicker": "04 · 各归各",
+            "text": "各在各的车上，不能相加抵消。"
+          },
+          {
+            "at": 3150,
+            "kicker": "05 · 效果不同",
+            "text": "a(A)=12/1.2=10 m/s²；a(B)=12/3=4 m/s²。"
+          },
+          {
+            "at": 4300,
+            "kicker": "06 · 定格",
+            "text": "等大、反向、同时、异体；效果看质量。"
+          }
+        ],
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "track",
+            "type": "line",
+            "x1": 170,
+            "y1": 432,
+            "x2": 830,
+            "y2": 432,
+            "stroke": "rgba(255,255,255,.14)",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "blockA",
+            "type": "rect",
+            "x": 240,
+            "y": 240,
+            "w": 180,
+            "h": 150,
+            "rx": 12,
+            "fill": "rgba(242,198,109,.10)",
+            "stroke": "rgba(242,198,109,.65)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "blockB",
+            "type": "rect",
+            "x": 580,
+            "y": 240,
+            "w": 180,
+            "h": 150,
+            "rx": 12,
+            "fill": "rgba(111,211,199,.09)",
+            "stroke": "rgba(111,211,199,.65)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "labelA",
+            "type": "text",
+            "x": 330,
+            "y": 315,
+            "text": "A",
+            "size": 46,
+            "fill": "#F2C66D",
+            "opacity": 1,
+            "font": "serif",
+            "weight": 600
+          },
+          {
+            "id": "labelB",
+            "type": "text",
+            "x": 670,
+            "y": 315,
+            "text": "B",
+            "size": 46,
+            "fill": "#6FD3C7",
+            "opacity": 1,
+            "font": "serif",
+            "weight": 600
+          },
+          {
+            "id": "forceAB",
+            "type": "arrow",
+            "x1": 430,
+            "y1": 292,
+            "x2": 555,
+            "y2": 292,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 5,
+            "opacity": 1
+          },
+          {
+            "id": "forceBA",
+            "type": "arrow",
+            "x1": 570,
+            "y1": 360,
+            "x2": 445,
+            "y2": 360,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 5,
+            "opacity": 1
+          },
+          {
+            "id": "labelAB",
+            "type": "text",
+            "x": 492,
+            "y": 258,
+            "text": "A 对 B",
+            "size": 24,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "labelBA",
+            "type": "text",
+            "x": 508,
+            "y": 398,
+            "text": "B 对 A",
+            "size": 24,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "equal",
+            "type": "text",
+            "x": 500,
+            "y": 326,
+            "text": "等大 · 反向",
+            "size": 26,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "massA",
+            "type": "text",
+            "x": 330,
+            "y": 222,
+            "text": "A · 1.2 kg",
+            "size": 20,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "massB",
+            "type": "text",
+            "x": 670,
+            "y": 222,
+            "text": "B · 3.0 kg",
+            "size": 20,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "sensorPanel",
+            "type": "rect",
+            "x": 395,
+            "y": 86,
+            "w": 210,
+            "h": 68,
+            "rx": 8,
+            "fill": "rgba(255,255,255,.04)",
+            "stroke": "rgba(255,255,255,.18)",
+            "strokeWidth": 1.2,
+            "opacity": 0
+          },
+          {
+            "id": "sensorKicker",
+            "type": "text",
+            "x": 500,
+            "y": 108,
+            "text": "FORCE SENSOR",
+            "size": 18,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "sensorValue",
+            "type": "text",
+            "x": 500,
+            "y": 136,
+            "text": "F = 12 N  ·  F = 12 N",
+            "size": 24,
+            "fill": "#E8ECFF",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "accA",
+            "type": "arrow",
+            "x1": 420,
+            "y1": 430,
+            "x2": 300,
+            "y2": 430,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 4,
+            "opacity": 1
+          },
+          {
+            "id": "accB",
+            "type": "arrow",
+            "x1": 600,
+            "y1": 430,
+            "x2": 720,
+            "y2": 430,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 2.4,
+            "opacity": 1
+          },
+          {
+            "id": "accLabelA",
+            "type": "text",
+            "x": 300,
+            "y": 408,
+            "text": "a(A)=10 m/s²",
+            "size": 20,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "accLabelB",
+            "type": "text",
+            "x": 716,
+            "y": 408,
+            "text": "a(B)=4 m/s²",
+            "size": 20,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "badge",
+            "type": "text",
+            "x": 500,
+            "y": 492,
+            "text": "等大、反向、同时、异体",
+            "size": 32,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "subBadge",
+            "type": "text",
+            "x": 500,
+            "y": 524,
+            "text": "效果看质量：a = F / m",
+            "size": 22,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "serif"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "labelA",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "labelB",
+            "prop": "opacity",
+            "at": 120,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "forceAB",
+            "prop": "dash",
+            "at": 0,
+            "dur": 800,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "labelAB",
+            "prop": "opacity",
+            "at": 350,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "massA",
+              "massB"
+            ],
+            "prop": "opacity",
+            "at": 200,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "stagger": 100,
+            "ease": "out"
+          },
+          {
+            "target": "forceBA",
+            "prop": "dash",
+            "at": 850,
+            "dur": 800,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "labelBA",
+            "prop": "opacity",
+            "at": 1150,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "equal",
+            "prop": "opacity",
+            "at": 1650,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "sensorPanel",
+            "prop": "opacity",
+            "at": 1750,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "sensorKicker",
+            "prop": "opacity",
+            "at": 1850,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "sensorValue",
+            "prop": "opacity",
+            "at": 1950,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "accA",
+            "prop": "dash",
+            "at": 2750,
+            "dur": 600,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "accB",
+            "prop": "dash",
+            "at": 2750,
+            "dur": 600,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "accLabelA",
+              "accLabelB"
+            ],
+            "prop": "opacity",
+            "at": 3000,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 100,
+            "ease": "out"
+          },
+          {
+            "target": "badge",
+            "prop": "opacity",
+            "at": 3300,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "subBadge",
+            "prop": "opacity",
+            "at": 3550,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 5400,
+        "freeze": {
+          "at": 4500,
+          "kicker": "FREEZE · 等大不等于同效果",
+          "formula": "F(A→B)=F(B→A)=12 N；a=F/m",
+          "position": "center",
+          "takeaway": "力一样大，加速度由质量决定；A 更轻，加速度更大。",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进，不依赖外部动画库。",
+        "caption": "等大、反向、同时、异体；效果由质量决定。"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-open"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-open"
+    },
+    {
+      "id": "s6",
+      "act": "讲解",
+      "title": "作用力与反作用力，一张表分清",
       "mold": "teach-demo",
       "layout": "compare",
       "variant": {
-        "heading": "作用力 / 反作用力：一张表看清",
-        "lead": "不是所有“等大反向”的力都是作用力与反作用力；先看物体。",
+        "heading": "作用力与反作用力，一张表分清",
+        "lead": "一张表只查四件事：方向、大小、性质、效果；每一格都写清「谁对谁」。",
         "left": {
           "title": "作用力",
           "note": "A 对 B"
@@ -419,16 +1898,6 @@
           "note": "B 对 A"
         },
         "rows": [
-          {
-            "label": "施力物体",
-            "left": "A",
-            "right": "B"
-          },
-          {
-            "label": "受力物体",
-            "left": "B",
-            "right": "A"
-          },
           {
             "label": "方向",
             "left": "与 B 对 A 相反",
@@ -450,55 +1919,8 @@
             "right": "作用在 A 上"
           }
         ],
-        "verdict": "四个“同”里，最重要的是“作用在不同物体”；否则就会把它们当成平衡力。",
-        "caption": "先写“谁对谁”，再写大小和方向。"
-      },
-      "steps": [
-        {
-          "id": "s5-open",
-          "atoms": [],
-          "interaction": {
-            "type": "continue",
-            "go": "s6:s6-open"
-          }
-        }
-      ],
-      "onEnd": "s6:s6-open"
-    },
-    {
-      "id": "s6",
-      "act": "讲解",
-      "title": "三对力，三个场景",
-      "skin": "blueprint",
-      "mold": "teach-demo",
-      "layout": "grid",
-      "variant": {
-        "heading": "三对力，三个场景",
-        "lead": "同一个规律，在墙、水、燃气里各说各话；但“谁对谁”不变。",
-        "cols": 3,
-        "activeFirst": true,
-        "detailHint": "点一个场景，查看它的两力方向。",
-        "cards": [
-          {
-            "tag": "人推墙",
-            "title": "墙也推人",
-            "body": "人对墙的推力；墙对人的反作用力。",
-            "detail": "人推墙向右，墙推人向左；两个力作用在不同物体，不能抵消。"
-          },
-          {
-            "tag": "桨划水",
-            "title": "水也推桨",
-            "body": "桨对水向后；水对桨向前。",
-            "detail": "船前进的动力来自水对桨的反作用力，不是桨“自己推自己”。"
-          },
-          {
-            "tag": "火箭喷气",
-            "title": "燃气推火箭",
-            "body": "火箭对燃气向下；燃气对火箭向上。",
-            "detail": "真空中没有空气可推，但火箭仍可依靠喷出的燃气获得反作用力。"
-          }
-        ],
-        "caption": "场景在换，句式不换：A 对 B，B 对 A。"
+        "verdict": "",
+        "caption": "先看物体，再看大小和方向；一张表就不会混。"
       },
       "steps": [
         {
@@ -515,53 +1937,564 @@
     {
       "id": "s7",
       "act": "讲解",
-      "title": "受力分析表",
-      "skin": "blueprint",
+      "title": "墙、水、燃气：三对力，三个数",
       "mold": "teach-demo",
-      "layout": "table",
+      "layout": "motion",
       "variant": {
-        "heading": "受力分析表：先把物体分清",
-        "lead": "同一物体上的力才能谈平衡；不同物体之间的一对力，谈的是作用与反作用。",
-        "columns": [
-          "研究对象",
-          "受到的力",
-          "施力物体",
-          "方向"
+        "kind": "motion",
+        "heading": "墙、水、燃气：三对力，三个数",
+        "stageTitle": "先写“谁对谁”，再标大小",
+        "lead": "墙 50 N、桨 200 N、火箭 2.5×10⁵ N；介质不同，成对关系相同。",
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 人推墙",
+            "text": "人对墙 50 N 向右；墙对人 50 N 向左。"
+          },
+          {
+            "at": 1650,
+            "kicker": "02 · 桨划水",
+            "text": "桨对水 200 N 向后；水对桨 200 N 向前，船前进。"
+          },
+          {
+            "at": 3200,
+            "kicker": "03 · 火箭喷气",
+            "text": "火箭对燃气 2.5×10⁵ N 向下；燃气对火箭同值向上。"
+          },
+          {
+            "at": 4400,
+            "kicker": "04 · 定格",
+            "text": "介质不同，规则相同：异体、等大、反向、同时。"
+          }
         ],
-        "rows": [
-          [
-            "书",
-            "重力",
-            "地球",
-            "竖直向下"
-          ],
-          [
-            "书",
-            "桌面的支持力",
-            "桌面",
-            "竖直向上"
-          ],
-          [
-            "桌面",
-            "书对桌面的压力",
-            "书",
-            "竖直向下"
-          ],
-          [
-            "书 + 桌面",
-            "压力与支持力",
-            "彼此",
-            "等大反向，作用在不同物体"
-          ]
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "hw",
+            "type": "text",
+            "x": 235,
+            "y": 128,
+            "text": "人推墙 / 墙推人",
+            "size": 24,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "wall",
+            "type": "rect",
+            "x": 340,
+            "y": 205,
+            "w": 18,
+            "h": 180,
+            "rx": 1.5,
+            "fill": "rgba(255,255,255,.06)",
+            "stroke": "#B7BDDA",
+            "strokeWidth": 1.4,
+            "opacity": 1
+          },
+          {
+            "id": "person",
+            "type": "circle",
+            "cx": 235,
+            "cy": 292,
+            "r": 24,
+            "fill": "rgba(242,198,109,.08)",
+            "stroke": "#F2C66D",
+            "strokeWidth": 1.8,
+            "opacity": 1
+          },
+          {
+            "id": "personBody",
+            "type": "line",
+            "x1": 235,
+            "y1": 316,
+            "x2": 235,
+            "y2": 390,
+            "stroke": "#F2C66D",
+            "strokeWidth": 4,
+            "opacity": 1
+          },
+          {
+            "id": "pushWall",
+            "type": "arrow",
+            "x1": 260,
+            "y1": 286,
+            "x2": 334,
+            "y2": 286,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3.4,
+            "opacity": 0
+          },
+          {
+            "id": "wallPush",
+            "type": "arrow",
+            "x1": 334,
+            "y1": 330,
+            "x2": 260,
+            "y2": 330,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 3.4,
+            "opacity": 0
+          },
+          {
+            "id": "wallL",
+            "type": "text",
+            "x": 297,
+            "y": 268,
+            "text": "人推墙 →",
+            "size": 18,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "wallR",
+            "type": "text",
+            "x": 297,
+            "y": 356,
+            "text": "← 墙推人",
+            "size": 18,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "hw2",
+            "type": "text",
+            "x": 505,
+            "y": 128,
+            "text": "桨划水 / 水推桨",
+            "size": 24,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "boat",
+            "type": "polygon",
+            "points": "430,360 545,360 520,392 455,392",
+            "fill": "rgba(111,211,199,.08)",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.6,
+            "opacity": 1
+          },
+          {
+            "id": "water",
+            "type": "line",
+            "x1": 415,
+            "y1": 405,
+            "x2": 600,
+            "y2": 405,
+            "stroke": "rgba(143,169,232,.45)",
+            "strokeWidth": 2,
+            "opacity": 1,
+            "strokeDasharray": "6 7"
+          },
+          {
+            "id": "paddle",
+            "type": "line",
+            "x1": 505,
+            "y1": 320,
+            "x2": 470,
+            "y2": 380,
+            "stroke": "#F2C66D",
+            "strokeWidth": 4,
+            "opacity": 1
+          },
+          {
+            "id": "pushWater",
+            "type": "arrow",
+            "x1": 500,
+            "y1": 378,
+            "x2": 435,
+            "y2": 378,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "waterPush",
+            "type": "arrow",
+            "x1": 470,
+            "y1": 410,
+            "x2": 535,
+            "y2": 410,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "waterL",
+            "type": "text",
+            "x": 420,
+            "y": 315,
+            "text": "桨推水 ←",
+            "size": 18,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "waterR",
+            "type": "text",
+            "x": 505,
+            "y": 430,
+            "text": "→ 水推桨",
+            "size": 18,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "hw3",
+            "type": "text",
+            "x": 790,
+            "y": 128,
+            "text": "火箭喷气 / 燃气推箭",
+            "size": 24,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "rocket",
+            "type": "polygon",
+            "points": "770,190 810,190 818,230 782,230",
+            "fill": "rgba(143,169,232,.10)",
+            "stroke": "#8FA9E8",
+            "strokeWidth": 1.6,
+            "opacity": 1
+          },
+          {
+            "id": "nose",
+            "type": "polygon",
+            "points": "770,190 810,190 790,160",
+            "fill": "rgba(143,169,232,.14)",
+            "stroke": "#8FA9E8",
+            "strokeWidth": 1.4,
+            "opacity": 1
+          },
+          {
+            "id": "flame",
+            "type": "polygon",
+            "points": "778,230 802,230 790,300",
+            "fill": "rgba(242,198,109,.18)",
+            "stroke": "#F2C66D",
+            "strokeWidth": 1.2,
+            "opacity": 1
+          },
+          {
+            "id": "gasDown",
+            "type": "arrow",
+            "x1": 790,
+            "y1": 300,
+            "x2": 790,
+            "y2": 370,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "rocketUp",
+            "type": "arrow",
+            "x1": 835,
+            "y1": 250,
+            "x2": 835,
+            "y2": 175,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "gasL",
+            "type": "text",
+            "x": 760,
+            "y": 382,
+            "text": "燃气向下",
+            "size": 18,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "rocketL",
+            "type": "text",
+            "x": 890,
+            "y": 180,
+            "text": "火箭向上",
+            "size": 18,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "vac",
+            "type": "text",
+            "x": 790,
+            "y": 420,
+            "text": "不需要空气",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "serif"
+          }
         ],
-        "highlightCol": 2,
-        "note": "先把研究对象圈出来；不然“平衡”和“反作用”一定会混。",
-        "caption": "受力分析的第一步，不是画箭头，是选物体。"
+        "timeline": [
+          {
+            "targets": [
+              "hw",
+              "wall",
+              "person",
+              "personBody"
+            ],
+            "prop": "opacity",
+            "at": 0,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "pushWall",
+              "wallPush"
+            ],
+            "prop": "dash",
+            "at": 450,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "stagger": 120,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "wallL",
+              "wallR"
+            ],
+            "prop": "opacity",
+            "at": 800,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "target": "wall",
+            "prop": "tx",
+            "at": 1100,
+            "dur": 400,
+            "from": 0,
+            "to": 6,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "hw2",
+              "boat",
+              "water",
+              "paddle"
+            ],
+            "prop": "opacity",
+            "at": 1650,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "pushWater",
+              "waterPush"
+            ],
+            "prop": "dash",
+            "at": 2050,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "waterL",
+              "waterR"
+            ],
+            "prop": "opacity",
+            "at": 2400,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "target": "boat",
+            "prop": "tx",
+            "at": 2700,
+            "dur": 500,
+            "from": 0,
+            "to": 22,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "hw3",
+              "rocket",
+              "nose",
+              "flame"
+            ],
+            "prop": "opacity",
+            "at": 3200,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "gasDown",
+              "rocketUp"
+            ],
+            "prop": "dash",
+            "at": 3550,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "gasL",
+              "rocketL",
+              "vac"
+            ],
+            "prop": "opacity",
+            "at": 3850,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "target": "rocket",
+            "prop": "ty",
+            "at": 4150,
+            "dur": 500,
+            "from": 0,
+            "to": -26,
+            "ease": "out"
+          },
+          {
+            "target": "nose",
+            "prop": "ty",
+            "at": 4150,
+            "dur": 500,
+            "from": 0,
+            "to": -26,
+            "ease": "out"
+          },
+          {
+            "target": "flame",
+            "prop": "ty",
+            "at": 4150,
+            "dur": 500,
+            "from": 0,
+            "to": -26,
+            "ease": "out"
+          },
+          {
+            "target": "pushWall",
+            "prop": "opacity",
+            "at": 450,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "wallPush",
+            "prop": "opacity",
+            "at": 450,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "pushWater",
+            "prop": "opacity",
+            "at": 2050,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "waterPush",
+            "prop": "opacity",
+            "at": 2050,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "gasDown",
+            "prop": "opacity",
+            "at": 3550,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "rocketUp",
+            "prop": "opacity",
+            "at": 3550,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 5400,
+        "freeze": {
+          "at": 4700,
+          "kicker": "FREEZE · 三对力",
+          "formula": "F(人→墙)=−F(墙→人)；F(桨→水)=−F(水→桨)；F(箭→气)=−F(气→箭)",
+          "takeaway": "先找施力者与受力者；再看数值是否成对。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "墙、水、燃气都不是“力源”，只是传递力的介质。"
       },
       "steps": [
         {
           "id": "s7-open",
-          "atoms": [],
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
           "interaction": {
             "type": "continue",
             "go": "s8:s8-open"
@@ -572,52 +2505,421 @@
     },
     {
       "id": "s8",
-      "act": "例题",
-      "title": "例题：苹果放在桌面上，哪两对力？",
-      "skin": "paper",
+      "act": "讲解",
+      "title": "受力分析，先把物体圈出来",
       "mold": "teach-demo",
-      "layout": "example",
+      "layout": "motion",
       "variant": {
-        "heading": "例题：苹果放在桌面上，哪两对力？",
-        "prompt": "一个苹果静止在水平桌面上。请区分“平衡力”和“作用力与反作用力”。",
-        "given": [
-          "苹果受重力 G 与桌面支持力 N",
-          "苹果对桌面有压力 F",
-          "桌面对苹果有支持力 N"
-        ],
-        "visual": "none",
-        "kicker": "例题 · 受力分析",
-        "focus": {
-          "kicker": "判断句式",
-          "formula": "A 对 B，B 对 A",
-          "note": "先写施力物体与受力物体，再比较大小和方向；不是所有等大反向的力都成对。"
-        },
-        "solutionKicker": "解法 · 先定研究对象，再找施力物体",
-        "steps": [
+        "kind": "motion",
+        "heading": "受力分析，先把物体圈出来",
+        "stageTitle": "圈书，再圈桌面；两套账分开算",
+        "lead": "先把研究对象圈出来；不然“平衡”和“反作用”一定会混。",
+        "beats": [
           {
-            "label": "看苹果",
-            "eq": "G 与 N 都作用在苹果上，大小相等、方向相反，是一对平衡力。",
-            "note": "平衡力必须作用在同一个物体上。"
+            "at": 0,
+            "kicker": "01 · 先圈书",
+            "text": "把书单独圈出来；G 与 N 都作用在书上。"
           },
           {
-            "label": "看苹果与桌面",
-            "eq": "苹果对桌面的压力 F 与桌面对苹果的支持力 N，作用在两个物体上，是一对作用力与反作用力。",
-            "note": "施力物体与受力物体正好互换。"
+            "at": 1000,
+            "kicker": "02 · 同体才谈平衡",
+            "text": "同一物体上的两个力，才可以比较是否平衡。"
           },
           {
-            "label": "别混",
-            "eq": "G 与 F 不是一对：G 的施力物体是地球，F 的受力物体是桌面。",
-            "note": "先看“谁施、谁受”，再看大小方向。"
+            "at": 2100,
+            "kicker": "03 · 再圈桌面",
+            "text": "桌面只受书给的压力 F；N 与 F 分属两个物体。"
+          },
+          {
+            "at": 3400,
+            "kicker": "04 · 定格",
+            "text": "同体谈平衡，异体谈成对；两套账不能混。"
           }
         ],
-        "answer": "两对力：G/N 平衡；F/N 作用与反作用。",
-        "check": "先定研究对象，再找施力物体；每一步都写清楚。",
-        "caption": "“平衡”看一个物体，“反作用”看两个物体。"
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "tableTop",
+            "type": "line",
+            "x1": 300,
+            "y1": 392,
+            "x2": 700,
+            "y2": 392,
+            "stroke": "#B7BDDA",
+            "strokeWidth": 3,
+            "opacity": 1
+          },
+          {
+            "id": "leg1",
+            "type": "line",
+            "x1": 340,
+            "y1": 392,
+            "x2": 340,
+            "y2": 470,
+            "stroke": "#B7BDDA",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "leg2",
+            "type": "line",
+            "x1": 660,
+            "y1": 392,
+            "x2": 660,
+            "y2": 470,
+            "stroke": "#B7BDDA",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "book",
+            "type": "rect",
+            "x": 430,
+            "y": 310,
+            "w": 160,
+            "h": 82,
+            "rx": 8,
+            "fill": "rgba(242,198,109,.08)",
+            "stroke": "#F2C66D",
+            "strokeWidth": 1.8,
+            "opacity": 1
+          },
+          {
+            "id": "bookT",
+            "type": "text",
+            "x": 510,
+            "y": 356,
+            "text": "书",
+            "size": 32,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "circleBook",
+            "type": "path",
+            "d": "M370,350 A130,92 0 0 1 630,350 A130,92 0 0 1 370,350",
+            "fill": "none",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2,
+            "opacity": 0,
+            "strokeDasharray": "8 7"
+          },
+          {
+            "id": "grav",
+            "type": "arrow",
+            "x1": 510,
+            "y1": 310,
+            "x2": 510,
+            "y2": 455,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3.4,
+            "opacity": 0
+          },
+          {
+            "id": "support",
+            "type": "arrow",
+            "x1": 510,
+            "y1": 392,
+            "x2": 510,
+            "y2": 300,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 3.4,
+            "opacity": 0
+          },
+          {
+            "id": "gl",
+            "type": "text",
+            "x": 548,
+            "y": 388,
+            "text": "G",
+            "size": 21,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "nl",
+            "type": "text",
+            "x": 548,
+            "y": 326,
+            "text": "N",
+            "size": 21,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "bookBal",
+            "type": "text",
+            "x": 510,
+            "y": 510,
+            "text": "书：G 与 N 同体、等大反向 → 平衡",
+            "size": 21,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "circleTable",
+            "type": "path",
+            "d": "M250,420 A250,135 0 0 1 750,420 A250,135 0 0 1 250,420",
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2,
+            "opacity": 0,
+            "strokeDasharray": "8 7"
+          },
+          {
+            "id": "press",
+            "type": "arrow",
+            "x1": 560,
+            "y1": 392,
+            "x2": 560,
+            "y2": 470,
+            "stroke": "#F18A8A",
+            "fill": "#F18A8A",
+            "strokeWidth": 3.4,
+            "opacity": 0
+          },
+          {
+            "id": "fl",
+            "type": "text",
+            "x": 590,
+            "y": 430,
+            "text": "F",
+            "size": 21,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "tableL",
+            "type": "text",
+            "x": 510,
+            "y": 535,
+            "text": "桌面：只受书给的压力 F",
+            "size": 20,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "pair",
+            "type": "text",
+            "x": 820,
+            "y": 260,
+            "text": "N 与 F",
+            "size": 24,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "pairN",
+            "type": "text",
+            "x": 820,
+            "y": 288,
+            "text": "异体 · 成对",
+            "size": 20,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "font": "serif"
+          }
+        ],
+        "timeline": [
+          {
+            "targets": [
+              "tableTop",
+              "leg1",
+              "leg2",
+              "book"
+            ],
+            "prop": "opacity",
+            "at": 0,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "target": "bookT",
+            "prop": "opacity",
+            "at": 350,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "circleBook",
+            "prop": "dash",
+            "at": 600,
+            "dur": 700,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "grav",
+              "support"
+            ],
+            "prop": "dash",
+            "at": 1000,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "gl",
+              "nl"
+            ],
+            "prop": "opacity",
+            "at": 1250,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "target": "bookBal",
+            "prop": "opacity",
+            "at": 1600,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "circleTable",
+            "prop": "dash",
+            "at": 2100,
+            "dur": 800,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "press",
+            "prop": "dash",
+            "at": 2450,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "fl",
+            "prop": "opacity",
+            "at": 2600,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "tableL",
+            "prop": "opacity",
+            "at": 2900,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "pair",
+              "pairN"
+            ],
+            "prop": "opacity",
+            "at": 3400,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "stagger": 100,
+            "ease": "out"
+          },
+          {
+            "target": "circleBook",
+            "prop": "opacity",
+            "at": 600,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "grav",
+            "prop": "opacity",
+            "at": 1000,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "support",
+            "prop": "opacity",
+            "at": 1000,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "circleTable",
+            "prop": "opacity",
+            "at": 2100,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "press",
+            "prop": "opacity",
+            "at": 2450,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 4400,
+        "freeze": {
+          "at": 3900,
+          "kicker": "FREEZE · 定格",
+          "formula": "同体：G 与 N 平衡；异体：N 与 F 成对",
+          "takeaway": "先圈物体，再写“谁对谁”；不要把所有箭头塞进一张图。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "受力分析的第一步不是画箭头，是圈物体。"
       },
       "steps": [
         {
           "id": "s8-open",
-          "atoms": [],
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
           "interaction": {
             "type": "continue",
             "go": "s9:s9-open"
@@ -629,49 +2931,420 @@
     {
       "id": "s9",
       "act": "例题",
-      "title": "一对力的四个数字",
-      "skin": "paper",
+      "title": "苹果躺在桌上，哪两对力",
       "mold": "teach-demo",
-      "layout": "kpi",
+      "layout": "motion",
       "variant": {
-        "heading": "一对力的四个数字",
-        "lead": "等大、同时、两个物体、大小差为零；四个数字，缺一不可。",
-        "cols": 4,
-        "metrics": [
+        "kind": "motion",
+        "heading": "苹果躺在桌上，哪两对力",
+        "stageTitle": "先看苹果，再看苹果与桌面",
+        "lead": "同一张图里有两对力；先把研究对象分开，再判断。",
+        "beats": [
           {
-            "value": 1,
-            "unit": "N",
-            "label": "两力大小",
-            "note": "A 对 B 与 B 对 A 等大"
+            "at": 0,
+            "kicker": "01 · 苹果静止",
+            "text": "苹果在桌上静止；先把苹果作为研究对象。"
           },
           {
-            "value": 0.5,
-            "decimals": 1,
-            "unit": "s",
-            "label": "同时持续",
-            "note": "同时产生、同时消失"
+            "at": 700,
+            "kicker": "02 · 一对平衡",
+            "text": "G 与 N 都作用在苹果上，等大反向——平衡力。"
           },
           {
-            "value": 2,
-            "unit": "个",
-            "label": "受力物体",
-            "note": "分别作用在 A、B"
+            "at": 2100,
+            "kicker": "03 · 一对成对",
+            "text": "苹果压桌面的 F 与桌面对苹果的 N，分属两个物体。"
           },
           {
-            "value": 0,
-            "unit": "N",
-            "label": "大小差",
-            "note": "两力等大，差值为 0"
+            "at": 3300,
+            "kicker": "04 · 定格",
+            "text": "两对力，两套账；不要把它们凑成一对。"
           }
         ],
-        "insightLabel": "不能求合力",
-        "insight": "1 N 是两力各自的大小，0.5 s 是共同持续时间，2 个是受力物体，0 N 是两力大小之差。它们作用在不同物体上，所以不能相加求“合力”。",
-        "caption": "四个数字不是装饰；它们对应四个判断条件。"
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "table",
+            "type": "rect",
+            "x": 300,
+            "y": 338,
+            "w": 400,
+            "h": 16,
+            "rx": 3,
+            "fill": "rgba(255,255,255,.05)",
+            "stroke": "#B7BDDA",
+            "strokeWidth": 1.4,
+            "opacity": 1
+          },
+          {
+            "id": "leg1",
+            "type": "line",
+            "x1": 345,
+            "y1": 354,
+            "x2": 345,
+            "y2": 440,
+            "stroke": "#B7BDDA",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "leg2",
+            "type": "line",
+            "x1": 655,
+            "y1": 354,
+            "x2": 655,
+            "y2": 440,
+            "stroke": "#B7BDDA",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "apple",
+            "type": "circle",
+            "cx": 500,
+            "cy": 306,
+            "r": 32,
+            "fill": "rgba(241,138,138,.16)",
+            "stroke": "#F18A8A",
+            "strokeWidth": 2.4,
+            "opacity": 0
+          },
+          {
+            "id": "stem",
+            "type": "line",
+            "x1": 500,
+            "y1": 274,
+            "x2": 510,
+            "y2": 254,
+            "stroke": "#F2C66D",
+            "strokeWidth": 2.4,
+            "opacity": 0
+          },
+          {
+            "id": "leaf",
+            "type": "polygon",
+            "points": "510,254 530,240 518,264",
+            "fill": "rgba(111,211,199,.18)",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.2,
+            "opacity": 0
+          },
+          {
+            "id": "appleT",
+            "type": "text",
+            "x": 500,
+            "y": 314,
+            "text": "苹果",
+            "size": 22,
+            "fill": "#E8ECFF",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "grav",
+            "type": "arrow",
+            "x1": 470,
+            "y1": 324,
+            "x2": 470,
+            "y2": 400,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "normal",
+            "type": "arrow",
+            "x1": 530,
+            "y1": 338,
+            "x2": 530,
+            "y2": 292,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "gl",
+            "type": "text",
+            "x": 440,
+            "y": 348,
+            "text": "G",
+            "size": 21,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "nl",
+            "type": "text",
+            "x": 560,
+            "y": 300,
+            "text": "N",
+            "size": 21,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "bracket1",
+            "type": "line",
+            "x1": 420,
+            "y1": 220,
+            "x2": 420,
+            "y2": 420,
+            "stroke": "#F2C66D",
+            "strokeWidth": 3,
+            "opacity": 0,
+            "strokeDasharray": "none"
+          },
+          {
+            "id": "b1",
+            "type": "text",
+            "x": 392,
+            "y": 320,
+            "text": "同体·平衡",
+            "size": 18,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "press",
+            "type": "arrow",
+            "x1": 500,
+            "y1": 354,
+            "x2": 500,
+            "y2": 432,
+            "stroke": "#F18A8A",
+            "fill": "#F18A8A",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "fl",
+            "type": "text",
+            "x": 525,
+            "y": 400,
+            "text": "F",
+            "size": 21,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "font": "mono",
+            "anchor": "start"
+          },
+          {
+            "id": "bracket2",
+            "type": "line",
+            "x1": 600,
+            "y1": 260,
+            "x2": 600,
+            "y2": 445,
+            "stroke": "#6FD3C7",
+            "strokeWidth": 3,
+            "opacity": 0,
+            "strokeDasharray": "none"
+          },
+          {
+            "id": "b2",
+            "type": "text",
+            "x": 628,
+            "y": 350,
+            "text": "异体·成对",
+            "size": 18,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "verdict",
+            "type": "text",
+            "x": 500,
+            "y": 515,
+            "text": "G/N：平衡；F/N：作用与反作用",
+            "size": 22,
+            "fill": "#E8ECFF",
+            "opacity": 0,
+            "font": "serif"
+          }
+        ],
+        "timeline": [
+          {
+            "targets": [
+              "table",
+              "leg1",
+              "leg2"
+            ],
+            "prop": "opacity",
+            "at": 0,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "target": "apple",
+            "prop": "opacity",
+            "at": 250,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "stem",
+              "leaf"
+            ],
+            "prop": "opacity",
+            "at": 400,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "target": "appleT",
+            "prop": "opacity",
+            "at": 500,
+            "dur": 300,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "grav",
+              "normal"
+            ],
+            "prop": "dash",
+            "at": 700,
+            "dur": 600,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "gl",
+              "nl"
+            ],
+            "prop": "opacity",
+            "at": 1100,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "bracket1",
+              "b1"
+            ],
+            "prop": "opacity",
+            "at": 1500,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 100,
+            "ease": "out"
+          },
+          {
+            "target": "press",
+            "prop": "dash",
+            "at": 2100,
+            "dur": 550,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "fl",
+            "prop": "opacity",
+            "at": 2300,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "bracket2",
+              "b2"
+            ],
+            "prop": "opacity",
+            "at": 2600,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 100,
+            "ease": "out"
+          },
+          {
+            "target": "verdict",
+            "prop": "opacity",
+            "at": 3300,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "grav",
+            "prop": "opacity",
+            "at": 700,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "normal",
+            "prop": "opacity",
+            "at": 700,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "press",
+            "prop": "opacity",
+            "at": 2100,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 4000,
+        "freeze": {
+          "at": 3500,
+          "kicker": "FREEZE · 定格",
+          "formula": "G 与 N：同体平衡；F 与 N：异体成对",
+          "takeaway": "G 的施力者是地球，F 的受力者是桌面；先看谁施谁受。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "不是所有等大反向的力都成对；先看它们落在几个物体上。"
       },
       "steps": [
         {
           "id": "s9-open",
-          "atoms": [],
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
           "interaction": {
             "type": "continue",
             "go": "s10:s10-open"
@@ -682,49 +3355,690 @@
     },
     {
       "id": "s10",
-      "act": "实验",
-      "title": "一次碰撞的五个瞬间",
-      "skin": "lab",
+      "act": "例题",
+      "title": "一对力的四个硬条件",
       "mold": "teach-demo",
-      "layout": "timeline",
+      "layout": "motion",
       "variant": {
-        "heading": "一次碰撞的五个瞬间",
-        "lead": "把时间轴对齐，才能看见“同时”到底是什么意思。",
-        "events": [
+        "kind": "motion",
+        "heading": "一对力的四个硬条件",
+        "stageTitle": "四个条件，一条一条过关",
+        "lead": "等大、同时、两个物体、方向相反；缺一条都不算。",
+        "beats": [
           {
-            "time": "0.00 s",
-            "title": "接触前",
-            "body": "两球各自运动，还没有相互作用。"
+            "at": 0,
+            "kicker": "01 · 一对力",
+            "text": "A 对 B、B 对 A；先把这一对放上桌。"
           },
           {
-            "time": "0.01 s",
-            "title": "开始接触",
-            "body": "A 对 B、B 对 A 同时出现。"
+            "at": 900,
+            "kicker": "02 · 等大",
+            "text": "两力大小相等；1 N 对 1 N，差值为 0。"
           },
           {
-            "time": "0.02 s",
-            "title": "形变最大",
-            "body": "两个力同时达到最大。"
+            "at": 1400,
+            "kicker": "03 · 同时",
+            "text": "两个力同时出现、同时变化；没有先后。"
           },
           {
-            "time": "0.03 s",
-            "title": "开始分离",
-            "body": "两个力同时减小。"
+            "at": 1850,
+            "kicker": "04 · 两个物体",
+            "text": "两个力分别落在 A、B 上，不能塞进同一物体。"
           },
           {
-            "time": "0.04 s",
-            "title": "完全分离",
-            "body": "两个力同时消失。",
-            "now": true
+            "at": 2300,
+            "kicker": "05 · 反向",
+            "text": "方向相反；但异体，不能相加抵消。"
           }
         ],
-        "note": "不是先有作用、后有反作用；五个瞬间必须成对读。",
-        "caption": "时间轴是“同时”的证据。"
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "A",
+            "type": "circle",
+            "cx": 340,
+            "cy": 330,
+            "r": 28,
+            "fill": "rgba(242,198,109,.10)",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "B",
+            "type": "circle",
+            "cx": 660,
+            "cy": 330,
+            "r": 28,
+            "fill": "rgba(111,211,199,.10)",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "At",
+            "type": "text",
+            "x": 340,
+            "y": 337,
+            "text": "A",
+            "size": 25,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "Bt",
+            "type": "text",
+            "x": 660,
+            "y": 337,
+            "text": "B",
+            "size": 25,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "ab",
+            "type": "arrow",
+            "x1": 374,
+            "y1": 330,
+            "x2": 626,
+            "y2": 330,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3.4,
+            "opacity": 0
+          },
+          {
+            "id": "ba",
+            "type": "arrow",
+            "x1": 626,
+            "y1": 370,
+            "x2": 374,
+            "y2": 370,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 3.4,
+            "opacity": 0
+          },
+          {
+            "id": "lab1",
+            "type": "text",
+            "x": 500,
+            "y": 310,
+            "text": "1 N",
+            "size": 21,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "lab2",
+            "type": "text",
+            "x": 500,
+            "y": 395,
+            "text": "1 N",
+            "size": 21,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "c1",
+            "type": "rect",
+            "x": 70,
+            "y": 110,
+            "w": 190,
+            "h": 120,
+            "rx": 10,
+            "fill": "rgba(242,198,109,.05)",
+            "stroke": "#F2C66D",
+            "strokeWidth": 1.2,
+            "opacity": 0
+          },
+          {
+            "id": "k1",
+            "type": "text",
+            "x": 165,
+            "y": 142,
+            "text": "① 等大",
+            "size": 22,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "b1",
+            "type": "line",
+            "x1": 110,
+            "y1": 190,
+            "x2": 220,
+            "y2": 190,
+            "stroke": "#F2C66D",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "s1",
+            "type": "text",
+            "x": 165,
+            "y": 215,
+            "text": "1 N = 1 N",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "c2",
+            "type": "rect",
+            "x": 280,
+            "y": 110,
+            "w": 190,
+            "h": 120,
+            "rx": 10,
+            "fill": "rgba(111,211,199,.04)",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.2,
+            "opacity": 0
+          },
+          {
+            "id": "k2",
+            "type": "text",
+            "x": 375,
+            "y": 142,
+            "text": "② 同时",
+            "size": 22,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "cl1",
+            "type": "circle",
+            "cx": 345,
+            "cy": 190,
+            "r": 18,
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.5,
+            "opacity": 0
+          },
+          {
+            "id": "cl2",
+            "type": "circle",
+            "cx": 405,
+            "cy": 190,
+            "r": 18,
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.5,
+            "opacity": 0
+          },
+          {
+            "id": "hand1",
+            "type": "line",
+            "x1": 345,
+            "y1": 190,
+            "x2": 345,
+            "y2": 176,
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.5,
+            "opacity": 0
+          },
+          {
+            "id": "hand2",
+            "type": "line",
+            "x1": 405,
+            "y1": 190,
+            "x2": 405,
+            "y2": 176,
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.5,
+            "opacity": 0
+          },
+          {
+            "id": "s2",
+            "type": "text",
+            "x": 375,
+            "y": 215,
+            "text": "t = 0.00 s",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "c3",
+            "type": "rect",
+            "x": 490,
+            "y": 110,
+            "w": 190,
+            "h": 120,
+            "rx": 10,
+            "fill": "rgba(143,169,232,.05)",
+            "stroke": "#8FA9E8",
+            "strokeWidth": 1.2,
+            "opacity": 0
+          },
+          {
+            "id": "k3",
+            "type": "text",
+            "x": 585,
+            "y": 142,
+            "text": "③ 两个物体",
+            "size": 22,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "o1",
+            "type": "circle",
+            "cx": 550,
+            "cy": 192,
+            "r": 16,
+            "fill": "none",
+            "stroke": "#F2C66D",
+            "strokeWidth": 1.5,
+            "opacity": 0
+          },
+          {
+            "id": "o2",
+            "type": "circle",
+            "cx": 620,
+            "cy": 192,
+            "r": 16,
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.5,
+            "opacity": 0
+          },
+          {
+            "id": "s3",
+            "type": "text",
+            "x": 585,
+            "y": 215,
+            "text": "A 与 B 各受一个",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "c4",
+            "type": "rect",
+            "x": 700,
+            "y": 110,
+            "w": 220,
+            "h": 120,
+            "rx": 10,
+            "fill": "rgba(241,138,138,.04)",
+            "stroke": "#F18A8A",
+            "strokeWidth": 1.2,
+            "opacity": 0
+          },
+          {
+            "id": "k4",
+            "type": "text",
+            "x": 810,
+            "y": 142,
+            "text": "④ 方向相反",
+            "size": 22,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "arr1",
+            "type": "arrow",
+            "x1": 750,
+            "y1": 190,
+            "x2": 820,
+            "y2": 190,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 2.6,
+            "opacity": 0
+          },
+          {
+            "id": "arr2",
+            "type": "arrow",
+            "x1": 870,
+            "y1": 190,
+            "x2": 800,
+            "y2": 190,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 2.6,
+            "opacity": 0
+          },
+          {
+            "id": "s4",
+            "type": "text",
+            "x": 810,
+            "y": 215,
+            "text": "箭头对撞，但不抵消",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "score",
+            "type": "text",
+            "x": 500,
+            "y": 480,
+            "text": "4 / 4",
+            "size": 29,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "verdict",
+            "type": "text",
+            "x": 500,
+            "y": 520,
+            "text": "缺一条，就不是一对作用力与反作用力。",
+            "size": 21,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "tick1",
+            "type": "circle",
+            "cx": 150,
+            "cy": 260,
+            "r": 8,
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "tick2",
+            "type": "circle",
+            "cx": 360,
+            "cy": 260,
+            "r": 8,
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "tick3",
+            "type": "circle",
+            "cx": 570,
+            "cy": 260,
+            "r": 8,
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "tick4",
+            "type": "circle",
+            "cx": 780,
+            "cy": 260,
+            "r": 8,
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "ck1",
+            "type": "text",
+            "x": 150,
+            "y": 266,
+            "text": "✓",
+            "size": 21,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "ck2",
+            "type": "text",
+            "x": 360,
+            "y": 266,
+            "text": "✓",
+            "size": 21,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "ck3",
+            "type": "text",
+            "x": 570,
+            "y": 266,
+            "text": "✓",
+            "size": 21,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "ck4",
+            "type": "text",
+            "x": 780,
+            "y": 266,
+            "text": "✓",
+            "size": 21,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          }
+        ],
+        "timeline": [
+          {
+            "targets": [
+              "A",
+              "B",
+              "At",
+              "Bt"
+            ],
+            "prop": "opacity",
+            "at": 0,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "ab",
+              "ba"
+            ],
+            "prop": "dash",
+            "at": 350,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "lab1",
+              "lab2"
+            ],
+            "prop": "opacity",
+            "at": 600,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "c1",
+              "k1",
+              "b1",
+              "s1"
+            ],
+            "prop": "opacity",
+            "at": 900,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "c2",
+              "k2",
+              "cl1",
+              "cl2",
+              "hand1",
+              "hand2",
+              "s2"
+            ],
+            "prop": "opacity",
+            "at": 1400,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "c3",
+              "k3",
+              "o1",
+              "o2",
+              "s3"
+            ],
+            "prop": "opacity",
+            "at": 1850,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "c4",
+              "k4",
+              "arr1",
+              "arr2",
+              "s4"
+            ],
+            "prop": "opacity",
+            "at": 2300,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "target": "verdict",
+            "prop": "opacity",
+            "at": 2800,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "score",
+            "prop": "opacity",
+            "at": 2900,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "ck1",
+            "prop": "opacity",
+            "at": 1150,
+            "dur": 250,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "ck2",
+            "prop": "opacity",
+            "at": 1650,
+            "dur": 250,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "ck3",
+            "prop": "opacity",
+            "at": 2100,
+            "dur": 250,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "ck4",
+            "prop": "opacity",
+            "at": 2550,
+            "dur": 250,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "ab",
+            "prop": "opacity",
+            "at": 350,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "ba",
+            "prop": "opacity",
+            "at": 350,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 4200,
+        "freeze": {
+          "at": 3800,
+          "kicker": "FREEZE · 定格",
+          "formula": "等大 + 同时 + 异体 + 反向 = 一对作用力与反作用力",
+          "takeaway": "四个条件不是四个形容词，是四条检查线。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "判断成对，逐条打勾；少一条就退回重找。"
       },
       "steps": [
         {
           "id": "s10-open",
-          "atoms": [],
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
           "interaction": {
             "type": "continue",
             "go": "s11:s11-open"
@@ -736,13 +4050,608 @@
     {
       "id": "s11",
       "act": "实验",
-      "title": "实验记录：谁对谁",
-      "skin": "lab",
+      "title": "碰撞的五个瞬间",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "碰撞的五个瞬间",
+        "stageTitle": "五个瞬间，两个力同生同灭",
+        "lead": "盯住时间轴：两个力什么时候一起出现、一起变化、一起消失。",
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 接触前",
+            "text": "两球各自运动，还没有相互作用。"
+          },
+          {
+            "at": 1000,
+            "kicker": "02 · 开始接触",
+            "text": "A 对 B、B 对 A 同时出现，读数从 0 起跳。"
+          },
+          {
+            "at": 1800,
+            "kicker": "03 · 形变最大",
+            "text": "两个力同时到峰值；示例峰值 800 N。"
+          },
+          {
+            "at": 2700,
+            "kicker": "04 · 开始分离",
+            "text": "两个力同时减小，没有谁先松手。"
+          },
+          {
+            "at": 3600,
+            "kicker": "05 · 完全分离",
+            "text": "两个力同时消失；整个碰撞只有 0.04 s。"
+          }
+        ],
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "ground",
+            "type": "line",
+            "x1": 100,
+            "y1": 430,
+            "x2": 900,
+            "y2": 430,
+            "stroke": "rgba(255,255,255,.12)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "ballA",
+            "type": "circle",
+            "cx": 250,
+            "cy": 360,
+            "r": 42,
+            "fill": "rgba(242,198,109,.10)",
+            "stroke": "#F2C66D",
+            "strokeWidth": 2.2,
+            "opacity": 1
+          },
+          {
+            "id": "ballB",
+            "type": "circle",
+            "cx": 750,
+            "cy": 360,
+            "r": 42,
+            "fill": "rgba(111,211,199,.10)",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2.2,
+            "opacity": 1
+          },
+          {
+            "id": "ba",
+            "type": "text",
+            "x": 250,
+            "y": 367,
+            "text": "A",
+            "size": 29,
+            "fill": "#F2C66D",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "bb",
+            "type": "text",
+            "x": 750,
+            "y": 367,
+            "text": "B",
+            "size": 29,
+            "fill": "#6FD3C7",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "fAB",
+            "type": "arrow",
+            "x1": 500,
+            "y1": 320,
+            "x2": 560,
+            "y2": 320,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "fBA",
+            "type": "arrow",
+            "x1": 560,
+            "y1": 390,
+            "x2": 500,
+            "y2": 390,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "fab_l",
+            "type": "text",
+            "x": 530,
+            "y": 300,
+            "text": "A 对 B",
+            "size": 18,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "fba_l",
+            "type": "text",
+            "x": 530,
+            "y": 415,
+            "text": "B 对 A",
+            "size": 18,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "axis",
+            "type": "line",
+            "x1": 120,
+            "y1": 505,
+            "x2": 880,
+            "y2": 505,
+            "stroke": "rgba(255,255,255,.22)",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "dot0",
+            "type": "circle",
+            "cx": 150,
+            "cy": 505,
+            "r": 6,
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.6,
+            "opacity": 1
+          },
+          {
+            "id": "dot1",
+            "type": "circle",
+            "cx": 320,
+            "cy": 505,
+            "r": 6,
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.6,
+            "opacity": 1
+          },
+          {
+            "id": "dot2",
+            "type": "circle",
+            "cx": 490,
+            "cy": 505,
+            "r": 6,
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.6,
+            "opacity": 1
+          },
+          {
+            "id": "dot3",
+            "type": "circle",
+            "cx": 660,
+            "cy": 505,
+            "r": 6,
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.6,
+            "opacity": 1
+          },
+          {
+            "id": "dot4",
+            "type": "circle",
+            "cx": 830,
+            "cy": 505,
+            "r": 6,
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.6,
+            "opacity": 1
+          },
+          {
+            "id": "t1",
+            "type": "text",
+            "x": 150,
+            "y": 535,
+            "text": "0.00",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "t2",
+            "type": "text",
+            "x": 320,
+            "y": 535,
+            "text": "0.01",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "t3",
+            "type": "text",
+            "x": 490,
+            "y": 535,
+            "text": "0.02",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "t4",
+            "type": "text",
+            "x": 660,
+            "y": 535,
+            "text": "0.03",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "t5",
+            "type": "text",
+            "x": 830,
+            "y": 535,
+            "text": "0.04",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 1,
+            "font": "mono"
+          },
+          {
+            "id": "impact",
+            "type": "circle",
+            "cx": 500,
+            "cy": 360,
+            "r": 8,
+            "fill": "rgba(255,255,255,.10)",
+            "stroke": "#B7BDDA",
+            "strokeWidth": 1.4,
+            "opacity": 0
+          },
+          {
+            "id": "impactT",
+            "type": "text",
+            "x": 500,
+            "y": 338,
+            "text": "接触点",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "zeroA",
+            "type": "text",
+            "x": 400,
+            "y": 286,
+            "text": "0 N",
+            "size": 20,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "zeroB",
+            "type": "text",
+            "x": 600,
+            "y": 286,
+            "text": "0 N",
+            "size": 20,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "finalCaption",
+            "type": "text",
+            "x": 500,
+            "y": 145,
+            "text": "0.04 s：两力同时消失",
+            "size": 22,
+            "fill": "#E8ECFF",
+            "opacity": 0,
+            "font": "serif"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "ballA",
+            "prop": "cx",
+            "at": 0,
+            "dur": 900,
+            "from": 250,
+            "to": 440,
+            "ease": "inout"
+          },
+          {
+            "target": "ballB",
+            "prop": "cx",
+            "at": 0,
+            "dur": 900,
+            "from": 750,
+            "to": 560,
+            "ease": "inout"
+          },
+          {
+            "target": "ba",
+            "prop": "x",
+            "at": 0,
+            "dur": 900,
+            "from": 250,
+            "to": 440,
+            "ease": "inout"
+          },
+          {
+            "target": "bb",
+            "prop": "x",
+            "at": 0,
+            "dur": 900,
+            "from": 750,
+            "to": 560,
+            "ease": "inout"
+          },
+          {
+            "target": "impact",
+            "prop": "opacity",
+            "at": 950,
+            "dur": 300,
+            "from": 0,
+            "to": 0.7,
+            "ease": "out"
+          },
+          {
+            "target": "impactT",
+            "prop": "opacity",
+            "at": 1100,
+            "dur": 300,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "fAB",
+              "fBA"
+            ],
+            "prop": "dash",
+            "at": 950,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "stagger": 40,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "fab_l",
+              "fba_l"
+            ],
+            "prop": "opacity",
+            "at": 1100,
+            "dur": 300,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "target": "dot1",
+            "prop": "r",
+            "at": 1050,
+            "dur": 200,
+            "from": 6,
+            "to": 10,
+            "ease": "out"
+          },
+          {
+            "target": "dot2",
+            "prop": "r",
+            "at": 1800,
+            "dur": 200,
+            "from": 6,
+            "to": 10,
+            "ease": "out"
+          },
+          {
+            "target": "dot3",
+            "prop": "r",
+            "at": 2700,
+            "dur": 200,
+            "from": 6,
+            "to": 10,
+            "ease": "out"
+          },
+          {
+            "target": "dot4",
+            "prop": "r",
+            "at": 3600,
+            "dur": 200,
+            "from": 6,
+            "to": 10,
+            "ease": "out"
+          },
+          {
+            "target": "finalCaption",
+            "prop": "opacity",
+            "at": 3600,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "zeroA",
+              "zeroB"
+            ],
+            "prop": "opacity",
+            "at": 3600,
+            "dur": 300,
+            "from": 0,
+            "to": 1,
+            "stagger": 40,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "fAB",
+              "fBA"
+            ],
+            "prop": "opacity",
+            "at": 2300,
+            "dur": 400,
+            "from": 1,
+            "to": 0.45,
+            "stagger": 40,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "fab_l",
+              "fba_l"
+            ],
+            "prop": "opacity",
+            "at": 2300,
+            "dur": 300,
+            "from": 1,
+            "to": 0.45,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "fAB",
+              "fBA"
+            ],
+            "prop": "opacity",
+            "at": 3600,
+            "dur": 400,
+            "from": 0.45,
+            "to": 0,
+            "stagger": 40,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "fab_l",
+              "fba_l"
+            ],
+            "prop": "opacity",
+            "at": 3600,
+            "dur": 300,
+            "from": 0.45,
+            "to": 0,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "target": "ballA",
+            "prop": "cx",
+            "at": 3600,
+            "dur": 600,
+            "from": 440,
+            "to": 400,
+            "ease": "inout"
+          },
+          {
+            "target": "ballB",
+            "prop": "cx",
+            "at": 3600,
+            "dur": 600,
+            "from": 560,
+            "to": 600,
+            "ease": "inout"
+          },
+          {
+            "target": "ba",
+            "prop": "x",
+            "at": 3600,
+            "dur": 600,
+            "from": 440,
+            "to": 400,
+            "ease": "inout"
+          },
+          {
+            "target": "bb",
+            "prop": "x",
+            "at": 3600,
+            "dur": 600,
+            "from": 560,
+            "to": 600,
+            "ease": "inout"
+          },
+          {
+            "target": "fAB",
+            "prop": "opacity",
+            "at": 950,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "fBA",
+            "prop": "opacity",
+            "at": 950,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 5200,
+        "freeze": {
+          "at": 4700,
+          "kicker": "FREEZE · 定格",
+          "formula": "A 对 B 与 B 对 A：同时出现、同时消失",
+          "takeaway": "碰撞只有 0.04 秒，但两个力没有一帧是单独的。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "时间轴上的五个点，证明的是“同时”，不是“先后”。"
+      },
+      "steps": [
+        {
+          "id": "s11-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s12:s12-open"
+          }
+        }
+      ],
+      "onEnd": "s12:s12-open"
+    },
+    {
+      "id": "s12",
+      "act": "实验",
+      "title": "每一行都写清楚：谁推谁",
       "mold": "teach-demo",
       "layout": "table",
       "variant": {
-        "heading": "实验记录：每一行都写“谁对谁”",
-        "lead": "只写“推力”不够；必须写清施力物体和受力物体。",
+        "heading": "每一行都写清楚：谁推谁",
+        "lead": "只写“推力”不够；施力物体、受力物体，一个都不能省。",
         "columns": [
           "实验",
           "观察到的两力",
@@ -771,55 +4680,7 @@
           ]
         ],
         "highlightCol": 1,
-        "note": "记录时写“A 对 B”，不要只写“A 受力”。",
-        "caption": "实验记录的第一列，永远是“谁对谁”。"
-      },
-      "steps": [
-        {
-          "id": "s11-open",
-          "atoms": [],
-          "interaction": {
-            "type": "continue",
-            "go": "s12:s12-open"
-          }
-        }
-      ],
-      "onEnd": "s12:s12-open"
-    },
-    {
-      "id": "s12",
-      "act": "实验",
-      "title": "生活里的反作用力",
-      "skin": "lab",
-      "mold": "teach-demo",
-      "layout": "grid",
-      "variant": {
-        "heading": "生活里的反作用力",
-        "lead": "走路、游泳、发射；三个动作，同一个句式。",
-        "cols": 3,
-        "activeFirst": true,
-        "detailHint": "点一个动作，查看它的“反作用力”方向。",
-        "cards": [
-          {
-            "tag": "走路",
-            "title": "脚向后蹬地",
-            "body": "地向前推人。",
-            "detail": "脚对地的力向后，地对脚的力向前；人前进靠的是后者。"
-          },
-          {
-            "tag": "游泳",
-            "title": "手向后划水",
-            "body": "水向前推人。",
-            "detail": "手对水向后，水对手向前；两个力作用在不同物体。"
-          },
-          {
-            "tag": "发射",
-            "title": "火箭向下喷气",
-            "body": "燃气向上推火箭。",
-            "detail": "火箭对燃气向下，燃气对火箭向上；真空中同样成立。"
-          }
-        ],
-        "caption": "生活里到处都是“A 对 B，B 对 A”。"
+        "note": "记录时写“A 对 B”，不要只写“A 受力”。"
       },
       "steps": [
         {
@@ -835,37 +4696,577 @@
     },
     {
       "id": "s13",
-      "act": "总结",
-      "title": "三句话，收束今天",
-      "skin": "editorial",
+      "act": "实验",
+      "title": "反作用力为什么推得动，却常看不见",
       "mold": "teach-demo",
-      "layout": "recap",
+      "layout": "motion",
       "variant": {
-        "heading": "三句话，收束今天",
-        "formulaKicker": "今天只带走一个句式",
-        "formula": "F_AB = −F_BA",
-        "formulaNote": "等大、反向、同性质、同时、作用在不同物体。",
-        "points": [
+        "kind": "motion",
+        "heading": "反作用力为什么推得动，却常看不见",
+        "stageTitle": "同样的力，质量不同，加速度不同",
+        "lead": "人蹬地、人划水、火箭喷气：看 F/m，才知道谁动得明显。",
+        "beats": [
           {
-            "title": "等大反向",
-            "body": "大小相等，方向相反。"
+            "at": 0,
+            "kicker": "01 · 走路",
+            "text": "人 60 kg，地给 60 N：a=1 m/s²；地球质量太大，位移看不见。"
           },
           {
-            "title": "不同物体",
-            "body": "不能在同一受力分析里抵消。"
+            "at": 1500,
+            "kicker": "02 · 游泳",
+            "text": "人 60 kg，水给 120 N：a=2 m/s²；水被向后推，人才前进。"
           },
           {
-            "title": "同时",
-            "body": "同时产生、同时消失。"
+            "at": 3000,
+            "kicker": "03 · 火箭",
+            "text": "火箭 5000 kg，推力 2.5×10⁵ N：a=50 m/s²；燃气高速喷出。"
+          },
+          {
+            "at": 4200,
+            "kicker": "04 · 定格",
+            "text": "力等大，加速度不一定等大；看 F/m 和谁被约束。"
           }
         ],
-        "closing": "先问“谁对谁”，再谈大小方向。",
-        "caption": "一句话，五个条件；少一个都不算。"
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "h1",
+            "type": "text",
+            "x": 230,
+            "y": 185,
+            "text": "走路",
+            "size": 24,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "ground",
+            "type": "line",
+            "x1": 110,
+            "y1": 390,
+            "x2": 350,
+            "y2": 390,
+            "stroke": "#B7BDDA",
+            "strokeWidth": 2,
+            "opacity": 1
+          },
+          {
+            "id": "walker",
+            "type": "circle",
+            "cx": 220,
+            "cy": 310,
+            "r": 22,
+            "fill": "rgba(242,198,109,.08)",
+            "stroke": "#F2C66D",
+            "strokeWidth": 1.8,
+            "opacity": 0
+          },
+          {
+            "id": "body1",
+            "type": "line",
+            "x1": 220,
+            "y1": 332,
+            "x2": 220,
+            "y2": 375,
+            "stroke": "#F2C66D",
+            "strokeWidth": 4,
+            "opacity": 0
+          },
+          {
+            "id": "leg1",
+            "type": "line",
+            "x1": 220,
+            "y1": 375,
+            "x2": 188,
+            "y2": 390,
+            "stroke": "#F2C66D",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "leg2",
+            "type": "line",
+            "x1": 220,
+            "y1": 375,
+            "x2": 248,
+            "y2": 390,
+            "stroke": "#F2C66D",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "footBack",
+            "type": "arrow",
+            "x1": 188,
+            "y1": 390,
+            "x2": 135,
+            "y2": 390,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "bodyFwd",
+            "type": "arrow",
+            "x1": 240,
+            "y1": 320,
+            "x2": 315,
+            "y2": 320,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "l1",
+            "type": "text",
+            "x": 190,
+            "y": 430,
+            "text": "脚向后蹬地 → 地向前推人",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "h2",
+            "type": "text",
+            "x": 500,
+            "y": 185,
+            "text": "游泳",
+            "size": 24,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "water",
+            "type": "line",
+            "x1": 380,
+            "y1": 395,
+            "x2": 620,
+            "y2": 395,
+            "stroke": "rgba(143,169,232,.38)",
+            "strokeWidth": 2,
+            "opacity": 1,
+            "strokeDasharray": "6 7"
+          },
+          {
+            "id": "swimmer",
+            "type": "circle",
+            "cx": 480,
+            "cy": 310,
+            "r": 22,
+            "fill": "rgba(111,211,199,.08)",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.8,
+            "opacity": 0
+          },
+          {
+            "id": "body2",
+            "type": "line",
+            "x1": 480,
+            "y1": 332,
+            "x2": 535,
+            "y2": 360,
+            "stroke": "#6FD3C7",
+            "strokeWidth": 4,
+            "opacity": 0
+          },
+          {
+            "id": "handBack",
+            "type": "arrow",
+            "x1": 470,
+            "y1": 360,
+            "x2": 410,
+            "y2": 360,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "bodyFwd2",
+            "type": "arrow",
+            "x1": 520,
+            "y1": 300,
+            "x2": 595,
+            "y2": 300,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "l2",
+            "type": "text",
+            "x": 500,
+            "y": 430,
+            "text": "手向后划水 → 水向前推人",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "h3",
+            "type": "text",
+            "x": 700,
+            "y": 185,
+            "text": "火箭点火",
+            "size": 24,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "rocket",
+            "type": "polygon",
+            "points": "770,210 810,210 818,250 782,250",
+            "fill": "rgba(143,169,232,.10)",
+            "stroke": "#8FA9E8",
+            "strokeWidth": 1.6,
+            "opacity": 1
+          },
+          {
+            "id": "nose",
+            "type": "polygon",
+            "points": "770,210 810,210 790,180",
+            "fill": "rgba(143,169,232,.14)",
+            "stroke": "#8FA9E8",
+            "strokeWidth": 1.4,
+            "opacity": 1
+          },
+          {
+            "id": "flame",
+            "type": "polygon",
+            "points": "778,250 802,250 790,315",
+            "fill": "rgba(242,198,109,.18)",
+            "stroke": "#F2C66D",
+            "strokeWidth": 1.2,
+            "opacity": 1
+          },
+          {
+            "id": "gasDown",
+            "type": "arrow",
+            "x1": 790,
+            "y1": 315,
+            "x2": 790,
+            "y2": 380,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "rocketUp",
+            "type": "arrow",
+            "x1": 835,
+            "y1": 260,
+            "x2": 835,
+            "y2": 190,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "l3",
+            "type": "text",
+            "x": 790,
+            "y": 430,
+            "text": "燃气向下 → 燃气向上推火箭",
+            "size": 18,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "serif"
+          }
+        ],
+        "timeline": [
+          {
+            "targets": [
+              "h1",
+              "ground",
+              "walker",
+              "body1",
+              "leg1",
+              "leg2"
+            ],
+            "prop": "opacity",
+            "at": 0,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "footBack",
+              "bodyFwd"
+            ],
+            "prop": "dash",
+            "at": 500,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "target": "l1",
+            "prop": "opacity",
+            "at": 850,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "walker",
+            "prop": "tx",
+            "at": 950,
+            "dur": 500,
+            "from": 0,
+            "to": 32,
+            "ease": "out"
+          },
+          {
+            "target": "body1",
+            "prop": "tx",
+            "at": 950,
+            "dur": 500,
+            "from": 0,
+            "to": 32,
+            "ease": "out"
+          },
+          {
+            "target": "leg1",
+            "prop": "tx",
+            "at": 950,
+            "dur": 500,
+            "from": 0,
+            "to": 32,
+            "ease": "out"
+          },
+          {
+            "target": "leg2",
+            "prop": "tx",
+            "at": 950,
+            "dur": 500,
+            "from": 0,
+            "to": 32,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "h2",
+              "water",
+              "swimmer",
+              "body2"
+            ],
+            "prop": "opacity",
+            "at": 1500,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "handBack",
+              "bodyFwd2"
+            ],
+            "prop": "dash",
+            "at": 1950,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "target": "l2",
+            "prop": "opacity",
+            "at": 2300,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "swimmer",
+            "prop": "tx",
+            "at": 2500,
+            "dur": 500,
+            "from": 0,
+            "to": 26,
+            "ease": "out"
+          },
+          {
+            "target": "body2",
+            "prop": "tx",
+            "at": 2500,
+            "dur": 500,
+            "from": 0,
+            "to": 26,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "h3",
+              "rocket",
+              "nose",
+              "flame"
+            ],
+            "prop": "opacity",
+            "at": 3000,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "gasDown",
+              "rocketUp"
+            ],
+            "prop": "dash",
+            "at": 3400,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "target": "l3",
+            "prop": "opacity",
+            "at": 3700,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "rocket",
+            "prop": "ty",
+            "at": 4000,
+            "dur": 500,
+            "from": 0,
+            "to": -34,
+            "ease": "out"
+          },
+          {
+            "target": "nose",
+            "prop": "ty",
+            "at": 4000,
+            "dur": 500,
+            "from": 0,
+            "to": -34,
+            "ease": "out"
+          },
+          {
+            "target": "flame",
+            "prop": "ty",
+            "at": 4000,
+            "dur": 500,
+            "from": 0,
+            "to": -34,
+            "ease": "out"
+          },
+          {
+            "target": "gasDown",
+            "prop": "ty",
+            "at": 4000,
+            "dur": 500,
+            "from": 0,
+            "to": -34,
+            "ease": "out"
+          },
+          {
+            "target": "footBack",
+            "prop": "opacity",
+            "at": 500,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "bodyFwd",
+            "prop": "opacity",
+            "at": 500,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "handBack",
+            "prop": "opacity",
+            "at": 1950,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "bodyFwd2",
+            "prop": "opacity",
+            "at": 1950,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "gasDown",
+            "prop": "opacity",
+            "at": 3400,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "rocketUp",
+            "prop": "opacity",
+            "at": 3400,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 5200,
+        "freeze": {
+          "at": 4600,
+          "kicker": "FREEZE · 看不见的原因",
+          "formula": "F 相同，a=F/m 不同；效果由质量和约束决定",
+          "takeaway": "反作用力不是“看不见就不存在”；它可能作用在质量极大的物体上。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "走路时地球也在被推，只是它的加速度小到测不出。"
       },
       "steps": [
         {
           "id": "s13-open",
-          "atoms": [],
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
           "interaction": {
             "type": "continue",
             "go": "s14:s14-open"
@@ -877,40 +5278,32 @@
     {
       "id": "s14",
       "act": "总结",
-      "title": "三个常见错误",
-      "skin": "editorial",
+      "title": "一对力，四行写清",
       "mold": "teach-demo",
-      "layout": "compare",
+      "layout": "recap",
       "variant": {
-        "heading": "三个常见错误：背对了，还是用错了",
-        "lead": "错误通常不在定义，而在“把一对力放进了同一个物体”。",
-        "left": {
-          "title": "错误说法",
-          "note": "听起来很顺"
-        },
-        "right": {
-          "title": "修正",
-          "note": "回到物体"
-        },
-        "rows": [
+        "heading": "一对力，四行写清",
+        "formulaKicker": "把句子换成公式，再把公式写回句子",
+        "formula": "F(A→B) = −F(B→A)",
+        "formulaNote": "同一直线、大小相等、方向相反、同时产生；作用在 B 与 A 两个不同物体。",
+        "points": [
           {
-            "label": "抵消",
-            "left": "作用力与反作用力可以抵消",
-            "right": "作用在不同物体，不能抵消"
+            "title": "先写物体",
+            "body": "A 对 B，B 对 A；两个受力物体不能合并。"
           },
           {
-            "label": "先后",
-            "left": "先有作用力，后有反作用力",
-            "right": "同时产生、同时消失"
+            "title": "再写矢量",
+            "body": "等大反向；方向沿同一直线，不能只写“相反”。"
           },
           {
-            "label": "效果",
-            "left": "大小相等，效果一定相同",
-            "right": "效果取决于受力物体与质量"
+            "title": "最后写时间",
+            "body": "同时出现、同时变化、同时消失；没有先后。"
           }
         ],
-        "verdict": "一对力是否“成对”，看物体，不看方向。",
-        "caption": "定义背对，不等于会用。"
+        "closing": "",
+        "workedLabel": "例题 · 书与桌",
+        "worked": "书重 G=10 N；桌对书 N=10 N（同体平衡）；书对桌 F=10 N（异体成对）。",
+        "caption": "四行写全，才不会把“平衡”和“反作用”混成一张账。"
       },
       "steps": [
         {
@@ -926,39 +5319,470 @@
     },
     {
       "id": "s15",
-      "act": "发散",
-      "title": "火箭在真空中为什么能飞？",
-      "skin": "poster",
-      "mold": "quiz-checkpoint",
-      "layout": "challenge",
+      "act": "总结",
+      "title": "背对了，为什么还是用错",
+      "mold": "teach-demo",
+      "layout": "motion",
       "variant": {
-        "heading": "火箭在真空中为什么能飞？",
-        "question": "没有空气可推，火箭为什么还能前进？",
-        "prompts": [
+        "kind": "motion-split",
+        "split": true,
+        "heading": "背对了，为什么还是用错",
+        "stageTitle": "同体才求合力；异体分别算",
+        "lead": "A 2 kg、B 10 kg，F=20 N；把两个力塞进同一物体，会算出 0，但两车都在加速。",
+        "beats": [
           {
-            "tag": "先找",
-            "title": "喷出的燃气",
-            "body": "火箭对燃气施加向下的力。"
+            "at": 0,
+            "kicker": "01 · 错法",
+            "text": "把 A 对 B、B 对 A 画在同一物体上，合力写成 0。"
           },
           {
-            "tag": "再找",
-            "title": "燃气的反作用力",
-            "body": "燃气对火箭施加向上的力。"
+            "at": 900,
+            "kicker": "02 · 矛盾",
+            "text": "可 a(A)=10 m/s²，a(B)=2 m/s²；没有一个是 0。"
           },
           {
-            "tag": "最后",
-            "title": "为什么不需要空气",
-            "body": "火箭推的是自己喷出的燃气，不是外面的空气。"
+            "at": 1700,
+            "kicker": "03 · 正法",
+            "text": "A 只受 B 的 20 N；B 只受 A 的 20 N，各算各的 a=F/m。"
+          },
+          {
+            "at": 3000,
+            "kicker": "04 · 定格",
+            "text": "同体才求合力；异体只谈成对，不谈抵消。"
           }
         ],
-        "task": "用“谁对谁”的句式，写出火箭与燃气之间的一对力。",
-        "stamp": "真空也能飞",
-        "caption": "把“推空气”的错误直觉换掉。"
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "divider",
+            "type": "line",
+            "x1": 500,
+            "y1": 70,
+            "x2": 500,
+            "y2": 500,
+            "stroke": "rgba(255,255,255,.16)",
+            "strokeWidth": 2,
+            "opacity": 0,
+            "strokeDasharray": "7 9"
+          },
+          {
+            "id": "lh",
+            "type": "text",
+            "x": 250,
+            "y": 185,
+            "text": "错：两个力塞进同一物体",
+            "size": 24,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "oneBox",
+            "type": "rect",
+            "x": 170,
+            "y": 250,
+            "w": 160,
+            "h": 90,
+            "rx": 8,
+            "fill": "rgba(255,255,255,.05)",
+            "stroke": "#B7BDDA",
+            "strokeWidth": 1.4,
+            "opacity": 1
+          },
+          {
+            "id": "oneLabel",
+            "type": "text",
+            "x": 250,
+            "y": 300,
+            "text": "一个物体",
+            "size": 21,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "wrong1",
+            "type": "arrow",
+            "x1": 150,
+            "y1": 270,
+            "x2": 245,
+            "y2": 270,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "wrong2",
+            "type": "arrow",
+            "x1": 350,
+            "y1": 320,
+            "x2": 255,
+            "y2": 320,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "sum0",
+            "type": "text",
+            "x": 250,
+            "y": 390,
+            "text": "ΣF = 0？",
+            "size": 24,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "strike",
+            "type": "line",
+            "x1": 195,
+            "y1": 405,
+            "x2": 305,
+            "y2": 405,
+            "stroke": "#F18A8A",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "xnote",
+            "type": "text",
+            "x": 250,
+            "y": 445,
+            "text": "✕ 异体，不能相加",
+            "size": 20,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "rh",
+            "type": "text",
+            "x": 750,
+            "y": 185,
+            "text": "对：两个力分属两个物体",
+            "size": 24,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "boxA",
+            "type": "rect",
+            "x": 620,
+            "y": 250,
+            "w": 120,
+            "h": 90,
+            "rx": 8,
+            "fill": "rgba(242,198,109,.06)",
+            "stroke": "#F2C66D",
+            "strokeWidth": 1.6,
+            "opacity": 1
+          },
+          {
+            "id": "boxB",
+            "type": "rect",
+            "x": 820,
+            "y": 250,
+            "w": 120,
+            "h": 90,
+            "rx": 8,
+            "fill": "rgba(111,211,199,.06)",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 1.6,
+            "opacity": 1
+          },
+          {
+            "id": "labA",
+            "type": "text",
+            "x": 680,
+            "y": 300,
+            "text": "A",
+            "size": 26,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "labB",
+            "type": "text",
+            "x": 880,
+            "y": 300,
+            "text": "B",
+            "size": 26,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "mono"
+          },
+          {
+            "id": "rightAB",
+            "type": "arrow",
+            "x1": 740,
+            "y1": 275,
+            "x2": 820,
+            "y2": 275,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "rightBA",
+            "type": "arrow",
+            "x1": 820,
+            "y1": 325,
+            "x2": 740,
+            "y2": 325,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 3.2,
+            "opacity": 0
+          },
+          {
+            "id": "noteA",
+            "type": "text",
+            "x": 680,
+            "y": 380,
+            "text": "A 受 B 的力",
+            "size": 18,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "noteB",
+            "type": "text",
+            "x": 880,
+            "y": 380,
+            "text": "B 受 A 的力",
+            "size": 18,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "verdict",
+            "type": "text",
+            "x": 750,
+            "y": 445,
+            "text": "分开画，两个物体各自加速",
+            "size": 20,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          }
+        ],
+        "timeline": [
+          {
+            "targets": [
+              "lh",
+              "oneBox",
+              "oneLabel"
+            ],
+            "prop": "opacity",
+            "at": 0,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "wrong1",
+              "wrong2"
+            ],
+            "prop": "dash",
+            "at": 450,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "sum0",
+              "strike"
+            ],
+            "prop": "opacity",
+            "at": 900,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "target": "xnote",
+            "prop": "opacity",
+            "at": 1250,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "rh",
+              "boxA",
+              "boxB"
+            ],
+            "prop": "opacity",
+            "at": 1700,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "labA",
+              "labB"
+            ],
+            "prop": "opacity",
+            "at": 1850,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "rightAB",
+              "rightBA"
+            ],
+            "prop": "dash",
+            "at": 2000,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "noteA",
+              "noteB"
+            ],
+            "prop": "opacity",
+            "at": 2350,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "target": "boxA",
+            "prop": "tx",
+            "at": 2750,
+            "dur": 500,
+            "from": 0,
+            "to": -34,
+            "ease": "out"
+          },
+          {
+            "target": "boxB",
+            "prop": "tx",
+            "at": 2750,
+            "dur": 500,
+            "from": 0,
+            "to": 34,
+            "ease": "out"
+          },
+          {
+            "target": "labA",
+            "prop": "tx",
+            "at": 2750,
+            "dur": 500,
+            "from": 0,
+            "to": -34,
+            "ease": "out"
+          },
+          {
+            "target": "labB",
+            "prop": "tx",
+            "at": 2750,
+            "dur": 500,
+            "from": 0,
+            "to": 34,
+            "ease": "out"
+          },
+          {
+            "target": "verdict",
+            "prop": "opacity",
+            "at": 3200,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "wrong1",
+            "prop": "opacity",
+            "at": 450,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "wrong2",
+            "prop": "opacity",
+            "at": 450,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "rightAB",
+            "prop": "opacity",
+            "at": 2000,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "rightBA",
+            "prop": "opacity",
+            "at": 2000,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 4200,
+        "freeze": {
+          "at": 3600,
+          "kicker": "FREEZE · 两本账",
+          "formula": "同体：ΣF=ma；异体：F(A→B)=−F(B→A)",
+          "takeaway": "把两个物体分开画，是避免“抵消”错误的唯一办法。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示左右对照终帧；交互版可重播。",
+        "caption": "错不在公式，错在把两个受力物体偷换成一个。"
       },
       "steps": [
         {
           "id": "s15-open",
-          "atoms": [],
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
           "interaction": {
             "type": "continue",
             "go": "s16:s16-open"
@@ -969,34 +5793,454 @@
     },
     {
       "id": "s16",
-      "act": "发散",
-      "title": "课后三件事",
-      "skin": "poster",
+      "act": "总结",
+      "title": "把一对力写完整：四行答案",
       "mold": "teach-demo",
       "layout": "bullets",
       "variant": {
-        "heading": "课后三件事",
-        "lead": "不用背十遍；把三件事各做一次。",
+        "heading": "把一对力写完整：四行答案",
+        "lead": "拿“书压桌”当模板，四行都写全，才算会。",
         "points": [
           {
-            "title": "画一次",
-            "body": "画出苹果与桌面的两对力，标清施力物体。"
+            "title": "谁对谁",
+            "body": "书对桌的压力 F；桌对书的支持力 N。"
           },
           {
-            "title": "找一次",
-            "body": "在操场找一个反作用力的例子，说清“谁对谁”。"
+            "title": "多大",
+            "body": "书重 10 N：F 与 N 都是 10 N，大小相等。"
           },
           {
-            "title": "改一次",
-            "body": "把“作用力与反作用力抵消”改成正确说法。"
+            "title": "什么方向",
+            "body": "F 向下压桌，N 向上托书；方向相反。"
+          },
+          {
+            "title": "何时、为何不抵消",
+            "body": "同时出现、同时消失；分属桌和书，不能抵消。"
           }
         ],
-        "aside": "下一课：牛顿第二定律与受力分析。",
-        "caption": "十六页结束，力还在成对出现。"
+        "columns": 2,
+        "aside": "",
+        "caption": "模板不是填空游戏；每一行都要能指回一个物体。"
       },
       "steps": [
         {
           "id": "s16-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s17:s17-open"
+          }
+        }
+      ],
+      "onEnd": "s17:s17-open"
+    },
+    {
+      "id": "s17",
+      "act": "发散",
+      "title": "真空里没有空气，火箭推什么",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "真空里没有空气，火箭推什么",
+        "stageTitle": "抽走空气，火箭仍然向上",
+        "lead": "没有空气可推，不等于没有东西可推；喷出的燃气就是那个“东西”。",
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 真空舱",
+            "text": "抽走空气；没有空气可推，但燃气还在。"
+          },
+          {
+            "at": 1400,
+            "kicker": "02 · 喷气",
+            "text": "火箭对燃气 2.5×10⁵ N 向下；燃气对火箭同值向上。"
+          },
+          {
+            "at": 2200,
+            "kicker": "03 · 不靠空气",
+            "text": "火箭推的是自己喷出的燃气，不是外面的空气。"
+          },
+          {
+            "at": 3300,
+            "kicker": "04 · 定格",
+            "text": "真空里也能飞：动量守恒，反作用力仍然成立。"
+          }
+        ],
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "chamber",
+            "type": "rect",
+            "x": 240,
+            "y": 120,
+            "w": 520,
+            "h": 360,
+            "rx": 14,
+            "fill": "rgba(255,255,255,.02)",
+            "stroke": "rgba(255,255,255,.16)",
+            "strokeWidth": 1.2,
+            "opacity": 1
+          },
+          {
+            "id": "vac",
+            "type": "text",
+            "x": 500,
+            "y": 100,
+            "text": "真空舱 · 没有空气",
+            "size": 21,
+            "fill": "#B7BDDA",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "star1",
+            "type": "circle",
+            "cx": 300,
+            "cy": 175,
+            "r": 2,
+            "fill": "none",
+            "stroke": "#B7BDDA",
+            "strokeWidth": 1,
+            "opacity": 0.8
+          },
+          {
+            "id": "star2",
+            "type": "circle",
+            "cx": 720,
+            "cy": 190,
+            "r": 2,
+            "fill": "none",
+            "stroke": "#B7BDDA",
+            "strokeWidth": 1,
+            "opacity": 0.8
+          },
+          {
+            "id": "star3",
+            "type": "circle",
+            "cx": 340,
+            "cy": 410,
+            "r": 2,
+            "fill": "none",
+            "stroke": "#B7BDDA",
+            "strokeWidth": 1,
+            "opacity": 0.8
+          },
+          {
+            "id": "rocket",
+            "type": "polygon",
+            "points": "470,215 530,215 542,280 458,280",
+            "fill": "rgba(143,169,232,.12)",
+            "stroke": "#8FA9E8",
+            "strokeWidth": 1.8,
+            "opacity": 1
+          },
+          {
+            "id": "nose",
+            "type": "polygon",
+            "points": "470,215 530,215 500,175",
+            "fill": "rgba(143,169,232,.16)",
+            "stroke": "#8FA9E8",
+            "strokeWidth": 1.4,
+            "opacity": 1
+          },
+          {
+            "id": "rocketT",
+            "type": "text",
+            "x": 500,
+            "y": 255,
+            "text": "火箭",
+            "size": 20,
+            "fill": "#E8ECFF",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "flame",
+            "type": "polygon",
+            "points": "478,280 522,280 500,370",
+            "fill": "rgba(242,198,109,.20)",
+            "stroke": "#F2C66D",
+            "strokeWidth": 1.4,
+            "opacity": 1
+          },
+          {
+            "id": "gasDown",
+            "type": "arrow",
+            "x1": 500,
+            "y1": 370,
+            "x2": 500,
+            "y2": 445,
+            "stroke": "#F2C66D",
+            "fill": "#F2C66D",
+            "strokeWidth": 3.4,
+            "opacity": 0
+          },
+          {
+            "id": "rocketUp",
+            "type": "arrow",
+            "x1": 560,
+            "y1": 290,
+            "x2": 560,
+            "y2": 200,
+            "stroke": "#6FD3C7",
+            "fill": "#6FD3C7",
+            "strokeWidth": 3.4,
+            "opacity": 0
+          },
+          {
+            "id": "gasL",
+            "type": "text",
+            "x": 420,
+            "y": 432,
+            "text": "燃气向下",
+            "size": 18,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "upL",
+            "type": "text",
+            "x": 610,
+            "y": 215,
+            "text": "火箭向上",
+            "size": 18,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "airX",
+            "type": "text",
+            "x": 690,
+            "y": 330,
+            "text": "✕ 没有空气可推",
+            "size": 18,
+            "fill": "#F18A8A",
+            "opacity": 0,
+            "font": "serif"
+          },
+          {
+            "id": "formula",
+            "type": "text",
+            "x": 500,
+            "y": 500,
+            "text": "F箭气 = −F气箭",
+            "size": 21,
+            "fill": "#E8ECFF",
+            "opacity": 0,
+            "font": "mono"
+          }
+        ],
+        "timeline": [
+          {
+            "targets": [
+              "chamber",
+              "vac",
+              "star1",
+              "star2",
+              "star3"
+            ],
+            "prop": "opacity",
+            "at": 0,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "rocket",
+              "nose",
+              "rocketT"
+            ],
+            "prop": "opacity",
+            "at": 500,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "target": "flame",
+            "prop": "opacity",
+            "at": 1100,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "gasDown",
+              "rocketUp"
+            ],
+            "prop": "dash",
+            "at": 1400,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "stagger": 60,
+            "ease": "out"
+          },
+          {
+            "targets": [
+              "gasL",
+              "upL"
+            ],
+            "prop": "opacity",
+            "at": 1800,
+            "dur": 350,
+            "from": 0,
+            "to": 1,
+            "stagger": 80,
+            "ease": "out"
+          },
+          {
+            "target": "airX",
+            "prop": "opacity",
+            "at": 2200,
+            "dur": 400,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "rocket",
+            "prop": "ty",
+            "at": 2600,
+            "dur": 600,
+            "from": 0,
+            "to": -42,
+            "ease": "out"
+          },
+          {
+            "target": "nose",
+            "prop": "ty",
+            "at": 2600,
+            "dur": 600,
+            "from": 0,
+            "to": -42,
+            "ease": "out"
+          },
+          {
+            "target": "flame",
+            "prop": "ty",
+            "at": 2600,
+            "dur": 600,
+            "from": 0,
+            "to": -42,
+            "ease": "out"
+          },
+          {
+            "target": "rocketT",
+            "prop": "ty",
+            "at": 2600,
+            "dur": 600,
+            "from": 0,
+            "to": -42,
+            "ease": "out"
+          },
+          {
+            "target": "gasDown",
+            "prop": "ty",
+            "at": 2600,
+            "dur": 600,
+            "from": 0,
+            "to": -42,
+            "ease": "out"
+          },
+          {
+            "target": "formula",
+            "prop": "opacity",
+            "at": 3300,
+            "dur": 450,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "gasDown",
+            "prop": "opacity",
+            "at": 1400,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "rocketUp",
+            "prop": "opacity",
+            "at": 1400,
+            "dur": 320,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 4200,
+        "freeze": {
+          "at": 3800,
+          "kicker": "FREEZE · 定格",
+          "formula": "F箭气 = −F气箭：火箭推燃气，燃气推火箭",
+          "takeaway": "不需要空气；需要的是把燃气喷出去。",
+          "position": "center",
+          "compact": true
+        },
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。",
+        "caption": "真空不是“没有力”，只是“没有空气”。"
+      },
+      "steps": [
+        {
+          "id": "s17-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s18:s18-open"
+          }
+        }
+      ],
+      "onEnd": "s18:s18-open"
+    },
+    {
+      "id": "s18",
+      "act": "发散",
+      "title": "今晚三次：画、找、改",
+      "mold": "teach-demo",
+      "layout": "bullets",
+      "variant": {
+        "heading": "今晚三次：画、找、改",
+        "lead": "每次 5 分钟，写完拍一张照，明天带来。",
+        "points": [
+          {
+            "title": "画一次",
+            "body": "苹果 200 g：G=1.96 N；桌对苹果 N=1.96 N；苹果对桌 F=1.96 N。"
+          },
+          {
+            "title": "找一次",
+            "body": "在操场找“人踢球”：脚对球、球对脚；写清谁施谁受。"
+          },
+          {
+            "title": "改一次",
+            "body": "把“作用力与反作用力抵消”改成“分属两个物体，各自求合力”。"
+          }
+        ],
+        "aside": "下一课：牛顿第二定律与连接体。"
+      },
+      "steps": [
+        {
+          "id": "s18-open",
           "atoms": [],
           "interaction": {
             "type": "continue",

@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0",
+  "lessonId": "vector-sum-demo",
+  "title": "收束：用自己的话解释向量加法",
+  "subject": "math",
+  "grade": "高一",
+  "durationMin": 12,
+  "objectives": [
+    "能说出 a+b 的坐标等于两个向量分量分别相加",
+    "能拖动 b 并观察和向量的终点变化",
+    "能用平行四边形解释 a+b 的几何意义"
+  ],
+  "irFile": "lesson.ir.json",
+  "reportFile": "report.json",
+  "exportFile": "export.html",
+  "export": {
+    "file": "export.html",
+    "bytes": 365036,
+    "sha256": "f02d76e18e3971614978e5ab5b46b49f628c75b0e3d1d15baee9e6ef3a6aa7ea",
+    "canvas": "1280x720",
+    "singleFile": true,
+    "embeddedIR": true,
+    "createdAt": "2026-12-01T14:33:49+08:00"
+  },
+  "designProfile": "course-blueprint-cyan",
+  "models": [
+    "math.vector-sum"
+  ],
+  "modelParams": {
+    "bx": 2,
+    "by": 3
+  },
+  "runtime": {
+    "engine": "03_引擎实现与数据/m2_engine.html",
+    "mold": "sim",
+    "kernel": "math.vector-sum"
+  },
+  "sources": [],
+  "version": "1.0",
+  "createdAt": "2026-12-01T14:33:49+08:00",
+  "updatedAt": "2026-12-01T14:33:49+08:00",
+  "revision": 1,
+  "parentRevision": null,
+  "scenes": [
+    {
+      "id": "s1",
+      "role": "opening",
+      "title": "开场：两个箭头首尾相接，和向量为什么落在对角线？",
+      "mold": "title-hero",
+      "interactions": []
+    },
+    {
+      "id": "s2",
+      "role": "concept",
+      "title": "实验：拖动 b 的两个分量，观察 a+b",
+      "mold": "sim",
+      "interactions": [
+        "math.vector-sum"
+      ]
+    },
+    {
+      "id": "s3",
+      "role": "judge",
+      "title": "判断：只改 b 的 x 分量，和向量怎么变？",
+      "mold": "bullets",
+      "interactions": []
+    },
+    {
+      "id": "s4",
+      "role": "data",
+      "title": "对照：a+b 的坐标怎么读",
+      "mold": "table",
+      "interactions": []
+    },
+    {
+      "id": "s5",
+      "role": "tutor",
+      "title": "答疑：为什么终点在对角线？",
+      "mold": "chat",
+      "interactions": []
+    },
+    {
+      "id": "s6",
+      "role": "closure",
+      "title": "收束：用自己的话解释向量加法",
+      "mold": "bullets",
+      "interactions": []
+    }
+  ],
+  "status": "review",
+  "tags": [
+    "0.9",
+    "compiler",
+    "vector-sum",
+    "sim"
+  ],
+  "quality": {
+    "ok": true,
+    "blocking": 0,
+    "warnings": 2,
+    "checkedAt": "2026-12-01T14:33:49+08:00"
+  }
+}

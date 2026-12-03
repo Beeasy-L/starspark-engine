@@ -1,0 +1,344 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "勾股面积：两条直角边一起变，平方和还相等吗 · 可操作实验",
+    "subject": "math",
+    "audience": "八年级",
+    "duration": "12min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ]
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": true
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "三块正方形摆在一起，为什么 a²+b² 刚好等于 c²？",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "面积",
+          "平方",
+          "斜边"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "三块正方形摆在一起，为什么 a²+b² 刚好等于 c²？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "title": "实验：拖动 a、b，观察三块正方形",
+      "mold": "sim",
+      "layout": "sim",
+      "variant": {
+        "heading": "实验：拖动 a、b，观察三块正方形",
+        "stageTitle": "两条直角边都变了，平方和还相等吗？",
+        "lead": "a=4、b=3 时，a²+b² 与 c² 各是多少？先猜，再动。",
+        "caption": "三块正方形不是装饰：a²+b² 与 c² 的读数始终相等。",
+        "predict": "每次只改一个量，先看 a²、b²，再看 c²。",
+        "params": {
+          "a": 4,
+          "b": 3
+        },
+        "controls": [
+          "a",
+          "b"
+        ],
+        "staticNote": "static 投影固定展示三组勾股数；交互版可拖动 a、b，观察 a²+b² 与 c² 的读数始终相等。",
+        "kind": "sim",
+        "kernel": "geometry.pythagoras-squares"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-check"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-check"
+    },
+    {
+      "id": "s3",
+      "title": "下面哪句话，能直接说明勾股定理？",
+      "mold": "quiz-checkpoint",
+      "layout": "steps",
+      "variant": {
+        "badge": "circle"
+      },
+      "steps": [
+        {
+          "id": "s3-check",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-question",
+              "text": "下面哪句话，能直接说明勾股定理？"
+            }
+          ],
+          "interaction": {
+            "type": "choice",
+            "prompt": "下面哪句话，能直接说明勾股定理？",
+            "options": [
+              {
+                "text": "以斜边为边的正方形面积，等于两条直角边正方形面积之和",
+                "go": "s3:s3-correct"
+              },
+              {
+                "text": "斜边一定比每条直角边都短",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看三块正方形面积，再读 a²+b² 与 c²。"
+              },
+              {
+                "text": "只要三角形有一个直角，三条边就相等",
+                "go": "s2:s2-open",
+                "preserveVars": true,
+                "retryNote": "回到上一页，先看三块正方形面积，再读 a²+b² 与 c²。"
+              }
+            ]
+          }
+        },
+        {
+          "id": "s3-correct",
+          "atoms": [
+            {
+              "type": "text.fadein",
+              "target": "s3-feedback",
+              "text": "对，面积关系是勾股定理的几何表达；a²+b²=c² 是它的代数写法。"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-end"
+          }
+        },
+        {
+          "id": "s3-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "title": "三块正方形怎么读",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "三块正方形怎么读",
+        "lead": "同一行只比较一个量。",
+        "columns": [
+          "看什么",
+          "面积写法",
+          "读数"
+        ],
+        "rows": [
+          [
+            "直角边 a",
+            "a²",
+            "a×a"
+          ],
+          [
+            "直角边 b",
+            "b²",
+            "b×b"
+          ],
+          [
+            "斜边 c",
+            "c²",
+            "a²+b²"
+          ],
+          [
+            "判定顺序",
+            "先算两块小的",
+            "再看大的"
+          ]
+        ],
+        "highlightCol": 1,
+        "note": "先读 a²、b²，再把它们相加；不要直接量斜边。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "title": "为什么三块正方形能说明勾股定理，而不是只说明一个巧合？",
+      "mold": "split-lab",
+      "layout": "two_col",
+      "variant": {
+        "kind": "chat",
+        "visual": "none",
+        "opener": "为什么三块正方形能说明勾股定理，而不是只说明一个巧合？",
+        "boardKicker": "S5 · 直线与圆",
+        "boardTitle": "面积相加，不是边长相加",
+        "boardNote": "a²+b² 是两块正方形面积之和，c² 是斜边正方形的面积。",
+        "boardTags": [
+          "面积",
+          "平方",
+          "斜边"
+        ],
+        "inputHint": "例如：a² 和 b² 分别对应哪块正方形？",
+        "seed": "a²+b² 为什么不是 (a+b)²？",
+        "system": "你是初中数学老师，用三块正方形的面积引导学生理解勾股定理，不直接给答案。",
+        "fallbackCards": [
+          {
+            "question": "a²+b² 和 (a+b)² 一样吗？",
+            "answer": "不一样；(a+b)² 是整块大正方形，a²+b² 是两块小正方形面积之和。"
+          },
+          {
+            "question": "斜边 c 一定要是整数吗？",
+            "answer": "不一定；c=√(a²+b²)，只有勾股数才刚好是整数。"
+          },
+          {
+            "question": "面积关系为什么能变成公式？",
+            "answer": "因为正方形面积等于边长的平方，三块面积相等就得到 a²+b²=c²。"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [],
+          "interaction": {
+            "type": "ai-chat",
+            "slot": "tutor",
+            "system": "你是初中数学老师，用 d 与 r 的关系引导学生判断直线与圆的位置关系，不直接给答案。",
+            "seed": "直线经过圆上一点，就一定是切线吗？",
+            "maxTurns": 8,
+            "timeoutMs": 5000,
+            "offlineLabel": "离线预设 · 非实时 AI",
+            "fallbackCards": [
+              {
+                "question": "切线和半径为什么垂直？",
+                "answer": "切线垂直于过切点的半径，这是切线性质；证明时常用它。"
+              },
+              {
+                "question": "直线经过圆上一点就相切吗？",
+                "answer": "不一定，还要看它是否与过该点的半径垂直，或圆心到直线的距离是否等于半径。"
+              },
+              {
+                "question": "d<r 是什么关系？",
+                "answer": "相交，直线与圆有两个公共点，不是切线。"
+              }
+            ],
+            "go": "s6:s6-summary"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-summary"
+    },
+    {
+      "id": "s6",
+      "title": "收束：先读面积，再写 a²+b²=c²。",
+      "mold": "summary-star",
+      "layout": "closing",
+      "variant": {
+        "kind": "action",
+        "staticSummary": "勾股定理的几何表达：以{1}为边的正方形面积，等于两条{2}正方形面积之和。",
+        "staticVerdict": "先读面积，再写 a²+b²=c²。"
+      },
+      "steps": [
+        {
+          "id": "s6-summary",
+          "atoms": [
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-k",
+              "text": "勾股定理，先看两块____正方形"
+            },
+            {
+              "type": "text.stagger",
+              "target": "s6-fill-b",
+              "text": "它们的面积和，等于____正方形面积"
+            }
+          ],
+          "interaction": {
+            "type": "quiz",
+            "prompt": "填空：用两句话把这堂课收住。",
+            "blanks": [
+              {
+                "id": "summary-distance",
+                "acceptedAnswers": [
+                  "直角边",
+                  "两条直角边",
+                  "a、b"
+                ],
+                "feedback": "第一空：两条直角边上的正方形。"
+              },
+              {
+                "id": "summary-radius",
+                "acceptedAnswers": [
+                  "斜边",
+                  "c",
+                  "以斜边为边"
+                ],
+                "feedback": "第二空：斜边上的正方形。"
+              }
+            ],
+            "failHint": "回到表格里的“判定顺序”那一行看看。",
+            "go": "s6:s6-finale"
+          }
+        },
+        {
+          "id": "s6-finale",
+          "atoms": [
+            {
+              "type": "fx.starfield",
+              "target": "s6-starfield"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-end"
+          }
+        },
+        {
+          "id": "s6-end",
+          "atoms": []
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

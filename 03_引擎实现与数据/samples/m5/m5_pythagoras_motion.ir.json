@@ -1,16 +1,17 @@
 {
   "spec": "sp-1.0",
   "meta": {
-    "title": "勾股定理：面积重排 · 教学动画",
+    "title": "勾股定理：四个三角形，搬出一个 c²",
     "subject": "math",
     "audience": "八年级",
     "duration": "10min",
-    "theme": "starfire-marker",
     "mode": "interactive",
     "supportedModes": [
       "interactive",
       "static"
-    ]
+    ],
+    "caseId": "pythagoras-motion",
+    "theme": "starfire-marker"
   },
   "deps": {
     "katex": true,
@@ -22,7 +23,7 @@
   "scenes": [
     {
       "id": "s1",
-      "title": "开场",
+      "title": "四个三角形，搬出一个 c²",
       "mold": "title-hero",
       "layout": "cover",
       "variant": {
@@ -42,7 +43,7 @@
             {
               "type": "text.typein",
               "target": "s1-title",
-              "text": "直角三角形的三边，为什么满足 a²+b²=c²？",
+              "text": "四个三角形搬走，剩下什么？",
               "speed": 42
             }
           ],
@@ -56,14 +57,14 @@
     },
     {
       "id": "s2",
-      "title": "教学动画",
+      "title": "大正方形不动，小块怎么挪",
       "mold": "teach-demo",
       "layout": "motion",
       "variant": {
         "kind": "motion",
-        "heading": "勾股定理：面积重排",
-        "stageTitle": "把四个三角形放进同一个大正方形",
-        "lead": "大正方形的面积固定；移走四个三角形，剩下的那块就是 c²。",
+        "heading": "大正方形不动，小块怎么挪",
+        "stageTitle": "四个三角形放进边长 a+b 的大正方形",
+        "lead": "外框锁死。四块三角形一拿开，中间空出来的那块，就是 c²。",
         "stage": {
           "w": 1000,
           "h": 560
@@ -586,22 +587,22 @@
           {
             "at": 0,
             "kicker": "01 · 外框",
-            "text": "先画一个边长为 a+b 的大正方形。"
+            "text": "先框出一个边长 a+b 的大正方形。"
           },
           {
             "at": 1050,
-            "kicker": "02 · 四个三角形",
-            "text": "四角各放一个直角三角形，直角边分别是 a、b。"
+            "kicker": "02 · 四个角",
+            "text": "四个角各塞一个直角三角形，直角边是 a 和 b。"
           },
           {
             "at": 1900,
-            "kicker": "03 · 中间的空",
-            "text": "中间空出的四边形，每一条边都是 c。"
+            "kicker": "03 · 中间",
+            "text": "中间那块四边形，四条边都是 c。"
           },
           {
             "at": 2800,
-            "kicker": "04 · 面积相减",
-            "text": "大正方形面积减去四个三角形，剩下的就是 c²。"
+            "kicker": "04 · 相减",
+            "text": "大正方形减去四个三角形，剩下的面积就是 c²。"
           },
           {
             "at": 3900,
@@ -629,7 +630,7 @@
     },
     {
       "id": "s3",
-      "title": "判断",
+      "title": "面积相等，边就相等吗",
       "mold": "quiz-checkpoint",
       "layout": "steps",
       "variant": {
@@ -642,28 +643,28 @@
             {
               "type": "text.fadein",
               "target": "s3-question",
-              "text": "下面哪种说法，正确使用了勾股定理？"
+              "text": "下面哪句话，正确用了勾股定理？"
             }
           ],
           "interaction": {
             "type": "choice",
-            "prompt": "下面哪种说法，正确使用了勾股定理？",
+            "prompt": "下面哪句话，正确用了勾股定理？",
             "options": [
               {
-                "text": "直角三角形中，两条直角边的平方和等于斜边的平方",
+                "text": "直角三角形里，两条直角边的平方和等于斜边的平方",
                 "go": "s3:s3-correct"
               },
               {
-                "text": "任意三角形中，最长边的平方等于另外两边平方和",
+                "text": "任意三角形里，最长边的平方等于另外两边平方和",
                 "go": "s2:s2-open",
                 "preserveVars": true,
-                "retryNote": "回到动画里看：先认直角，再看中间留下的 c²。"
+                "retryNote": "回到动画，先看中间留下的那块面积。"
               },
               {
-                "text": "直角三角形中，两条直角边的和等于斜边",
+                "text": "直角三角形里，两条直角边的和等于斜边",
                 "go": "s2:s2-open",
                 "preserveVars": true,
-                "retryNote": "回到动画里看：先认直角，再看中间留下的 c²。"
+                "retryNote": "回到动画，先看中间留下的那块面积。"
               }
             ]
           }
@@ -674,7 +675,7 @@
             {
               "type": "text.fadein",
               "target": "s3-feedback",
-              "text": "对，勾股定理管的是平方和，而且只对直角三角形成立。"
+              "text": "9+16=25；勾股定理说的是平方和，不是边长直接相加。"
             }
           ],
           "interaction": {
@@ -691,12 +692,12 @@
     },
     {
       "id": "s4",
-      "title": "边界",
+      "title": "直角、斜边、平方和，拆开看",
       "mold": "split-lab",
       "layout": "table",
       "variant": {
-        "heading": "把直角、斜边、平方和拆开看",
-        "lead": "同一行只比较一个维度；先确认直角，再谈公式。",
+        "heading": "直角、斜边、平方和，拆开看",
+        "lead": "这块地砖拼得上，靠的是直角和斜边；换个三角形就拼不上。",
         "columns": [
           "看什么",
           "直角三角形",
@@ -725,7 +726,7 @@
           ]
         ],
         "highlightCol": 1,
-        "note": "先看“斜边位置”这一行：先找直角，斜边自然对着它；只凭最长边容易在非直角三角形里误用。"
+        "note": "先找直角，斜边就定了。只凭最长边判断，容易在钝角三角形里翻车。"
       },
       "steps": [
         {
@@ -741,22 +742,22 @@
     },
     {
       "id": "s5",
-      "title": "答疑",
+      "title": "为什么 c² 刚好剩下",
       "mold": "split-lab",
       "layout": "two_col",
       "variant": {
         "kind": "chat",
         "visual": "none",
-        "opener": "给你一个三角形，三边是 3、4、5。你会先套公式，还是先确认它是不是直角三角形？",
+        "opener": "大正方形用 (a+b)² 算，四个三角形一次减掉，剩下的四边形四边都是 c，面积就是 c²。",
         "boardKicker": "S5 · 勾股定理",
-        "boardTitle": "先找直角，再找斜边",
-        "boardNote": "把三条边和直角的位置说清楚，再决定能不能用公式。",
+        "boardTitle": "大正方形减四个三角形",
+        "boardNote": "(a+b)² − 4×½ab = a²+b²；中间那块四边都是 c，面积就是 c²。",
         "boardTags": [
-          "直角",
-          "斜边",
-          "平方和"
+          "面积相减",
+          "c²",
+          "拼图"
         ],
-        "inputHint": "例如：直角在哪条边对面？哪条边是斜边？"
+        "inputHint": "先算大正方形，再算四个三角形"
       },
       "steps": [
         {
@@ -766,22 +767,22 @@
             "type": "ai-chat",
             "slot": "tutor",
             "system": "你是初中数学老师，用提问帮助学生先找直角和斜边，再使用勾股定理，不直接给答案。",
-            "seed": "3、4、5 一定是直角三角形吗？",
+            "seed": "四个三角形拿走后，中间为什么刚好是 c²？",
             "maxTurns": 8,
             "timeoutMs": 5000,
             "offlineLabel": "离线预设 · 非实时 AI",
             "fallbackCards": [
               {
-                "question": "3、4、5 为什么是直角三角形？",
-                "answer": "因为 3²+4²=5²，满足勾股定理的逆定理。"
+                "question": "四个三角形为什么要放进大正方形？",
+                "answer": "大正方形减去四个三角形，剩下的那块面积，正好就是 c²。"
               },
               {
-                "question": "斜边一定是 5 吗？",
-                "answer": "在这个三角形里，5 最大且满足平方和关系，所以它是斜边；先确认直角更稳。"
+                "question": "中间那块为什么一定是正方形？",
+                "answer": "四条边都等于 c，四个角又都是直角，所以它只能是正方形。"
               },
               {
-                "question": "钝角三角形也能用吗？",
-                "answer": "不能直接套；钝角三角形中最大边的平方大于另外两边平方和。"
+                "question": "a²+b² 和 (a+b)² 是一回事吗？",
+                "answer": "不是。(a+b)² 是外框；减去四个 ½ab 的三角形，才剩 c²。"
               }
             ],
             "go": "s6:s6-summary"
@@ -792,13 +793,13 @@
     },
     {
       "id": "s6",
-      "title": "收束",
+      "title": "把面积证明记成动作",
       "mold": "summary-star",
       "layout": "closing",
       "variant": {
         "kind": "action",
         "staticSummary": "勾股定理只适用于{1}，{2}等于斜边平方。",
-        "staticVerdict": "先认直角，再认斜边，最后写平方和。"
+        "staticVerdict": "外框减去四块三角形，中间就是 c²。"
       },
       "steps": [
         {
@@ -817,7 +818,7 @@
           ],
           "interaction": {
             "type": "quiz",
-            "prompt": "填空：用两句话把这堂课收住。",
+            "prompt": "合上讲义，把这两句话补完整。",
             "blanks": [
               {
                 "id": "summary-triangle",

@@ -1,0 +1,49 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "向量合成实验 · 首尾相接",
+    "subject": "math",
+    "audience": "高一",
+    "duration": "1min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": ["interactive", "static"],
+    "lesson": "M16 实验内核 · 向量合成",
+    "pages": 1,
+    "acts": 1
+  },
+  "deps": {
+    "katex": false,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "实验",
+      "title": "向量合成：a 不动，b 变了，和怎么走",
+      "skin": "lab",
+      "mold": "sim",
+      "layout": "sim",
+      "variant": {
+        "kernel": "math.vector-sum",
+        "stageTitle": "a 不动，b 变了，和向量怎么走？",
+        "lead": "先预测：只改 b 的横分量，和向量的终点会往哪边移？",
+        "predict": "先固定 a，再每次只改 b 的一个分量；看和向量是“平移”还是“转向”。",
+        "caption": "a+b 的终点，就是平行四边形从 O 出发的那条对角线。",
+        "params": {"ax": 4, "ay": 1, "bx": 2, "by": 3},
+        "staticNote": "static 投影固定展示三组合成；交互版可拖动 b 的两个分量，观察 a+b 的终点。"
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "done"}
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "圆周角：同一条弧，为什么角一样大",
+    "subject": "math",
+    "audience": "九年级",
+    "duration": "8min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ],
+    "lesson": "short-case",
+    "caseId": "circle-angle",
+    "pages": 4
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "导入",
+      "title": "圆周角：同一条弧，为什么角一样大",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "圆周角",
+          "同弧",
+          "直径"
+        ]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "圆周角：同一条弧，为什么角一样大",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "act": "讲解",
+      "title": "先带走三句话",
+      "mold": "split-lab",
+      "layout": "bullets",
+      "variant": {
+        "heading": "同一个弧，站哪个点都一样",
+        "lead": "圆周角的顶点在圆上，两边都过弧的端点；同一条弧所对的圆周角相等，且等于圆心角的一半。",
+        "points": [
+          {
+            "title": "先认圆心角",
+            "body": "圆心角的顶点在圆心，两边过弧的端点。"
+          },
+          {
+            "title": "再认圆周角",
+            "body": "圆周角的顶点在圆上，两边也过这两个端点。"
+          },
+          {
+            "title": "记住二倍关系",
+            "body": "同弧的圆心角是圆周角的 2 倍；直径所对的圆周角是 90°。"
+          }
+        ],
+        "aside": "先看两条边是否都过弧的端点，再谈角度。",
+        "caption": "先认弧，再认顶点；同弧的圆周角一样大。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-open"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-open"
+    },
+    {
+      "id": "s3",
+      "act": "例题",
+      "title": "把关系落到数字上",
+      "mold": "split-lab",
+      "layout": "table",
+      "variant": {
+        "heading": "同弧，圆心角与圆周角",
+        "lead": "同一条弧 AB，圆心角与圆周角只差一个“顶点位置”。",
+        "columns": [
+          "看什么",
+          "圆心角",
+          "圆周角"
+        ],
+        "rows": [
+          [
+            "顶点",
+            "圆心 O",
+            "圆上一点 P"
+          ],
+          [
+            "两边",
+            "都过 A、B",
+            "都过 A、B"
+          ],
+          [
+            "角度",
+            "∠AOB",
+            "∠APB"
+          ],
+          [
+            "关系",
+            "2∠APB",
+            "∠AOB / 2"
+          ]
+        ],
+        "highlightCol": 2,
+        "note": "同弧所对的圆周角都相等；换一个 P，角度不变。"
+      },
+      "steps": [
+        {
+          "id": "s3-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s4:s4-open"
+          }
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "act": "总结",
+      "title": "只带走一个判断",
+      "mold": "summary-star",
+      "layout": "recap",
+      "variant": {
+        "heading": "同一个弧，站哪个点都一样",
+        "formulaKicker": "圆周角 · 同弧相等",
+        "formula": "∠APB = ½∠AOB",
+        "formulaNote": "先认弧，再认顶点；顶点在圆上才是圆周角。",
+        "points": [
+          {
+            "title": "认弧",
+            "body": "先找两个端点和它们之间的弧。"
+          },
+          {
+            "title": "认顶点",
+            "body": "顶点在圆上，两边都过端点。"
+          },
+          {
+            "title": "用二倍",
+            "body": "同弧圆心角 = 2×圆周角；直径所对是 90°。"
+          }
+        ],
+        "closing": "同一条弧，换一个观察点，角度不变；这是圆最稳定的地方。",
+        "caption": "先认弧，再认顶点；同弧的圆周角一样大。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "done"
+          }
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

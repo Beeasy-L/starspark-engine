@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""M12 案例导出：把 7 个短案例与 3 门 15–20 页长课统一导出为单文件 HTML。
+"""M19 案例导出：把 10 个短案例与 5 门 18–20 页长课统一导出为单文件 HTML。
 
 运行：python studio/export_cases.py
 输出：studio/case-exports/*.html + index.json
@@ -19,18 +19,22 @@ SAMPLES = ROOT / "03_引擎实现与数据" / "samples"
 OUT = STUDIO / "case-exports"
 
 CASES = [
-    {"slug": "quadratic-ai", "lesson": "quadratic-demo", "kind": "AI 生成 · 二次函数", "runtime": "math.quadratic-grapher", "summary": "AI 写六幕内容，S2 仍由二次函数内核与本地参数契约驱动。"},
-    {"slug": "tangent", "lesson": "tangent-demo", "kind": "几何实验 · 切线判定", "runtime": "geometry.tangent", "summary": "拖动 d 与 r，观察相离 / 相切 / 相交；S5 追问为什么 d=r 只交于一点。"},
-    {"slug": "function", "lesson": "function-demo", "kind": "代数实验 · 一次函数", "runtime": "math.function-grapher", "summary": "只改 a 或 b，观察斜率与截距如何改变一次函数图像。"},
-    {"slug": "pythagoras", "ir": SAMPLES / "math" / "m4_math_pythagoras.ir.json", "kind": "几何 · 勾股定理", "runtime": "static", "summary": "从方格面积到 a²+b²=c²，含 S2 实验与 S4 对照表。"},
-    {"slug": "newton", "ir": SAMPLES / "m5" / "m5_newton_motion.ir.json", "kind": "教学动画 · 牛顿第三定律", "runtime": "anim.teach", "summary": "用双力矢量与反作用时间线讲清“同时、反向、同性质”。"},
-    {"slug": "pythagoras-motion", "ir": SAMPLES / "m5" / "m5_pythagoras_motion.ir.json", "kind": "教学动画 · 勾股定理面积重排", "runtime": "anim.teach", "summary": "外框描边、四三角形 stagger 落位、focus 压暗只留 c²，再用 keyframes 脉冲收束到 a²+b²=c²。"},
-    {"slug": "pythagoras-lesson", "ir": SAMPLES / "m5" / "m5_pythagoras_lesson.ir.json", "kind": "课堂六段 · 勾股定理", "runtime": "anim.teach + geometry.pythagoras-squares", "summary": "导入 → 讲解 → 例题 → 实验 → 总结 → 发散，六幕各配一套视觉皮肤；含面积重排动画与可拖拽平方和实验。"},
-    {"slug": "pythagoras-long", "ir": SAMPLES / "m12" / "m12_pythagoras_long.ir.json", "kind": "长课标杆 · 18 页", "runtime": "anim.teach + geometry.pythagoras-squares", "summary": "从绳结、三个问题、面积重排、四条证明路径，到两组例题、平方和实验、历史时间线、常见误用与逆定理；18 页里三次换气，章节导航可跳段。"},
-    {"slug": "quadratic-long", "ir": SAMPLES / "m12" / "m12_quadratic_long.ir.json", "kind": "长课标杆 · 17 页", "runtime": "anim.teach + math.quadratic-grapher", "summary": "从开口、顶点、交点三条主线出发，串联参数动画、三种解析式、配方与交点例题、判别式读数、可拖动实验与真实世界；17 页把“图像—式子—参数”互相翻译。"},
-    {"slug": "newton-long", "ir": SAMPLES / "m12" / "m12_newton_long.ir.json", "kind": "长课标杆 · 16 页", "runtime": "anim.teach", "summary": "先拆“等大反向就能抵消”的误解，再用双力动画、受力分析表、苹果例题、碰撞时间轴与生活场景，把“谁对谁”练成固定句式；16 页收束到火箭真空飞行。"},
+    {"slug": "derivative", "ir": SAMPLES / "m14" / "m14_math_motion.ir.json", "kind": "数学动画 · 割线变切线", "runtime": "math.motion + anim.teach", "summary": "让割线的第二个点滑向切点：坡度的读数逼近一个数，导数从画面里长出来。"},
+    {"slug": "unit-circle", "lesson": "unit-circle-demo", "kind": "交互实验 · 单位圆", "runtime": "math.unit-circle", "summary": "绕一圈，同时读出 cos 与 sin；四个象限的符号不再靠背，而是靠坐标位置。"},
+    {"slug": "vector-sum", "lesson": "vector-sum-demo", "kind": "交互实验 · 向量合成", "runtime": "math.vector-sum", "summary": "a 不动，只改 b 的两个分量；看和向量怎样沿平行四边形的对角线走。"},
+    {"slug": "series", "ir": SAMPLES / "cases" / "series.ir.json", "kind": "数列 · 等差数列", "runtime": "static + quiz", "summary": "把 1 到 100 倒过来再相加，配对成 101；等差数列的求和公式从这一次“倒序”里长出来。"},
+    {"slug": "probability", "ir": SAMPLES / "cases" / "probability.ir.json", "kind": "概率 · 古典概型", "runtime": "static + AI 预设", "summary": "先写全样本空间，再数有利结果；两枚硬币的“一正一反”为什么是 1/2，而不是 1/3。"},
+    {"slug": "similar", "ir": SAMPLES / "cases" / "similar.ir.json", "kind": "几何 · 相似三角形", "runtime": "static + table", "summary": "同一时刻的太阳光平行，竿与树都垂直地面；用影子成比例，把树高量出来。"},
+    {"slug": "circle-angle", "ir": SAMPLES / "cases" / "circle-angle.ir.json", "kind": "几何 · 圆周角", "runtime": "static + table", "summary": "同一条弧，换一个圆上的观察点，圆周角不变；圆心角是它的 2 倍。"},
+    {"slug": "exponential", "ir": SAMPLES / "cases" / "exponential.ir.json", "kind": "代数 · 指数增长", "runtime": "static + table", "summary": "复利每期都乘同一个增长率；1000 元、10% 年利率，第 5 年不是 1500，而是约 1611。"},
+    {"slug": "logarithm", "ir": SAMPLES / "cases" / "logarithm.ir.json", "kind": "代数 · 对数", "runtime": "static + table", "summary": "震级每加 1，能量约乘 31.6；对数把乘法翻成加法，数量级一眼能读。"},
+    {"slug": "statistics", "ir": SAMPLES / "cases" / "statistics.ir.json", "kind": "统计 · 平均数与方差", "runtime": "static + table", "summary": "两个班平均分都是 80，不代表水平一样；方差把“稳不稳”说出来。"},
+    {"slug": "pythagoras-long", "ir": SAMPLES / "m12" / "m12_pythagoras_long.ir.json", "kind": "长课 01 · 20 页", "runtime": "anim.teach + geometry.pythagoras-squares", "summary": "从绳结、面积重排到逆定理：20 页跟着一根绳子走，每一页都落回同一个 c²。"},
+    {"slug": "quadratic-long", "ir": SAMPLES / "m12" / "m12_quadratic_long.ir.json", "kind": "长课 02 · 19 页", "runtime": "anim.teach + math.quadratic-grapher", "summary": "一条抛物线被 a、b、c 三只手拉着；19 页把开口、顶点、交点逐个拆开，再合回一张图。"},
+    {"slug": "newton-long", "ir": SAMPLES / "m12" / "m12_newton_long.ir.json", "kind": "长课 03 · 18 页", "runtime": "anim.teach", "summary": "从“等大反向就能抵消”的误会开始，穿过墙、水、燃气、苹果与碰撞，最后落到真空里的火箭。"},
+    {"slug": "function-long", "ir": SAMPLES / "m18" / "m18_function_long.ir.json", "kind": "长课 04 · 18 页", "runtime": "anim.teach + math.function-grapher", "summary": "a 管方向，b 管起点；从读图、画图到交点，一条直线被拆成三个可观察的动作。"},
+    {"slug": "tangent-long", "ir": SAMPLES / "m18" / "m18_tangent_long.ir.json", "kind": "长课 05 · 18 页", "runtime": "geometry.tangent + anim.teach", "summary": "太阳与地平线开场；d 从 5.2 推到 3，一页看相离、相切、相交；再用切点、垂直、两条切线长三把尺子回答凭什么信它。"},
 ]
-
 
 def load_case(case: dict) -> tuple[dict, dict]:
     if case.get("lesson"):
@@ -48,10 +52,10 @@ def main() -> None:
     index = []
     for case in CASES:
         manifest, ir = load_case(case)
-        meta = write_export_file(OUT / (case["slug"] + ".html"), ir, manifest.get("title"))
+        meta = write_export_file(OUT / (case["slug"] + ".html"), ir, (ir.get("meta") or {}).get("title") or manifest.get("title"))
         index.append({
             "slug": case["slug"],
-            "title": manifest.get("title"),
+            "title": (ir.get("meta") or {}).get("title") or manifest.get("title"),
             "kind": case["kind"],
             "summary": case["summary"],
             "runtime": case["runtime"],

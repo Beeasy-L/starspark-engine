@@ -1,0 +1,2285 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "圆的切线：一条直线什么时候相切",
+    "subject": "math",
+    "audience": "九年级",
+    "duration": "18 页 · 40 min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": [
+      "interactive",
+      "static"
+    ],
+    "lesson": "long-course",
+    "pages": 18,
+    "acts": 6,
+    "caseId": "tangent-long",
+    "teaching": {
+      "version": "M18.1",
+      "totalMinutes": 40,
+      "acts": [
+        {
+          "id": "intro",
+          "name": "导入",
+          "minutes": 5,
+          "scenes": [
+            "s1",
+            "s2",
+            "s3"
+          ]
+        },
+        {
+          "id": "explain",
+          "name": "讲解",
+          "minutes": 13,
+          "scenes": [
+            "s4",
+            "s5",
+            "s6",
+            "s7",
+            "s8"
+          ]
+        },
+        {
+          "id": "example",
+          "name": "例题",
+          "minutes": 8,
+          "scenes": [
+            "s9",
+            "s10",
+            "s11"
+          ]
+        },
+        {
+          "id": "lab",
+          "name": "实验",
+          "minutes": 8,
+          "scenes": [
+            "s12",
+            "s13",
+            "s14"
+          ]
+        },
+        {
+          "id": "recap",
+          "name": "总结",
+          "minutes": 3,
+          "scenes": [
+            "s15",
+            "s16"
+          ]
+        },
+        {
+          "id": "stretch",
+          "name": "发散",
+          "minutes": 3,
+          "scenes": [
+            "s17",
+            "s18"
+          ]
+        }
+      ],
+      "pages": {
+        "s1": {
+          "minutes": 1.5,
+          "note": "先不要给 d=r。让学生看“经过圆上一点”的三种画法，制造冲突。",
+          "ask": "经过圆上一点的直线，一定是切线吗？",
+          "misconception": "把“经过切点”当成“相切”的充分条件。",
+          "pause": "停在圆与点，让学生先画一条线。"
+        },
+        "s2": {
+          "minutes": 2,
+          "note": "用太阳与地平线开场：先只问“为什么只碰一下”，不急着给 d=r。",
+          "ask": "生活里还有哪些“只碰一次”的场景？",
+          "misconception": "把“只碰一次”直接当成相切的充分条件。",
+          "pause": "停 10 秒，让学生举一个生活例子。"
+        },
+        "s3": {
+          "minutes": 3,
+          "note": "同一个 P，画出三条线：只碰一次、再穿一次、看似相切但延长后有两个交点。",
+          "ask": "经过圆上一点的直线，一定是切线吗？",
+          "misconception": "把“经过切点”当成“相切”的充分条件。",
+          "pause": "让学生先画，再点开每张卡的详解。"
+        },
+        "s4": {
+          "minutes": 4,
+          "note": "一个 d 三种位置：先预测公共点数量，再拖动 d 或点“推近 · 看三档”。",
+          "ask": "d 从大变小，公共点数量怎样变化？",
+          "misconception": "把“相切”记成“看起来碰到”，忽略 d=r。",
+          "pause": "停在 d=r，让学生说出唯一公共点在哪里。"
+        },
+        "s5": {
+          "minutes": 2,
+          "note": "只讲 d=r 的一瞬：唯一公共点叫切点，半径与直线垂直。",
+          "ask": "为什么 d=r 时只有一个公共点？",
+          "misconception": "把相切说成“有两个重合的交点”。",
+          "pause": "让学生指认切点与半径。"
+        },
+        "s6": {
+          "minutes": 3,
+          "note": "用对照表回答“过圆上一点一定相切吗”：切线 d=r，割线 d<r。",
+          "ask": "同一个 P，怎样画出一条割线？",
+          "misconception": "只凭“经过 P”就判相切。",
+          "pause": "先让学生画反例，再给结论。"
+        },
+        "s7": {
+          "minutes": 2.6,
+          "note": "切点处连半径；半径与切线成 90°。",
+          "ask": "为什么切线一定垂直于半径？",
+          "misconception": "只记“垂直”，不会把垂直翻译成相切。",
+          "pause": "停在直角标记，让学生用手指比 90°。"
+        },
+        "s8": {
+          "minutes": 2.6,
+          "note": "圆外一点引两条切线；先画，再证两个直角三角形全等。",
+          "ask": "PA 和 PB 为什么相等？",
+          "misconception": "把两条切线画得不一样长，凭眼睛判断。",
+          "pause": "停在两条切线，让学生找两个全等三角形。"
+        },
+        "s9": {
+          "minutes": 2.7,
+          "note": "d=5、r=3；先比较，再下结论。",
+          "ask": "5 和 3 哪个大？所以是什么关系？",
+          "misconception": "看图猜，不比较 d 与 r。",
+          "pause": "停在 d 标注，让学生先读数字。"
+        },
+        "s10": {
+          "minutes": 2.7,
+          "note": "已知 OP ⟂ l 且 P 在圆上；把“垂直 + 半径”翻译成“相切”。",
+          "ask": "证明相切，需要哪两个条件？",
+          "misconception": "只写垂直，忘记 P 在圆上。",
+          "pause": "停在直角标记，让学生说两个条件。"
+        },
+        "s11": {
+          "minutes": 2.6,
+          "note": "OP=10、r=6；先构造直角三角形，再用勾股。",
+          "ask": "切线长为什么等于 √(OP²-r²)？",
+          "misconception": "把 OP 当切线长，或忘记开方。",
+          "pause": "停在直角三角形，让学生指斜边。"
+        },
+        "s12": {
+          "minutes": 2,
+          "note": "生活三例：车轮、太阳、激光；只碰一次的共同结构。",
+          "ask": "这三个场景里，切点分别在哪里？",
+          "misconception": "把“接触”当成“穿过”。",
+          "pause": "点开一张生活卡，让学生找切点。"
+        },
+        "s13": {
+          "minutes": 2,
+          "note": "错法辨析：只凭眼睛看到“碰到”就下结论；正确判定要 d=r 且只有一个公共点。",
+          "ask": "图中看似相切的线，延长后可能是什么？",
+          "misconception": "不量 d、不延长，只凭一小段图判断。",
+          "pause": "让学生先找错，再说正确判定。"
+        },
+        "s14": {
+          "minutes": 2,
+          "note": "三条判定入口：d 与 r、切点与半径、圆外一点两条切线；按题目条件选入口。",
+          "ask": "题目给了切点，应该走哪条判定？",
+          "misconception": "三条判定混用，不看题目给了什么。",
+          "pause": "让学生给三道题各选一个入口。"
+        },
+        "s15": {
+          "minutes": 1.5,
+          "note": "用一张图收三件事：d 与 r、半径垂直、两条切线等长。",
+          "ask": "如果只记一个判定，你选哪一个？",
+          "misconception": "把三个判定混成一句话，条件和结论不清。",
+          "pause": "让学生用 30 秒复述三个判定。"
+        },
+        "s16": {
+          "minutes": 1.5,
+          "note": "三种位置钉在一张图上；先看 d，再看交点。",
+          "ask": "哪一条线表示 d=r？为什么？",
+          "misconception": "把三种图当成三个孤立结论。",
+          "pause": "停在墙上，让学生指图说位置关系。"
+        },
+        "s17": {
+          "minutes": 1.5,
+          "note": "收束成判定顺序：先量 d，再看 r，最后看等号。",
+          "ask": "为什么先量 d，而不是先看交点？",
+          "misconception": "顺序反了，容易把“经过一点”当相切。",
+          "pause": "让学生闭眼复述顺序。"
+        },
+        "s18": {
+          "minutes": 1.5,
+          "note": "三次作业分别覆盖量、判、讲；每次只留一个数。",
+          "ask": "三次里哪一次最难？为什么？",
+          "misconception": "把三次都做成重复画图，没有判断与讲解。",
+          "pause": "下课前收束：先量 d，再看 r。"
+        }
+      }
+    }
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "导入",
+      "title": "一条直线，什么时候相切",
+      "skin": "cinematic",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": [
+          "18 页",
+          "6 段",
+          "3 个实验",
+          "可离线"
+        ],
+        "coverLead": "经过圆上一点，不一定相切；先量 d 与 r，再让半径与直线垂直。",
+        "coverStyle": "orbit",
+        "coverIndex": "05",
+        "coverMeta": "ORBIT 05 · d / r / 切点"
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "经过圆上一点，\n一定相切吗？",
+              "speed": 42
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s2:s2-open"
+          }
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "act": "导入",
+      "title": "太阳刚升起，为什么只碰一下",
+      "skin": "cinematic",
+      "mold": "teach-demo",
+      "layout": "quote",
+      "variant": {
+        "heading": "太阳刚升起，为什么只碰一下？",
+        "quote": "把地平线看成一条直线，把太阳看成一个圆：为什么它们只碰一下，而不是穿过去？",
+        "author": "生活观察",
+        "source": "圆的切线 · 导入",
+        "note": "车轮与地面、激光与圆盘、太阳与地平线，都是“只碰一次”的场景。",
+        "caption": "先找一个生活里的“只碰一次”，再回来看数学怎么说。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s3:s3-open"
+          }
+        }
+      ],
+      "onEnd": "s3:s3-open"
+    },
+    {
+      "id": "s3",
+      "act": "导入",
+      "title": "同一个点，三条线",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "grid",
+      "variant": {
+        "heading": "同一个点 P，三条线",
+        "lead": "先不急着判，先看它们各自和圆交几次。",
+        "cols": 3,
+        "detail": true,
+        "cards": [
+          {
+            "tag": "L1",
+            "title": "只碰一次",
+            "body": "转到与半径垂直，只有一个公共点。",
+            "detail": "这条线叫切线。它经过 P，但“经过”不是相切的理由；还要看 d=r。"
+          },
+          {
+            "tag": "L2",
+            "title": "再穿一次",
+            "body": "稍微一斜，另一侧又多一个交点。",
+            "detail": "两个公共点，叫割线。它同样经过 P，却不是切线。"
+          },
+          {
+            "tag": "L3",
+            "title": "看似相切",
+            "body": "只画一小段，眼睛会骗人。",
+            "detail": "把线延长，另一个交点可能出现；判定要看 d 与 r，不靠眼睛。"
+          }
+        ],
+        "caption": "同一个点 P，能画出切线，也能画出割线。"
+      },
+      "steps": [
+        {
+          "id": "s3-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s4:s4-open"
+          }
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "act": "讲解",
+      "title": "一个 d，三种位置",
+      "skin": "blueprint",
+      "mold": "sim",
+      "layout": "sim",
+      "variant": {
+        "kind": "sim",
+        "kernel": "geometry.tangent",
+        "heading": "一个 d，三种位置",
+        "stageTitle": "d 与 r，谁大？",
+        "lead": "拖动 d，或点“推近 · 看三档”：直线从圆外推进圆内，公共点从 0 个变 1 个，再变 2 个。",
+        "params": {
+          "r": 3,
+          "d": 5.2
+        },
+        "controls": [
+          "d",
+          "r"
+        ],
+        "predict": "先猜：d 从大变小，公共点数量怎样变化？",
+        "staticNote": "静态投影固定展示三种位置关系；交互版可拖动 d 与 r，或点“推近”。",
+        "caption": "d>r 相离；d=r 相切；d<r 相交。三种位置，是同一个 d 的三档。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s5:s5-open"
+          }
+        }
+      ],
+      "onEnd": "s5:s5-open"
+    },
+    {
+      "id": "s5",
+      "act": "讲解",
+      "title": "d=r 的那一瞬",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "d=r 的那一瞬",
+        "stageTitle": "把直线推到 d=r",
+        "lead": "继续推近，直到 d 恰好等于 r：直线与圆只剩一个公共点，这个点叫切点。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 500,
+            "cy": 300,
+            "r": 150,
+            "fill": "rgba(111,211,199,.04)",
+            "stroke": "rgba(111,211,199,.55)",
+            "strokeWidth": 2
+          },
+          {
+            "id": "center",
+            "type": "circle",
+            "cx": 500,
+            "cy": 300,
+            "r": 4,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "line",
+            "type": "line",
+            "x1": 130,
+            "y1": 450,
+            "x2": 870,
+            "y2": 450,
+            "stroke": "#F2C66D",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "radius",
+            "type": "line",
+            "x1": 500,
+            "y1": 300,
+            "x2": 500,
+            "y2": 450,
+            "stroke": "rgba(143,169,232,.8)",
+            "strokeWidth": 2,
+            "opacity": 0,
+            "strokeDasharray": "7 6"
+          },
+          {
+            "id": "dLabel",
+            "type": "text",
+            "x": 512,
+            "y": 375.0,
+            "text": "d = 150",
+            "size": 18,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "rLabel",
+            "type": "text",
+            "x": 442,
+            "y": 288,
+            "text": "r = 150",
+            "size": 16,
+            "fill": "#6FD3C7",
+            "opacity": 0
+          }
+        ],
+        "timeline": [
+          {
+            "target": "circle",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "center",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "line",
+            "prop": "opacity",
+            "at": 300,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "radius",
+            "prop": "opacity",
+            "at": 1000,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "dLabel",
+            "prop": "opacity",
+            "at": 1300,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "rLabel",
+            "prop": "opacity",
+            "at": 1500,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 4800,
+        "freeze": {
+          "at": 3800,
+          "kicker": "FREEZE · 相切",
+          "formula": "d = r → 1 个公共点",
+          "takeaway": "相切不是“看起来碰到”，是 d 恰好等于 r。",
+          "position": "right"
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 推近",
+            "text": "直线从圆外慢慢向内推。"
+          },
+          {
+            "at": 1200,
+            "kicker": "02 · 碰一次",
+            "text": "d 缩短到 r，直线只碰圆一下。"
+          },
+          {
+            "at": 2400,
+            "kicker": "03 · 切点",
+            "text": "唯一的公共点叫切点；半径与直线垂直。"
+          }
+        ],
+        "caption": "相切的标志不是“看起来碰到”，是 d=r 且只有一个公共点。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s5-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s6:s6-open"
+          }
+        }
+      ],
+      "onEnd": "s6:s6-open"
+    },
+    {
+      "id": "s6",
+      "act": "讲解",
+      "title": "过圆上一点，一定相切吗",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "compare",
+      "variant": {
+        "heading": "过圆上一点，一定相切吗？",
+        "lead": "同一个 P，能画出切线，也能画出割线；差别不在“经过”，在 d 与 r。",
+        "cornerLabel": "对照项",
+        "left": {
+          "title": "切线",
+          "note": "d = r · 1 个公共点"
+        },
+        "right": {
+          "title": "割线",
+          "note": "d < r · 2 个公共点"
+        },
+        "rows": [
+          {
+            "label": "过 P",
+            "left": "经过 P，且垂直于半径",
+            "right": "经过 P，但斜穿圆"
+          },
+          {
+            "label": "公共点",
+            "left": "只有 P 一个",
+            "right": "P 与另一侧各一个"
+          },
+          {
+            "label": "距离",
+            "left": "d = r",
+            "right": "d < r"
+          },
+          {
+            "label": "结论",
+            "left": "是切线",
+            "right": "不是切线，是割线"
+          }
+        ],
+        "verdict": "“经过 P”不是相切的理由；要把 d 与 r 一起看。",
+        "caption": "先画反例，再给定义；过点不等于相切。"
+      },
+      "steps": [
+        {
+          "id": "s6-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s7:s7-open"
+          }
+        }
+      ],
+      "onEnd": "s7:s7-open"
+    },
+    {
+      "id": "s7",
+      "act": "讲解",
+      "title": "切线垂直于过切点的半径",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "切线垂直于过切点的半径",
+        "stageTitle": "把“相切”翻译成垂直",
+        "lead": "先找切点，再连半径，最后看角。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 500,
+            "cy": 300,
+            "r": 150,
+            "fill": "rgba(111,211,199,.04)",
+            "stroke": "rgba(111,211,199,.55)",
+            "strokeWidth": 2
+          },
+          {
+            "id": "center",
+            "type": "circle",
+            "cx": 500,
+            "cy": 300,
+            "r": 4,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "line",
+            "type": "line",
+            "x1": 130,
+            "y1": 450,
+            "x2": 870,
+            "y2": 450,
+            "stroke": "#F2C66D",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "radius",
+            "type": "line",
+            "x1": 500,
+            "y1": 300,
+            "x2": 500,
+            "y2": 450,
+            "stroke": "#8FA9E8",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "right",
+            "type": "path",
+            "d": "M500,430 L520,430 L520,450",
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "pLabel",
+            "type": "text",
+            "x": 520,
+            "y": 470,
+            "text": "切点 P",
+            "size": 18,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "oLabel",
+            "type": "text",
+            "x": 478,
+            "y": 286,
+            "text": "O",
+            "size": 18,
+            "fill": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "angle",
+            "type": "text",
+            "x": 540,
+            "y": 405,
+            "text": "90°",
+            "size": 18,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "circle",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "center",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "line",
+            "prop": "opacity",
+            "at": 300,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "radius",
+            "prop": "opacity",
+            "at": 900,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "right",
+            "prop": "opacity",
+            "at": 1600,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "pLabel",
+            "prop": "opacity",
+            "at": 1900,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "oLabel",
+            "prop": "opacity",
+            "at": 2100,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "angle",
+            "prop": "opacity",
+            "at": 2300,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 4800,
+        "freeze": {
+          "at": 4000,
+          "kicker": "FREEZE · 垂直",
+          "formula": "OP ⟂ l",
+          "takeaway": "切线垂直于过切点的半径；这是判定的核心。",
+          "position": "right"
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 切点",
+            "text": "直线与圆只有一个公共点 P。"
+          },
+          {
+            "at": 900,
+            "kicker": "02 · 连半径",
+            "text": "连接 OP。"
+          },
+          {
+            "at": 2100,
+            "kicker": "03 · 看角",
+            "text": "OP 与切线成 90°。"
+          }
+        ],
+        "caption": "相切的几何翻译：半径垂直于切线。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s7-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s8:s8-open"
+          }
+        }
+      ],
+      "onEnd": "s8:s8-open"
+    },
+    {
+      "id": "s8",
+      "act": "讲解",
+      "title": "两条切线，长度相等",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "两条切线，长度相等",
+        "stageTitle": "圆外一点 P，引出两条切线",
+        "lead": "先画两条切线，再证两个直角三角形全等。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 500,
+            "cy": 300,
+            "r": 150,
+            "fill": "rgba(111,211,199,.04)",
+            "stroke": "rgba(111,211,199,.55)",
+            "strokeWidth": 2
+          },
+          {
+            "id": "center",
+            "type": "circle",
+            "cx": 500,
+            "cy": 300,
+            "r": 4,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "P",
+            "type": "circle",
+            "cx": 800,
+            "cy": 300,
+            "r": 6,
+            "fill": "#F2C66D",
+            "stroke": "#F2C66D",
+            "opacity": 0
+          },
+          {
+            "id": "t1",
+            "type": "line",
+            "x1": 800,
+            "y1": 300,
+            "x2": 575,
+            "y2": 170,
+            "stroke": "#F2C66D",
+            "strokeWidth": 2.5,
+            "opacity": 0
+          },
+          {
+            "id": "t2",
+            "type": "line",
+            "x1": 800,
+            "y1": 300,
+            "x2": 575,
+            "y2": 430,
+            "stroke": "#F2C66D",
+            "strokeWidth": 2.5,
+            "opacity": 0
+          },
+          {
+            "id": "r1",
+            "type": "line",
+            "x1": 500,
+            "y1": 300,
+            "x2": 575,
+            "y2": 170,
+            "stroke": "#8FA9E8",
+            "strokeWidth": 1.8,
+            "opacity": 0,
+            "strokeDasharray": "6 5"
+          },
+          {
+            "id": "r2",
+            "type": "line",
+            "x1": 500,
+            "y1": 300,
+            "x2": 575,
+            "y2": 430,
+            "stroke": "#8FA9E8",
+            "strokeWidth": 1.8,
+            "opacity": 0,
+            "strokeDasharray": "6 5"
+          },
+          {
+            "id": "pLabel",
+            "type": "text",
+            "x": 808,
+            "y": 286,
+            "text": "P",
+            "size": 18,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "aT",
+            "type": "text",
+            "x": 690,
+            "y": 220,
+            "text": "PA",
+            "size": 16,
+            "fill": "#F2C66D",
+            "opacity": 0
+          },
+          {
+            "id": "bT",
+            "type": "text",
+            "x": 690,
+            "y": 380,
+            "text": "PB",
+            "size": 16,
+            "fill": "#F2C66D",
+            "opacity": 0
+          },
+          {
+            "id": "eq",
+            "type": "text",
+            "x": 690,
+            "y": 120,
+            "text": "PA = PB",
+            "size": 24,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "circle",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "center",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "P",
+            "prop": "opacity",
+            "at": 400,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "t1",
+            "prop": "opacity",
+            "at": 900,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "t2",
+            "prop": "opacity",
+            "at": 1200,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "r1",
+            "prop": "opacity",
+            "at": 1600,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "r2",
+            "prop": "opacity",
+            "at": 1800,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "pLabel",
+            "prop": "opacity",
+            "at": 2100,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "aT",
+            "prop": "opacity",
+            "at": 2300,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "bT",
+            "prop": "opacity",
+            "at": 2500,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "eq",
+            "prop": "opacity",
+            "at": 2800,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 5200,
+        "freeze": {
+          "at": 4400,
+          "kicker": "FREEZE · 等长",
+          "formula": "PA = PB",
+          "takeaway": "两条切线长相等；证明靠两个直角三角形全等。",
+          "position": "right"
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 圆外一点",
+            "text": "P 在圆外，能引两条切线。"
+          },
+          {
+            "at": 900,
+            "kicker": "02 · 两条切线",
+            "text": "PA、PB 分别切于 A、B。"
+          },
+          {
+            "at": 2800,
+            "kicker": "03 · 等长",
+            "text": "PA=PB，因为 △OAP ≌ △OBP。"
+          }
+        ],
+        "caption": "两条切线不是对称好看，是长度真的相等。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s8-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s9:s9-open"
+          }
+        }
+      ],
+      "onEnd": "s9:s9-open"
+    },
+    {
+      "id": "s9",
+      "act": "例题",
+      "title": "例题：d=5，r=3，相切吗",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "例题：d=5，r=3，相切吗",
+        "stageTitle": "先量距离，再下结论",
+        "lead": "d 比 r 大还是小？先判断，再画图。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 500,
+            "cy": 300,
+            "r": 150,
+            "fill": "rgba(111,211,199,.04)",
+            "stroke": "rgba(111,211,199,.55)",
+            "strokeWidth": 2
+          },
+          {
+            "id": "center",
+            "type": "circle",
+            "cx": 500,
+            "cy": 300,
+            "r": 4,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "line",
+            "type": "line",
+            "x1": 130,
+            "y1": 530,
+            "x2": 870,
+            "y2": 530,
+            "stroke": "#F18A8A",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "radius",
+            "type": "line",
+            "x1": 500,
+            "y1": 300,
+            "x2": 500,
+            "y2": 530,
+            "stroke": "rgba(143,169,232,.8)",
+            "strokeWidth": 2,
+            "opacity": 0,
+            "strokeDasharray": "7 6"
+          },
+          {
+            "id": "dLabel",
+            "type": "text",
+            "x": 512,
+            "y": 415.0,
+            "text": "d = 230",
+            "size": 18,
+            "fill": "#8FA9E8",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "rLabel",
+            "type": "text",
+            "x": 442,
+            "y": 288,
+            "text": "r = 150",
+            "size": 16,
+            "fill": "#6FD3C7",
+            "opacity": 0
+          }
+        ],
+        "timeline": [
+          {
+            "target": "circle",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "center",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "line",
+            "prop": "opacity",
+            "at": 300,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "radius",
+            "prop": "opacity",
+            "at": 900,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "dLabel",
+            "prop": "opacity",
+            "at": 1200,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "rLabel",
+            "prop": "opacity",
+            "at": 1400,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 4600,
+        "freeze": {
+          "at": 3800,
+          "kicker": "FREEZE · 判断",
+          "formula": "d=5 > r=3 → 相离",
+          "takeaway": "先比较 d 与 r，不要凭图猜。",
+          "position": "right"
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 读题",
+            "text": "d=5，r=3。"
+          },
+          {
+            "at": 1200,
+            "kicker": "02 · 比较",
+            "text": "5>3，d>r。"
+          },
+          {
+            "at": 2600,
+            "kicker": "03 · 结论",
+            "text": "没有公共点，不是相切。"
+          }
+        ],
+        "caption": "先比大小，再看图；结论不靠眼力。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s9-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s10:s10-open"
+          }
+        }
+      ],
+      "onEnd": "s10:s10-open"
+    },
+    {
+      "id": "s10",
+      "act": "例题",
+      "title": "例题：证明一条线是切线",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "例题：证明一条线是切线",
+        "stageTitle": "从垂直推出相切",
+        "lead": "已知 OP ⟂ l，且 P 在圆上；求证 l 是切线。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 500,
+            "cy": 300,
+            "r": 150,
+            "fill": "rgba(111,211,199,.04)",
+            "stroke": "rgba(111,211,199,.55)",
+            "strokeWidth": 2
+          },
+          {
+            "id": "center",
+            "type": "circle",
+            "cx": 500,
+            "cy": 300,
+            "r": 4,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "line",
+            "type": "line",
+            "x1": 130,
+            "y1": 450,
+            "x2": 870,
+            "y2": 450,
+            "stroke": "#F2C66D",
+            "strokeWidth": 3,
+            "opacity": 0
+          },
+          {
+            "id": "radius",
+            "type": "line",
+            "x1": 500,
+            "y1": 300,
+            "x2": 500,
+            "y2": 450,
+            "stroke": "#8FA9E8",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "right",
+            "type": "path",
+            "d": "M500,430 L520,430 L520,450",
+            "fill": "none",
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2,
+            "opacity": 0
+          },
+          {
+            "id": "pLabel",
+            "type": "text",
+            "x": 520,
+            "y": 470,
+            "text": "P",
+            "size": 18,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "proof",
+            "type": "text",
+            "x": 690,
+            "y": 120,
+            "text": "OP ⟂ l，且 OP=r",
+            "size": 18,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "concl",
+            "type": "text",
+            "x": 690,
+            "y": 160,
+            "text": "所以 l 与圆相切",
+            "size": 18,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "anchor": "start"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "circle",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "center",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "line",
+            "prop": "opacity",
+            "at": 300,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "radius",
+            "prop": "opacity",
+            "at": 900,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "right",
+            "prop": "opacity",
+            "at": 1500,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "pLabel",
+            "prop": "opacity",
+            "at": 1800,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "proof",
+            "prop": "opacity",
+            "at": 2200,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "concl",
+            "prop": "opacity",
+            "at": 2500,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 5000,
+        "freeze": {
+          "at": 4200,
+          "kicker": "FREEZE · 判定",
+          "formula": "OP ⟂ l 且 OP=r → 相切",
+          "takeaway": "垂直 + 半径，就是切线的判定入口。",
+          "position": "right"
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 已知",
+            "text": "P 在圆上，OP 是半径。"
+          },
+          {
+            "at": 1500,
+            "kicker": "02 · 垂直",
+            "text": "OP 与 l 成 90°。"
+          },
+          {
+            "at": 2500,
+            "kicker": "03 · 结论",
+            "text": "l 与圆只有一个公共点 P，所以相切。"
+          }
+        ],
+        "caption": "证明不是算角度，是把“垂直 + 半径”翻译成“相切”。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s10-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s11:s11-open"
+          }
+        }
+      ],
+      "onEnd": "s11:s11-open"
+    },
+    {
+      "id": "s11",
+      "act": "例题",
+      "title": "例题：两条切线长",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "例题：两条切线长",
+        "stageTitle": "先画直角三角形，再用勾股",
+        "lead": "切线长 = √(OP² - r²)。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "circle",
+            "type": "circle",
+            "cx": 500,
+            "cy": 300,
+            "r": 150,
+            "fill": "rgba(111,211,199,.04)",
+            "stroke": "rgba(111,211,199,.55)",
+            "strokeWidth": 2
+          },
+          {
+            "id": "center",
+            "type": "circle",
+            "cx": 500,
+            "cy": 300,
+            "r": 4,
+            "fill": "#6FD3C7",
+            "stroke": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "P",
+            "type": "circle",
+            "cx": 760,
+            "cy": 300,
+            "r": 6,
+            "fill": "#F2C66D",
+            "stroke": "#F2C66D",
+            "opacity": 0
+          },
+          {
+            "id": "t1",
+            "type": "line",
+            "x1": 760,
+            "y1": 300,
+            "x2": 575,
+            "y2": 170,
+            "stroke": "#F2C66D",
+            "strokeWidth": 2.5,
+            "opacity": 0
+          },
+          {
+            "id": "t2",
+            "type": "line",
+            "x1": 760,
+            "y1": 300,
+            "x2": 575,
+            "y2": 430,
+            "stroke": "#F2C66D",
+            "strokeWidth": 2.5,
+            "opacity": 0
+          },
+          {
+            "id": "op",
+            "type": "line",
+            "x1": 500,
+            "y1": 300,
+            "x2": 760,
+            "y2": 300,
+            "stroke": "#8FA9E8",
+            "strokeWidth": 1.8,
+            "opacity": 0,
+            "strokeDasharray": "6 5"
+          },
+          {
+            "id": "r1",
+            "type": "line",
+            "x1": 500,
+            "y1": 300,
+            "x2": 575,
+            "y2": 170,
+            "stroke": "#8FA9E8",
+            "strokeWidth": 1.8,
+            "opacity": 0,
+            "strokeDasharray": "6 5"
+          },
+          {
+            "id": "eq",
+            "type": "text",
+            "x": 690,
+            "y": 120,
+            "text": "PA = √(10² - 6²) = 8",
+            "size": 18,
+            "fill": "#6FD3C7",
+            "opacity": 0,
+            "anchor": "start"
+          },
+          {
+            "id": "eq2",
+            "type": "text",
+            "x": 690,
+            "y": 160,
+            "text": "PB = PA = 8",
+            "size": 18,
+            "fill": "#F2C66D",
+            "opacity": 0,
+            "anchor": "start"
+          }
+        ],
+        "timeline": [
+          {
+            "target": "circle",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "center",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "P",
+            "prop": "opacity",
+            "at": 400,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "t1",
+            "prop": "opacity",
+            "at": 900,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "t2",
+            "prop": "opacity",
+            "at": 1200,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "op",
+            "prop": "opacity",
+            "at": 1500,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "r1",
+            "prop": "opacity",
+            "at": 1800,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "eq",
+            "prop": "opacity",
+            "at": 2200,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "eq2",
+            "prop": "opacity",
+            "at": 2500,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 5000,
+        "freeze": {
+          "at": 4200,
+          "kicker": "FREEZE · 计算",
+          "formula": "PA = PB = √(OP²-r²)",
+          "takeaway": "先构造直角三角形，再用勾股；两条切线长相等。",
+          "position": "right"
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 已知",
+            "text": "OP=10，r=6。"
+          },
+          {
+            "at": 1500,
+            "kicker": "02 · 直角三角形",
+            "text": "OA ⟂ PA，所以 △OAP 是直角三角形。"
+          },
+          {
+            "at": 2500,
+            "kicker": "03 · 求长",
+            "text": "PA=√(100-36)=8。"
+          }
+        ],
+        "caption": "切线长不是量出来的，是勾股算出来的。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s11-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s12:s12-open"
+          }
+        }
+      ],
+      "onEnd": "s12:s12-open"
+    },
+    {
+      "id": "s12",
+      "act": "实验",
+      "title": "生活里的切线",
+      "skin": "lab",
+      "mold": "teach-demo",
+      "layout": "grid",
+      "variant": {
+        "heading": "生活里的切线：只碰一下",
+        "lead": "车轮、太阳、激光，都在重复同一件事：圆与直线只碰一次。",
+        "cols": 3,
+        "detail": true,
+        "cards": [
+          {
+            "tag": "车轮",
+            "title": "轮胎与地面",
+            "body": "车轮压在地面上，接触点只有一个。",
+            "detail": "地面是切线，接触点是切点；轮子转动时，切点不断更换。"
+          },
+          {
+            "tag": "日出",
+            "title": "太阳与地平线",
+            "body": "太阳刚升起时，圆面与地平线只碰一次。",
+            "detail": "再升高，太阳与地平线就分开；这一刻是相切，不是相交。"
+          },
+          {
+            "tag": "激光",
+            "title": "光束与圆盘",
+            "body": "光束擦过圆盘边缘，只有一个亮点。",
+            "detail": "若光束瞄准圆心，就会穿入圆盘，变成割线。"
+          }
+        ],
+        "caption": "生活里只碰一次的地方，数学都叫相切。"
+      },
+      "steps": [
+        {
+          "id": "s12-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s13:s13-open"
+          }
+        }
+      ],
+      "onEnd": "s13:s13-open"
+    },
+    {
+      "id": "s13",
+      "act": "实验",
+      "title": "错法：看见碰到就下结论",
+      "skin": "lab",
+      "mold": "teach-demo",
+      "layout": "compare",
+      "variant": {
+        "heading": "错法：看见“碰到”就下结论",
+        "lead": "相切要两个条件同时成立：d=r，且只有一个公共点。",
+        "cornerLabel": "判定项",
+        "left": {
+          "title": "正确判定",
+          "note": "先量 d，再数交点"
+        },
+        "right": {
+          "title": "常见误判",
+          "note": "只凭眼睛看"
+        },
+        "rows": [
+          {
+            "label": "距离",
+            "left": "d = r",
+            "right": "没量，或把 d 看错"
+          },
+          {
+            "label": "公共点",
+            "left": "只有 1 个",
+            "right": "只画了一小段，没延长"
+          },
+          {
+            "label": "垂直",
+            "left": "半径 ⊥ 直线",
+            "right": "凭图形象直角"
+          },
+          {
+            "label": "结论",
+            "left": "相切",
+            "right": "可能是割线"
+          }
+        ],
+        "verdict": "眼睛只能提出猜想，d 与 r 才能给出判定。",
+        "caption": "先量，再看；别让“看起来”代替“等于”。"
+      },
+      "steps": [
+        {
+          "id": "s13-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s14:s14-open"
+          }
+        }
+      ],
+      "onEnd": "s14:s14-open"
+    },
+    {
+      "id": "s14",
+      "act": "实验",
+      "title": "三条判定怎么选",
+      "skin": "lab",
+      "mold": "teach-demo",
+      "layout": "grid",
+      "variant": {
+        "heading": "三条判定，什么时候用哪条",
+        "lead": "题目给什么，就先走哪条入口；三条路最后都回到 d 与 r。",
+        "cols": 3,
+        "detail": true,
+        "cards": [
+          {
+            "tag": "入口 1",
+            "title": "已知 d 与 r",
+            "body": "比大小，直接判位置关系。",
+            "detail": "d>r 相离；d=r 相切；d<r 相交。常用于“判断直线与圆的位置关系”。"
+          },
+          {
+            "tag": "入口 2",
+            "title": "已知切点与半径",
+            "body": "证垂直，反推切线。",
+            "detail": "若直线经过圆上一点，且垂直于过该点的半径，则它是切线。"
+          },
+          {
+            "tag": "入口 3",
+            "title": "圆外一点引两条切线",
+            "body": "证全等，得切线长相等。",
+            "detail": "连圆心与切点，两个直角三角形全等；切线长相等，可用于求长度。"
+          }
+        ],
+        "caption": "先看题给什么，再选入口；三条路都通向同一个判定。"
+      },
+      "steps": [
+        {
+          "id": "s14-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s15:s15-open"
+          }
+        }
+      ],
+      "onEnd": "s15:s15-open"
+    },
+    {
+      "id": "s15",
+      "act": "总结",
+      "title": "一张图带走切线判定",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "recap",
+      "variant": {
+        "heading": "一张图带走切线判定",
+        "formulaKicker": "先比较，再判定",
+        "formula": "d = r ⇔ 相切",
+        "formulaNote": "d>r 相离，d<r 相交；相切时半径垂直于切线。",
+        "points": [
+          {
+            "title": "看距离",
+            "body": "先量圆心到直线的距离 d，再和半径 r 比较。"
+          },
+          {
+            "title": "看垂直",
+            "body": "切线垂直于过切点的半径；这是判定与作图的核心。"
+          },
+          {
+            "title": "看等长",
+            "body": "圆外一点引两条切线，切线长相等；用两个直角三角形全等证明。"
+          }
+        ],
+        "closing": "先数交点，再找垂直，最后用等长。",
+        "workedLabel": "例题 · 切线长",
+        "worked": "OP=10，r=6 → PA=PB=8。",
+        "caption": "公式只有一行，距离、垂直、等长各一条。"
+      },
+      "steps": [
+        {
+          "id": "s15-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s16:s16-open"
+          }
+        }
+      ],
+      "onEnd": "s16:s16-open"
+    },
+    {
+      "id": "s16",
+      "act": "总结",
+      "title": "总结：三种位置，一张墙",
+      "skin": "blueprint",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "总结：三种位置，一张墙",
+        "stageTitle": "最后一页，只看三个 d",
+        "lead": "三条水平线，三种位置关系；不要背句子，看交点。",
+        "stage": {
+          "w": 1000,
+          "h": 560
+        },
+        "actors": [
+          {
+            "id": "c1",
+            "type": "circle",
+            "cx": 240,
+            "cy": 300,
+            "r": 80,
+            "fill": "rgba(111,211,199,.04)",
+            "stroke": "rgba(111,211,199,.5)",
+            "strokeWidth": 1.8
+          },
+          {
+            "id": "l1",
+            "type": "line",
+            "x1": 100,
+            "y1": 520,
+            "x2": 380,
+            "y2": 520,
+            "stroke": "#F18A8A",
+            "strokeWidth": 2.5
+          },
+          {
+            "id": "c2",
+            "type": "circle",
+            "cx": 500,
+            "cy": 300,
+            "r": 80,
+            "fill": "rgba(111,211,199,.04)",
+            "stroke": "rgba(111,211,199,.5)",
+            "strokeWidth": 1.8
+          },
+          {
+            "id": "l2",
+            "type": "line",
+            "x1": 360,
+            "y1": 380,
+            "x2": 640,
+            "y2": 380,
+            "stroke": "#F2C66D",
+            "strokeWidth": 2.5
+          },
+          {
+            "id": "c3",
+            "type": "circle",
+            "cx": 760,
+            "cy": 300,
+            "r": 80,
+            "fill": "rgba(111,211,199,.04)",
+            "stroke": "rgba(111,211,199,.5)",
+            "strokeWidth": 1.8
+          },
+          {
+            "id": "l3",
+            "type": "line",
+            "x1": 620,
+            "y1": 340,
+            "x2": 900,
+            "y2": 340,
+            "stroke": "#6FD3C7",
+            "strokeWidth": 2.5
+          },
+          {
+            "id": "k1",
+            "type": "text",
+            "x": 240,
+            "y": 540,
+            "text": "d>r · 相离",
+            "size": 16,
+            "fill": "#F18A8A",
+            "opacity": 0
+          },
+          {
+            "id": "k2",
+            "type": "text",
+            "x": 500,
+            "y": 400,
+            "text": "d=r · 相切",
+            "size": 16,
+            "fill": "#F2C66D",
+            "opacity": 0
+          },
+          {
+            "id": "k3",
+            "type": "text",
+            "x": 760,
+            "y": 330,
+            "text": "d<r · 相交",
+            "size": 16,
+            "fill": "#6FD3C7",
+            "opacity": 0
+          },
+          {
+            "id": "wall",
+            "type": "text",
+            "x": 500,
+            "y": 120,
+            "text": "d = r ⇔ 相切",
+            "size": 26,
+            "fill": "#F2C66D",
+            "opacity": 0
+          }
+        ],
+        "timeline": [
+          {
+            "target": "c1",
+            "prop": "opacity",
+            "at": 0,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "l1",
+            "prop": "opacity",
+            "at": 500,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "k1",
+            "prop": "opacity",
+            "at": 900,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "c2",
+            "prop": "opacity",
+            "at": 1300,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "l2",
+            "prop": "opacity",
+            "at": 1600,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "k2",
+            "prop": "opacity",
+            "at": 1900,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "c3",
+            "prop": "opacity",
+            "at": 2300,
+            "dur": 500,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "l3",
+            "prop": "opacity",
+            "at": 2600,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "k3",
+            "prop": "opacity",
+            "at": 2800,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          },
+          {
+            "target": "wall",
+            "prop": "opacity",
+            "at": 3100,
+            "dur": 420,
+            "from": 0,
+            "to": 1,
+            "ease": "out"
+          }
+        ],
+        "duration": 5200,
+        "freeze": {
+          "at": 4400,
+          "kicker": "FREEZE · 收束",
+          "formula": "d = r ⇔ 相切",
+          "takeaway": "先看 d 与 r，再看交点；等号才是切。",
+          "position": "center",
+          "compact": true
+        },
+        "beats": [
+          {
+            "at": 0,
+            "kicker": "01 · 相离",
+            "text": "d>r，没有公共点。"
+          },
+          {
+            "at": 1600,
+            "kicker": "02 · 相切",
+            "text": "d=r，只有一个公共点。"
+          },
+          {
+            "at": 2800,
+            "kicker": "03 · 相交",
+            "text": "d<r，有两个公共点。"
+          }
+        ],
+        "caption": "三种位置不是三种图，是同一个 d 的三档。",
+        "staticNote": "静态投影固定展示动画终帧；交互版可重播、暂停、快进。"
+      },
+      "steps": [
+        {
+          "id": "s16-open",
+          "atoms": [
+            {
+              "type": "anim.teach",
+              "target": "motion-stage"
+            }
+          ],
+          "interaction": {
+            "type": "continue",
+            "go": "s17:s17-open"
+          }
+        }
+      ],
+      "onEnd": "s17:s17-open"
+    },
+    {
+      "id": "s17",
+      "act": "发散",
+      "title": "先量 d，再看 r",
+      "skin": "cinematic",
+      "mold": "teach-demo",
+      "layout": "quote",
+      "variant": {
+        "heading": "先量 d，再看 r",
+        "quote": "判定相切，先量圆心到直线的距离；再看它和半径是不是相等。",
+        "author": "星火课堂",
+        "source": "圆的切线 · 收束",
+        "note": "公式忘了一半，这套判定顺序还能把你拉回来。",
+        "caption": "顺序比口诀可靠。"
+      },
+      "steps": [
+        {
+          "id": "s17-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "s18:s18-open"
+          }
+        }
+      ],
+      "onEnd": "s18:s18-open"
+    },
+    {
+      "id": "s18",
+      "act": "发散",
+      "title": "今晚三次：量、判、讲",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "bullets",
+      "variant": {
+        "heading": "今晚三次：量、判、讲",
+        "lead": "每次 5 分钟，做完在纸上留一个数。",
+        "points": [
+          {
+            "title": "量一次",
+            "body": "画一个圆和一条直线，量出 d 与 r，判断位置关系。"
+          },
+          {
+            "title": "判一次",
+            "body": "给 d=4、r=3 和 d=3、r=3 两组数据，分别判断。"
+          },
+          {
+            "title": "讲一次",
+            "body": "用自己的话讲清“为什么 d=r 只有一个公共点”。"
+          }
+        ],
+        "aside": "下一课：切线的性质与三角形内切圆。",
+        "caption": "三次动作，分别覆盖量、判、讲。"
+      },
+      "steps": [
+        {
+          "id": "s18-open",
+          "atoms": [],
+          "interaction": {
+            "type": "continue",
+            "go": "done"
+          }
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

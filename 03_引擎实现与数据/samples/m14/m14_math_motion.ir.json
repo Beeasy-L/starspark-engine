@@ -1,0 +1,228 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "数学动画实验室：从割线到切线",
+    "subject": "math",
+    "audience": "高二 / 高三复习",
+    "duration": "12min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": ["interactive", "static"],
+    "lesson": "six-act"
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "导入",
+      "title": "让数学先动起来",
+      "skin": "cinematic",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": ["割线", "切线", "尺规作图"]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "如果让 h 慢慢变成 0，割线会停在什么地方？",
+              "speed": 42
+            }
+          ],
+          "interaction": {"type": "continue", "go": "s2:s2-open"}
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "act": "动画",
+      "title": "割线正在变成切线",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "让 h 变小：割线如何逼近切线",
+        "stageTitle": "一个定点 P，一个会移动的 Q",
+        "lead": "P 固定在抛物线上，Q 在 P 右侧。两点确定一条割线；把横向距离 h 一次次缩小，看割线的斜率最后停在哪里。",
+        "stage": {"w": 1000, "h": 560},
+        "duration": 7200,
+        "math": {
+          "kind": "derivative",
+          "function": {"a": 1, "b": 0, "c": 0},
+          "x0": 1,
+          "h0": 1.4,
+          "hMin": 0.04,
+          "domain": [-2, 3.2],
+          "range": [-1, 10.4]
+        },
+        "beats": [
+          {"at": 0, "kicker": "00 · 曲线", "text": "先看 f(x)=x² 与定点 P=(1, 1)"},
+          {"at": 1200, "kicker": "01 · 割线", "text": "Q 在 P 右侧，h=1.40；两点确定一条割线"},
+          {"at": 2600, "kicker": "02 · 收窄", "text": "让 h 从 1.40 缩到 0.04，割线不断逼近"},
+          {"at": 4000, "kicker": "03 · 切线", "text": "当 h 足够小，割线看起来就是切线"},
+          {"at": 5400, "kicker": "04 · 读数", "text": "割线斜率 2+h 收敛到 2；f′(1)=2"},
+          {"at": 6600, "kicker": "05 · 收束", "text": "h→0 时，割线只剩一个交点 P"}
+        ],
+        "caption": "拖动进度条，停在 h=0.40 和 h=0.04 两处；比较割线斜率与切线斜率。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [{"type": "anim.teach", "target": "motion-stage"}],
+          "interaction": {"type": "continue", "go": "s3:s3-read"}
+        }
+      ],
+      "onEnd": "s3:s3-read"
+    },
+    {
+      "id": "s3",
+      "act": "解释",
+      "title": "三个读数，一条思路",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "bullets",
+      "variant": {
+        "kind": "bullets",
+        "heading": "把画面翻译成三个读数",
+        "lead": "动画不是装饰；它把“平均变化率 → 瞬时变化率”的极限过程，变成可以停下来比较的三个数。",
+        "points": [
+          {
+            "title": "① 横向距离 h",
+            "body": "Q 的横坐标是 1+h。h 越小，Q 越靠近 P；但 Q 始终在曲线上，不是沿着直线滑过去。"
+          },
+          {
+            "title": "② 割线斜率",
+            "body": "k_sec = [f(1+h)-f(1)] / h = (1+h)² - 1² 除以 h = 2 + h。h 还没变成 0，所以它是平均变化率。"
+          },
+          {
+            "title": "③ 切线斜率",
+            "body": "当 h→0，k_sec→2。这个极限就是 f′(1)=2，也就是 P 点处切线的斜率。"
+          }
+        ],
+        "aside": "先比较“两点的斜率”，再让第二点靠近第一点；这就是导数最朴素的一步。",
+        "caption": "三个读数对应三个问题：Q 在哪里、割线多陡、切线多陡。"
+      },
+      "steps": [
+        {
+          "id": "s3-read",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "s4:s4-open"}
+        }
+      ],
+      "onEnd": "s4:s4-open"
+    },
+    {
+      "id": "s4",
+      "act": "动画",
+      "title": "从圆外一点作两条切线",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "尺规作图：圆外一点的两条切线",
+        "stageTitle": "先找中点，再让辅助圆交出切点",
+        "lead": "给定圆 O 和圆外一点 A。用直尺连 AO、取中点 M；以 M 为圆心作辅助圆，它与原圆的两个交点，就是切点 T1、T2。",
+        "stage": {"w": 1000, "h": 560},
+        "duration": 6800,
+        "math": {
+          "kind": "construction",
+          "center": [470, 300],
+          "radius": 170,
+          "point": [190, 300]
+        },
+        "beats": [
+          {"at": 0, "kicker": "00 · 给定", "text": "圆 O、半径 r，圆外一点 A"},
+          {"at": 1500, "kicker": "01 · 中点", "text": "连 AO，取中点 M"},
+          {"at": 3000, "kicker": "02 · 辅助圆", "text": "以 M 为圆心、MO 为半径作圆"},
+          {"at": 4200, "kicker": "03 · 交点", "text": "辅助圆与原圆交于 T1、T2"},
+          {"at": 5200, "kicker": "04 · 切线", "text": "连 AT1、AT2，即两条切线"},
+          {"at": 6000, "kicker": "05 · 结论", "text": "AT1=AT2；半径与切线在切点处垂直"}
+        ],
+        "caption": "每一步只做一件事；把辅助线留在画面上，才能看清“为什么交出切点”。"
+      },
+      "steps": [
+        {
+          "id": "s4-open",
+          "atoms": [{"type": "anim.teach", "target": "motion-stage"}],
+          "interaction": {"type": "continue", "go": "s5:s5-summary"}
+        }
+      ],
+      "onEnd": "s5:s5-summary"
+    },
+    {
+      "id": "s5",
+      "act": "总结",
+      "title": "两条切线，收束成一张图",
+      "skin": "editorial",
+      "mold": "summary-star",
+      "layout": "recap",
+      "variant": {
+        "kind": "recap",
+        "heading": "把两条切线收束成一张图",
+        "formulaKicker": "圆外一点 · 切线长定理",
+        "formula": "AT₁ = AT₂",
+        "formulaNote": "从圆外一点引两条切线，切线长相等；切点处半径与切线垂直。",
+        "points": [
+          {"title": "先找切点", "body": "辅助圆与原圆的两个交点，就是两条切线的切点。"},
+          {"title": "再连切线", "body": "A 与两个切点相连，得到两条切线；它们关于 AO 对称。"},
+          {"title": "最后验证", "body": "两个直角三角形 OAT₁、OAT₂ 全等，所以 AT₁=AT₂。"}
+        ],
+        "closing": "尺规作图的价值不只在“画出来”，更在每一步都能回答“为什么”。",
+        "caption": "一张图收束：切点、切线、切线长。"
+      },
+      "steps": [
+        {
+          "id": "s5-summary",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "s6:s6-think"}
+        }
+      ],
+      "onEnd": "s6:s6-think"
+    },
+    {
+      "id": "s6",
+      "act": "发散",
+      "title": "把极限与构造带出课堂",
+      "skin": "poster",
+      "mold": "summary-star",
+      "layout": "challenge",
+      "variant": {
+        "kind": "challenge",
+        "kicker": "发散思考 · 没有唯一答案",
+        "question": "如果点 A 从圆外走到圆上，再走到圆内，切线会发生什么变化？",
+        "prompts": [
+          {"tag": "方向 01", "title": "圆上一点", "body": "A 在圆上时，两条切线会合并成哪一条？先画图，再解释。"},
+          {"tag": "方向 02", "title": "圆内一点", "body": "A 在圆内时，还能作出经过 A 的切线吗？为什么？"},
+          {"tag": "方向 03", "title": "换一个函数", "body": "把 f(x)=x² 换成 f(x)=x³，在 x=1 处重复“割线→切线”的读数实验。"}
+        ],
+        "task": "选一个方向，画一张草图或写三行说明；下一节课带来你的反例或验证。",
+        "stamp": "TAKE IT OUT OF CLASS",
+        "caption": "问题不急着收口；把“不会”变成一个可以动手的入口。"
+      },
+      "steps": [
+        {
+          "id": "s6-think",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "done"}
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}

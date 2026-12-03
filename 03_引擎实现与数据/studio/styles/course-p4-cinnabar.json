@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "1.0",
+  "id": "course-p4-cinnabar",
+  "kind": "course",
+  "name": "P4 · 朱砂夜校",
+  "description": "P4 先把颜色拉开：暖黑底、朱砂红、灯火橙。适合定理证明、例题讲解和需要“温度”的课堂，不再和星火金棕共用一套色。",
+  "tokens": {
+    "bg": "#160D0B",
+    "bgAlt": "#1E1210",
+    "panel": "#2A1814",
+    "panelAlt": "#321D18",
+    "ink": "#FFF1E6",
+    "inkMuted": "#D8B9A8",
+    "line": "rgba(255,241,230,.16)",
+    "accent": "#E05A3A",
+    "accentStrong": "#FFB07A",
+    "accentTeal": "#7BC8B4",
+    "success": "#7BD88F",
+    "warning": "#F2C66D",
+    "danger": "#E05A3A",
+    "fontHeading": "\"Source Han Serif SC\", \"Noto Serif SC\", \"Songti SC\", serif",
+    "fontBody": "\"Noto Sans SC\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+    "radius": "10px"
+  },
+  "constraints": {
+    "minContrast": 4.5,
+    "maxFonts": 2,
+    "staticSafe": true,
+    "mobileSingleColumn": true,
+    "maxDecorativeLayers": 2
+  },
+  "skillSource": {
+    "skill": "starfire-interactive / design-spec",
+    "promptVersion": "studio-course-p4-v0.1",
+    "generatedAt": "2026-12-01T13:20:00+08:00"
+  }
+}

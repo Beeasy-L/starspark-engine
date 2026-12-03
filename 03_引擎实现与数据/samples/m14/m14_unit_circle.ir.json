@@ -1,0 +1,224 @@
+{
+  "spec": "sp-1.0",
+  "meta": {
+    "title": "单位圆与正弦曲线：一个角的两张脸",
+    "subject": "math",
+    "audience": "高一 / 高二",
+    "duration": "10min",
+    "theme": "starfire-marker",
+    "mode": "interactive",
+    "supportedModes": ["interactive", "static"],
+    "lesson": "six-act"
+  },
+  "deps": {
+    "katex": true,
+    "three": false,
+    "chart": "builtin",
+    "aiNetwork": false
+  },
+  "vars": {},
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "导入",
+      "title": "一个角，能同时画出两条线",
+      "skin": "cinematic",
+      "mold": "title-hero",
+      "layout": "cover",
+      "variant": {
+        "align": "center",
+        "deco": "edge",
+        "visual": "none",
+        "coverTags": ["单位圆", "cos / sin", "正弦曲线"]
+      },
+      "steps": [
+        {
+          "id": "s1-open",
+          "atoms": [
+            {
+              "type": "text.typein",
+              "target": "s1-title",
+              "text": "角在圆上走一圈，正弦曲线为什么会跟着长出来？",
+              "speed": 42
+            }
+          ],
+          "interaction": {"type": "continue", "go": "s2:s2-open"}
+        }
+      ],
+      "onEnd": "s2:s2-open"
+    },
+    {
+      "id": "s2",
+      "act": "动画",
+      "title": "点 P 在圆上走，sin 曲线在右边长",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "motion",
+      "variant": {
+        "kind": "motion",
+        "heading": "单位圆上的角，怎样变成正弦曲线",
+        "stageTitle": "一个点，两个投影，一条曲线",
+        "lead": "把角 θ 从 0 转到 2π，P 在单位圆上走一圈；横坐标是 cos θ，纵坐标是 sin θ。右侧的曲线把每一步的 sin θ 记下来。",
+        "stage": {"w": 1000, "h": 560},
+        "duration": 8000,
+        "math": {
+          "kind": "unitcircle",
+          "center": [330, 300],
+          "radius": 160,
+          "thetaStart": 0.12,
+          "thetaEnd": 6.283
+        },
+        "beats": [
+          {"at": 0, "kicker": "00 · 圆", "text": "单位圆：半径 1，圆心在原点"},
+          {"at": 1200, "kicker": "01 · 角", "text": "从 x 轴正半轴逆时针量角 θ"},
+          {"at": 2400, "kicker": "02 · cos", "text": "P 的横坐标，就是 cos θ"},
+          {"at": 3400, "kicker": "03 · sin", "text": "P 的纵坐标，就是 sin θ"},
+          {"at": 4800, "kicker": "04 · 曲线", "text": "把每个 sin θ 记到右边，正弦曲线长出来"},
+          {"at": 6800, "kicker": "05 · 收束", "text": "sin²θ + cos²θ = 1：点始终在圆上"}
+        ],
+        "caption": "拖到第二象限和第四象限，观察 cos 与 sin 的符号；再对比右侧曲线的高度。"
+      },
+      "steps": [
+        {
+          "id": "s2-open",
+          "atoms": [{"type": "anim.teach", "target": "motion-stage"}],
+          "interaction": {"type": "continue", "go": "s3:s3-read"}
+        }
+      ],
+      "onEnd": "s3:s3-read"
+    },
+    {
+      "id": "s3",
+      "act": "解释",
+      "title": "三个量，一张图",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "bullets",
+      "variant": {
+        "kind": "bullets",
+        "heading": "把画面翻译成三个量",
+        "lead": "单位圆不是另一套定义；它把直角三角形里的“邻边 / 对边 / 斜边”换成了坐标。",
+        "points": [
+          {
+            "title": "① 角 θ",
+            "body": "从 x 轴正半轴逆时针转过的角；单位圆上，θ 也等于 P 走过的弧长。"
+          },
+          {
+            "title": "② cos θ",
+            "body": "P 的横坐标。角转到第二象限，cos 变负；这对应曲线落到 x 轴下方之前的位置。"
+          },
+          {
+            "title": "③ sin θ",
+            "body": "P 的纵坐标。正弦曲线的高度，就是把 P 的高度按 θ 一列一列抄到右边。"
+          }
+        ],
+        "aside": "先看点在圆上的位置，再看两个投影；最后才看函数曲线。这个顺序不要倒。",
+        "caption": "三个量不是三个公式，而是同一个点的三种读法。"
+      },
+      "steps": [
+        {
+          "id": "s3-read",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "s4:s4-example"}
+        }
+      ],
+      "onEnd": "s4:s4-example"
+    },
+    {
+      "id": "s4",
+      "act": "例题",
+      "title": "从图上读一个特殊角",
+      "skin": "paper",
+      "mold": "teach-demo",
+      "layout": "example",
+      "variant": {
+        "kicker": "例题 · 先读图，再算值",
+        "heading": "θ = π/4 时，cos 和 sin 各是多少？",
+        "prompt": "单位圆上的点 P 转过 π/4（45°）。不背表，先从对称性读出它的坐标。",
+        "given": ["θ = π/4", "P 在第一象限", "单位圆半径 = 1"],
+        "visual": "none",
+        "focus": {
+          "kicker": "先看对称",
+          "formula": "cos θ = sin θ",
+          "note": "45° 时 P 在直线 y = x 上，横纵坐标相等；再用 x² + y² = 1 求出长度。"
+        },
+        "solutionKicker": "解法 · 联立两个条件",
+        "steps": [
+          {"label": "读对称", "eq": "x = y", "note": "π/4 的终边是 y = x，所以 P 的横纵坐标相等。"},
+          {"label": "用圆", "eq": "x² + y² = 1", "note": "P 在单位圆上，坐标平方和等于 1。"},
+          {"label": "解出", "eq": "x = y = √2/2", "note": "取第一象限的正值，得到 cos θ = sin θ = √2/2。"}
+        ],
+        "answerLabel": "所以",
+        "answer": "cos(π/4) = sin(π/4) = √2/2",
+        "check": "回到动画：把 θ 停在 π/4，P 的高度和横向投影长度应该相同。"
+      },
+      "steps": [
+        {
+          "id": "s4-example",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "s5:s5-summary"}
+        }
+      ],
+      "onEnd": "s5:s5-summary"
+    },
+    {
+      "id": "s5",
+      "act": "总结",
+      "title": "一个恒等式，收住整张图",
+      "skin": "editorial",
+      "mold": "summary-star",
+      "layout": "recap",
+      "variant": {
+        "kind": "recap",
+        "heading": "把圆上的点收成一个恒等式",
+        "formulaKicker": "单位圆 · 勾股关系",
+        "formula": "sin²θ + cos²θ = 1",
+        "formulaNote": "P 的坐标是 (cos θ, sin θ)，它到原点的距离始终是 1；这就是单位圆上的勾股定理。",
+        "points": [
+          {"title": "横向看 cos", "body": "P 的横坐标；在第二、三象限为负。"},
+          {"title": "纵向看 sin", "body": "P 的纵坐标；在第三、四象限为负。"},
+          {"title": "曲线是投影", "body": "右侧正弦曲线，只是把每个 θ 的纵坐标按顺序摊开。"}
+        ],
+        "closing": "单位圆把“角”与“函数值”放在同一张图上；先看位置，再读符号，最后才记公式。",
+        "caption": "一张图收束：角、坐标、恒等式。"
+      },
+      "steps": [
+        {
+          "id": "s5-summary",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "s6:s6-think"}
+        }
+      ],
+      "onEnd": "s6:s6-think"
+    },
+    {
+      "id": "s6",
+      "act": "发散",
+      "title": "把角转出第一象限",
+      "skin": "poster",
+      "mold": "summary-star",
+      "layout": "challenge",
+      "variant": {
+        "kind": "challenge",
+        "kicker": "发散思考 · 没有唯一答案",
+        "question": "如果 θ 继续转过 90°、180°、360°，cos 和 sin 的符号会怎样变化？",
+        "prompts": [
+          {"tag": "方向 01", "title": "第二象限", "body": "把 θ 停在 120°：cos 为负、sin 为正；回到动画，指出 P 的位置与曲线高度。"},
+          {"tag": "方向 02", "title": "负角", "body": "从 0 顺时针转到 −60°：cos 仍为正，sin 变负；曲线会出现在 x 轴下方。"},
+          {"tag": "方向 03", "title": "超过一圈", "body": "θ = 420° 与 θ = 60° 的终边相同；函数值为什么也相同？用“转了几圈”解释。"}
+        ],
+        "task": "选一个方向，在动画里把 θ 停在你说的位置，截图并写三行读图说明。",
+        "stamp": "TAKE IT OUT OF CLASS",
+        "caption": "不要只背符号口诀；把点放回圆上，符号自然就出来了。"
+      },
+      "steps": [
+        {
+          "id": "s6-think",
+          "atoms": [],
+          "interaction": {"type": "continue", "go": "done"}
+        }
+      ],
+      "onEnd": "done"
+    }
+  ]
+}
